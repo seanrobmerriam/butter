@@ -12,10 +12,10 @@
   "dependencies": {
     "@astrojs/check": "latest",
     "@astrojs/mdx": "latest",
-    "@prosefly/astro-components": "^0.7.0",
-    "@prosefly/astro-theme-lotus": "^0.8.0",
+    "@prosefly/astro-components": "^0.8.2",
+    "@prosefly/astro-theme-lotus": "^0.9.1",
     "@tailwindcss/vite": "latest",
-    "astro": "^7.3.2",
+    "astro": "^7.3.8",
     "tailwindcss": "latest",
     "typescript": "^6.0.3"
   }
