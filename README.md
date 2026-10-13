@@ -6,14 +6,14 @@ Starter template for building documentation sites with
 ## Use This Template
 
 ```sh
-pnpm create astro@latest --template prosefly/astro-template-lotus-starter
+npm create astro@latest -- --template prosefly/astro-template-lotus-starter
 ```
 
 Or clone this repository directly:
 
 ```sh
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 ## Project Structure
@@ -33,10 +33,10 @@ Lotus reads MDX files from `src/content/docs` by default. This starter sets
 
 | Command | Description |
 | --- | --- |
-| `pnpm dev` | Start the local dev server. |
-| `pnpm build` | Build the production site. |
-| `pnpm preview` | Preview the production build locally. |
-| `pnpm check` | Run Astro type and content checks. |
+| `npm run dev` | Start the local dev server. |
+| `npm run build` | Build the production site. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run check` | Run Astro type and content checks. |
 
 ## Customize
 
