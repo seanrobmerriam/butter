@@ -80,6 +80,10 @@
         "title": "Prosefly Projects",
         "links": [
           {
+            "label": "Prosefly",
+            "href": "https://prosefly.com/"
+          },
+          {
             "label": "Astro Theme Lotus",
             "href": "https://prosefly.dev/themes/lotus/"
           },
@@ -89,7 +93,7 @@
           },
           {
             "label": "Astro Components",
-            "href": "https://prosefly.dev/docs/astro-components/"
+            "href": "https://astro-components.prosefly.dev/"
           }
         ]
       },
