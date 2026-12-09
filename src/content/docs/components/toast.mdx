@@ -5,6 +5,11 @@ description: "Brief notifications that appear in a corner of the screen and dism
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
+import ToastPreviewExample from "@/docs/ToastPreview.vue";
+
+<ComponentPreview>
+  <ToastPreviewExample client:load />
+</ComponentPreview>
 
 Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none.
 
@@ -68,7 +73,7 @@ import { Toaster } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Add the Toaster
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

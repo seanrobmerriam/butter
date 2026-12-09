@@ -5,12 +5,12 @@ description: "A searchable select: a button that opens a filterable list of opti
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/combobox/Usage.astro";
+import UsageExample from "@/examples/combobox/Usage.vue";
 
 Options come in `groups`, each with an optional `heading`.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A searchable select (the `value` model): a button that opens a filterable list of options in a popover. Typing filters, Up/Down/Enter pick, Escape closes.

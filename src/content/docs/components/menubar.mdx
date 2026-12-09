@@ -5,13 +5,13 @@ description: "A horizontal bar of menus, like a desktop application's menu bar."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/menubar/Usage.astro";
-import MegaMenuExample from "@/examples/menubar/MegaMenu.astro";
+import UsageExample from "@/examples/menubar/Usage.vue";
+import MegaMenuExample from "@/examples/menubar/MegaMenu.vue";
 
 ## Usage
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Mega menu
@@ -19,7 +19,7 @@ import MegaMenuExample from "@/examples/menubar/MegaMenu.astro";
 A `MenubarContent` with `variant="mega"` lays out `MenubarGroup`s of `MenubarMegaItem`s, each with a title, description and optional icon.
 
 <ComponentPreview>
-  <MegaMenuExample />
+  <MegaMenuExample client:load />
 </ComponentPreview>
 
 A row of menus. A trigger's click opens its menu; while one is open, pointing at or focusing another trigger switches to it. Left and Right move between menus, Up and Down between items, and choosing an item, Escape or a click outside closes the menu.

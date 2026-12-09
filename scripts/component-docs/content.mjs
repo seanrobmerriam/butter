@@ -371,7 +371,7 @@ export const CONTENT = {
         title: "Dialog",
         description: "`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.",
         tree: h("CommandDialog", {},
-          h("CommandDialogTrigger", {}, h("Button", { variant: "outline" }, "Search… ", h("Kbd", {}, "⌘K"))),
+          h("CommandDialogTrigger", {}, h("Button", { variant: "outline" }, "Search…", h("Kbd", {}, "⌘K"))),
           h("CommandDialogOverlay", {}),
           h("CommandDialogContent", {},
             h("Command", {},
@@ -531,7 +531,7 @@ export const CONTENT = {
         tree: h("FileUpload", { multiple: true, accept: "image/*", maxSize: 5_000_000 },
           h("FileUploadDropzone", {},
             h("p", {}, "Drag images here, or"),
-            h("FileUploadTrigger", {}, h("Button", { variant: "outline", size: "sm" }, "Browse files")),
+            h("FileUploadTrigger", {}, "Browse files"),
           ),
           h("FileUploadInput", { name: "photos" }),
           h("FileUploadPreview", {}),
@@ -1132,8 +1132,7 @@ export const CONTENT = {
     examples: [
       {
         title: "Add the Toaster",
-        // The Toaster is an empty, fixed-position container until toast() is called.
-        preview: false,
+        previewComponent: "ToastPreview",
         tree: h("Toaster", { position: "bottom-right", max: 5 }),
       },
     ],

@@ -5,10 +5,10 @@ description: "Compares two images with a draggable divider."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/image-compare/Usage.astro";
+import UsageExample from "@/examples/image-compare/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 Two images with a handle between them: drag anywhere, or move the focused handle with the arrows (Shift for bigger steps).

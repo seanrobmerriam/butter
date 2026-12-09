@@ -5,12 +5,12 @@ description: "Lays out a form control with its label, description and error mess
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/field/Usage.astro";
+import UsageExample from "@/examples/field/Usage.vue";
 
 Set `invalid` on a Field to show its `FieldError` and mark the control invalid.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Import

@@ -5,12 +5,12 @@ description: "Picks a number, or a range, by dragging thumbs along a track."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/slider/Usage.astro";
+import UsageExample from "@/examples/slider/Usage.vue";
 
 The value is an array with one number per thumb.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A slider with one thumb per value (the `value` model). Drag a thumb, click the track to move the nearest one, or use the arrows, Home and End on a focused thumb.

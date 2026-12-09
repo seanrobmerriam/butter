@@ -5,10 +5,10 @@ description: "A toggle between on and off, like a light switch."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/switch/Usage.astro";
+import UsageExample from "@/examples/switch/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 An on/off switch (the `checked` model).

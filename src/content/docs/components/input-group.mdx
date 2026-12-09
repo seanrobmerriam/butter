@@ -5,13 +5,13 @@ description: "Combines an input or textarea with addons such as icons, text and 
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/input-group/Usage.astro";
-import BlockLayoutExample from "@/examples/input-group/BlockLayout.astro";
+import UsageExample from "@/examples/input-group/Usage.vue";
+import BlockLayoutExample from "@/examples/input-group/BlockLayout.vue";
 
 ## Usage
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Block layout
@@ -19,7 +19,7 @@ import BlockLayoutExample from "@/examples/input-group/BlockLayout.astro";
 With `layout="block"`, `block-start` and `block-end` addons sit above and below the control.
 
 <ComponentPreview>
-  <BlockLayoutExample />
+  <BlockLayoutExample client:load />
 </ComponentPreview>
 
 ## Import

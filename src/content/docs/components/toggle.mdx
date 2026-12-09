@@ -5,13 +5,13 @@ description: "A button that switches between pressed and unpressed, alone or in 
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/toggle/Usage.astro";
-import GroupExample from "@/examples/toggle/Group.astro";
+import UsageExample from "@/examples/toggle/Usage.vue";
+import GroupExample from "@/examples/toggle/Group.vue";
 
 ## Usage
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Group
@@ -19,7 +19,7 @@ import GroupExample from "@/examples/toggle/Group.astro";
 A `ToggleGroup` of `type="single"` allows one pressed item; `"multiple"` allows any. Its `value` model is an array of pressed values.
 
 <ComponentPreview>
-  <GroupExample />
+  <GroupExample client:load />
 </ComponentPreview>
 
 A two-state button (the `pressed` model).

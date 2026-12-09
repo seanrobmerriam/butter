@@ -5,12 +5,12 @@ description: "Shows progress through a sequence of numbered steps."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/stepper/Usage.astro";
+import UsageExample from "@/examples/stepper/Usage.vue";
 
 Steps count from 0. Bind the `step` model to render each step's content. With `linear`, steps past the furthest one reached can't be clicked.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 Step indicators (the `step` model, from 0). Clicking a step's trigger makes it active, unless it's locked in linear mode. Render each step's content from the bound step.

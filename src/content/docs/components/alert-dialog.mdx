@@ -5,10 +5,10 @@ description: "A modal dialog that interrupts the user with an important decision
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/alert-dialog/Usage.astro";
+import UsageExample from "@/examples/alert-dialog/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A modal alert dialog. It owns the open state (the `open` model), and handles its parts' events here: a AlertDialogTrigger opens it, an AlertDialogAction, AlertDialogCancel close it, Escape closes it, and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back to where it was on close, and the page doesn't scroll under it.
