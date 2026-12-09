@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/sidebar/Usage.astro";
 
+Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A side panel (the `open` model). A SidebarTrigger anywhere toggles it. Below 768px it overlays the page with a backdrop that closes it, and starts closed.
 
 ## Import
@@ -63,13 +69,7 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel
 </TabItem>
 </Tabs>
 
-## Usage
-
-Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

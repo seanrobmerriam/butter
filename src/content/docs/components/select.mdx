@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/select/Usage.astro";
 
+`options` come first, then each of `groups` as an `<optgroup>`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A native `<select>`. Its options are data rather than child components, since a `<select>` can only hold the `<option>`s it renders itself.
 
 ## Import
@@ -63,13 +69,7 @@ import { Select } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-`options` come first, then each of `groups` as an `<optgroup>`.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

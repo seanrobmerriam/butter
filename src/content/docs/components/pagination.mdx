@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/pagination/Usage.astro";
 
+With `href`, pages are links, `{page}` in it replaced by each page's number; without it they're buttons that update the `page` model. `siblings` sets how many pages show on each side of the current one before an ellipsis.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 Page navigation: previous, the pages around the current one, and next. The list is built here, since a list item must be the list's own child (a component's host element can't sit between).
 
 ## Import
@@ -63,13 +69,7 @@ import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, Paginat
 </TabItem>
 </Tabs>
 
-## Usage
-
-With `href`, pages are links, `{page}` in it replaced by each page's number; without it they're buttons that update the `page` model. `siblings` sets how many pages show on each side of the current one before an ellipsis.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

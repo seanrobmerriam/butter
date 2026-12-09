@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/field/Usage.astro";
 
+Set `invalid` on a Field to show its `FieldError` and mark the control invalid.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -61,13 +67,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/c
 </TabItem>
 </Tabs>
 
-## Usage
-
-Set `invalid` on a Field to show its `FieldError` and mark the control invalid.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

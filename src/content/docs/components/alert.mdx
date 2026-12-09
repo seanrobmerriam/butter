@@ -8,6 +8,20 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/alert/Usage.astro";
 import VariantsExample from "@/examples/alert/Variants.astro";
 
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Variants
+
+Use `variant` to signal the message's tone: `default`, `destructive`, `success`, `warning` or `info`.
+
+<ComponentPreview>
+  <VariantsExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -62,11 +76,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -186,13 +196,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Variants
-
-Use `variant` to signal the message's tone: `default`, `destructive`, `success`, `warning` or `info`.
-
-<ComponentPreview>
-  <VariantsExample />
-</ComponentPreview>
+## Variants code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

@@ -8,6 +8,20 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/accordion/Usage.astro";
 import MultipleOpenItemsExample from "@/examples/accordion/MultipleOpenItems.astro";
 
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Multiple open items
+
+Set `type` to `"multiple"` to let several items stay open at once, and `defaultValue` to open some at first.
+
+<ComponentPreview>
+  <MultipleOpenItemsExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -62,11 +76,7 @@ import { Accordion, AccordionContent, AccordionDescription, AccordionItem, Accor
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -242,13 +252,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 </TabItem>
 </Tabs>
 
-## Multiple open items
-
-Set `type` to `"multiple"` to let several items stay open at once, and `defaultValue` to open some at first.
-
-<ComponentPreview>
-  <MultipleOpenItemsExample />
-</ComponentPreview>
+## Multiple open items code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

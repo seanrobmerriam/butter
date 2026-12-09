@@ -169,16 +169,25 @@ function page(dir, component, content) {
       ...previews.filter(Boolean).map((name) => `import ${name}Example from "@/examples/${dir}/${name}.astro";`),
     ].join("\n"),
   );
+  const examples = content.examples ?? [];
+  const title = (example, i) => example.title ?? (i === 0 ? "Usage" : "Example");
+  for (const [i, example] of examples.entries()) {
+    if (!previews[i]) continue;
+    if (examples.length > 1) out.push(`## ${title(example, i)}`);
+    if (example.description) out.push(example.description);
+    out.push(`<ComponentPreview>\n  <${previews[i]}Example />\n</ComponentPreview>`);
+  }
+
   if (content.intro) out.push(content.intro);
   for (const doc of rootDoc) out.push(prose(doc));
 
   out.push(`## Import`);
   out.push(importTabs(component));
 
-  for (const [i, example] of (content.examples ?? []).entries()) {
-    out.push(`## ${example.title ?? (i === 0 ? "Usage" : "Example")}`);
-    if (example.description) out.push(example.description);
-    if (previews[i]) out.push(`<ComponentPreview>\n  <${previews[i]}Example />\n</ComponentPreview>`);
+  for (const [i, example] of examples.entries()) {
+    const label = title(example, i);
+    out.push(`## ${previews[i] ? (examples.length > 1 ? label + " code" : "Code") : label}`);
+    if (!previews[i] && example.description) out.push(example.description);
     out.push(exampleTabs(example, lookup));
   }
   if (content.extra) out.push(content.extra);

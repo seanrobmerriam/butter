@@ -8,6 +8,20 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/avatar/Usage.astro";
 import GroupExample from "@/examples/avatar/Group.astro";
 
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Group
+
+`AvatarGroup` overlaps its avatars. With `max`, it shows that many and a count of the rest.
+
+<ComponentPreview>
+  <GroupExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -62,11 +76,7 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/a
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -184,13 +194,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Group
-
-`AvatarGroup` overlaps its avatars. With `max`, it shows that many and a count of the rest.
-
-<ComponentPreview>
-  <GroupExample />
-</ComponentPreview>
+## Group code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

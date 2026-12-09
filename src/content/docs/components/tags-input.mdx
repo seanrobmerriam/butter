@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/tags-input/Usage.astro";
 
+Enter, a comma or leaving the field adds a tag; Backspace in the empty field removes the last one. `max` caps the number of tags.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 Text that turns into tags on Enter, a comma or leaving the field (the `value` model). Backspace in the empty field removes the last tag; duplicates (ignoring case) are skipped.
 
 ## Import
@@ -63,13 +69,7 @@ import { TagsInput } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Enter, a comma or leaving the field adds a tag; Backspace in the empty field removes the last one. `max` caps the number of tags.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

@@ -8,6 +8,22 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/calendar/Usage.astro";
 import RangeExample from "@/examples/calendar/Range.astro";
 
+## Usage
+
+Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Range
+
+In `range` mode, the `from` and `to` models hold the range's ends. Show several months with `months`.
+
+<ComponentPreview>
+  <RangeExample />
+</ComponentPreview>
+
 A date picker grid. Dates are ISO strings. Arrows move by day and week, PageUp/PageDown by month, Home/End to the week's ends, Enter or Space picks; picking the selected day again in single mode clears it. In range mode the first pick starts a range and the second ends it.
 
 ## Import
@@ -64,13 +80,7 @@ import { Calendar } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -167,13 +177,7 @@ import { Calendar } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Range
-
-In `range` mode, the `from` and `to` models hold the range's ends. Show several months with `months`.
-
-<ComponentPreview>
-  <RangeExample />
-</ComponentPreview>
+## Range code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

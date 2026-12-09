@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/banner/Usage.astro";
 
+With a `storageKey`, a dismissed banner stays hidden on later visits.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A notice strip. A dismissed banner hides and emits the `dismiss` event; with a `storageKey` it stays hidden on later visits, once the page's script runs (it may show briefly before).
 
 ## Import
@@ -63,13 +69,7 @@ import { Banner } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-With a `storageKey`, a dismissed banner stays hidden on later visits.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

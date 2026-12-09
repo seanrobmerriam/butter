@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/input-otp/Usage.astro";
 
+Give each slot its `index`. The `complete` event fires once every slot is filled.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A one-time-code field of InputOTPSlots (the `value` model). Typing fills a slot and moves to the next; Backspace in an empty slot clears the one before; arrows move between slots; a paste fills the slots from the focused one. Emits `complete` once every slot is filled.
 
 ## Import
@@ -63,13 +69,7 @@ import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/comp
 </TabItem>
 </Tabs>
 
-## Usage
-
-Give each slot its `index`. The `complete` event fires once every slot is filled.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

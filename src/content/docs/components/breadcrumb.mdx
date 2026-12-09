@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/breadcrumb/Usage.astro";
 
+The items are data. The last item is the current page and never links.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A breadcrumb trail. Its items are data rather than child components, since a list item must be the list's own child (a component's host element can't sit between them). Customize an item with the `item` slot (BreadcrumbLink, BreadcrumbPage and BreadcrumbEllipsis fit there), and the separator with `separator`.
 
 ## Import
@@ -63,13 +69,7 @@ import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "
 </TabItem>
 </Tabs>
 
-## Usage
-
-The items are data. The last item is the current page and never links.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

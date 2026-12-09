@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/rating/Usage.astro";
 
+Fractional values fill part of a star. Screen readers announce the `label`, or “Rated 3.5 out of 5”.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -61,13 +67,7 @@ import { Rating } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Fractional values fill part of a star. Screen readers announce the `label`, or “Rated 3.5 out of 5”.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

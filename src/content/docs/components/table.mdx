@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/table/Usage.astro";
 
+Mark a column `sortable` to let users sort by it. Numeric values (currency and percent signs stripped) sort as numbers.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A data table. Its rows and cells are rendered from `columns` and `rows`, since a table's sections can't hold slotted content (the HTML parser moves it). Customize a cell with the `cell` slot, a head with `head`, and add a footer row with `footer`. Sortable columns sort the rows here, numerically when both values are plain numbers (currency and percent signs stripped), alphabetically otherwise, and emit `sort`.
 
 ## Import
@@ -63,13 +69,7 @@ import { Table } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Mark a column `sortable` to let users sort by it. Numeric values (currency and percent signs stripped) sort as numbers.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

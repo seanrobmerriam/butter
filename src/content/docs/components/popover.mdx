@@ -7,6 +7,10 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/popover/Usage.astro";
 
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A non-modal popover (the `open` model). Its PopoverTrigger toggles it; a click outside or Escape closes it, and Escape gives focus back to the trigger.
 
 ## Import
@@ -63,11 +67,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
