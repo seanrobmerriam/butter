@@ -8,6 +8,20 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/command/Usage.astro";
 import DialogExample from "@/examples/command/Dialog.astro";
 
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Dialog
+
+`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.
+
+<ComponentPreview>
+  <DialogExample />
+</ComponentPreview>
+
 A searchable list of commands. Typing in its CommandInput filters the CommandItems; Up and Down move the highlight, Enter or a click picks the highlighted item, which emits the `select` event.
 
 ## Import
@@ -64,11 +78,7 @@ import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, Com
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -286,13 +296,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 </TabItem>
 </Tabs>
 
-## Dialog
-
-`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.
-
-<ComponentPreview>
-  <DialogExample />
-</ComponentPreview>
+## Dialog code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

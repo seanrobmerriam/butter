@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/icon/Usage.astro";
 
+`size` takes a named size (`xs` to `xl`) or a pixel number. The icon uses `currentColor` unless you set `color`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which you need installed. Each framework's `icon/icons` module re-exports the icons the components use, under their official Hugeicons names; you can also import any icon from the package directly.
 
 Renders a Hugeicons stroke icon from `@hugeicons/core-free-icons` data.
@@ -65,13 +71,7 @@ import { HugeIcon } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-`size` takes a named size (`xs` to `xl`) or a pixel number. The icon uses `currentColor` unless you set `color`.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

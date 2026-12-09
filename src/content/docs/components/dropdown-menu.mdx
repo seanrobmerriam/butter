@@ -7,6 +7,10 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/dropdown-menu/Usage.astro";
 
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A menu that opens from its DropdownMenuTrigger (the `open` model). Its first item takes focus; arrows, Home and End move between items; choosing an item, Escape, Tab or a click outside closes it.
 
 A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right; Left or Escape in it closes it and gives focus back to its trigger.
@@ -65,11 +69,7 @@ import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMe
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/input/Usage.astro";
 
+Bind the `value` model for its text. For `type="number"`, bind `numberValue` to get a number (or `undefined` while empty).
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -61,13 +67,7 @@ import { Input } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Bind the `value` model for its text. For `type="number"`, bind `numberValue` to get a number (or `undefined` while empty).
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

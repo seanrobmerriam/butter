@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/slider/Usage.astro";
 
+The value is an array with one number per thumb.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A slider with one thumb per value (the `value` model). Drag a thumb, click the track to move the nearest one, or use the arrows, Home and End on a focused thumb.
 
 ## Import
@@ -63,13 +69,7 @@ import { Slider } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-The value is an array with one number per thumb.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

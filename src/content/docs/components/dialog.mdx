@@ -7,6 +7,10 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/dialog/Usage.astro";
 
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A modal dialog. It owns the open state (the `open` model), and handles its parts' events here: a DialogTrigger opens it, a DialogClose and the overlay close it, Escape closes it, and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back to where it was on close, and the page doesn't scroll under it.
 
 ## Import
@@ -63,11 +67,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

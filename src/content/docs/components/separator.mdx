@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/separator/Usage.astro";
 
+Separators are `decorative` by default; set it to `false` when the division carries meaning, so assistive tech announces it.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -61,13 +67,7 @@ import { Separator } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Separators are `decorative` by default; set it to `false` when the division carries meaning, so assistive tech announces it.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

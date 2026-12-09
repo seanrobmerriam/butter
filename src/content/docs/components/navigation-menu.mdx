@@ -7,6 +7,10 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/navigation-menu/Usage.astro";
 
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 Site navigation whose items open panels: on hover, on a trigger's click, or with Down from the trigger, which also focuses the panel's first link. Up and Down move between a panel's links; Escape, a click outside, or focus or the pointer leaving closes it.
 
 ## Import
@@ -63,11 +67,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

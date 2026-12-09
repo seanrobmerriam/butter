@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/number-input/Usage.astro";
 
+The `value` model is a number, or `undefined` while the field is empty.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A number field with step buttons (the `value` model, empty while the field is).
 
 ## Import
@@ -63,13 +69,7 @@ import { NumberInput } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-The `value` model is a number, or `undefined` while the field is empty.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

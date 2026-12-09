@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/file-upload/Usage.astro";
 
+Files that don't match `accept` or exceed `maxSize` (bytes) are left out and reported through the `reject` event.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 Picks files (the `files` model) from its FileUploadInput, opened by a FileUploadTrigger or a click on the FileUploadDropzone, or dropped on the dropzone. Files that don't match `accept` or exceed `maxSize` are left out, listed as errors, and reported with `reject`.
 
 ## Import
@@ -63,13 +69,7 @@ import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, Fil
 </TabItem>
 </Tabs>
 
-## Usage
-
-Files that don't match `accept` or exceed `maxSize` (bytes) are left out and reported through the `reject` event.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

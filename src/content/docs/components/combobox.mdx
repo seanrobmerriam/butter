@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/combobox/Usage.astro";
 
+Options come in `groups`, each with an optional `heading`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A searchable select (the `value` model): a button that opens a filterable list of options in a popover. Typing filters, Up/Down/Enter pick, Escape closes.
 
 The combobox's button, which its Popover toggles. The clear button renders as a sibling, since nesting interactive elements inside a button is invalid.
@@ -65,13 +71,7 @@ import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Options come in `groups`, each with an optional `heading`.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

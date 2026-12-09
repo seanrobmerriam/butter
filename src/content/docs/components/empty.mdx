@@ -7,6 +7,10 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/empty/Usage.astro";
 
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -61,11 +65,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

@@ -7,6 +7,10 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/tooltip/Usage.astro";
 
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A tooltip that shows while the pointer or focus is on its TooltipTrigger, which it describes. The content sits inside this root, so moving the pointer from the trigger onto the content keeps it open. Escape closes it at once.
 
 ## Import
@@ -63,11 +67,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/tree/Usage.astro";
 
+Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A tree view of `nodes` (the `expanded` model holds the open branches' ids). Its items are data rather than child components, since a tree item must be the tree's or group's own child. Clicking a branch toggles it; Up and Down move between visible rows, Right opens a branch or enters it, Left closes it or goes to its parent, Home and End go to the ends. Customize a row's content with the `node` slot.
 
 One level of a Tree: the tree itself at level 1, a group of a branch's children below.
@@ -65,13 +71,7 @@ import { Tree, TreeBranch } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

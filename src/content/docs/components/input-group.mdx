@@ -8,6 +8,20 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/input-group/Usage.astro";
 import BlockLayoutExample from "@/examples/input-group/BlockLayout.astro";
 
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Block layout
+
+With `layout="block"`, `block-start` and `block-end` addons sit above and below the control.
+
+<ComponentPreview>
+  <BlockLayoutExample />
+</ComponentPreview>
+
 ## Import
 
 <Tabs syncKey="framework">
@@ -62,11 +76,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGr
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -216,13 +226,7 @@ import { Search01Icon } from "@/components/astro/icon/icons";
 </TabItem>
 </Tabs>
 
-## Block layout
-
-With `layout="block"`, `block-start` and `block-end` addons sit above and below the control.
-
-<ComponentPreview>
-  <BlockLayoutExample />
-</ComponentPreview>
+## Block layout code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

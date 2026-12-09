@@ -8,6 +8,20 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/toggle/Usage.astro";
 import GroupExample from "@/examples/toggle/Group.astro";
 
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Group
+
+A `ToggleGroup` of `type="single"` allows one pressed item; `"multiple"` allows any. Its `value` model is an array of pressed values.
+
+<ComponentPreview>
+  <GroupExample />
+</ComponentPreview>
+
 A two-state button (the `pressed` model).
 
 ## Import
@@ -64,11 +78,7 @@ import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/astro";
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -176,13 +186,7 @@ import { TextBoldIcon } from "@/components/astro/icon/icons";
 </TabItem>
 </Tabs>
 
-## Group
-
-A `ToggleGroup` of `type="single"` allows one pressed item; `"multiple"` allows any. Its `value` model is an array of pressed values.
-
-<ComponentPreview>
-  <GroupExample />
-</ComponentPreview>
+## Group code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

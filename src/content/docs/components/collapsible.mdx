@@ -7,6 +7,10 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/collapsible/Usage.astro";
 
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 Shows and hides its CollapsibleContent when its CollapsibleTrigger is clicked (the `open` model).
 
 ## Import
@@ -63,11 +67,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

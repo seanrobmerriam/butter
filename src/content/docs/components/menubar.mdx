@@ -8,6 +8,20 @@ import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/menubar/Usage.astro";
 import MegaMenuExample from "@/examples/menubar/MegaMenu.astro";
 
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+## Mega menu
+
+A `MenubarContent` with `variant="mega"` lays out `MenubarGroup`s of `MenubarMegaItem`s, each with a title, description and optional icon.
+
+<ComponentPreview>
+  <MegaMenuExample />
+</ComponentPreview>
+
 A row of menus. A trigger's click opens its menu; while one is open, pointing at or focusing another trigger switches to it. Left and Right move between menus, Up and Down between items, and choosing an item, Escape or a click outside closes the menu.
 
 A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right; Left or Escape in it closes it and gives focus back to its trigger.
@@ -66,11 +80,7 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarGroup, MenubarItem
 </TabItem>
 </Tabs>
 
-## Usage
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Usage code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
@@ -384,13 +394,7 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel
 </TabItem>
 </Tabs>
 
-## Mega menu
-
-A `MenubarContent` with `variant="mega"` lays out `MenubarGroup`s of `MenubarMegaItem`s, each with a title, description and optional icon.
-
-<ComponentPreview>
-  <MegaMenuExample />
-</ComponentPreview>
+## Mega menu code
 
 <Tabs syncKey="framework">
 <TabItem label="React">

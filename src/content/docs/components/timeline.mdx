@@ -7,6 +7,12 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/timeline/Usage.astro";
 
+The items are data. Mark the current one `active`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
 A vertical timeline. Its items are data rather than child components, since a list item must be the list's own child. Customize an item's text with the `item` slot (TimelineTitle, TimelineTime and TimelineDescription fit there).
 
 ## Import
@@ -63,13 +69,7 @@ import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/co
 </TabItem>
 </Tabs>
 
-## Usage
-
-The items are data. Mark the current one `active`.
-
-<ComponentPreview>
-  <UsageExample />
-</ComponentPreview>
+## Code
 
 <Tabs syncKey="framework">
 <TabItem label="React">
