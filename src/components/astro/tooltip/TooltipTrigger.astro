@@ -1,0 +1,31 @@
+---
+import type { TooltipContentIdKey } from "./Tooltip.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-tooltip-trigger": dataTooltipTrigger,
+  tabindex,
+  "aria-describedby": ariaDescribedby,
+  ...attrs
+} = Astro.props;
+
+const contentId = undefined as TooltipContentIdKey | undefined;
+---
+
+<span
+  class:list={["cursor-default", className]}
+  data-tooltip-trigger={"data-tooltip-trigger" in Astro.props ? dataTooltipTrigger : "true"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "0"}
+  aria-describedby={"aria-describedby" in Astro.props ? ariaDescribedby : contentId}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

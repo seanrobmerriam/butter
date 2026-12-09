@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface InputGroupTextareaProps {
+  placeholder?: string;
+  disabled?: boolean;
+  required?: boolean;
+  name?: string;
+  rows?: number;
+}
+
+interface Props
+  extends
+    InputGroupTextareaProps,
+    Omit<
+      HTMLAttributes<"textarea">,
+      "placeholder" | "disabled" | "required" | "name" | "rows" | "value"
+    > {
+  value?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  placeholder,
+  disabled = false,
+  required = false,
+  name,
+  rows = 4,
+  value = "",
+  class: className,
+  style,
+  "data-slot": dataSlot,
+  ...attrs
+} = Astro.props;
+---
+
+<textarea
+  class:list={["flex-1 min-w-0 w-full px-3 py-2 text-sm bg-transparent resize-none placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50", className]}
+  placeholder={placeholder}
+  disabled={disabled}
+  required={required}
+  name={name}
+  rows={rows}
+  data-slot={"data-slot" in Astro.props ? dataSlot : "input-group-control"}
+  style={style}
+  {...attrs}
+>{value}</textarea>

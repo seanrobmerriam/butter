@@ -1,0 +1,188 @@
+---
+title: Label
+description: "An accessible label for a form control."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/label/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Label } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Label } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Label } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Label } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Label } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Label } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Label } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Set `required` to mark the field as required.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Input, Label } from "@/components/react";
+
+export function Example() {
+  return (
+    <>
+      <Label for="company" required>Company</Label>
+      <Input id="company" name="company" />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Input, Label } from "@/components/vue";
+</script>
+
+<template>
+  <Label for="company" required>Company</Label>
+  <Input id="company" name="company" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Input, Label } from "@/components/svelte";
+</script>
+
+<Label for="company" required>Company</Label>
+<Input id="company" name="company" />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Input, Label } from "@/components/solid";
+
+export function Example() {
+  return (
+    <>
+      <Label for="company" required>Company</Label>
+      <Input id="company" name="company" />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Input, Label } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Label for="company" required>Company</Label>
+      <Input id="company" name="company" />
+    </>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Input, Label } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Input, Label],
+  template: `
+    <uf-label [required]="true" [ufAttributes]="{ 'for': 'company' }">Company</uf-label>
+    <uf-input name="company" [ufAttributes]="{ 'id': 'company' }" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Input, Label } from "@/components/astro";
+---
+
+<Label for="company" required>Company</Label>
+<Input id="company" name="company" />
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `required` | `boolean` | `false` | Shows a required marker after the text. |
+
+Angular selector: `<uf-label>`

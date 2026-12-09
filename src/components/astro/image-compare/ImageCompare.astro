@@ -1,0 +1,82 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface ImageCompareProps {
+  /** Image shown on the left of the handle */
+  before: string;
+  /** Image shown on the right of the handle */
+  after: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  /** Initial handle position, 0–100 */
+  defaultPosition?: number;
+}
+
+interface Props
+  extends
+    ImageCompareProps,
+    Omit<HTMLAttributes<"div">, "before" | "after" | "beforeAlt" | "afterAlt" | "defaultPosition"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  before,
+  after,
+  beforeAlt = "Before",
+  afterAlt = "After",
+  defaultPosition = 50,
+  class: className,
+  style,
+  role,
+  "data-image-compare": dataImageCompare,
+  ...attrs
+} = Astro.props;
+
+const moved = null as number | null;
+const position = Math.min(100, Math.max(0, moved ?? defaultPosition));
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["group relative w-full select-none overflow-hidden rounded-lg border touch-none", className]}
+  data-image-compare={"data-image-compare" in Astro.props ? dataImageCompare : "true"}
+  style={{ "--position": `${position}%`, ...style }}
+  {...attrs}
+>
+  <img src={after} alt={afterAlt} class="block w-full" draggable="false" />
+  <img
+    src={before}
+    alt={beforeAlt}
+    draggable="false"
+    class="absolute inset-0 size-full object-cover [clip-path:inset(0_calc(100%-var(--position))_0_0)]"
+    data-image-compare-before="true"
+  />
+  <div
+    class="absolute inset-y-0 left-[var(--position)] w-px -translate-x-1/2 bg-white/80 shadow-[0_0_8px_rgba(0,0,0,0.3)]"
+    aria-hidden="true"
+  ></div>
+  <button
+    type="button"
+    role="slider"
+    aria-label="Compare images"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow={Math.round(position)}
+    data-image-compare-handle="true"
+    class="absolute top-1/2 left-[var(--position)] flex size-8 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border bg-background text-muted-foreground shadow-md transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
+  >
+    <svg
+      class="size-4"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m9 8-4 4 4 4M15 8l4 4-4 4" />
+    </svg>
+  </button>
+</div>

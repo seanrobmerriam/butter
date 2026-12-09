@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-navigation-menu-list": dataNavigationMenuList,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["flex flex-1 items-center justify-center gap-1", className]}
+  data-navigation-menu-list={"data-navigation-menu-list" in Astro.props ? dataNavigationMenuList : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

@@ -1,0 +1,23 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { MoreHorizontalIcon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, role, "aria-hidden": ariaHidden, ...attrs } = Astro.props;
+---
+
+<span
+  role={"role" in Astro.props ? role : "presentation"}
+  aria-hidden={"aria-hidden" in Astro.props ? ariaHidden : "true"}
+  class:list={["flex size-9 items-center justify-center", className]}
+  style={style}
+  {...attrs}
+>
+  <HugeIcon icon={MoreHorizontalIcon} class="size-4" />
+  <span class="sr-only">More</span>
+</span>

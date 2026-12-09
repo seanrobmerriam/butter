@@ -1,0 +1,126 @@
+import { cx } from "../_unframework/cx";
+import HugeIcon from "../icon/HugeIcon";
+import { Cancel01Icon } from "../icon/icons";
+import { focusEdge } from "../lib/dom";
+import { SheetIdsKey, SheetOpenKey } from "./Sheet";
+import {
+  type ComponentProps,
+  type JSX,
+  Show,
+  createMemo,
+  mergeProps,
+  onCleanup,
+  splitProps,
+  useContext,
+} from "solid-js";
+
+export type SheetSide = "top" | "right" | "bottom" | "left";
+
+export interface SheetContentProps {
+  side?: SheetSide;
+  /** Detach the panel from the screen edges with margins and rounded corners */
+  floating?: boolean;
+  showCloseButton?: boolean;
+}
+
+export interface SheetContentSlots {
+  children?: JSX.Element;
+}
+
+const sideStyles: Record<SheetSide, string> = {
+  top: "inset-x-0 top-0 border-b",
+  right: "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
+  bottom: "inset-x-0 bottom-0 border-t",
+  left: "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
+};
+const floatingSideStyles: Record<SheetSide, string> = {
+  top: "inset-x-2 top-2 rounded-lg border",
+  right: "inset-y-2 right-2 w-3/4 rounded-lg border sm:max-w-sm",
+  bottom: "inset-x-2 bottom-2 rounded-lg border",
+  left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
+};
+
+export default function SheetContent(
+  rawProps: SheetContentProps &
+    SheetContentSlots &
+    Omit<ComponentProps<"div">, "side" | "floating" | "showCloseButton" | "children" | "style"> & {
+      style?: JSX.CSSProperties;
+    },
+) {
+  const props = mergeProps(
+    { side: "right", floating: false, showCloseButton: true } satisfies Partial<SheetContentProps>,
+    rawProps,
+  );
+  const [, others] = splitProps(props, [
+    "side",
+    "floating",
+    "showCloseButton",
+    "children",
+    "class",
+  ]);
+
+  const closed = createMemo(() => false);
+  const open = useContext(SheetOpenKey) ?? {
+    get value() {
+      return closed();
+    },
+  };
+  const ids = useContext(SheetIdsKey);
+  let content: HTMLDivElement | null = null;
+
+  function wrapTo(edge: "first" | "last") {
+    focusEdge(content, edge);
+  }
+
+  return (
+    <div
+      ref={(element) => {
+        content = element;
+        onCleanup(() => {
+          content = null;
+        });
+      }}
+      id={ids?.content}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={ids?.title}
+      aria-describedby={ids?.description}
+      tabindex="-1"
+      data-sheet-content="true"
+      data-side={props.side}
+      data-state={open.value ? "open" : "closed"}
+      class={cx(
+        "fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none",
+        props.floating ? floatingSideStyles[props.side] : sideStyles[props.side],
+        open.value ? null : "hidden",
+        props.class,
+      )}
+      {...others}
+    >
+      <span
+        tabindex="0"
+        aria-hidden="true"
+        data-focus-guard="true"
+        onFocus={() => wrapTo("last")}
+      />
+      {props.children}
+      <Show when={props.showCloseButton}>
+        <button
+          type="button"
+          data-sheet-close="true"
+          class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
+        >
+          <HugeIcon icon={Cancel01Icon} class="size-4" />
+          <span class="sr-only">Close</span>
+        </button>
+      </Show>
+      <span
+        tabindex="0"
+        aria-hidden="true"
+        data-focus-guard="true"
+        onFocus={() => wrapTo("first")}
+      />
+    </div>
+  );
+}
+//# sourceMappingURL=SheetContent.tsx.map

@@ -1,0 +1,58 @@
+---
+import { destructiveItem, itemBase } from "../lib/menu-styles";
+import type { HTMLAttributes } from "astro/types";
+
+export interface DropdownMenuItemProps {
+  /** Renders the item as a link. */
+  href?: string;
+  disabled?: boolean;
+  destructive?: boolean;
+  /** Indents the item to line up with checkbox and radio items. */
+  inset?: boolean;
+}
+
+interface Props
+  extends
+    DropdownMenuItemProps,
+    Omit<
+      HTMLAttributes<"a"> & HTMLAttributes<"button">,
+      "href" | "disabled" | "destructive" | "inset"
+    > {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  href,
+  disabled = false,
+  destructive = false,
+  inset = false,
+  class: className,
+  style,
+  type,
+  "aria-disabled": ariaDisabled,
+  role,
+  tabindex,
+  "data-menu-item": dataMenuItem,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={Tag === "a" ? href : undefined}
+  type={"type" in Astro.props ? type : href ? undefined : "button"}
+  disabled={Tag === "button" ? href ? undefined : disabled : undefined}
+  aria-disabled={"aria-disabled" in Astro.props ? ariaDisabled : href && disabled ? "true" : undefined}
+  role={"role" in Astro.props ? role : "menuitem"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-menu-item={"data-menu-item" in Astro.props ? dataMenuItem : "true"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "" : undefined}
+  class:list={[itemBase, destructive ? destructiveItem : null, inset ? "pl-8" : null, className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</Tag>

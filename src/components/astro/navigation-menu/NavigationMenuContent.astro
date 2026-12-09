@@ -1,0 +1,48 @@
+---
+import type { NavigationMenuActiveKey } from "./NavigationMenu.astro";
+import type { NavigationMenuItemIdKey } from "./NavigationMenuItem.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export type NavigationMenuContentAlign = "start" | "center" | "end";
+
+export interface NavigationMenuContentProps {
+  align?: NavigationMenuContentAlign;
+}
+
+interface Props extends NavigationMenuContentProps, Omit<HTMLAttributes<"div">, "align"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const alignClasses: Record<NavigationMenuContentAlign, string> = {
+  start: "left-0",
+  center: "left-1/2 -translate-x-1/2",
+  end: "right-0",
+};
+
+const {
+  align = "start",
+  class: className,
+  style,
+  id,
+  "data-navigation-menu-content": dataNavigationMenuContent,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const none = null as string | null;
+const active = none as NavigationMenuActiveKey;
+const item = "" as NavigationMenuItemIdKey;
+const open = active !== null && active === item;
+---
+
+<div
+  id={"id" in Astro.props ? id : `${item}-content`}
+  class:list={["absolute top-full z-50 mt-1.5 w-max rounded-md border bg-popover p-2 text-popover-foreground shadow-md", alignClasses[align], open ? null : "hidden", className]}
+  data-navigation-menu-content={"data-navigation-menu-content" in Astro.props ? dataNavigationMenuContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

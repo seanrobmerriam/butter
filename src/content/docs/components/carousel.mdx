@@ -1,0 +1,528 @@
+---
+title: Carousel
+description: "A swipeable, scroll-snapping set of slides with previous/next controls, dots and thumbnails."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/carousel/Usage.astro";
+import ResponsiveSlidesExample from "@/examples/carousel/ResponsiveSlides.astro";
+
+A slide carousel on native scroll snapping, so it swipes and scrolls like the page. Its CarouselPrevious/Next, CarouselDots and CarouselThumbnails move it; the current slide is the `index` model.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselThumbnail, CarouselThumbnails } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselThumbnail, CarouselThumbnails } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselThumbnail, CarouselThumbnails } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselThumbnail, CarouselThumbnails } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselThumbnail, CarouselThumbnails } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselThumbnail, CarouselThumbnails } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselThumbnail, CarouselThumbnails } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/react";
+
+export function Example() {
+  return (
+    <Carousel loop>
+      <CarouselContent>
+        <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+      <CarouselDots />
+    </Carousel>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/vue";
+</script>
+
+<template>
+  <Carousel loop>
+    <CarouselContent>
+      <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+      <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+      <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+    </CarouselContent>
+    <CarouselPrevious />
+    <CarouselNext />
+    <CarouselDots />
+  </Carousel>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/svelte";
+</script>
+
+<Carousel loop>
+  <CarouselContent>
+    <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+  <CarouselDots />
+</Carousel>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Carousel loop>
+      <CarouselContent>
+        <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+      <CarouselDots />
+    </Carousel>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Carousel loop>
+      <CarouselContent>
+        <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+      <CarouselDots />
+    </Carousel>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious],
+  template: `
+    <uf-carousel [loop]="true">
+      <uf-carousel-content>
+        <uf-carousel-item><img src="/examples/slide-1.svg" alt="Slide 1" /></uf-carousel-item>
+        <uf-carousel-item><img src="/examples/slide-2.svg" alt="Slide 2" /></uf-carousel-item>
+        <uf-carousel-item><img src="/examples/slide-3.svg" alt="Slide 3" /></uf-carousel-item>
+      </uf-carousel-content>
+      <uf-carousel-previous />
+      <uf-carousel-next />
+      <uf-carousel-dots />
+    </uf-carousel>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/astro";
+---
+
+<Carousel loop>
+  <CarouselContent>
+    <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+  <CarouselDots />
+</Carousel>
+```
+
+</TabItem>
+</Tabs>
+
+## Responsive slides
+
+`breakpoints` change `slidesPerView` and `spacing` per media query; later matches win.
+
+<ComponentPreview>
+  <ResponsiveSlidesExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/react";
+
+const breakpoints = [
+  { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+  { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+];
+
+export function Example() {
+  return (
+    <Carousel breakpoints={breakpoints}>
+      <CarouselContent>
+        <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Three</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Four</CardContent></Card></CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/vue";
+
+const breakpoints = [
+  { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+  { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+];
+</script>
+
+<template>
+  <Carousel :breakpoints="breakpoints">
+    <CarouselContent>
+      <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
+      <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
+      <CarouselItem><Card><CardContent>Three</CardContent></Card></CarouselItem>
+      <CarouselItem><Card><CardContent>Four</CardContent></Card></CarouselItem>
+    </CarouselContent>
+    <CarouselPrevious />
+    <CarouselNext />
+  </Carousel>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/svelte";
+
+  const breakpoints = [
+    { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+    { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+  ];
+</script>
+
+<Carousel breakpoints={breakpoints}>
+  <CarouselContent>
+    <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
+    <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
+    <CarouselItem><Card><CardContent>Three</CardContent></Card></CarouselItem>
+    <CarouselItem><Card><CardContent>Four</CardContent></Card></CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/solid";
+
+const breakpoints = [
+  { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+  { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+];
+
+export function Example() {
+  return (
+    <Carousel breakpoints={breakpoints}>
+      <CarouselContent>
+        <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Three</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Four</CardContent></Card></CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/qwik";
+
+const breakpoints = [
+  { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+  { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+];
+
+export const Example = component$(() => {
+  return (
+    <Carousel breakpoints={breakpoints}>
+      <CarouselContent>
+        <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Three</CardContent></Card></CarouselItem>
+        <CarouselItem><Card><CardContent>Four</CardContent></Card></CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious],
+  template: `
+    <uf-carousel [breakpoints]="breakpoints">
+      <uf-carousel-content>
+        <uf-carousel-item>
+          <uf-card><uf-card-content>One</uf-card-content></uf-card>
+        </uf-carousel-item>
+        <uf-carousel-item>
+          <uf-card><uf-card-content>Two</uf-card-content></uf-card>
+        </uf-carousel-item>
+        <uf-carousel-item>
+          <uf-card><uf-card-content>Three</uf-card-content></uf-card>
+        </uf-carousel-item>
+        <uf-carousel-item>
+          <uf-card><uf-card-content>Four</uf-card-content></uf-card>
+        </uf-carousel-item>
+      </uf-carousel-content>
+      <uf-carousel-previous />
+      <uf-carousel-next />
+    </uf-carousel>
+  `,
+})
+export class Example {
+  protected readonly breakpoints = [
+    { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+    { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+  ];
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/astro";
+
+const breakpoints = [
+  { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+  { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+];
+---
+
+<Carousel breakpoints={breakpoints}>
+  <CarouselContent>
+    <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
+    <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
+    <CarouselItem><Card><CardContent>Three</CardContent></Card></CarouselItem>
+    <CarouselItem><Card><CardContent>Four</CardContent></Card></CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Carousel
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `loop` | `boolean` | `false` |  |
+| `autoplay` | `boolean` | `false` |  |
+| `autoplayDelay` | `number` | `4000` |  |
+| `pauseOnHover` | `boolean` | `true` |  |
+| `slidesPerView` | `number \| "auto"` | `1` |  |
+| `spacing` | `number` | `16` | Gap between slides in px. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `breakpoints` | `CarouselBreakpointEntry[]` | `[]` | Responsive overrides by media query, applied in order: `[{ query: "(min-width: 768px)", options: { slidesPerView: 2 } }]`. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `index` | `number` | `onIndexChange` |  |
+
+Angular selector: `<uf-carousel>`
+
+### CarouselContent
+
+Angular selector: `<uf-carousel-content>`
+
+### CarouselDots
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `count` | `number` | — | How many dots; defaults to the number of slides. |
+
+Takes no children.
+
+Angular selector: `<uf-carousel-dots>`
+
+### CarouselItem
+
+Angular selector: `<uf-carousel-item>`
+
+### CarouselNext
+
+Angular selector: `<uf-carousel-next>`
+
+### CarouselPrevious
+
+Angular selector: `<uf-carousel-previous>`
+
+### CarouselThumbnail
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `index` * | `number` | — | The slide it shows, from 0. |
+
+\* Required.
+
+Angular selector: `<uf-carousel-thumbnail>`
+
+### CarouselThumbnails
+
+Angular selector: `<uf-carousel-thumbnails>`
+
+### Types
+
+```ts
+export interface CarouselBreakpointEntry {
+  /** A media query, e.g. "(min-width: 768px)". */
+  query: string;
+  options: CarouselBreakpoint;
+}
+
+export interface CarouselBreakpoint {
+  slidesPerView?: number | "auto";
+  spacing?: number;
+}
+```

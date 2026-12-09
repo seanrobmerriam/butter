@@ -1,0 +1,48 @@
+---
+import type { TabsContextKey, TabsValueKey } from "./Tabs.astro";
+import { tabId } from "./url";
+import type { HTMLAttributes } from "astro/types";
+
+export interface TabsContentProps {
+  value: string;
+}
+
+interface Props extends TabsContentProps, Omit<HTMLAttributes<"div">, "value"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value,
+  class: className,
+  style,
+  role,
+  id,
+  "aria-labelledby": ariaLabelledby,
+  tabindex,
+  "data-tabs-content": dataTabsContent,
+  "data-value": dataValue,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const none = "" as string;
+const selected = none as TabsValueKey;
+const tabs = undefined as TabsContextKey | undefined;
+const active = selected === value;
+---
+
+<div
+  role={"role" in Astro.props ? role : "tabpanel"}
+  id={"id" in Astro.props ? id : tabs ? tabId(tabs.idBase, "panel", value) : undefined}
+  aria-labelledby={"aria-labelledby" in Astro.props ? ariaLabelledby : tabs ? tabId(tabs.idBase, "trigger", value) : undefined}
+  tabindex={"tabindex" in Astro.props ? tabindex : "0"}
+  data-tabs-content={"data-tabs-content" in Astro.props ? dataTabsContent : "true"}
+  data-value={"data-value" in Astro.props ? dataValue : value}
+  data-state={"data-state" in Astro.props ? dataState : active ? "active" : "inactive"}
+  class:list={["mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", active ? null : "hidden", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

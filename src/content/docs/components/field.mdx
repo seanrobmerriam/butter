@@ -1,0 +1,278 @@
+---
+title: Field
+description: "Lays out a form control with its label, description and error message."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/field/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Set `invalid` on a Field to show its `FieldError` and mark the control invalid.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/react";
+
+export function Example() {
+  return (
+    <FieldGroup>
+      <Field>
+        <FieldLabel for="email" required>Email</FieldLabel>
+        <Input id="email" type="email" name="email" />
+        <FieldDescription>We never share your email.</FieldDescription>
+      </Field>
+      <Field invalid>
+        <FieldLabel for="username">Username</FieldLabel>
+        <Input id="username" name="username" />
+        <FieldError>That username is taken.</FieldError>
+      </Field>
+    </FieldGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/vue";
+</script>
+
+<template>
+  <FieldGroup>
+    <Field>
+      <FieldLabel for="email" required>Email</FieldLabel>
+      <Input id="email" type="email" name="email" />
+      <FieldDescription>We never share your email.</FieldDescription>
+    </Field>
+    <Field invalid>
+      <FieldLabel for="username">Username</FieldLabel>
+      <Input id="username" name="username" />
+      <FieldError>That username is taken.</FieldError>
+    </Field>
+  </FieldGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/svelte";
+</script>
+
+<FieldGroup>
+  <Field>
+    <FieldLabel for="email" required>Email</FieldLabel>
+    <Input id="email" type="email" name="email" />
+    <FieldDescription>We never share your email.</FieldDescription>
+  </Field>
+  <Field invalid>
+    <FieldLabel for="username">Username</FieldLabel>
+    <Input id="username" name="username" />
+    <FieldError>That username is taken.</FieldError>
+  </Field>
+</FieldGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/solid";
+
+export function Example() {
+  return (
+    <FieldGroup>
+      <Field>
+        <FieldLabel for="email" required>Email</FieldLabel>
+        <Input id="email" type="email" name="email" />
+        <FieldDescription>We never share your email.</FieldDescription>
+      </Field>
+      <Field invalid>
+        <FieldLabel for="username">Username</FieldLabel>
+        <Input id="username" name="username" />
+        <FieldError>That username is taken.</FieldError>
+      </Field>
+    </FieldGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <FieldGroup>
+      <Field>
+        <FieldLabel for="email" required>Email</FieldLabel>
+        <Input id="email" type="email" name="email" />
+        <FieldDescription>We never share your email.</FieldDescription>
+      </Field>
+      <Field invalid>
+        <FieldLabel for="username">Username</FieldLabel>
+        <Input id="username" name="username" />
+        <FieldError>That username is taken.</FieldError>
+      </Field>
+    </FieldGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input],
+  template: `
+    <uf-field-group>
+      <uf-field>
+        <uf-field-label [required]="true" [ufAttributes]="{ 'for': 'email' }">
+          Email
+        </uf-field-label>
+        <uf-input type="email" name="email" [ufAttributes]="{ 'id': 'email' }" />
+        <uf-field-description>We never share your email.</uf-field-description>
+      </uf-field>
+      <uf-field [invalid]="true">
+        <uf-field-label [ufAttributes]="{ 'for': 'username' }">Username</uf-field-label>
+        <uf-input name="username" [ufAttributes]="{ 'id': 'username' }" />
+        <uf-field-error>That username is taken.</uf-field-error>
+      </uf-field>
+    </uf-field-group>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/astro";
+---
+
+<FieldGroup>
+  <Field>
+    <FieldLabel for="email" required>Email</FieldLabel>
+    <Input id="email" type="email" name="email" />
+    <FieldDescription>We never share your email.</FieldDescription>
+  </Field>
+  <Field invalid>
+    <FieldLabel for="username">Username</FieldLabel>
+    <Input id="username" name="username" />
+    <FieldError>That username is taken.</FieldError>
+  </Field>
+</FieldGroup>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Field
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `invalid` | `boolean` | `false` | Marks the field invalid: sets aria-invalid on the control and shows FieldError. |
+
+Angular selector: `<uf-field>`
+
+### FieldDescription
+
+Angular selector: `<uf-field-description>`
+
+### FieldError
+
+Angular selector: `<uf-field-error>`
+
+### FieldGroup
+
+Angular selector: `<uf-field-group>`
+
+### FieldLabel
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `required` | `boolean` | `false` | Shows a required marker after the text. |
+
+Angular selector: `<uf-field-label>`

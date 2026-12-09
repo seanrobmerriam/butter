@@ -1,0 +1,90 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
+import type { TreeExpandedKey } from "./Tree.astro";
+import type { TreeNode } from "./nodes";
+import type { HTMLAttributes } from "astro/types";
+
+export interface TreeBranchProps {
+  nodes: TreeNode[];
+  /** 1 for the tree's top level. */
+  level: number;
+  /** The tree's accessible name, at the top level. */
+  label?: string;
+}
+
+interface Props
+  extends TreeBranchProps, Omit<HTMLAttributes<"ul">, "nodes" | "level" | "label" | "node"> {
+  node?: (props: { node: TreeNode; open: boolean }) => unknown;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const rowClasses =
+  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+const {
+  nodes,
+  level,
+  label,
+  node: node_1,
+  class: className,
+  style,
+  role,
+  "aria-label": ariaLabel,
+  ...attrs
+} = Astro.props;
+
+const none = [] as string[];
+const expanded = none as TreeExpandedKey;
+---
+
+<ul
+  role={"role" in Astro.props ? role : level === 1 ? "tree" : "group"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : level === 1 ? label : undefined}
+  class:list={[level === 1 ? null : "ml-4 border-l pl-2", className]}
+  style={style}
+  {...attrs}
+>
+  {nodes.map((node, index) => (
+    <li
+      role="treeitem"
+      aria-level={level}
+      aria-setsize={nodes.length}
+      aria-posinset={index + 1}
+      aria-expanded={node.children ? (expanded.includes(node.id) ? "true" : "false") : undefined}
+      class="tree-item"
+      data-tree-item="true"
+      data-state={expanded.includes(node.id) ? "open" : "closed"}
+    >
+      {(() => { const Tag = node.href && !node.children ? "a" : "div"; return (
+        <Tag
+          href={Tag === "a" ? node.href && !node.children ? node.href : undefined : undefined}
+          tabindex={level === 1 && index === 0 ? 0 : -1}
+          class:list={[rowClasses]}
+          data-tree-row="true"
+          data-id={node.id}
+          data-branch={node.children ? "" : undefined}
+        >
+          {node.children ? (
+            <span class="inline-flex shrink-0 items-center justify-center" aria-hidden="true">
+              {expanded.includes(node.id) ? (
+                <HugeIcon icon={FolderOpenIcon} class="size-4" />
+              ) : (
+                <HugeIcon icon={Folder01Icon} class="size-4" />
+              )}
+            </span>
+          ) : null}
+          {node_1 ? node_1({ node, open: expanded.includes(node.id) }) : (
+            <span>{node.label}</span>
+          )}
+        </Tag>
+      ); })()}
+      {node.children ? (
+        <div data-tree-children="true" class:list={[expanded.includes(node.id) ? null : "hidden"]}>
+          <Astro.self nodes={node.children} level={level + 1} node={node_1} />
+        </div>
+      ) : null}
+    </li>
+  ))}
+</ul>

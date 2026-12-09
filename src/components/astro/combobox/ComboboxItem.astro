@@ -1,0 +1,95 @@
+---
+import type { CommandIdKey, CommandState, CommandStateKey } from "../command/Command.astro";
+import { itemId, matchesQuery } from "../command/match";
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Tick02Icon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+export interface ComboboxItemProps {
+  value: string;
+  label?: string;
+  description?: string;
+  meta?: string;
+  disabled?: boolean;
+  /** Marks the chosen option with a check. */
+  checked?: boolean;
+}
+
+interface Props
+  extends
+    ComboboxItemProps,
+    Omit<
+      HTMLAttributes<"div">,
+      "value" | "label" | "description" | "meta" | "disabled" | "checked"
+    > {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value,
+  label,
+  description,
+  meta,
+  disabled = false,
+  checked = false,
+  class: className,
+  style,
+  id,
+  "data-command-item": dataCommandItem,
+  "data-combobox-item": dataComboboxItem,
+  "data-value": dataValue,
+  "data-label": dataLabel,
+  "data-selected": dataSelected,
+  "data-disabled": dataDisabled,
+  role,
+  "aria-selected": ariaSelected,
+  "aria-disabled": ariaDisabled,
+  ...attrs
+} = Astro.props;
+
+const empty = { query: "", active: "", matches: 0 } as CommandState;
+const state = empty as CommandStateKey;
+const base = "" as CommandIdKey;
+const shown = matchesQuery(state.query, [value, label]);
+const selected = state.active === value;
+---
+
+<div
+  id={"id" in Astro.props ? id : itemId(base, value)}
+  class:list={["relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none", "hover:bg-accent hover:text-accent-foreground", "data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground", "data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50", shown ? null : "hidden", className]}
+  data-command-item={"data-command-item" in Astro.props ? dataCommandItem : "true"}
+  data-combobox-item={"data-combobox-item" in Astro.props ? dataComboboxItem : "true"}
+  data-value={"data-value" in Astro.props ? dataValue : value}
+  data-label={"data-label" in Astro.props ? dataLabel : label}
+  data-selected={"data-selected" in Astro.props ? dataSelected : selected ? "true" : "false"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "true" : undefined}
+  role={"role" in Astro.props ? role : "option"}
+  aria-selected={"aria-selected" in Astro.props ? ariaSelected : checked ? "true" : "false"}
+  aria-disabled={"aria-disabled" in Astro.props ? ariaDisabled : disabled ? "true" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot name="leftIcon" />
+  <div class="flex min-w-0 flex-1 flex-col">
+    {label === undefined ? (
+      <span class="truncate">
+        <slot />
+      </span>
+    ) : (
+      <span class="truncate">{label}</span>
+    )}
+    {description ? (
+      <span class="truncate text-sm text-muted-foreground">{description}</span>
+    ) : null}
+  </div>
+  {meta ? (
+    <span class="text-xs text-muted-foreground">{meta}</span>
+  ) : null}
+  <slot name="rightIcon" />
+  <HugeIcon
+    icon={Tick02Icon}
+    size="sm"
+    class:list={["text-current transition-opacity", checked ? "opacity-100" : "opacity-0"]}
+  />
+</div>

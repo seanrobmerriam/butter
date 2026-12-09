@@ -1,0 +1,40 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { PanelLeftIcon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+export interface SidebarTriggerProps {
+  /** The id of the sidebar it toggles; without it, the nearest one. */
+  target?: string;
+}
+
+interface Props extends SidebarTriggerProps, Omit<HTMLAttributes<"button">, "target"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  target,
+  class: className,
+  style,
+  type,
+  "data-sidebar-trigger": dataSidebarTrigger,
+  "aria-label": ariaLabel,
+  "aria-controls": ariaControls,
+  ...attrs
+} = Astro.props;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  class:list={["inline-flex size-8 items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className]}
+  data-sidebar-trigger={"data-sidebar-trigger" in Astro.props ? dataSidebarTrigger : "true"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "Toggle sidebar"}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : target}
+  style={style}
+  {...attrs}
+>
+  <slot>
+    <HugeIcon icon={PanelLeftIcon} class="size-4" />
+  </slot>
+</button>

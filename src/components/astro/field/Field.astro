@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface FieldProps {
+  /** Marks the field invalid: sets aria-invalid on the control and shows FieldError. */
+  invalid?: boolean;
+}
+
+export interface FieldIds {
+  control: string;
+  description: string;
+  error: string;
+}
+
+export type FieldIdsKey = FieldIds;
+
+export type FieldInvalidKey = boolean;
+
+interface Props extends FieldProps, Omit<HTMLAttributes<"div">, "invalid"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  invalid = false,
+  class: className,
+  style,
+  "data-field": dataField,
+  "data-invalid": dataInvalid,
+  ...attrs
+} = Astro.props;
+
+const isInvalid = invalid;
+---
+
+<div
+  class:list={["grid gap-2", className]}
+  data-field={"data-field" in Astro.props ? dataField : "true"}
+  data-invalid={"data-invalid" in Astro.props ? dataInvalid : isInvalid ? "true" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

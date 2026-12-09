@@ -1,0 +1,90 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface TagsInputProps {
+  /** Form field name — a hidden input carries each tag. */
+  name?: string;
+  /** Initial tags, when `v-model:value` isn't bound. */
+  defaultValue?: string[];
+  placeholder?: string;
+  /** Maximum number of tags */
+  max?: number;
+  disabled?: boolean;
+}
+
+interface Props
+  extends
+    TagsInputProps,
+    Omit<
+      HTMLAttributes<"div">,
+      "name" | "defaultValue" | "placeholder" | "max" | "disabled" | "value"
+    > {
+  value?: string[];
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  name,
+  defaultValue = [],
+  placeholder = "Add tag…",
+  max,
+  disabled = false,
+  value,
+  class: className,
+  style,
+  role,
+  "data-tags-input": dataTagsInput,
+  ...attrs
+} = Astro.props;
+
+const draft = "" as string;
+const tags = value ?? defaultValue;
+const full = max !== undefined && tags.length >= max;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent px-2 py-1.5 text-sm", "transition duration-300 ease-in-out", "focus-within:border-primary focus-within:ring-[3px] focus-within:ring-primary/5", "aria-invalid:border-destructive", disabled ? "pointer-events-none cursor-not-allowed bg-input/50 opacity-50" : null, className]}
+  data-tags-input={"data-tags-input" in Astro.props ? dataTagsInput : "true"}
+  style={style}
+  {...attrs}
+>
+  {tags.map((tag) => (
+    <span
+      class="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground"
+      data-tags-input-tag="true"
+    >
+      <span>{tag}</span>
+      <button
+        type="button"
+        class="inline-flex items-center justify-center rounded-sm text-secondary-foreground/70 transition-colors hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label={`Remove ${tag}`}
+      >
+        <svg
+          class="size-3"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      {name ? (
+        <input type="hidden" name={name} value={tag} />
+      ) : null}
+    </span>
+  ))}
+  <input
+    type="text"
+    class="min-w-24 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+    placeholder={full ? "" : placeholder}
+    disabled={disabled || full}
+    data-tags-input-field="true"
+    value={draft}
+  />
+</div>

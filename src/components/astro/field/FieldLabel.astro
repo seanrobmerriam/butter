@@ -1,0 +1,38 @@
+---
+import type { FieldIdsKey } from "./Field.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface FieldLabelProps {
+  /** Shows a required marker after the text. */
+  required?: boolean;
+}
+
+interface Props extends FieldLabelProps, Omit<HTMLAttributes<"label">, "required"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  required = false,
+  class: className,
+  style,
+  for: forAttribute,
+  "data-field-label": dataFieldLabel,
+  ...attrs
+} = Astro.props;
+
+const ids = undefined as FieldIdsKey | undefined;
+---
+
+<label
+  for={"for" in Astro.props ? forAttribute : ids?.control}
+  class:list={["text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", className]}
+  data-field-label={"data-field-label" in Astro.props ? dataFieldLabel : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+  {required ? (
+    <span class="text-destructive ml-1">*</span>
+  ) : null}
+</label>

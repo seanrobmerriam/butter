@@ -1,0 +1,196 @@
+---
+title: Badge
+description: "A small label for a status, count or category."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/badge/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Badge } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Badge } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Badge } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Badge } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Badge } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Badge } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Badge } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Pick a `variant`; pass `href` to render the badge as a link.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Badge } from "@/components/react";
+
+export function Example() {
+  return (
+    <>
+      <Badge>New</Badge>
+      <Badge variant="success">Paid</Badge>
+      <Badge variant="outline" href="/changelog">v2.0</Badge>
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Badge } from "@/components/vue";
+</script>
+
+<template>
+  <Badge>New</Badge>
+  <Badge variant="success">Paid</Badge>
+  <Badge variant="outline" href="/changelog">v2.0</Badge>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Badge } from "@/components/svelte";
+</script>
+
+<Badge>New</Badge>
+<Badge variant="success">Paid</Badge>
+<Badge variant="outline" href="/changelog">v2.0</Badge>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Badge } from "@/components/solid";
+
+export function Example() {
+  return (
+    <>
+      <Badge>New</Badge>
+      <Badge variant="success">Paid</Badge>
+      <Badge variant="outline" href="/changelog">v2.0</Badge>
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Badge } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Badge>New</Badge>
+      <Badge variant="success">Paid</Badge>
+      <Badge variant="outline" href="/changelog">v2.0</Badge>
+    </>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Badge } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Badge],
+  template: `
+    <uf-badge>New</uf-badge>
+    <uf-badge variant="success">Paid</uf-badge>
+    <uf-badge variant="outline" href="/changelog">v2.0</uf-badge>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Badge } from "@/components/astro";
+---
+
+<Badge>New</Badge>
+<Badge variant="success">Paid</Badge>
+<Badge variant="outline" href="/changelog">v2.0</Badge>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline"` | `"default"` |  |
+| `href` | `string` | — | Renders the badge as a link. |
+
+Angular selector: `<uf-badge>`

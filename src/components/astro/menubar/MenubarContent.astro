@@ -1,0 +1,63 @@
+---
+import type { MenubarActiveKey } from "./Menubar.astro";
+import type { MenubarMenuIdKey } from "./MenubarMenu.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export type MenubarContentAlign = "start" | "center" | "end";
+
+export interface MenubarContentProps {
+  align?: MenubarContentAlign;
+  /** Pixels between the trigger and the menu. */
+  sideOffset?: number;
+  /** `mega` is a wide panel of MenubarMegaItems. */
+  variant?: "default" | "mega";
+}
+
+interface Props
+  extends MenubarContentProps, Omit<HTMLAttributes<"div">, "align" | "sideOffset" | "variant"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const alignClasses: Record<MenubarContentAlign, string> = {
+  start: "left-0",
+  center: "left-1/2 -translate-x-1/2",
+  end: "right-0",
+};
+
+const {
+  align = "start",
+  sideOffset = 4,
+  variant = "default",
+  class: className,
+  style,
+  id,
+  role,
+  tabindex,
+  "data-menu-content": dataMenuContent,
+  "data-menu-id": dataMenuId,
+  "data-menubar-variant": dataMenubarVariant,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const none = null as string | null;
+const active = none as MenubarActiveKey;
+const menu = "" as MenubarMenuIdKey;
+const open = active !== null && active === menu;
+---
+
+<div
+  id={"id" in Astro.props ? id : `${menu}-content`}
+  role={"role" in Astro.props ? role : "menu"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  class:list={["absolute top-full z-50 overflow-visible rounded-md border bg-popover p-1 text-popover-foreground shadow-md", variant === "mega" ? "min-w-[18rem]" : "min-w-48", alignClasses[align], open ? null : "hidden", className]}
+  style={{ marginTop: `${sideOffset}px`, ...style }}
+  data-menu-content={"data-menu-content" in Astro.props ? dataMenuContent : "true"}
+  data-menu-id={"data-menu-id" in Astro.props ? dataMenuId : menu}
+  data-menubar-variant={"data-menubar-variant" in Astro.props ? dataMenubarVariant : variant}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  {...attrs}
+>
+  <slot />
+</div>

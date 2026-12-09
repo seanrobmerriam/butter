@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type ButtonGroupTextSize = "xs" | "sm" | "default" | "lg" | "xl";
+
+export interface ButtonGroupTextProps {
+  size?: ButtonGroupTextSize;
+}
+
+interface Props extends ButtonGroupTextProps, Omit<HTMLAttributes<"span">, "size"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const sizeStyles: Record<ButtonGroupTextSize, string> = {
+  xs: "h-7 px-2.5 text-xs",
+  sm: "h-8 px-3 text-xs",
+  default: "h-9 px-3 text-sm",
+  lg: "h-10 px-4 text-base",
+  xl: "h-11 px-5 text-lg",
+};
+
+const { size = "default", class: className, style, ...attrs } = Astro.props;
+---
+
+<span
+  class:list={["inline-flex items-center justify-center font-medium text-muted-foreground bg-background border border-input rounded-md", sizeStyles[size], className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

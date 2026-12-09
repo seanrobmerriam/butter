@@ -1,0 +1,247 @@
+---
+title: Tooltip
+description: "A short label that appears while the pointer or focus is on an element."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/tooltip/Usage.astro";
+
+A tooltip that shows while the pointer or focus is on its TooltipTrigger, which it describes. The content sits inside this root, so moving the pointer from the trigger onto the content keeps it open. Escape closes it at once.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/react";
+import { PlusSignIcon } from "@/components/react/icon/icons";
+
+export function Example() {
+  return (
+    <Tooltip>
+      <TooltipTrigger>
+        <Button variant="outline" iconOnly aria-label="Add to library">
+          <HugeIcon icon={PlusSignIcon} size="sm" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="top">Add to library</TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/vue";
+import { PlusSignIcon } from "@/components/vue/icon/icons";
+</script>
+
+<template>
+  <Tooltip>
+    <TooltipTrigger>
+      <Button variant="outline" iconOnly aria-label="Add to library">
+        <HugeIcon :icon="PlusSignIcon" size="sm" />
+      </Button>
+    </TooltipTrigger>
+    <TooltipContent side="top">Add to library</TooltipContent>
+  </Tooltip>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/svelte";
+  import { PlusSignIcon } from "@/components/svelte/icon/icons";
+</script>
+
+<Tooltip>
+  <TooltipTrigger>
+    <Button variant="outline" iconOnly aria-label="Add to library">
+      <HugeIcon icon={PlusSignIcon} size="sm" />
+    </Button>
+  </TooltipTrigger>
+  <TooltipContent side="top">Add to library</TooltipContent>
+</Tooltip>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/solid";
+import { PlusSignIcon } from "@/components/solid/icon/icons";
+
+export function Example() {
+  return (
+    <Tooltip>
+      <TooltipTrigger>
+        <Button variant="outline" iconOnly aria-label="Add to library">
+          <HugeIcon icon={PlusSignIcon} size="sm" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="top">Add to library</TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/qwik";
+import { PlusSignIcon } from "@/components/qwik/icon/icons";
+
+export const Example = component$(() => {
+  return (
+    <Tooltip>
+      <TooltipTrigger>
+        <Button variant="outline" iconOnly aria-label="Add to library">
+          <HugeIcon icon={PlusSignIcon} size="sm" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="top">Add to library</TooltipContent>
+    </Tooltip>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/angular";
+import { PlusSignIcon } from "@/components/angular/icon/icons";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger],
+  template: `
+    <uf-tooltip>
+      <uf-tooltip-trigger>
+        <uf-button
+          variant="outline"
+          [iconOnly]="true"
+          [ufAttributes]="{ 'aria-label': 'Add to library' }"
+        >
+          <uf-huge-icon [icon]="PlusSignIcon" size="sm" />
+        </uf-button>
+      </uf-tooltip-trigger>
+      <uf-tooltip-content side="top">Add to library</uf-tooltip-content>
+    </uf-tooltip>
+  `,
+})
+export class Example {
+  protected readonly PlusSignIcon = PlusSignIcon;
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/astro";
+import { PlusSignIcon } from "@/components/astro/icon/icons";
+---
+
+<Tooltip>
+  <TooltipTrigger>
+    <Button variant="outline" iconOnly aria-label="Add to library">
+      <HugeIcon icon={PlusSignIcon} size="sm" />
+    </Button>
+  </TooltipTrigger>
+  <TooltipContent side="top">Add to library</TooltipContent>
+</Tooltip>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Tooltip
+
+Angular selector: `<uf-tooltip>`
+
+### TooltipContent
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"top"` |  |
+
+Angular selector: `<uf-tooltip-content>`
+
+### TooltipTrigger
+
+Angular selector: `<uf-tooltip-trigger>`

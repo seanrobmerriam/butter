@@ -1,0 +1,109 @@
+---
+import { percentOf } from "./track";
+import type { HTMLAttributes } from "astro/types";
+
+export interface SliderProps {
+  /** The values at first, when `v-model:value` isn't bound: one for a slider, two for a range. */
+  defaultValue?: number[];
+  min?: number;
+  max?: number;
+  step?: number;
+  disabled?: boolean;
+  orientation?: "horizontal" | "vertical";
+  /** Submits each value under this name with a form. */
+  name?: string;
+}
+
+interface Props
+  extends
+    SliderProps,
+    Omit<
+      HTMLAttributes<"div">,
+      "defaultValue" | "min" | "max" | "step" | "disabled" | "orientation" | "name" | "value"
+    > {
+  value?: number[];
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  defaultValue = [0],
+  min = 0,
+  max = 100,
+  step: _step,
+  disabled = false,
+  orientation = "horizontal",
+  name,
+  value,
+  class: className,
+  style,
+  "data-slider": dataSlider,
+  "data-orientation": dataOrientation,
+  "data-disabled": dataDisabled,
+  role,
+  "aria-disabled": ariaDisabled,
+  ...attrs
+} = Astro.props;
+
+const values = value ?? defaultValue;
+const vertical = orientation === "vertical";
+
+function getRange() {
+  const list = values;
+  if (list.length === 1) return { start: 0, size: percentOf(list[0] ?? min, min, max) };
+  const sorted = [...list].sort((a, b) => a - b);
+  const start = percentOf(sorted[0] ?? min, min, max);
+  return { start, size: percentOf(sorted[sorted.length - 1] ?? min, min, max) - start };
+}
+
+const range = getRange();
+---
+
+<div
+  data-slider={"data-slider" in Astro.props ? dataSlider : "true"}
+  data-orientation={"data-orientation" in Astro.props ? dataOrientation : orientation}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "true" : undefined}
+  class:list={["relative flex touch-none select-none justify-center", vertical ? "h-full min-h-32 w-5" : "w-full h-5 items-center", disabled ? "opacity-50 pointer-events-none" : null, className]}
+  role={"role" in Astro.props ? role : "group"}
+  aria-disabled={"aria-disabled" in Astro.props ? ariaDisabled : disabled ? "true" : "false"}
+  style={style}
+  {...attrs}
+>
+  <div
+    role="presentation"
+    class:list={["relative overflow-hidden rounded-full bg-secondary cursor-pointer", vertical ? "w-1 h-full" : "h-1 w-full"]}
+    data-slider-track="true"
+  >
+    <div
+      data-slider-range="true"
+      class:list={["absolute bg-primary", vertical ? "w-full" : "h-full"]}
+      style={vertical
+        ? { bottom: `${range.start}%`, height: `${range.size}%` }
+        : { left: `${range.start}%`, width: `${range.size}%` }}
+    ></div>
+  </div>
+  <div role="presentation" class="contents">
+    {values.map((thumb, index) => (
+      <div
+        data-slider-thumb="true"
+        data-index={index}
+        class:list={["absolute z-[1] block size-3.5 rounded-full border-2 border-primary bg-background", "ring-offset-background transition-colors", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", "cursor-grab active:cursor-grabbing", vertical ? "left-1/2 -translate-x-1/2 translate-y-1/2" : "top-1/2 -translate-x-1/2 -translate-y-1/2"]}
+        style={vertical ? { bottom: `${percentOf(thumb, min, max)}%` } : { left: `${percentOf(thumb, min, max)}%` }}
+        role="slider"
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={thumb}
+        aria-orientation={orientation}
+        aria-label={values.length > 1 ? `Value ${index + 1}` : "Value"}
+        tabindex={disabled ? -1 : 0}
+      ></div>
+    ))}
+  </div>
+  {name ? (
+    <>
+      {values.map((thumb) => (
+        <input type="hidden" name={name} value={String(thumb)} />
+      ))}
+    </>
+  ) : null}
+</div>

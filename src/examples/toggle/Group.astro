@@ -1,0 +1,16 @@
+---
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/astro";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/astro/icon/icons";
+---
+
+<ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+  <ToggleGroupItem value="bold" aria-label="Bold">
+    <HugeIcon icon={TextBoldIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic">
+    <HugeIcon icon={TextItalicIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="underline" aria-label="Underline">
+    <HugeIcon icon={TextUnderlineIcon} size="sm" />
+  </ToggleGroupItem>
+</ToggleGroup>

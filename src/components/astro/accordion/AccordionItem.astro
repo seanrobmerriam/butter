@@ -1,0 +1,48 @@
+---
+import type { AccordionOpenKey } from "./Accordion.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface AccordionItemProps {
+  value: string;
+}
+
+export interface AccordionItemInfo {
+  value: string;
+  triggerId: string;
+  contentId: string;
+}
+
+export type AccordionItemOpenKey = boolean;
+
+export type AccordionItemInfoKey = AccordionItemInfo;
+
+interface Props extends AccordionItemProps, Omit<HTMLAttributes<"div">, "value"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value,
+  class: className,
+  style,
+  "data-accordion-item": dataAccordionItem,
+  "data-value": dataValue,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const none = [] as string[];
+const open = none as AccordionOpenKey;
+const isOpen = open.includes(value);
+---
+
+<div
+  class:list={["border-b", className]}
+  data-accordion-item={"data-accordion-item" in Astro.props ? dataAccordionItem : "true"}
+  data-value={"data-value" in Astro.props ? dataValue : value}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

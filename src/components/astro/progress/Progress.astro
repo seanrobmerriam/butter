@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface ProgressProps {
+  value?: number;
+  max?: number;
+}
+
+interface Props extends ProgressProps, Omit<HTMLAttributes<"div">, "value" | "max"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value = 0,
+  max = 100,
+  class: className,
+  style,
+  role,
+  "aria-valuenow": ariaValuenow,
+  "aria-valuemin": ariaValuemin,
+  "aria-valuemax": ariaValuemax,
+  ...attrs
+} = Astro.props;
+
+const percentage = Math.min(Math.max((value / max) * 100, 0), 100);
+---
+
+<div
+  class:list={["relative h-1 w-full overflow-hidden rounded-full bg-secondary", className]}
+  role={"role" in Astro.props ? role : "progressbar"}
+  aria-valuenow={"aria-valuenow" in Astro.props ? ariaValuenow : value}
+  aria-valuemin={"aria-valuemin" in Astro.props ? ariaValuemin : "0"}
+  aria-valuemax={"aria-valuemax" in Astro.props ? ariaValuemax : max}
+  style={style}
+  {...attrs}
+>
+  <div
+    class="h-full w-full flex-1 bg-primary transition-all"
+    style={{ transform: `translateX(-${100 - percentage}%)` }}
+  ></div>
+</div>

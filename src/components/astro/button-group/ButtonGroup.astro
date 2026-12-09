@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type ButtonGroupOrientation = "horizontal" | "vertical";
+
+export interface ButtonGroupProps {
+  orientation?: ButtonGroupOrientation;
+}
+
+interface Props extends ButtonGroupProps, Omit<HTMLAttributes<"div">, "orientation"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const orientationStyles: Record<ButtonGroupOrientation, string> = {
+  horizontal: [
+    "flex-row",
+    "[&>*:not(:first-child):not(:last-child)]:rounded-none",
+    "[&>*:first-child:not(:last-child)]:rounded-r-none",
+    "[&>*:last-child:not(:first-child)]:rounded-l-none",
+    "[&>*:not(:first-child)]:-ml-px",
+  ].join(" "),
+  vertical: [
+    "flex-col",
+    "[&>*:not(:first-child):not(:last-child)]:rounded-none",
+    "[&>*:first-child:not(:last-child)]:rounded-b-none",
+    "[&>*:last-child:not(:first-child)]:rounded-t-none",
+    "[&>*:not(:first-child)]:-mt-px",
+  ].join(" "),
+};
+
+const {
+  orientation = "horizontal",
+  class: className,
+  style,
+  role,
+  "data-orientation": dataOrientation,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "group"}
+  class:list={["inline-flex", orientationStyles[orientation], className]}
+  data-orientation={"data-orientation" in Astro.props ? dataOrientation : orientation}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

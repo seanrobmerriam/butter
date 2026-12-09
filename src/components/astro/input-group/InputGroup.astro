@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import "./InputGroup.uf.tsx.css";
+
+export type InputGroupLayout = "inline" | "block";
+
+export interface InputGroupProps {
+  /** `inline` lays the parts out in a row (for InputGroupInput), `block` in a column (for InputGroupTextarea). */
+  layout?: InputGroupLayout;
+}
+
+interface Props extends InputGroupProps, Omit<HTMLAttributes<"div">, "layout"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  layout = "inline",
+  class: className,
+  style,
+  "data-input-group": dataInputGroup,
+  "data-layout": dataLayout,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["relative flex min-w-0 rounded-md border border-input bg-background", layout === "inline" ? "flex-row items-stretch" : "flex-col", className]}
+  data-input-group={"data-input-group" in Astro.props ? dataInputGroup : "true"}
+  data-layout={"data-layout" in Astro.props ? dataLayout : layout}
+  style={style}
+  data-uf-7301953d=""
+  {...attrs}
+>
+  <slot />
+</div>

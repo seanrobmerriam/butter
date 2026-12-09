@@ -1,0 +1,62 @@
+---
+import type { ToggleGroupContextKey, ToggleGroupValueKey } from "./ToggleGroup.astro";
+import {
+  type ToggleSize,
+  type ToggleVariant,
+  toggleBase,
+  toggleSizes,
+  toggleVariants,
+} from "./styles";
+import type { HTMLAttributes } from "astro/types";
+
+export interface ToggleGroupItemProps {
+  value: string;
+  /** Defaults to the group's. */
+  variant?: ToggleVariant;
+  /** Defaults to the group's. */
+  size?: ToggleSize;
+  disabled?: boolean;
+}
+
+interface Props
+  extends
+    ToggleGroupItemProps,
+    Omit<HTMLAttributes<"button">, "value" | "variant" | "size" | "disabled"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value,
+  variant,
+  size,
+  disabled = false,
+  class: className,
+  style,
+  type,
+  "data-toggle-group-item": dataToggleGroupItem,
+  "data-value": dataValue,
+  "data-state": dataState,
+  "aria-pressed": ariaPressed,
+  ...attrs
+} = Astro.props;
+
+const none = [] as string[];
+const pressedValues = none as ToggleGroupValueKey;
+const group = undefined as ToggleGroupContextKey | undefined;
+const pressed = pressedValues.includes(value);
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  data-toggle-group-item={"data-toggle-group-item" in Astro.props ? dataToggleGroupItem : "true"}
+  data-value={"data-value" in Astro.props ? dataValue : value}
+  data-state={"data-state" in Astro.props ? dataState : pressed ? "on" : "off"}
+  aria-pressed={"aria-pressed" in Astro.props ? ariaPressed : pressed ? "true" : "false"}
+  disabled={disabled || (group?.disabled ?? false)}
+  class:list={[toggleBase, toggleVariants[variant ?? group?.variant ?? "default"], toggleSizes[size ?? group?.size ?? "default"], "rounded-md", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</button>

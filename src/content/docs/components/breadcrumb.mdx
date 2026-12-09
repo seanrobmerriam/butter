@@ -1,0 +1,264 @@
+---
+title: Breadcrumb
+description: "Shows where the current page sits in the site's hierarchy."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/breadcrumb/Usage.astro";
+
+A breadcrumb trail. Its items are data rather than child components, since a list item must be the list's own child (a component's host element can't sit between them). Customize an item with the `item` slot (BreadcrumbLink, BreadcrumbPage and BreadcrumbEllipsis fit there), and the separator with `separator`.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+The items are data. The last item is the current page and never links.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Breadcrumb } from "@/components/react";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Docs", href: "/docs/" },
+  { label: "Breadcrumb" },
+];
+
+export function Example() {
+  return (
+    <Breadcrumb items={items} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Breadcrumb } from "@/components/vue";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Docs", href: "/docs/" },
+  { label: "Breadcrumb" },
+];
+</script>
+
+<template>
+  <Breadcrumb :items="items" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Breadcrumb } from "@/components/svelte";
+
+  const items = [
+    { label: "Home", href: "/" },
+    { label: "Docs", href: "/docs/" },
+    { label: "Breadcrumb" },
+  ];
+</script>
+
+<Breadcrumb items={items} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Breadcrumb } from "@/components/solid";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Docs", href: "/docs/" },
+  { label: "Breadcrumb" },
+];
+
+export function Example() {
+  return (
+    <Breadcrumb items={items} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Breadcrumb } from "@/components/qwik";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Docs", href: "/docs/" },
+  { label: "Breadcrumb" },
+];
+
+export const Example = component$(() => {
+  return (
+    <Breadcrumb items={items} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Breadcrumb } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Breadcrumb],
+  template: `
+    <uf-breadcrumb [items]="items" />
+  `,
+})
+export class Example {
+  protected readonly items = [
+    { label: "Home", href: "/" },
+    { label: "Docs", href: "/docs/" },
+    { label: "Breadcrumb" },
+  ];
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Breadcrumb } from "@/components/astro";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Docs", href: "/docs/" },
+  { label: "Breadcrumb" },
+];
+---
+
+<Breadcrumb items={items} />
+```
+
+</TabItem>
+</Tabs>
+
+`BreadcrumbLink`, `BreadcrumbPage` and `BreadcrumbEllipsis` are building blocks for Breadcrumb's `item` slot, which receives `{ item, index, current }` for each item. See [slots](/docs/framework-conventions/#slots) for how to pass a slot in each framework.
+
+## API reference
+
+### Breadcrumb
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` * | `BreadcrumbItemData[]` | — |  |
+
+\* Required.
+
+#### Slots
+
+| Slot | React / Solid prop | Slot props | Description |
+| --- | --- | --- | --- |
+| `item` | `renderItem` | `{ item: BreadcrumbItemData; index: number; current: boolean }` |  |
+| `separator` | `separator` | — |  |
+
+Angular selector: `<uf-breadcrumb>`
+
+### BreadcrumbEllipsis
+
+Takes no children.
+
+Angular selector: `<uf-breadcrumb-ellipsis>`
+
+### BreadcrumbLink
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` * | `string` | — |  |
+
+\* Required.
+
+Angular selector: `<uf-breadcrumb-link>`
+
+### BreadcrumbPage
+
+Angular selector: `<uf-breadcrumb-page>`
+
+### Types
+
+```ts
+export interface BreadcrumbItemData {
+  label: string;
+  /** Links the item; the last item is the current page and never links. */
+  href?: string;
+}
+```

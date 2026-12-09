@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface CommandDialogIds {
+  content: string;
+  title: string;
+  description: string;
+}
+
+export interface CommandDialogProps {
+  /** Cmd/Ctrl + this key toggles the dialog from anywhere in the page; "" turns it off. */
+  hotkey?: string;
+}
+
+export type CommandDialogOpenKey = boolean;
+
+export type CommandDialogIdsKey = CommandDialogIds;
+
+interface Props extends CommandDialogProps, Omit<HTMLAttributes<"div">, "hotkey" | "open"> {
+  open?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  hotkey: _hotkey,
+  open = false,
+  class: className,
+  style,
+  role,
+  "data-command-dialog": dataCommandDialog,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  data-command-dialog={"data-command-dialog" in Astro.props ? dataCommandDialog : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  class:list={[className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

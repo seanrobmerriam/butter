@@ -1,0 +1,393 @@
+---
+title: Combobox
+description: "A searchable select: a button that opens a filterable list of options."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/combobox/Usage.astro";
+
+A searchable select (the `value` model): a button that opens a filterable list of options in a popover. Typing filters, Up/Down/Enter pick, Escape closes.
+
+The combobox's button, which its Popover toggles. The clear button renders as a sibling, since nesting interactive elements inside a button is invalid.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Combobox, ComboboxItem, ComboboxTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Options come in `groups`, each with an optional `heading`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Combobox } from "@/components/react";
+
+const groups = [
+  {
+    heading: "Frameworks",
+    options: [
+      { value: "astro", label: "Astro" },
+      { value: "react", label: "React" },
+      { value: "vue", label: "Vue" },
+      { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+    ],
+  },
+];
+
+export function Example() {
+  return (
+    <Combobox
+      groups={groups}
+      name="framework"
+      placeholder="Pick a framework"
+      clearable
+    />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Combobox } from "@/components/vue";
+
+const groups = [
+  {
+    heading: "Frameworks",
+    options: [
+      { value: "astro", label: "Astro" },
+      { value: "react", label: "React" },
+      { value: "vue", label: "Vue" },
+      { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+    ],
+  },
+];
+</script>
+
+<template>
+  <Combobox
+    :groups="groups"
+    name="framework"
+    placeholder="Pick a framework"
+    clearable
+  />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Combobox } from "@/components/svelte";
+
+  const groups = [
+    {
+      heading: "Frameworks",
+      options: [
+        { value: "astro", label: "Astro" },
+        { value: "react", label: "React" },
+        { value: "vue", label: "Vue" },
+        { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+      ],
+    },
+  ];
+</script>
+
+<Combobox
+  groups={groups}
+  name="framework"
+  placeholder="Pick a framework"
+  clearable
+/>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Combobox } from "@/components/solid";
+
+const groups = [
+  {
+    heading: "Frameworks",
+    options: [
+      { value: "astro", label: "Astro" },
+      { value: "react", label: "React" },
+      { value: "vue", label: "Vue" },
+      { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+    ],
+  },
+];
+
+export function Example() {
+  return (
+    <Combobox
+      groups={groups}
+      name="framework"
+      placeholder="Pick a framework"
+      clearable
+    />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Combobox } from "@/components/qwik";
+
+const groups = [
+  {
+    heading: "Frameworks",
+    options: [
+      { value: "astro", label: "Astro" },
+      { value: "react", label: "React" },
+      { value: "vue", label: "Vue" },
+      { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+    ],
+  },
+];
+
+export const Example = component$(() => {
+  return (
+    <Combobox
+      groups={groups}
+      name="framework"
+      placeholder="Pick a framework"
+      clearable
+    />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Combobox } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Combobox],
+  template: `
+    <uf-combobox
+      [groups]="groups"
+      name="framework"
+      placeholder="Pick a framework"
+      [clearable]="true"
+    />
+  `,
+})
+export class Example {
+  protected readonly groups = [
+    {
+      heading: "Frameworks",
+      options: [
+        { value: "astro", label: "Astro" },
+        { value: "react", label: "React" },
+        { value: "vue", label: "Vue" },
+        { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+      ],
+    },
+  ];
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Combobox } from "@/components/astro";
+
+const groups = [
+  {
+    heading: "Frameworks",
+    options: [
+      { value: "astro", label: "Astro" },
+      { value: "react", label: "React" },
+      { value: "vue", label: "Vue" },
+      { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+    ],
+  },
+];
+---
+
+<Combobox
+  groups={groups}
+  name="framework"
+  placeholder="Pick a framework"
+  clearable
+/>
+```
+
+</TabItem>
+</Tabs>
+
+`ComboboxTrigger` and `ComboboxItem` are the trigger button and the option rows the Combobox renders; they're exported for building a custom combobox.
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Combobox
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `groups` * | `ComboboxGroup[]` | — | The options, in groups; one group without a heading for a flat list. |
+| `defaultValue` | `string` | `""` | The value chosen at first, when the `value` model isn't bound. |
+| `name` | `string` | — |  |
+| `placeholder` | `string` | `"Select an option"` |  |
+| `searchPlaceholder` | `string` | `"Search..."` |  |
+| `emptyMessage` | `string` | `"No results found."` |  |
+| `disabled` | `boolean` | `false` |  |
+| `clearable` | `boolean` | `false` |  |
+| `inputGroupControl` | `boolean` | `false` |  |
+
+\* Required.
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-combobox>`
+
+### ComboboxItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — |  |
+| `label` | `string` | — |  |
+| `description` | `string` | — |  |
+| `meta` | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+| `checked` | `boolean` | `false` | Marks the chosen option with a check. |
+
+\* Required.
+
+#### Slots
+
+| Slot | React / Solid prop | Description |
+| --- | --- | --- |
+| `default` | `children` | The component's content. |
+| `leftIcon` | `leftIcon` |  |
+| `rightIcon` | `rightIcon` |  |
+
+Angular selector: `<uf-combobox-item>`
+
+### ComboboxTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Select an option"` | The chosen option's label, or the placeholder. |
+| `disabled` | `boolean` | `false` |  |
+| `clearable` | `boolean` | `false` | Shows a clear button, which emits the `clear` event. |
+| `inputGroupControl` | `boolean` | `false` | Styles it as a control inside an InputGroup. |
+
+#### Events
+
+| Event | React / Solid prop | Payload | Description |
+| --- | --- | --- | --- |
+| `clear` | `onClear` | — |  |
+
+#### Slots
+
+| Slot | React / Solid prop | Description |
+| --- | --- | --- |
+| `rightIcon` | `rightIcon` |  |
+
+Angular selector: `<uf-combobox-trigger>`
+
+### Types
+
+```ts
+export interface ComboboxGroup {
+  heading?: string;
+  options: ComboboxOption[];
+}
+
+export interface ComboboxOption {
+  value: string;
+  label: string;
+  description?: string;
+  meta?: string;
+  disabled?: boolean;
+}
+```

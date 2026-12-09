@@ -1,0 +1,201 @@
+---
+title: Scroll Area
+description: "A scrollable region with thin, styled scrollbars."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/scroll-area/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { ScrollArea } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { ScrollArea } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { ScrollArea } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { ScrollArea } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { ScrollArea } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { ScrollArea } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { ScrollArea } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { ScrollArea } from "@/components/react";
+
+export function Example() {
+  return (
+    <ScrollArea className="h-48 w-56 rounded-md border p-4">
+      <p>
+        Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows.
+      </p>
+    </ScrollArea>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { ScrollArea } from "@/components/vue";
+</script>
+
+<template>
+  <ScrollArea class="h-48 w-56 rounded-md border p-4">
+    <p>
+      Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows.
+    </p>
+  </ScrollArea>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { ScrollArea } from "@/components/svelte";
+</script>
+
+<ScrollArea class="h-48 w-56 rounded-md border p-4">
+  <p>
+    Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows.
+  </p>
+</ScrollArea>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { ScrollArea } from "@/components/solid";
+
+export function Example() {
+  return (
+    <ScrollArea class="h-48 w-56 rounded-md border p-4">
+      <p>
+        Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows.
+      </p>
+    </ScrollArea>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { ScrollArea } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <ScrollArea class="h-48 w-56 rounded-md border p-4">
+      <p>
+        Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows.
+      </p>
+    </ScrollArea>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { ScrollArea } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [ScrollArea],
+  template: `
+    <uf-scroll-area class="h-48 w-56 rounded-md border p-4">
+      <p>
+        Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows.
+      </p>
+    </uf-scroll-area>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { ScrollArea } from "@/components/astro";
+---
+
+<ScrollArea class="h-48 w-56 rounded-md border p-4">
+  <p>
+    Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows.
+  </p>
+</ScrollArea>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical" \| "both"` | `"vertical"` |  |
+
+Angular selector: `<uf-scroll-area>`

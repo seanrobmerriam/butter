@@ -1,0 +1,282 @@
+---
+title: Framework conventions
+description: How the shared component API maps onto each framework's props, two-way bindings, events and slots.
+sidebar:
+  order: 3
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+
+Every Butter UI component is generated from one source into seven frameworks:
+Astro, React, Vue, Svelte, Solid, Qwik and Angular. The API is the same
+everywhere, so each component page documents it once. This page shows how that
+API is spelled in your framework.
+
+## Importing
+
+Each framework's components live in their own folder with an `index.ts` that
+exports every component by name:
+
+```text
+src/components/
+  astro/  react/  vue/  svelte/  solid/  qwik/  angular/
+```
+
+The examples in these docs import from `@/components/<framework>`. Point that
+at wherever the folder lives in your project, either with a path alias or a
+relative import.
+
+## Props
+
+Props have the same names in every framework. In Angular they're inputs on the
+component's element, whose selector is the component's name in kebab case with
+a `uf-` prefix: `Button` is `<uf-button>`, `AlertDialogTitle` is
+`<uf-alert-dialog-title>`.
+
+<Callout type="note">
+In Angular, an attribute that isn't one of the component's inputs (such as
+`aria-label` or `id`) would land on the host element, which only wraps the
+component. Pass such attributes with `[ufAttributes]` so they reach the
+rendered element: `[ufAttributes]="{ 'aria-label': 'Close' }"`. Listeners for
+events that don't bubble go in `[ufListeners]` the same way.
+</Callout>
+
+## Models
+
+A model is a value the component can change, like a checkbox's `checked` or
+a dialog's `open`. Each component page lists its models. Bind one to read and
+control the value; leave it unbound and the component keeps its own state.
+Many components also take a `defaultValue` prop to set that state's starting
+value.
+
+Using the `checked` model of `Checkbox` as an example:
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+const [checked, setChecked] = useState(false);
+
+<Checkbox checked={checked} onCheckedChange={setChecked} />;
+```
+
+The callback is `on` + the model's name + `Change`.
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<Checkbox v-model:checked="checked" />
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<Checkbox bind:checked />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+const [checked, setChecked] = createSignal(false);
+
+<Checkbox checked={checked()} onCheckedChange={setChecked} />;
+```
+
+The callback is `on` + the model's name + `Change`.
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+const checked = useSignal(false);
+
+<Checkbox checked={checked.value} onCheckedChange$={(value) => (checked.value = value)} />;
+```
+
+The callback is `on` + the model's name + `Change$`.
+
+</TabItem>
+<TabItem label="Angular">
+
+```html
+<uf-checkbox [(checked)]="checked" />
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+<Checkbox checked />
+```
+
+Astro components render on the server, so a model is just the initial value.
+
+</TabItem>
+</Tabs>
+
+## Events
+
+Events are listed by name on each component page, such as Table's `sort`.
+
+| Framework | Syntax |
+| --- | --- |
+| React, Solid | `onSort={(sort) => …}` |
+| Vue | `@sort="(sort) => …"` |
+| Svelte | `onsort={(sort) => …}` |
+| Qwik | `onSort$={(sort) => …}` |
+| Angular | `(sort)="handleSort($event)"` |
+| Astro | Not available; see [Astro](#astro). |
+
+## Slots
+
+The default slot is the component's children. Some components have named
+slots, such as Button's `leftIcon`, and some pass data to their slot, such as
+Table's `cell`, which gets `{ row, column, value }`.
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+<Button leftIcon={<HugeIcon icon={MailSend01Icon} />}>Send</Button>
+
+<Table
+  columns={columns}
+  rows={rows}
+  renderCell={({ value }) => <strong>{String(value)}</strong>}
+/>
+```
+
+Named slots are props of the same name. A slot that receives data is a
+function prop named `render` + the slot's name.
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<Button>
+  Send
+  <template #leftIcon><HugeIcon :icon="MailSend01Icon" /></template>
+</Button>
+
+<Table :columns="columns" :rows="rows">
+  <template #cell="{ value }"><strong>{{ value }}</strong></template>
+</Table>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<Button>
+  Send
+  {#snippet leftIcon()}<HugeIcon icon={MailSend01Icon} />{/snippet}
+</Button>
+
+<Table {columns} {rows}>
+  {#snippet cell({ value })}<strong>{value}</strong>{/snippet}
+</Table>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+<Button leftIcon={<HugeIcon icon={MailSend01Icon} />}>Send</Button>
+
+<Table
+  columns={columns}
+  rows={rows}
+  renderCell={({ value }) => <strong>{String(value)}</strong>}
+/>
+```
+
+Named slots are props of the same name. A slot that receives data is a
+function prop named `render` + the slot's name.
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+<Button leftIcon$={() => <HugeIcon icon={MailSend01Icon} />}>Send</Button>
+
+<Table
+  columns={columns}
+  rows={rows}
+  cell$={({ value }) => <strong>{String(value)}</strong>}
+/>
+```
+
+A named slot is a function prop named after the slot with a `$` suffix.
+
+</TabItem>
+<TabItem label="Angular">
+
+```html
+<uf-button>
+  Send
+  <ng-template ufButtonLeftIcon><uf-huge-icon [icon]="MailSend01Icon" /></ng-template>
+</uf-button>
+
+<uf-table [columns]="columns" [rows]="rows">
+  <ng-template ufTableCell let-value="value"><strong>{{ value }}</strong></ng-template>
+</uf-table>
+```
+
+A named slot is an `ng-template` with the directive `uf` + the component's
+name + the slot's name. Import the directive class (`ButtonLeftIcon`,
+`TableCell`) from the component's file, such as
+`@/components/angular/button/button`.
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+<Button>
+  Send
+  <HugeIcon slot="leftIcon" icon={MailSend01Icon} />
+</Button>
+```
+
+Slots that receive data aren't available in Astro.
+
+</TabItem>
+</Tabs>
+
+## Astro
+
+The Astro components render on the server and ship no client-side script.
+Static components (Badge, Card, Alert and so on) work as they are. Interactive
+ones (Dialog, Tabs, Dropdown Menu and so on) render their initial state only,
+and Astro has no events or data-receiving slots.
+
+For an interactive component in an Astro page, build it in another framework
+and render that as an [island](https://docs.astro.build/en/concepts/islands/).
+Put the whole component, parts and all, in one island: parts share state
+through their parent, and children passed in from Astro arrive as static HTML.
+
+```tsx title="src/components/ProfileDialog.tsx"
+import { Button, Dialog, DialogContent, DialogOverlay, DialogTitle, DialogTrigger } from "@/components/react";
+
+export default function ProfileDialog() {
+  return (
+    <Dialog>
+      <DialogTrigger><Button>Edit profile</Button></DialogTrigger>
+      <DialogOverlay />
+      <DialogContent>
+        <DialogTitle>Edit profile</DialogTitle>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+```astro
+---
+import ProfileDialog from "../components/ProfileDialog";
+---
+
+<ProfileDialog client:load />
+```

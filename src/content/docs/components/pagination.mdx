@@ -1,0 +1,238 @@
+---
+title: Pagination
+description: "Page navigation with previous and next links and the pages around the current one."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/pagination/Usage.astro";
+
+Page navigation: previous, the pages around the current one, and next. The list is built here, since a list item must be the list's own child (a component's host element can't sit between).
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+With `href`, pages are links, `{page}` in it replaced by each page's number; without it they're buttons that update the `page` model. `siblings` sets how many pages show on each side of the current one before an ellipsis.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Pagination } from "@/components/react";
+
+export function Example() {
+  return (
+    <Pagination total={12} siblings={1} href="/blog?page={page}" />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Pagination } from "@/components/vue";
+</script>
+
+<template>
+  <Pagination :total="12" :siblings="1" href="/blog?page={page}" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Pagination } from "@/components/svelte";
+</script>
+
+<Pagination total={12} siblings={1} href={"/blog?page={page}"} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Pagination } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Pagination total={12} siblings={1} href="/blog?page={page}" />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Pagination } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Pagination total={12} siblings={1} href="/blog?page={page}" />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Pagination } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Pagination],
+  template: `
+    <uf-pagination [total]="12" [siblings]="1" href="/blog?page={page}" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Pagination } from "@/components/astro";
+---
+
+<Pagination total={12} siblings={1} href="/blog?page={page}" />
+```
+
+</TabItem>
+</Tabs>
+
+`PaginationLink`, `PaginationPrevious`, `PaginationNext` and `PaginationEllipsis` are the pieces Pagination renders, exported for building a custom pager.
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Pagination
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `total` * | `number` | — | The number of pages. |
+| `siblings` | `number` | `1` | How many pages show on each side of the current one before an ellipsis. |
+| `href` | `string` | — | Links each page: `{page}` is replaced by its number. Without it, pages are buttons that set `page`. |
+
+\* Required.
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `page` | `number` | `onPageChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-pagination>`
+
+### PaginationEllipsis
+
+Takes no children.
+
+Angular selector: `<uf-pagination-ellipsis>`
+
+### PaginationLink
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
+| `isActive` | `boolean` | `false` |  |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `iconOnly` | `boolean` | `true` | Square link sized for a single icon or page number (matches Button's iconOnly). |
+
+Angular selector: `<uf-pagination-link>`
+
+### PaginationNext
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
+
+Angular selector: `<uf-pagination-next>`
+
+### PaginationPrevious
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
+
+Angular selector: `<uf-pagination-previous>`

@@ -7,11 +7,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "docs:components": "node scripts/component-docs/generate.mjs"
   },
   "dependencies": {
     "@astrojs/check": "latest",
     "@astrojs/mdx": "latest",
+    "@hugeicons/core-free-icons": "^4.4.0",
     "@prosefly/astro-components": "^0.8.2",
     "@prosefly/astro-theme-lotus": "^0.9.1",
     "@tailwindcss/vite": "latest",

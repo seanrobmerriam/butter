@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, role, ...attrs } = Astro.props;
+---
+
+<div
+  class:list={["-mx-1 my-1 h-px bg-border", className]}
+  role={"role" in Astro.props ? role : "separator"}
+  style={style}
+  {...attrs}
+></div>

@@ -1,0 +1,303 @@
+---
+title: Calendar
+description: "A keyboard-accessible month grid for picking a date or a date range."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/calendar/Usage.astro";
+import RangeExample from "@/examples/calendar/Range.astro";
+
+A date picker grid. Dates are ISO strings. Arrows move by day and week, PageUp/PageDown by month, Home/End to the week's ends, Enter or Space picks; picking the selected day again in single mode clears it. In range mode the first pick starts a range and the second ends it.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Calendar } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Calendar } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Calendar } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Calendar } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Calendar } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Calendar } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Calendar } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Calendar } from "@/components/react";
+
+export function Example() {
+  return (
+    <Calendar min="2026-01-01" name="date" />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Calendar } from "@/components/vue";
+</script>
+
+<template>
+  <Calendar min="2026-01-01" name="date" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Calendar } from "@/components/svelte";
+</script>
+
+<Calendar min="2026-01-01" name="date" />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Calendar } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Calendar min="2026-01-01" name="date" />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Calendar } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Calendar min="2026-01-01" name="date" />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Calendar } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Calendar],
+  template: `
+    <uf-calendar min="2026-01-01" name="date" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Calendar } from "@/components/astro";
+---
+
+<Calendar min="2026-01-01" name="date" />
+```
+
+</TabItem>
+</Tabs>
+
+## Range
+
+In `range` mode, the `from` and `to` models hold the range's ends. Show several months with `months`.
+
+<ComponentPreview>
+  <RangeExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Calendar } from "@/components/react";
+
+export function Example() {
+  return (
+    <Calendar mode="range" months={2} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Calendar } from "@/components/vue";
+</script>
+
+<template>
+  <Calendar mode="range" :months="2" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Calendar } from "@/components/svelte";
+</script>
+
+<Calendar mode="range" months={2} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Calendar } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Calendar mode="range" months={2} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Calendar } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Calendar mode="range" months={2} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Calendar } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Calendar],
+  template: `
+    <uf-calendar mode="range" [months]="2" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Calendar } from "@/components/astro";
+---
+
+<Calendar mode="range" months={2} />
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"single" \| "range"` | `"single"` | "single" selects one date (the `value` model), "range" a pair (the `from` model, the `to` model). |
+| `months` | `number` | `1` | Number of months shown side by side (stacked on small screens) |
+| `min` | `string` | — | Earliest/latest selectable date, ISO format YYYY-MM-DD |
+| `max` | `string` | — |  |
+| `weekStartsOn` | `0 \| 1` | `1` | First day of the week: 0 = Sunday, 1 = Monday |
+| `locale` | `string` | `"en-US"` | Locale for month and day names. |
+| `name` | `string` | — | Form field name. Single mode renders one hidden input; range mode renders `<name>-from` and `<name>-to`. |
+
+### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+| `from` | `string` | `onFromChange` |  |
+| `to` | `string` | `onToChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-calendar>`

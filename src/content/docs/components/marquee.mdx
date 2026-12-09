@@ -1,0 +1,238 @@
+---
+title: Marquee
+description: "Scrolls its content horizontally in a continuous loop."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/marquee/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Marquee } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Marquee } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Marquee } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Marquee } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Marquee } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Marquee } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Marquee } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+`duration` is the seconds one loop takes. Motion stops for users who prefer reduced motion.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Marquee } from "@/components/react";
+
+export function Example() {
+  return (
+    <Marquee duration={20} gap={48}>
+      <span>Astro</span>
+      <span>React</span>
+      <span>Vue</span>
+      <span>Svelte</span>
+      <span>Solid</span>
+      <span>Qwik</span>
+      <span>Angular</span>
+    </Marquee>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Marquee } from "@/components/vue";
+</script>
+
+<template>
+  <Marquee :duration="20" :gap="48">
+    <span>Astro</span>
+    <span>React</span>
+    <span>Vue</span>
+    <span>Svelte</span>
+    <span>Solid</span>
+    <span>Qwik</span>
+    <span>Angular</span>
+  </Marquee>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Marquee } from "@/components/svelte";
+</script>
+
+<Marquee duration={20} gap={48}>
+  <span>Astro</span>
+  <span>React</span>
+  <span>Vue</span>
+  <span>Svelte</span>
+  <span>Solid</span>
+  <span>Qwik</span>
+  <span>Angular</span>
+</Marquee>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Marquee } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Marquee duration={20} gap={48}>
+      <span>Astro</span>
+      <span>React</span>
+      <span>Vue</span>
+      <span>Svelte</span>
+      <span>Solid</span>
+      <span>Qwik</span>
+      <span>Angular</span>
+    </Marquee>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Marquee } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Marquee duration={20} gap={48}>
+      <span>Astro</span>
+      <span>React</span>
+      <span>Vue</span>
+      <span>Svelte</span>
+      <span>Solid</span>
+      <span>Qwik</span>
+      <span>Angular</span>
+    </Marquee>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Marquee } from "@/components/angular";
+import { MarqueeDefault } from "@/components/angular/marquee/marquee";
+
+@Component({
+  selector: "app-example",
+  imports: [Marquee, MarqueeDefault],
+  template: `
+    <uf-marquee [duration]="20" [gap]="48">
+      <ng-template ufMarqueeDefault>
+        <span>Astro</span>
+        <span>React</span>
+        <span>Vue</span>
+        <span>Svelte</span>
+        <span>Solid</span>
+        <span>Qwik</span>
+        <span>Angular</span>
+      </ng-template>
+    </uf-marquee>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Marquee } from "@/components/astro";
+---
+
+<Marquee duration={20} gap={48}>
+  <span>Astro</span>
+  <span>React</span>
+  <span>Vue</span>
+  <span>Svelte</span>
+  <span>Solid</span>
+  <span>Qwik</span>
+  <span>Angular</span>
+</Marquee>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `duration` | `number` | `30` | Seconds for one full loop. Lower is faster. |
+| `direction` | `"left" \| "right"` | `"left"` |  |
+| `pauseOnHover` | `boolean` | `true` |  |
+| `fade` | `boolean` | `true` | Fade the edges out with a mask. |
+| `gap` | `number` | `32` | Gap between items in px. |
+
+Angular selector: `<uf-marquee>`

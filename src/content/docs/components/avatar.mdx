@@ -1,0 +1,365 @@
+---
+title: Avatar
+description: "An image that represents a user, with a fallback for when the image can't load."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/avatar/Usage.astro";
+import GroupExample from "@/examples/avatar/Group.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/react";
+
+export function Example() {
+  return (
+    <Avatar>
+      <AvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ada Lovelace" />
+      <AvatarFallback>AL</AvatarFallback>
+    </Avatar>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/vue";
+</script>
+
+<template>
+  <Avatar>
+    <AvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ada Lovelace" />
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Avatar, AvatarFallback, AvatarImage } from "@/components/svelte";
+</script>
+
+<Avatar>
+  <AvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ada Lovelace" />
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Avatar>
+      <AvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ada Lovelace" />
+      <AvatarFallback>AL</AvatarFallback>
+    </Avatar>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Avatar>
+      <AvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ada Lovelace" />
+      <AvatarFallback>AL</AvatarFallback>
+    </Avatar>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Avatar, AvatarFallback, AvatarImage],
+  template: `
+    <uf-avatar>
+      <uf-avatar-image src="https://i.pravatar.cc/80?img=12" alt="Ada Lovelace" />
+      <uf-avatar-fallback>AL</uf-avatar-fallback>
+    </uf-avatar>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/astro";
+---
+
+<Avatar>
+  <AvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ada Lovelace" />
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>
+```
+
+</TabItem>
+</Tabs>
+
+## Group
+
+`AvatarGroup` overlaps its avatars. With `max`, it shows that many and a count of the rest.
+
+<ComponentPreview>
+  <GroupExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/react";
+
+export function Example() {
+  return (
+    <AvatarGroup max={3}>
+      <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>KJ</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>MH</AvatarFallback></Avatar>
+    </AvatarGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/vue";
+</script>
+
+<template>
+  <AvatarGroup :max="3">
+    <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+    <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+    <Avatar><AvatarFallback>KJ</AvatarFallback></Avatar>
+    <Avatar><AvatarFallback>MH</AvatarFallback></Avatar>
+  </AvatarGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Avatar, AvatarFallback, AvatarGroup } from "@/components/svelte";
+</script>
+
+<AvatarGroup max={3}>
+  <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback>KJ</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback>MH</AvatarFallback></Avatar>
+</AvatarGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/solid";
+
+export function Example() {
+  return (
+    <AvatarGroup max={3}>
+      <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>KJ</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>MH</AvatarFallback></Avatar>
+    </AvatarGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <AvatarGroup max={3}>
+      <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>KJ</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>MH</AvatarFallback></Avatar>
+    </AvatarGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Avatar, AvatarFallback, AvatarGroup],
+  template: `
+    <uf-avatar-group [max]="3">
+      <uf-avatar><uf-avatar-fallback>AL</uf-avatar-fallback></uf-avatar>
+      <uf-avatar><uf-avatar-fallback>GH</uf-avatar-fallback></uf-avatar>
+      <uf-avatar><uf-avatar-fallback>KJ</uf-avatar-fallback></uf-avatar>
+      <uf-avatar><uf-avatar-fallback>MH</uf-avatar-fallback></uf-avatar>
+    </uf-avatar-group>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/astro";
+---
+
+<AvatarGroup max={3}>
+  <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback>KJ</AvatarFallback></Avatar>
+  <Avatar><AvatarFallback>MH</AvatarFallback></Avatar>
+</AvatarGroup>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Avatar
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+
+Angular selector: `<uf-avatar>`
+
+### AvatarFallback
+
+Angular selector: `<uf-avatar-fallback>`
+
+### AvatarGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `max` | `number` | — | Shows at most this many avatars (1 to 12), then a "+N" for the rest. |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+
+Angular selector: `<uf-avatar-group>`
+
+### AvatarImage
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` * | `string` | — |  |
+| `alt` * | `string` | — |  |
+
+\* Required.
+
+Takes no children.
+
+Angular selector: `<uf-avatar-image>`

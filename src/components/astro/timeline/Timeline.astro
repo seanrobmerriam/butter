@@ -1,0 +1,76 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface TimelineItemData {
+  title: string;
+  /** The time as shown. */
+  time?: string;
+  /** The time as an ISO string, for the <time> element. */
+  datetime?: string;
+  description?: string;
+  /** Marks the current step — fills the dot with the primary color */
+  active?: boolean;
+}
+
+export interface TimelineProps {
+  items: TimelineItemData[];
+}
+
+interface Props extends TimelineProps, Omit<HTMLAttributes<"ol">, "items" | "item"> {
+  item?: (props: { item: TimelineItemData; index: number }) => unknown;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  items,
+  item: item_1,
+  class: className,
+  style,
+  "data-timeline": dataTimeline,
+  ...attrs
+} = Astro.props;
+---
+
+<ol
+  class:list={["flex flex-col", className]}
+  data-timeline={"data-timeline" in Astro.props ? dataTimeline : "true"}
+  style={style}
+  {...attrs}
+>
+  {items.map((item, index) => (
+    <li
+      class="relative flex gap-4 pb-8 last:pb-0 before:absolute before:left-[5px] before:top-4 before:h-full before:w-px before:bg-border last:before:hidden"
+      data-timeline-item="true"
+      data-active={item.active ? "" : undefined}
+    >
+      <span
+        class:list={["relative mt-1.5 size-[11px] shrink-0 rounded-full border-2", item.active ? "border-primary bg-primary" : "border-border bg-background"]}
+        aria-hidden="true"
+      ></span>
+      <div class="flex min-w-0 flex-col gap-1">
+        {item_1 ? item_1({ item, index }) : (
+          <>
+            {item.time ? (
+              <time
+                class="text-xs text-muted-foreground"
+                datetime={item.datetime}
+                data-timeline-time="true"
+              >{item.time}</time>
+            ) : null}
+            <h3
+              class="text-sm font-medium leading-snug"
+              data-timeline-title="true"
+            >{item.title}</h3>
+            {item.description ? (
+              <p
+                class="text-sm text-muted-foreground"
+                data-timeline-description="true"
+              >{item.description}</p>
+            ) : null}
+          </>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>

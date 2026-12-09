@@ -1,0 +1,45 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface SidebarMenuButtonProps {
+  /** Renders the button as a link. */
+  href?: string;
+  isActive?: boolean;
+  type?: "button" | "submit" | "reset";
+}
+
+interface Props
+  extends
+    SidebarMenuButtonProps,
+    Omit<HTMLAttributes<"a"> & HTMLAttributes<"button">, "href" | "isActive" | "type"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  href,
+  isActive = false,
+  type = "button",
+  class: className,
+  style,
+  "data-sidebar-menu-button": dataSidebarMenuButton,
+  "data-active": dataActive,
+  "aria-current": ariaCurrent,
+  ...attrs
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={Tag === "a" ? href : undefined}
+  type={href ? undefined : type}
+  class:list={["flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium outline-none transition-colors", "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground", "focus-visible:ring-2 focus-visible:ring-sidebar-ring", isActive ? "bg-sidebar-accent text-sidebar-accent-foreground" : null, "[&_svg]:size-4 [&_svg]:shrink-0", className]}
+  data-sidebar-menu-button={"data-sidebar-menu-button" in Astro.props ? dataSidebarMenuButton : "true"}
+  data-active={"data-active" in Astro.props ? dataActive : isActive ? "true" : undefined}
+  aria-current={"aria-current" in Astro.props ? ariaCurrent : isActive && href ? "page" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</Tag>

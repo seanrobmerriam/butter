@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface CommandState {
+  /** What the CommandInput holds. */
+  query: string;
+  /** The highlighted item's value. */
+  active: string;
+  /** How many items match the query. */
+  matches: number;
+}
+
+export type CommandStateKey = CommandState;
+
+export type CommandIdKey = string;
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, role, "data-command": dataCommand, ...attrs } = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["flex h-full w-full flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground", className]}
+  data-command={"data-command" in Astro.props ? dataCommand : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

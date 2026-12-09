@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface TextareaProps {
+  placeholder?: string;
+  disabled?: boolean;
+  required?: boolean;
+  invalid?: boolean;
+  name?: string;
+  rows?: number;
+}
+
+interface Props
+  extends
+    TextareaProps,
+    Omit<
+      HTMLAttributes<"textarea">,
+      "placeholder" | "disabled" | "required" | "invalid" | "name" | "rows" | "value"
+    > {
+  value?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  placeholder,
+  disabled = false,
+  required = false,
+  invalid = false,
+  name,
+  rows = 4,
+  value = "",
+  class: className,
+  style,
+  "aria-invalid": ariaInvalid,
+  ...attrs
+} = Astro.props;
+---
+
+<textarea
+  class:list={["flex min-h-[80px] w-full rounded-lg border bg-background px-3 py-2 text-sm", "ring-offset-background placeholder:text-muted-foreground", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2", "disabled:cursor-not-allowed disabled:opacity-50", invalid ? "border-destructive focus-visible:ring-destructive" : "border-input focus-visible:ring-ring", "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive", className]}
+  placeholder={placeholder}
+  disabled={disabled}
+  required={required}
+  aria-invalid={"aria-invalid" in Astro.props ? ariaInvalid : invalid ? "true" : undefined}
+  name={name}
+  rows={rows}
+  style={style}
+  {...attrs}
+>{value}</textarea>

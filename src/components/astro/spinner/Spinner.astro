@@ -1,0 +1,52 @@
+---
+import { scopeAttributes } from "../_unframework/scopeAttributes";
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Loading03Icon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+export type SpinnerSize = "sm" | "default" | "lg";
+
+export interface SpinnerProps {
+  size?: SpinnerSize;
+  /** Accessible loading announcement for screen readers */
+  label?: string;
+  color?: string;
+}
+
+interface Props
+  extends SpinnerProps, Omit<HTMLAttributes<"svg">, "size" | "label" | "color" | "icon"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const sizeStyles: Record<SpinnerSize, string> = { sm: "size-4", default: "size-6", lg: "size-8" };
+
+const {
+  size = "default",
+  label = "Loading",
+  color,
+  class: className,
+  style,
+  ...attrs
+} = Astro.props;
+
+/** What the consumer passes, but its styled parents' scope attributes, which the root keeps. */
+function withoutScope(rest: object): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(rest).filter(([key]) => !key.startsWith("data-uf-")));
+}
+---
+
+<span
+  role="status"
+  class:list={["contents", className]}
+  style={style}
+  {...scopeAttributes(Astro.props)}
+>
+  <HugeIcon
+    icon={Loading03Icon}
+    color={color}
+    class:list={["animate-spin text-muted-foreground", sizeStyles[size]]}
+    {...withoutScope(attrs)}
+  />
+  <span class="sr-only">{label}</span>
+</span>

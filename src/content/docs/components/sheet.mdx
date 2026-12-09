@@ -1,0 +1,316 @@
+---
+title: Sheet
+description: "A modal panel that slides in from an edge of the screen."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/sheet/Usage.astro";
+
+A modal sheet. It owns the open state (the `open` model), and handles its parts' events here: a SheetTrigger opens it, a SheetClose and the overlay close it, Escape closes it, and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back to where it was on close, and the page doesn't scroll under it.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <Sheet>
+      <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+      <SheetOverlay />
+      <SheetContent side="right">
+        <SheetHeader>
+          <SheetTitle>Your cart</SheetTitle>
+          <SheetDescription>2 items</SheetDescription>
+        </SheetHeader>
+        <SheetFooter>
+          <SheetClose><Button variant="outline">Keep shopping</Button></SheetClose>
+          <Button>Check out</Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <Sheet>
+    <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+    <SheetOverlay />
+    <SheetContent side="right">
+      <SheetHeader>
+        <SheetTitle>Your cart</SheetTitle>
+        <SheetDescription>2 items</SheetDescription>
+      </SheetHeader>
+      <SheetFooter>
+        <SheetClose><Button variant="outline">Keep shopping</Button></SheetClose>
+        <Button>Check out</Button>
+      </SheetFooter>
+    </SheetContent>
+  </Sheet>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/svelte";
+</script>
+
+<Sheet>
+  <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+  <SheetOverlay />
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Your cart</SheetTitle>
+      <SheetDescription>2 items</SheetDescription>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose><Button variant="outline">Keep shopping</Button></SheetClose>
+      <Button>Check out</Button>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Sheet>
+      <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+      <SheetOverlay />
+      <SheetContent side="right">
+        <SheetHeader>
+          <SheetTitle>Your cart</SheetTitle>
+          <SheetDescription>2 items</SheetDescription>
+        </SheetHeader>
+        <SheetFooter>
+          <SheetClose><Button variant="outline">Keep shopping</Button></SheetClose>
+          <Button>Check out</Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Sheet>
+      <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+      <SheetOverlay />
+      <SheetContent side="right">
+        <SheetHeader>
+          <SheetTitle>Your cart</SheetTitle>
+          <SheetDescription>2 items</SheetDescription>
+        </SheetHeader>
+        <SheetFooter>
+          <SheetClose><Button variant="outline">Keep shopping</Button></SheetClose>
+          <Button>Check out</Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger],
+  template: `
+    <uf-sheet>
+      <uf-sheet-trigger><uf-button variant="outline">Open cart</uf-button></uf-sheet-trigger>
+      <uf-sheet-overlay />
+      <uf-sheet-content side="right">
+        <uf-sheet-header>
+          <uf-sheet-title>Your cart</uf-sheet-title>
+          <uf-sheet-description>2 items</uf-sheet-description>
+        </uf-sheet-header>
+        <uf-sheet-footer>
+          <uf-sheet-close><uf-button variant="outline">Keep shopping</uf-button></uf-sheet-close>
+          <uf-button>Check out</uf-button>
+        </uf-sheet-footer>
+      </uf-sheet-content>
+    </uf-sheet>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/astro";
+---
+
+<Sheet>
+  <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+  <SheetOverlay />
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Your cart</SheetTitle>
+      <SheetDescription>2 items</SheetDescription>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose><Button variant="outline">Keep shopping</Button></SheetClose>
+      <Button>Check out</Button>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Sheet
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | `onOpenChange` |  |
+
+Angular selector: `<uf-sheet>`
+
+### SheetClose
+
+Angular selector: `<uf-sheet-close>`
+
+### SheetContent
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` |  |
+| `floating` | `boolean` | `false` | Detach the panel from the screen edges with margins and rounded corners |
+| `showCloseButton` | `boolean` | `true` |  |
+
+Angular selector: `<uf-sheet-content>`
+
+### SheetDescription
+
+Angular selector: `<uf-sheet-description>`
+
+### SheetFooter
+
+Angular selector: `<uf-sheet-footer>`
+
+### SheetHeader
+
+Angular selector: `<uf-sheet-header>`
+
+### SheetOverlay
+
+Takes no children.
+
+Angular selector: `<uf-sheet-overlay>`
+
+### SheetTitle
+
+Angular selector: `<uf-sheet-title>`
+
+### SheetTrigger
+
+Angular selector: `<uf-sheet-trigger>`

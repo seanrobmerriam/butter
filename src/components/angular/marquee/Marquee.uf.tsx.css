@@ -1,0 +1,27 @@
+.group[data-uf-59a45173] {
+	gap: var(--marquee-gap);
+	padding-right: var(--marquee-gap);
+}
+.track[data-uf-59a45173] {
+	animation: marquee-59a45173 var(--marquee-duration) linear infinite;
+}
+.marquee[data-direction="right"] .track[data-uf-59a45173] {
+	animation-direction: reverse;
+}
+.marquee[data-pause-on-hover]:hover .track[data-uf-59a45173] {
+	animation-play-state: paused;
+}
+.marquee[data-fade][data-uf-59a45173] {
+	mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+/* The track is two identical groups, so -50% shifts exactly one group */
+@keyframes marquee-59a45173 {
+	to {
+		transform: translateX(-50%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.track[data-uf-59a45173] {
+		animation: none;
+	}
+}

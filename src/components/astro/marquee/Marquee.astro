@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import "./Marquee.uf.tsx.css";
+
+export interface MarqueeProps {
+  /** Seconds for one full loop. Lower is faster. */
+  duration?: number;
+  direction?: "left" | "right";
+  pauseOnHover?: boolean;
+  /** Fade the edges out with a mask. */
+  fade?: boolean;
+  /** Gap between items in px. */
+  gap?: number;
+}
+
+interface Props
+  extends
+    MarqueeProps,
+    Omit<HTMLAttributes<"div">, "duration" | "direction" | "pauseOnHover" | "fade" | "gap"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  duration = 30,
+  direction = "left",
+  pauseOnHover = true,
+  fade = true,
+  gap = 32,
+  class: className,
+  style,
+  "data-direction": dataDirection,
+  "data-pause-on-hover": dataPauseOnHover,
+  "data-fade": dataFade,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["marquee relative flex overflow-hidden", className]}
+  data-direction={"data-direction" in Astro.props ? dataDirection : direction}
+  data-pause-on-hover={"data-pause-on-hover" in Astro.props ? dataPauseOnHover : pauseOnHover ? "true" : undefined}
+  data-fade={"data-fade" in Astro.props ? dataFade : fade ? "true" : undefined}
+  style={{ "--marquee-duration": `${duration}s`, "--marquee-gap": `${gap}px`, ...style }}
+  data-uf-59a45173=""
+  {...attrs}
+>
+  <div class="track flex shrink-0 items-center" data-uf-59a45173="">
+    <div class="group flex shrink-0 items-center" data-uf-59a45173="">
+      <slot />
+    </div>
+    <div class="group flex shrink-0 items-center" aria-hidden="true" data-uf-59a45173="">
+      <slot />
+    </div>
+  </div>
+</div>

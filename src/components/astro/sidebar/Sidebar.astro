@@ -1,0 +1,75 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import "./Sidebar.uf.tsx.css";
+
+export interface SidebarProps {
+  side?: "left" | "right";
+  /**
+   * true: collapses off-canvas (width 0). "icon": collapses to a 3rem icon
+   * rail on desktop (labels hidden). false: cannot collapse.
+   */
+  collapsible?: boolean | "icon";
+  /** Open at first, when `v-model:open` isn't bound. */
+  defaultOpen?: boolean;
+  /**
+   * localStorage key. When set, the open/collapsed state survives page
+   * loads (desktop only; mobile always starts closed).
+   */
+  persist?: string;
+}
+
+interface Props
+  extends
+    SidebarProps,
+    Omit<HTMLAttributes<"aside">, "side" | "collapsible" | "defaultOpen" | "persist" | "open"> {
+  open?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  side = "left",
+  collapsible = true,
+  defaultOpen = true,
+  persist: _persist,
+  open,
+  class: className,
+  style,
+  "data-sidebar": dataSidebar,
+  "data-side": dataSide,
+  "data-state": dataState,
+  "data-collapsible": dataCollapsible,
+  "data-mobile": dataMobile,
+  ...attrs
+} = Astro.props;
+
+/** What the consumer passes, but its styled parents' scope attributes, which the root keeps. */
+function withoutScope(rest: object): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(rest).filter(([key]) => !key.startsWith("data-uf-")));
+}
+
+const mobile = false as boolean;
+const isOpen = open ?? defaultOpen;
+---
+
+{mobile && isOpen ? (
+  <div
+    class="fixed inset-0 z-40 bg-black/50"
+    aria-hidden="true"
+    data-sidebar-backdrop="true"
+    data-uf-4b96b208=""
+  ></div>
+) : null}
+<aside
+  class:list={["sidebar flex h-full w-64 flex-col bg-sidebar text-sidebar-foreground border-sidebar-border", side === "left" ? "border-r" : "border-l", className]}
+  data-sidebar={"data-sidebar" in Astro.props ? dataSidebar : "true"}
+  data-side={"data-side" in Astro.props ? dataSide : side}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  data-collapsible={"data-collapsible" in Astro.props ? dataCollapsible : collapsible === "icon" ? "icon" : collapsible ? "true" : "false"}
+  data-mobile={"data-mobile" in Astro.props ? dataMobile : mobile ? "true" : "false"}
+  {...withoutScope(attrs)}
+  style={style}
+  data-uf-4b96b208=""
+>
+  <slot />
+</aside>

@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface DropdownMenuRadioGroupProps {
+  /** The item selected at first, when `v-model:value` isn't bound. */
+  defaultValue?: string;
+}
+
+export type DropdownMenuRadioValueKey = string;
+
+interface Props
+  extends DropdownMenuRadioGroupProps, Omit<HTMLAttributes<"div">, "defaultValue" | "value"> {
+  value?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  defaultValue: _defaultValue,
+  value: _value,
+  class: className,
+  style,
+  role,
+  "data-menu-radio-group": dataMenuRadioGroup,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["contents", className]}
+  data-menu-radio-group={"data-menu-radio-group" in Astro.props ? dataMenuRadioGroup : "true"}
+  style={style}
+  {...attrs}
+>
+  <div role="group">
+    <slot />
+  </div>
+</div>

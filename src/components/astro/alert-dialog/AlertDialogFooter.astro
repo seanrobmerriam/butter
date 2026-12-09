@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, ...attrs } = Astro.props;
+---
+
+<div
+  class:list={["flex flex-wrap gap-2 justify-center lg:justify-end border-t px-6 py-4", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

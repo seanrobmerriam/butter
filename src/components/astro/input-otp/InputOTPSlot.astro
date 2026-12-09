@@ -1,0 +1,69 @@
+---
+import { scopeAttributes } from "../_unframework/scopeAttributes";
+import type { InputOTPContextKey, InputOTPValueKey } from "./InputOTP.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface InputOTPSlotProps {
+  /** Index of the slot (0-based) */
+  index: number;
+  /** Whether to show an invalid state */
+  invalid?: boolean;
+}
+
+interface Props extends InputOTPSlotProps, Omit<HTMLAttributes<"input">, "index" | "invalid"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  index,
+  invalid = false,
+  class: className,
+  style,
+  type,
+  inputmode,
+  autocomplete,
+  disabled,
+  "data-otp-slot": dataOtpSlot,
+  "data-otp-index": dataOtpIndex,
+  "data-filled": dataFilled,
+  "aria-label": ariaLabel,
+  "aria-invalid": ariaInvalid,
+  ...attrs
+} = Astro.props;
+
+/** What the consumer passes, but its styled parents' scope attributes, which the root keeps. */
+function withoutScope(rest: object): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(rest).filter(([key]) => !key.startsWith("data-uf-")));
+}
+
+const empty = "" as string;
+const value = empty as InputOTPValueKey;
+const otp = undefined as InputOTPContextKey | undefined;
+const char = (value[index] ?? "").trim();
+---
+
+<div data-otp-slot-wrapper="true" class="group relative" {...scopeAttributes(Astro.props)}>
+  <input
+    type={"type" in Astro.props ? type : "text"}
+    inputmode={"inputmode" in Astro.props ? inputmode : "numeric"}
+    autocomplete={"autocomplete" in Astro.props ? autocomplete : "one-time-code"}
+    disabled={"disabled" in Astro.props ? disabled : otp?.disabled ?? false}
+    class:list={["relative w-10 h-12 text-center text-lg font-medium", "bg-background border border-input rounded-md", "transition-all duration-150", "focus:z-10 focus:border-primary focus:ring-[3px] focus:ring-primary/10 focus:outline-none", "disabled:cursor-not-allowed disabled:opacity-50", invalid ? "border-destructive focus:border-destructive focus:ring-destructive/10" : null, className]}
+    data-otp-slot={"data-otp-slot" in Astro.props ? dataOtpSlot : "true"}
+    data-otp-index={"data-otp-index" in Astro.props ? dataOtpIndex : index}
+    data-filled={"data-filled" in Astro.props ? dataFilled : char ? "true" : undefined}
+    aria-label={"aria-label" in Astro.props ? ariaLabel : `Digit ${index + 1}`}
+    aria-invalid={"aria-invalid" in Astro.props ? ariaInvalid : invalid ? "true" : undefined}
+    value={char}
+    {...withoutScope(attrs)}
+    style={style}
+  />
+  {char === "" ? (
+    <div
+      class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none opacity-0 group-focus-within:opacity-100"
+    >
+      <div class="w-px h-6 bg-foreground animate-pulse"></div>
+    </div>
+  ) : null}
+</div>

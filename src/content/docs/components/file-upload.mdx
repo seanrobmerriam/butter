@@ -1,0 +1,289 @@
+---
+title: File Upload
+description: "Picks files by browsing or by dragging them onto a dropzone, with validation and a preview list."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/file-upload/Usage.astro";
+
+Picks files (the `files` model) from its FileUploadInput, opened by a FileUploadTrigger or a click on the FileUploadDropzone, or dropped on the dropzone. Files that don't match `accept` or exceed `maxSize` are left out, listed as errors, and reported with `reject`.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Files that don't match `accept` or exceed `maxSize` (bytes) are left out and reported through the `reject` event.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <FileUpload multiple accept="image/*" maxSize={5000000}>
+      <FileUploadDropzone>
+        <p>Drag images here, or</p>
+        <FileUploadTrigger>
+          <Button variant="outline" size="sm">Browse files</Button>
+        </FileUploadTrigger>
+      </FileUploadDropzone>
+      <FileUploadInput name="photos" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <FileUpload multiple accept="image/*" :maxSize="5000000">
+    <FileUploadDropzone>
+      <p>Drag images here, or</p>
+      <FileUploadTrigger>
+        <Button variant="outline" size="sm">Browse files</Button>
+      </FileUploadTrigger>
+    </FileUploadDropzone>
+    <FileUploadInput name="photos" />
+    <FileUploadPreview />
+  </FileUpload>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/svelte";
+</script>
+
+<FileUpload multiple accept="image/*" maxSize={5000000}>
+  <FileUploadDropzone>
+    <p>Drag images here, or</p>
+    <FileUploadTrigger>
+      <Button variant="outline" size="sm">Browse files</Button>
+    </FileUploadTrigger>
+  </FileUploadDropzone>
+  <FileUploadInput name="photos" />
+  <FileUploadPreview />
+</FileUpload>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <FileUpload multiple accept="image/*" maxSize={5000000}>
+      <FileUploadDropzone>
+        <p>Drag images here, or</p>
+        <FileUploadTrigger>
+          <Button variant="outline" size="sm">Browse files</Button>
+        </FileUploadTrigger>
+      </FileUploadDropzone>
+      <FileUploadInput name="photos" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <FileUpload multiple accept="image/*" maxSize={5000000}>
+      <FileUploadDropzone>
+        <p>Drag images here, or</p>
+        <FileUploadTrigger>
+          <Button variant="outline" size="sm">Browse files</Button>
+        </FileUploadTrigger>
+      </FileUploadDropzone>
+      <FileUploadInput name="photos" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger],
+  template: `
+    <uf-file-upload [multiple]="true" accept="image/*" [maxSize]="5000000">
+      <uf-file-upload-dropzone>
+        <p>Drag images here, or</p>
+        <uf-file-upload-trigger>
+          <uf-button variant="outline" size="sm">Browse files</uf-button>
+        </uf-file-upload-trigger>
+      </uf-file-upload-dropzone>
+      <uf-file-upload-input name="photos" />
+      <uf-file-upload-preview />
+    </uf-file-upload>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/astro";
+---
+
+<FileUpload multiple accept="image/*" maxSize={5000000}>
+  <FileUploadDropzone>
+    <p>Drag images here, or</p>
+    <FileUploadTrigger>
+      <Button variant="outline" size="sm">Browse files</Button>
+    </FileUploadTrigger>
+  </FileUploadDropzone>
+  <FileUploadInput name="photos" />
+  <FileUploadPreview />
+</FileUpload>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### FileUpload
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `multiple` | `boolean` | `false` |  |
+| `accept` | `string` | `""` | Accepted types: extensions (`.png`), wildcards (`image/*`) or exact types, comma-separated. |
+| `maxSize` | `number` | `0` | Maximum file size in bytes. |
+| `disabled` | `boolean` | `false` |  |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `files` | `File[]` | `onFilesChange` |  |
+
+#### Events
+
+| Event | React / Solid prop | Payload | Description |
+| --- | --- | --- | --- |
+| `reject` | `onReject` | `string[]` |  |
+
+Angular selector: `<uf-file-upload>`
+
+### FileUploadDropzone
+
+Angular selector: `<uf-file-upload-dropzone>`
+
+### FileUploadInput
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — |  |
+
+Takes no children.
+
+Angular selector: `<uf-file-upload-input>`
+
+### FileUploadPreview
+
+Takes no children.
+
+Angular selector: `<uf-file-upload-preview>`
+
+### FileUploadTrigger
+
+Angular selector: `<uf-file-upload-trigger>`

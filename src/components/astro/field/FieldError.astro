@@ -1,0 +1,33 @@
+---
+import type { FieldIdsKey, FieldInvalidKey } from "./Field.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"p"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  "data-field-error": dataFieldError,
+  role,
+  ...attrs
+} = Astro.props;
+
+const ids = undefined as FieldIdsKey | undefined;
+const valid = false as boolean;
+const invalid = valid as FieldInvalidKey;
+---
+
+<p
+  id={"id" in Astro.props ? id : ids?.error}
+  class:list={["text-sm font-medium text-destructive", invalid ? null : "hidden", className]}
+  data-field-error={"data-field-error" in Astro.props ? dataFieldError : "true"}
+  role={"role" in Astro.props ? role : "alert"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</p>

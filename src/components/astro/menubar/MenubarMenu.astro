@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type MenubarMenuIdKey = string;
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-menubar-menu": dataMenubarMenu,
+  "data-menu-id": dataMenuId,
+  ...attrs
+} = Astro.props;
+
+function uniqueId(): string {
+  const locals = Astro.locals as { ufIdCount?: number };
+  locals.ufIdCount = (locals.ufIdCount ?? 0) + 1;
+  return `uf-id-${locals.ufIdCount}`;
+}
+
+const id = uniqueId();
+---
+
+<div
+  class:list={["relative", className]}
+  data-menubar-menu={"data-menubar-menu" in Astro.props ? dataMenubarMenu : "true"}
+  data-menu-id={"data-menu-id" in Astro.props ? dataMenuId : id}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

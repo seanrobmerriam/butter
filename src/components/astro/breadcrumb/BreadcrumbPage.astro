@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  "aria-disabled": ariaDisabled,
+  "aria-current": ariaCurrent,
+  ...attrs
+} = Astro.props;
+---
+
+<span
+  class:list={["font-normal text-foreground", className]}
+  role={"role" in Astro.props ? role : "link"}
+  aria-disabled={"aria-disabled" in Astro.props ? ariaDisabled : "true"}
+  aria-current={"aria-current" in Astro.props ? ariaCurrent : "page"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

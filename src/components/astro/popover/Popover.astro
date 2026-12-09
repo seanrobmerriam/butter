@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type PopoverOpenKey = boolean;
+
+export type PopoverContentIdKey = string;
+
+interface Props extends Omit<HTMLAttributes<"div">, "open"> {
+  open?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  open = false,
+  class: className,
+  style,
+  role,
+  "data-popover": dataPopover,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["relative inline-block", className]}
+  data-popover={"data-popover" in Astro.props ? dataPopover : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

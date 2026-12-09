@@ -1,0 +1,53 @@
+/* The group's parts are other components, so these rules are global, keyed by data attributes. */
+
+/* Container focus ring when the control is focused */
+[data-input-group]:has([data-slot="input-group-control"]:focus),[data-input-group]:has([data-popover] [data-slot="input-group-control"]:focus) {
+	box-shadow: 0 0 0 3px oklch(var(--primary) / 0.1);
+}
+
+/* The group draws the border: controls inside it draw none */
+[data-input-group] > [data-slot="input-group-control"],[data-input-group][data-layout="inline"] > [data-popover] [data-slot="input-group-control"] {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+}
+[data-input-group] > [data-slot="input-group-control"]:focus,[data-input-group][data-layout="inline"] > [data-popover] [data-slot="input-group-control"]:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+/* Inline layout: outer corners follow the group's radius */
+[data-input-group][data-layout="inline"] > *:first-child {
+	border-top-left-radius: calc(0.375rem - 1px);
+	border-bottom-left-radius: calc(0.375rem - 1px);
+}
+[data-input-group][data-layout="inline"] > *:last-child {
+	border-top-right-radius: calc(0.375rem - 1px);
+	border-bottom-right-radius: calc(0.375rem - 1px);
+}
+[data-input-group][data-layout="inline"] > [data-input-group-addon][data-align="inline-start"] {
+	order: -1;
+	border-right: 1px solid oklch(var(--border));
+}
+[data-input-group][data-layout="inline"] > [data-input-group-addon][data-align="inline-end"] {
+	order: 1;
+	border-left: 1px solid oklch(var(--border));
+}
+
+/* Block layout */
+[data-input-group][data-layout="block"] > *:first-child {
+	border-top-left-radius: calc(0.375rem - 1px);
+	border-top-right-radius: calc(0.375rem - 1px);
+}
+[data-input-group][data-layout="block"] > *:last-child {
+	border-bottom-left-radius: calc(0.375rem - 1px);
+	border-bottom-right-radius: calc(0.375rem - 1px);
+}
+[data-input-group][data-layout="block"] > [data-input-group-addon][data-align="block-start"] {
+	order: -1;
+	border-bottom: 1px solid oklch(var(--border));
+}
+[data-input-group][data-layout="block"] > [data-input-group-addon][data-align="block-end"] {
+	order: 1;
+	border-top: 1px solid oklch(var(--border));
+}

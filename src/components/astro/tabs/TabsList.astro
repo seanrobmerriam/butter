@@ -1,0 +1,36 @@
+---
+import type { TabsContextKey } from "./Tabs.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  tabindex,
+  "aria-orientation": ariaOrientation,
+  "data-tabs-list": dataTabsList,
+  "data-orientation": dataOrientation,
+  ...attrs
+} = Astro.props;
+
+const tabs = undefined as TabsContextKey | undefined;
+const vertical = tabs?.orientation === "vertical";
+---
+
+<div
+  role={"role" in Astro.props ? role : "tablist"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  aria-orientation={"aria-orientation" in Astro.props ? ariaOrientation : vertical ? "vertical" : "horizontal"}
+  class:list={["relative flex rounded-lg bg-muted p-1 text-muted-foreground gap-1", vertical ? "flex-col h-auto w-full" : "w-fit h-10 items-center justify-center", className]}
+  data-tabs-list={"data-tabs-list" in Astro.props ? dataTabsList : "true"}
+  data-orientation={"data-orientation" in Astro.props ? dataOrientation : tabs?.orientation}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

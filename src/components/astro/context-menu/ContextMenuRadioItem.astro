@@ -1,0 +1,62 @@
+---
+import { indicatorItemBase } from "../lib/menu-styles";
+import type { ContextMenuRadioValueKey } from "./ContextMenuRadioGroup.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface ContextMenuRadioItemProps {
+  value: string;
+  disabled?: boolean;
+}
+
+interface Props
+  extends ContextMenuRadioItemProps, Omit<HTMLAttributes<"button">, "value" | "disabled"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value,
+  disabled = false,
+  class: className,
+  style,
+  type,
+  role,
+  "aria-checked": ariaChecked,
+  tabindex,
+  "data-menu-item": dataMenuItem,
+  "data-menu-radio-item": dataMenuRadioItem,
+  "data-value": dataValue,
+  "data-checked": dataChecked,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+
+const none = "" as string;
+const selected = none as ContextMenuRadioValueKey;
+const checked = selected === value;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  role={"role" in Astro.props ? role : "menuitemradio"}
+  aria-checked={"aria-checked" in Astro.props ? ariaChecked : checked ? "true" : "false"}
+  disabled={disabled}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-menu-item={"data-menu-item" in Astro.props ? dataMenuItem : "true"}
+  data-menu-radio-item={"data-menu-radio-item" in Astro.props ? dataMenuRadioItem : "true"}
+  data-value={"data-value" in Astro.props ? dataValue : value}
+  data-checked={"data-checked" in Astro.props ? dataChecked : checked ? "true" : "false"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "" : undefined}
+  class:list={[indicatorItemBase, className]}
+  style={style}
+  {...attrs}
+>
+  <span class="absolute left-2 flex size-3.5 items-center justify-center">
+    {checked ? (
+      <svg class="size-2 fill-current" aria-hidden="true" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+      </svg>
+    ) : null}
+  </span>
+  <slot />
+</button>

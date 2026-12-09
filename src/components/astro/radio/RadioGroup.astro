@@ -1,0 +1,63 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface RadioGroupContext {
+  name: string;
+  disabled: boolean;
+}
+
+export interface RadioGroupProps {
+  name: string;
+  /** The option checked at first, when `v-model:value` isn't bound. */
+  defaultValue?: string;
+  disabled?: boolean;
+  required?: boolean;
+  orientation?: "horizontal" | "vertical";
+}
+
+export type RadioGroupValueKey = string;
+
+export type RadioGroupContextKey = RadioGroupContext;
+
+interface Props
+  extends
+    RadioGroupProps,
+    Omit<
+      HTMLAttributes<"div">,
+      "name" | "defaultValue" | "disabled" | "required" | "orientation" | "value"
+    > {
+  value?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  name: _name,
+  defaultValue: _defaultValue,
+  disabled = false,
+  required = false,
+  orientation = "vertical",
+  value: _value,
+  class: className,
+  style,
+  role,
+  "aria-required": ariaRequired,
+  "aria-orientation": ariaOrientation,
+  "data-radio-group": dataRadioGroup,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "radiogroup"}
+  aria-required={"aria-required" in Astro.props ? ariaRequired : required ? "true" : "false"}
+  aria-orientation={"aria-orientation" in Astro.props ? ariaOrientation : orientation}
+  data-radio-group={"data-radio-group" in Astro.props ? dataRadioGroup : "true"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "true" : undefined}
+  class:list={["grid gap-2", orientation === "horizontal" ? "grid-flow-col auto-cols-max" : null, className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

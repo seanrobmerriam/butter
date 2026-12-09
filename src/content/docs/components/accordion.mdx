@@ -1,0 +1,504 @@
+---
+title: Accordion
+description: "A vertically stacked set of sections that each expand to reveal their content."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/accordion/Usage.astro";
+import MultipleOpenItemsExample from "@/examples/accordion/MultipleOpenItems.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <Accordion type="single">
+      <AccordionItem value="shipping">
+        <AccordionTrigger>What are the shipping options?</AccordionTrigger>
+        <AccordionContent>
+          Standard shipping takes 3–5 business days. Express arrives the next day.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I return an item?</AccordionTrigger>
+        <AccordionContent>Yes. Unused items can be returned within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <Accordion type="single">
+    <AccordionItem value="shipping">
+      <AccordionTrigger>What are the shipping options?</AccordionTrigger>
+      <AccordionContent>
+        Standard shipping takes 3–5 business days. Express arrives the next day.
+      </AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="returns">
+      <AccordionTrigger>Can I return an item?</AccordionTrigger>
+      <AccordionContent>Yes. Unused items can be returned within 30 days.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/svelte";
+</script>
+
+<Accordion type="single">
+  <AccordionItem value="shipping">
+    <AccordionTrigger>What are the shipping options?</AccordionTrigger>
+    <AccordionContent>
+      Standard shipping takes 3–5 business days. Express arrives the next day.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="returns">
+    <AccordionTrigger>Can I return an item?</AccordionTrigger>
+    <AccordionContent>Yes. Unused items can be returned within 30 days.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Accordion type="single">
+      <AccordionItem value="shipping">
+        <AccordionTrigger>What are the shipping options?</AccordionTrigger>
+        <AccordionContent>
+          Standard shipping takes 3–5 business days. Express arrives the next day.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I return an item?</AccordionTrigger>
+        <AccordionContent>Yes. Unused items can be returned within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Accordion type="single">
+      <AccordionItem value="shipping">
+        <AccordionTrigger>What are the shipping options?</AccordionTrigger>
+        <AccordionContent>
+          Standard shipping takes 3–5 business days. Express arrives the next day.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I return an item?</AccordionTrigger>
+        <AccordionContent>Yes. Unused items can be returned within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Accordion, AccordionContent, AccordionItem, AccordionTrigger],
+  template: `
+    <uf-accordion type="single">
+      <uf-accordion-item value="shipping">
+        <uf-accordion-trigger>What are the shipping options?</uf-accordion-trigger>
+        <uf-accordion-content>
+          Standard shipping takes 3–5 business days. Express arrives the next day.
+        </uf-accordion-content>
+      </uf-accordion-item>
+      <uf-accordion-item value="returns">
+        <uf-accordion-trigger>Can I return an item?</uf-accordion-trigger>
+        <uf-accordion-content>
+          Yes. Unused items can be returned within 30 days.
+        </uf-accordion-content>
+      </uf-accordion-item>
+    </uf-accordion>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/astro";
+---
+
+<Accordion type="single">
+  <AccordionItem value="shipping">
+    <AccordionTrigger>What are the shipping options?</AccordionTrigger>
+    <AccordionContent>
+      Standard shipping takes 3–5 business days. Express arrives the next day.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="returns">
+    <AccordionTrigger>Can I return an item?</AccordionTrigger>
+    <AccordionContent>Yes. Unused items can be returned within 30 days.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+</TabItem>
+</Tabs>
+
+## Multiple open items
+
+Set `type` to `"multiple"` to let several items stay open at once, and `defaultValue` to open some at first.
+
+<ComponentPreview>
+  <MultipleOpenItemsExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <Accordion type="multiple" defaultValue={["a"]}>
+      <AccordionItem value="a">
+        <AccordionTrigger>
+          <AccordionLabel>Account</AccordionLabel>
+          <AccordionDescription>Profile and security</AccordionDescription>
+        </AccordionTrigger>
+        <AccordionContent>Change your name, email and password.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>
+          <AccordionLabel>Billing</AccordionLabel>
+          <AccordionDescription>Plans and invoices</AccordionDescription>
+        </AccordionTrigger>
+        <AccordionContent>Upgrade your plan or download past invoices.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <Accordion type="multiple" :defaultValue="['a']">
+    <AccordionItem value="a">
+      <AccordionTrigger>
+        <AccordionLabel>Account</AccordionLabel>
+        <AccordionDescription>Profile and security</AccordionDescription>
+      </AccordionTrigger>
+      <AccordionContent>Change your name, email and password.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger>
+        <AccordionLabel>Billing</AccordionLabel>
+        <AccordionDescription>Plans and invoices</AccordionDescription>
+      </AccordionTrigger>
+      <AccordionContent>Upgrade your plan or download past invoices.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/svelte";
+</script>
+
+<Accordion type="multiple" defaultValue={["a"]}>
+  <AccordionItem value="a">
+    <AccordionTrigger>
+      <AccordionLabel>Account</AccordionLabel>
+      <AccordionDescription>Profile and security</AccordionDescription>
+    </AccordionTrigger>
+    <AccordionContent>Change your name, email and password.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="b">
+    <AccordionTrigger>
+      <AccordionLabel>Billing</AccordionLabel>
+      <AccordionDescription>Plans and invoices</AccordionDescription>
+    </AccordionTrigger>
+    <AccordionContent>Upgrade your plan or download past invoices.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Accordion type="multiple" defaultValue={["a"]}>
+      <AccordionItem value="a">
+        <AccordionTrigger>
+          <AccordionLabel>Account</AccordionLabel>
+          <AccordionDescription>Profile and security</AccordionDescription>
+        </AccordionTrigger>
+        <AccordionContent>Change your name, email and password.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>
+          <AccordionLabel>Billing</AccordionLabel>
+          <AccordionDescription>Plans and invoices</AccordionDescription>
+        </AccordionTrigger>
+        <AccordionContent>Upgrade your plan or download past invoices.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Accordion type="multiple" defaultValue={["a"]}>
+      <AccordionItem value="a">
+        <AccordionTrigger>
+          <AccordionLabel>Account</AccordionLabel>
+          <AccordionDescription>Profile and security</AccordionDescription>
+        </AccordionTrigger>
+        <AccordionContent>Change your name, email and password.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>
+          <AccordionLabel>Billing</AccordionLabel>
+          <AccordionDescription>Plans and invoices</AccordionDescription>
+        </AccordionTrigger>
+        <AccordionContent>Upgrade your plan or download past invoices.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger],
+  template: `
+    <uf-accordion type="multiple" [defaultValue]="["a"]">
+      <uf-accordion-item value="a">
+        <uf-accordion-trigger>
+          <uf-accordion-label>Account</uf-accordion-label>
+          <uf-accordion-description>Profile and security</uf-accordion-description>
+        </uf-accordion-trigger>
+        <uf-accordion-content>Change your name, email and password.</uf-accordion-content>
+      </uf-accordion-item>
+      <uf-accordion-item value="b">
+        <uf-accordion-trigger>
+          <uf-accordion-label>Billing</uf-accordion-label>
+          <uf-accordion-description>Plans and invoices</uf-accordion-description>
+        </uf-accordion-trigger>
+        <uf-accordion-content>Upgrade your plan or download past invoices.</uf-accordion-content>
+      </uf-accordion-item>
+    </uf-accordion>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/astro";
+---
+
+<Accordion type="multiple" defaultValue={["a"]}>
+  <AccordionItem value="a">
+    <AccordionTrigger>
+      <AccordionLabel>Account</AccordionLabel>
+      <AccordionDescription>Profile and security</AccordionDescription>
+    </AccordionTrigger>
+    <AccordionContent>Change your name, email and password.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="b">
+    <AccordionTrigger>
+      <AccordionLabel>Billing</AccordionLabel>
+      <AccordionDescription>Plans and invoices</AccordionDescription>
+    </AccordionTrigger>
+    <AccordionContent>Upgrade your plan or download past invoices.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Accordion
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"single" \| "multiple"` | `"single"` | `single` keeps at most one item open; `multiple` lets any number be open. |
+| `defaultValue` | `string[]` | `[]` | The items open at first, when the `value` model isn't bound. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string[]` | `onValueChange` |  |
+
+Angular selector: `<uf-accordion>`
+
+### AccordionContent
+
+Angular selector: `<uf-accordion-content>`
+
+### AccordionDescription
+
+Angular selector: `<uf-accordion-description>`
+
+### AccordionItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — |  |
+
+\* Required.
+
+Angular selector: `<uf-accordion-item>`
+
+### AccordionLabel
+
+Angular selector: `<uf-accordion-label>`
+
+### AccordionTrigger
+
+Angular selector: `<uf-accordion-trigger>`

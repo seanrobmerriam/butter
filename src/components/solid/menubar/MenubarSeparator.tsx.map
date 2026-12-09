@@ -1,0 +1,1 @@
+{"version":3,"file":"MenubarSeparator.tsx","sources":["../../../src/menubar/MenubarSeparator.uf.tsx"],"sourcesContent":["export default function MenubarSeparator() {\n\treturn <div class=\"-mx-1 my-1 h-px bg-border\" role=\"separator\" />;\n}\n"],"names":[],"mappings":""}

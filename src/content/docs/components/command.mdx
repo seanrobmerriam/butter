@@ -1,0 +1,618 @@
+---
+title: Command
+description: "A searchable command menu, inline or as a dialog opened with a hotkey."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/command/Usage.astro";
+import DialogExample from "@/examples/command/Dialog.astro";
+
+A searchable list of commands. Typing in its CommandInput filters the CommandItems; Up and Down move the highlight, Enter or a click picks the highlighted item, which emits the `select` event.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/react";
+
+export function Example() {
+  return (
+    <Command className="rounded-lg border">
+      <CommandInput placeholder="Type a command or search…" />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandGroup heading="Suggestions">
+          <CommandItem value="calendar">Calendar</CommandItem>
+          <CommandItem value="search-emoji" keywords={["smiley"]}>Search emoji</CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Settings">
+          <CommandItem value="profile">
+            Profile
+            <CommandShortcut>⌘P</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="billing" disabled>Billing</CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/vue";
+</script>
+
+<template>
+  <Command class="rounded-lg border">
+    <CommandInput placeholder="Type a command or search…" />
+    <CommandList>
+      <CommandEmpty>No results found.</CommandEmpty>
+      <CommandGroup heading="Suggestions">
+        <CommandItem value="calendar">Calendar</CommandItem>
+        <CommandItem value="search-emoji" :keywords="['smiley']">Search emoji</CommandItem>
+      </CommandGroup>
+      <CommandSeparator />
+      <CommandGroup heading="Settings">
+        <CommandItem value="profile">
+          Profile
+          <CommandShortcut>⌘P</CommandShortcut>
+        </CommandItem>
+        <CommandItem value="billing" disabled>Billing</CommandItem>
+      </CommandGroup>
+    </CommandList>
+  </Command>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/svelte";
+</script>
+
+<Command class="rounded-lg border">
+  <CommandInput placeholder="Type a command or search…" />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem value="calendar">Calendar</CommandItem>
+      <CommandItem value="search-emoji" keywords={["smiley"]}>Search emoji</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Settings">
+      <CommandItem value="profile">
+        Profile
+        <CommandShortcut>⌘P</CommandShortcut>
+      </CommandItem>
+      <CommandItem value="billing" disabled>Billing</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Command class="rounded-lg border">
+      <CommandInput placeholder="Type a command or search…" />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandGroup heading="Suggestions">
+          <CommandItem value="calendar">Calendar</CommandItem>
+          <CommandItem value="search-emoji" keywords={["smiley"]}>Search emoji</CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Settings">
+          <CommandItem value="profile">
+            Profile
+            <CommandShortcut>⌘P</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="billing" disabled>Billing</CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Command class="rounded-lg border">
+      <CommandInput placeholder="Type a command or search…" />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandGroup heading="Suggestions">
+          <CommandItem value="calendar">Calendar</CommandItem>
+          <CommandItem value="search-emoji" keywords={["smiley"]}>Search emoji</CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Settings">
+          <CommandItem value="profile">
+            Profile
+            <CommandShortcut>⌘P</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="billing" disabled>Billing</CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut],
+  template: `
+    <uf-command class="rounded-lg border">
+      <uf-command-input placeholder="Type a command or search…" />
+      <uf-command-list>
+        <uf-command-empty>No results found.</uf-command-empty>
+        <uf-command-group heading="Suggestions">
+          <uf-command-item value="calendar">Calendar</uf-command-item>
+          <uf-command-item value="search-emoji" [keywords]="["smiley"]">
+            Search emoji
+          </uf-command-item>
+        </uf-command-group>
+        <uf-command-separator />
+        <uf-command-group heading="Settings">
+          <uf-command-item value="profile">
+            Profile
+            <uf-command-shortcut>⌘P</uf-command-shortcut>
+          </uf-command-item>
+          <uf-command-item value="billing" [disabled]="true">Billing</uf-command-item>
+        </uf-command-group>
+      </uf-command-list>
+    </uf-command>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/astro";
+---
+
+<Command class="rounded-lg border">
+  <CommandInput placeholder="Type a command or search…" />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem value="calendar">Calendar</CommandItem>
+      <CommandItem value="search-emoji" keywords={["smiley"]}>Search emoji</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Settings">
+      <CommandItem value="profile">
+        Profile
+        <CommandShortcut>⌘P</CommandShortcut>
+      </CommandItem>
+      <CommandItem value="billing" disabled>Billing</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+</TabItem>
+</Tabs>
+
+## Dialog
+
+`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.
+
+<ComponentPreview>
+  <DialogExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/react";
+
+export function Example() {
+  return (
+    <CommandDialog>
+      <CommandDialogTrigger>
+        <Button variant="outline">
+          Search… 
+          <Kbd>⌘K</Kbd>
+        </Button>
+      </CommandDialogTrigger>
+      <CommandDialogOverlay />
+      <CommandDialogContent>
+        <Command>
+          <CommandInput />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandItem value="docs">Documentation</CommandItem>
+            <CommandItem value="changelog">Changelog</CommandItem>
+          </CommandList>
+        </Command>
+      </CommandDialogContent>
+    </CommandDialog>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/vue";
+</script>
+
+<template>
+  <CommandDialog>
+    <CommandDialogTrigger>
+      <Button variant="outline">
+        Search… 
+        <Kbd>⌘K</Kbd>
+      </Button>
+    </CommandDialogTrigger>
+    <CommandDialogOverlay />
+    <CommandDialogContent>
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandItem value="docs">Documentation</CommandItem>
+          <CommandItem value="changelog">Changelog</CommandItem>
+        </CommandList>
+      </Command>
+    </CommandDialogContent>
+  </CommandDialog>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/svelte";
+</script>
+
+<CommandDialog>
+  <CommandDialogTrigger>
+    <Button variant="outline">
+      Search… 
+      <Kbd>⌘K</Kbd>
+    </Button>
+  </CommandDialogTrigger>
+  <CommandDialogOverlay />
+  <CommandDialogContent>
+    <Command>
+      <CommandInput />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandItem value="docs">Documentation</CommandItem>
+        <CommandItem value="changelog">Changelog</CommandItem>
+      </CommandList>
+    </Command>
+  </CommandDialogContent>
+</CommandDialog>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/solid";
+
+export function Example() {
+  return (
+    <CommandDialog>
+      <CommandDialogTrigger>
+        <Button variant="outline">
+          Search… 
+          <Kbd>⌘K</Kbd>
+        </Button>
+      </CommandDialogTrigger>
+      <CommandDialogOverlay />
+      <CommandDialogContent>
+        <Command>
+          <CommandInput />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandItem value="docs">Documentation</CommandItem>
+            <CommandItem value="changelog">Changelog</CommandItem>
+          </CommandList>
+        </Command>
+      </CommandDialogContent>
+    </CommandDialog>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <CommandDialog>
+      <CommandDialogTrigger>
+        <Button variant="outline">
+          Search… 
+          <Kbd>⌘K</Kbd>
+        </Button>
+      </CommandDialogTrigger>
+      <CommandDialogOverlay />
+      <CommandDialogContent>
+        <Command>
+          <CommandInput />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandItem value="docs">Documentation</CommandItem>
+            <CommandItem value="changelog">Changelog</CommandItem>
+          </CommandList>
+        </Command>
+      </CommandDialogContent>
+    </CommandDialog>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd],
+  template: `
+    <uf-command-dialog>
+      <uf-command-dialog-trigger>
+        <uf-button variant="outline">
+          Search… 
+          <uf-kbd>⌘K</uf-kbd>
+        </uf-button>
+      </uf-command-dialog-trigger>
+      <uf-command-dialog-overlay />
+      <uf-command-dialog-content>
+        <uf-command>
+          <uf-command-input />
+          <uf-command-list>
+            <uf-command-empty>No results found.</uf-command-empty>
+            <uf-command-item value="docs">Documentation</uf-command-item>
+            <uf-command-item value="changelog">Changelog</uf-command-item>
+          </uf-command-list>
+        </uf-command>
+      </uf-command-dialog-content>
+    </uf-command-dialog>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/astro";
+---
+
+<CommandDialog>
+  <CommandDialogTrigger>
+    <Button variant="outline">
+      Search… 
+      <Kbd>⌘K</Kbd>
+    </Button>
+  </CommandDialogTrigger>
+  <CommandDialogOverlay />
+  <CommandDialogContent>
+    <Command>
+      <CommandInput />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandItem value="docs">Documentation</CommandItem>
+        <CommandItem value="changelog">Changelog</CommandItem>
+      </CommandList>
+    </Command>
+  </CommandDialogContent>
+</CommandDialog>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Command
+
+#### Events
+
+| Event | React / Solid prop | Payload | Description |
+| --- | --- | --- | --- |
+| `select` | `onSelect` | `string` |  |
+
+Angular selector: `<uf-command>`
+
+### CommandDialog
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hotkey` | `string` | `"k"` | Cmd/Ctrl + this key toggles the dialog from anywhere in the page; "" turns it off. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | `onOpenChange` |  |
+
+Angular selector: `<uf-command-dialog>`
+
+### CommandDialogContent
+
+Angular selector: `<uf-command-dialog-content>`
+
+### CommandDialogOverlay
+
+Takes no children.
+
+Angular selector: `<uf-command-dialog-overlay>`
+
+### CommandDialogTrigger
+
+Angular selector: `<uf-command-dialog-trigger>`
+
+### CommandEmpty
+
+Angular selector: `<uf-command-empty>`
+
+### CommandGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `heading` | `string` | — |  |
+
+Angular selector: `<uf-command-group>`
+
+### CommandInput
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `"Search..."` |  |
+
+Takes no children.
+
+Angular selector: `<uf-command-input>`
+
+### CommandItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — | What the Command's `select` reports, and what the query matches. |
+| `keywords` | `string[]` | `[]` | More words the query matches. |
+| `disabled` | `boolean` | `false` |  |
+
+\* Required.
+
+Angular selector: `<uf-command-item>`
+
+### CommandList
+
+Angular selector: `<uf-command-list>`
+
+### CommandSeparator
+
+Takes no children.
+
+Angular selector: `<uf-command-separator>`
+
+### CommandShortcut
+
+Angular selector: `<uf-command-shortcut>`

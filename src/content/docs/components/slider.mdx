@@ -1,0 +1,219 @@
+---
+title: Slider
+description: "Picks a number, or a range, by dragging thumbs along a track."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/slider/Usage.astro";
+
+A slider with one thumb per value (the `value` model). Drag a thumb, click the track to move the nearest one, or use the arrows, Home and End on a focused thumb.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Slider } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Slider } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Slider } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Slider } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Slider } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Slider } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Slider } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+The value is an array with one number per thumb.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Slider } from "@/components/react";
+
+export function Example() {
+  return (
+    <>
+      <Slider defaultValue={[50]} max={100} step={1} aria-label="Volume" />
+      <Slider defaultValue={[20, 80]} name="price" aria-label="Price range" />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Slider } from "@/components/vue";
+</script>
+
+<template>
+  <Slider :defaultValue="[50]" :max="100" :step="1" aria-label="Volume" />
+  <Slider :defaultValue="[20, 80]" name="price" aria-label="Price range" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Slider } from "@/components/svelte";
+</script>
+
+<Slider defaultValue={[50]} max={100} step={1} aria-label="Volume" />
+<Slider defaultValue={[20, 80]} name="price" aria-label="Price range" />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Slider } from "@/components/solid";
+
+export function Example() {
+  return (
+    <>
+      <Slider defaultValue={[50]} max={100} step={1} aria-label="Volume" />
+      <Slider defaultValue={[20, 80]} name="price" aria-label="Price range" />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Slider } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Slider defaultValue={[50]} max={100} step={1} aria-label="Volume" />
+      <Slider defaultValue={[20, 80]} name="price" aria-label="Price range" />
+    </>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Slider } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Slider],
+  template: `
+    <uf-slider
+      [defaultValue]="[50]"
+      [max]="100"
+      [step]="1"
+      [ufAttributes]="{ 'aria-label': 'Volume' }"
+    />
+    <uf-slider
+      [defaultValue]="[20, 80]"
+      name="price"
+      [ufAttributes]="{ 'aria-label': 'Price range' }"
+    />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Slider } from "@/components/astro";
+---
+
+<Slider defaultValue={[50]} max={100} step={1} aria-label="Volume" />
+<Slider defaultValue={[20, 80]} name="price" aria-label="Price range" />
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultValue` | `number[]` | `[0]` | The values at first, when the `value` model isn't bound: one for a slider, two for a range. |
+| `min` | `number` | `0` |  |
+| `max` | `number` | `100` |  |
+| `step` | `number` | `1` |  |
+| `disabled` | `boolean` | `false` |  |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `name` | `string` | — | Submits each value under this name with a form. |
+
+### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `number[]` | `onValueChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-slider>`

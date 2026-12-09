@@ -1,0 +1,33 @@
+---
+import type { CollapsibleContentIdKey, CollapsibleOpenKey } from "./Collapsible.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id: id_1,
+  "data-collapsible-content": dataCollapsibleContent,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as CollapsibleOpenKey;
+const id = undefined as CollapsibleContentIdKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id_1 : id}
+  class:list={["overflow-hidden", open ? null : "hidden", className]}
+  data-collapsible-content={"data-collapsible-content" in Astro.props ? dataCollapsibleContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface MenubarLabelProps {
+  /** Indents the label to line up with checkbox and radio items. */
+  inset?: boolean;
+}
+
+interface Props extends MenubarLabelProps, Omit<HTMLAttributes<"div">, "inset"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { inset = false, class: className, style, ...attrs } = Astro.props;
+---
+
+<div
+  class:list={["px-2 py-1.5 text-sm font-semibold", inset ? "pl-8" : null, className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

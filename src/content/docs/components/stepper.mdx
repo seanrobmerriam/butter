@@ -1,0 +1,360 @@
+---
+title: Stepper
+description: "Shows progress through a sequence of numbered steps."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/stepper/Usage.astro";
+
+Step indicators (the `step` model, from 0). Clicking a step's trigger makes it active, unless it's locked in linear mode. Render each step's content from the bound step.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Steps count from 0. Bind the `step` model to render each step's content. With `linear`, steps past the furthest one reached can't be clicked.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <Stepper linear>
+      <StepperItem step={0}>
+        <StepperTrigger>
+          <StepperTitle>Account</StepperTitle>
+          <StepperDescription>Create your login</StepperDescription>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperSeparator step={0} />
+      <StepperItem step={1}>
+        <StepperTrigger>
+          <StepperTitle>Profile</StepperTitle>
+          <StepperDescription>Tell us about you</StepperDescription>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperSeparator step={1} />
+      <StepperItem step={2}>
+        <StepperTrigger><StepperTitle>Done</StepperTitle></StepperTrigger>
+      </StepperItem>
+    </Stepper>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <Stepper linear>
+    <StepperItem :step="0">
+      <StepperTrigger>
+        <StepperTitle>Account</StepperTitle>
+        <StepperDescription>Create your login</StepperDescription>
+      </StepperTrigger>
+    </StepperItem>
+    <StepperSeparator :step="0" />
+    <StepperItem :step="1">
+      <StepperTrigger>
+        <StepperTitle>Profile</StepperTitle>
+        <StepperDescription>Tell us about you</StepperDescription>
+      </StepperTrigger>
+    </StepperItem>
+    <StepperSeparator :step="1" />
+    <StepperItem :step="2">
+      <StepperTrigger><StepperTitle>Done</StepperTitle></StepperTrigger>
+    </StepperItem>
+  </Stepper>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/svelte";
+</script>
+
+<Stepper linear>
+  <StepperItem step={0}>
+    <StepperTrigger>
+      <StepperTitle>Account</StepperTitle>
+      <StepperDescription>Create your login</StepperDescription>
+    </StepperTrigger>
+  </StepperItem>
+  <StepperSeparator step={0} />
+  <StepperItem step={1}>
+    <StepperTrigger>
+      <StepperTitle>Profile</StepperTitle>
+      <StepperDescription>Tell us about you</StepperDescription>
+    </StepperTrigger>
+  </StepperItem>
+  <StepperSeparator step={1} />
+  <StepperItem step={2}>
+    <StepperTrigger><StepperTitle>Done</StepperTitle></StepperTrigger>
+  </StepperItem>
+</Stepper>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Stepper linear>
+      <StepperItem step={0}>
+        <StepperTrigger>
+          <StepperTitle>Account</StepperTitle>
+          <StepperDescription>Create your login</StepperDescription>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperSeparator step={0} />
+      <StepperItem step={1}>
+        <StepperTrigger>
+          <StepperTitle>Profile</StepperTitle>
+          <StepperDescription>Tell us about you</StepperDescription>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperSeparator step={1} />
+      <StepperItem step={2}>
+        <StepperTrigger><StepperTitle>Done</StepperTitle></StepperTrigger>
+      </StepperItem>
+    </Stepper>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Stepper linear>
+      <StepperItem step={0}>
+        <StepperTrigger>
+          <StepperTitle>Account</StepperTitle>
+          <StepperDescription>Create your login</StepperDescription>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperSeparator step={0} />
+      <StepperItem step={1}>
+        <StepperTrigger>
+          <StepperTitle>Profile</StepperTitle>
+          <StepperDescription>Tell us about you</StepperDescription>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperSeparator step={1} />
+      <StepperItem step={2}>
+        <StepperTrigger><StepperTitle>Done</StepperTitle></StepperTrigger>
+      </StepperItem>
+    </Stepper>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger],
+  template: `
+    <uf-stepper [linear]="true">
+      <uf-stepper-item [step]="0">
+        <uf-stepper-trigger>
+          <uf-stepper-title>Account</uf-stepper-title>
+          <uf-stepper-description>Create your login</uf-stepper-description>
+        </uf-stepper-trigger>
+      </uf-stepper-item>
+      <uf-stepper-separator [step]="0" />
+      <uf-stepper-item [step]="1">
+        <uf-stepper-trigger>
+          <uf-stepper-title>Profile</uf-stepper-title>
+          <uf-stepper-description>Tell us about you</uf-stepper-description>
+        </uf-stepper-trigger>
+      </uf-stepper-item>
+      <uf-stepper-separator [step]="1" />
+      <uf-stepper-item [step]="2">
+        <uf-stepper-trigger><uf-stepper-title>Done</uf-stepper-title></uf-stepper-trigger>
+      </uf-stepper-item>
+    </uf-stepper>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/astro";
+---
+
+<Stepper linear>
+  <StepperItem step={0}>
+    <StepperTrigger>
+      <StepperTitle>Account</StepperTitle>
+      <StepperDescription>Create your login</StepperDescription>
+    </StepperTrigger>
+  </StepperItem>
+  <StepperSeparator step={0} />
+  <StepperItem step={1}>
+    <StepperTrigger>
+      <StepperTitle>Profile</StepperTitle>
+      <StepperDescription>Tell us about you</StepperDescription>
+    </StepperTrigger>
+  </StepperItem>
+  <StepperSeparator step={1} />
+  <StepperItem step={2}>
+    <StepperTrigger><StepperTitle>Done</StepperTitle></StepperTrigger>
+  </StepperItem>
+</Stepper>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Stepper
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `linear` | `boolean` | `false` | Gate navigation: steps beyond the furthest step reached so far can't be clicked. Advance by setting the `step` model (from a Next button) instead. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `step` | `number` | `onStepChange` |  |
+
+Angular selector: `<uf-stepper>`
+
+### StepperDescription
+
+Angular selector: `<uf-stepper-description>`
+
+### StepperItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `step` * | `number` | — | The step's index, from 0. |
+
+\* Required.
+
+Angular selector: `<uf-stepper-item>`
+
+### StepperSeparator
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `step` | `number` | — | The step this separator follows; it shows completed once that step is done. |
+
+Takes no children.
+
+Angular selector: `<uf-stepper-separator>`
+
+### StepperTitle
+
+Angular selector: `<uf-stepper-title>`
+
+### StepperTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Renders the trigger as a link. |
+
+Angular selector: `<uf-stepper-trigger>`

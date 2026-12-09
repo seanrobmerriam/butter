@@ -1,0 +1,46 @@
+---
+import type { CarouselStateKey } from "./Carousel.astro";
+import { emptyCarouselState } from "./scroll";
+import type { HTMLAttributes } from "astro/types";
+
+export interface CarouselThumbnailProps {
+  /** The slide it shows, from 0. */
+  index: number;
+}
+
+interface Props extends CarouselThumbnailProps, Omit<HTMLAttributes<"button">, "index"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  index,
+  class: className,
+  style,
+  type,
+  "data-carousel-thumbnail": dataCarouselThumbnail,
+  "data-index": dataIndex,
+  "data-active": dataActive,
+  "aria-label": ariaLabel,
+  "aria-current": ariaCurrent,
+  ...attrs
+} = Astro.props;
+
+const none = emptyCarouselState();
+const carousel = none as CarouselStateKey;
+const active = carousel.index === index;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  class:list={["overflow-hidden rounded-md border-2 border-transparent transition-colors hover:border-muted-foreground/50 data-[active]:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className]}
+  data-carousel-thumbnail={"data-carousel-thumbnail" in Astro.props ? dataCarouselThumbnail : "true"}
+  data-index={"data-index" in Astro.props ? dataIndex : index}
+  data-active={"data-active" in Astro.props ? dataActive : active ? "true" : undefined}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : `Go to slide ${index + 1}`}
+  aria-current={"aria-current" in Astro.props ? ariaCurrent : active ? "true" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</button>

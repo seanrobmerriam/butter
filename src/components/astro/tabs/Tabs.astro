@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type TabsOrientation = "horizontal" | "vertical";
+
+export interface TabsContext {
+  /** Prefix of the trigger and panel ids, which add the tab's value. */
+  idBase: string;
+  orientation: TabsOrientation;
+}
+
+export interface TabsProps {
+  /** The tab selected at first, when `v-model:value` isn't bound. */
+  defaultValue?: string;
+  orientation?: TabsOrientation;
+  /**
+   * Sync the active tab with a URL search param of this name, so the
+   * selected tab survives reloads and can be shared as a link.
+   */
+  syncKey?: string;
+}
+
+export type TabsValueKey = string;
+
+export type TabsContextKey = TabsContext;
+
+interface Props
+  extends
+    TabsProps,
+    Omit<HTMLAttributes<"div">, "defaultValue" | "orientation" | "syncKey" | "value"> {
+  value?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  defaultValue: _defaultValue,
+  orientation = "horizontal",
+  syncKey: _syncKey,
+  value: _value,
+  class: className,
+  style,
+  role,
+  "data-tabs": dataTabs,
+  "data-orientation": dataOrientation,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["w-full", orientation === "vertical" ? "grid grid-cols-1 lg:grid-cols-2 gap-4" : null, className]}
+  data-tabs={"data-tabs" in Astro.props ? dataTabs : "true"}
+  data-orientation={"data-orientation" in Astro.props ? dataOrientation : orientation}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

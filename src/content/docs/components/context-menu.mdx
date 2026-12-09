@@ -1,0 +1,489 @@
+---
+title: Context Menu
+description: "A menu that opens where the user right-clicks inside an area."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/context-menu/Usage.astro";
+
+A menu that opens where its ContextMenuTrigger area is right-clicked (or gets the context-menu key). Choosing an item, Escape, Tab or a click elsewhere closes it.
+
+A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right; Left or Escape in it closes it and gives focus back to its trigger.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+        Right-click here
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Back
+          <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuItem disabled>Forward</ContextMenuItem>
+        <ContextMenuItem>Reload</ContextMenuItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem>Save page as…</ContextMenuItem>
+            <ContextMenuItem>Developer tools</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
+        <ContextMenuSeparator />
+        <ContextMenuLabel inset>People</ContextMenuLabel>
+        <ContextMenuRadioGroup defaultValue="pedro">
+          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+        <ContextMenuSeparator />
+        <ContextMenuItem destructive>Delete</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <ContextMenu>
+    <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+      Right-click here
+    </ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuItem>
+        Back
+        <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+      </ContextMenuItem>
+      <ContextMenuItem disabled>Forward</ContextMenuItem>
+      <ContextMenuItem>Reload</ContextMenuItem>
+      <ContextMenuSub>
+        <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
+        <ContextMenuSubContent>
+          <ContextMenuItem>Save page as…</ContextMenuItem>
+          <ContextMenuItem>Developer tools</ContextMenuItem>
+        </ContextMenuSubContent>
+      </ContextMenuSub>
+      <ContextMenuSeparator />
+      <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
+      <ContextMenuSeparator />
+      <ContextMenuLabel inset>People</ContextMenuLabel>
+      <ContextMenuRadioGroup defaultValue="pedro">
+        <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+      </ContextMenuRadioGroup>
+      <ContextMenuSeparator />
+      <ContextMenuItem destructive>Delete</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/svelte";
+</script>
+
+<ContextMenu>
+  <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+    Right-click here
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>
+      Back
+      <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuItem disabled>Forward</ContextMenuItem>
+    <ContextMenuItem>Reload</ContextMenuItem>
+    <ContextMenuSub>
+      <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
+      <ContextMenuSubContent>
+        <ContextMenuItem>Save page as…</ContextMenuItem>
+        <ContextMenuItem>Developer tools</ContextMenuItem>
+      </ContextMenuSubContent>
+    </ContextMenuSub>
+    <ContextMenuSeparator />
+    <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
+    <ContextMenuSeparator />
+    <ContextMenuLabel inset>People</ContextMenuLabel>
+    <ContextMenuRadioGroup defaultValue="pedro">
+      <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+    </ContextMenuRadioGroup>
+    <ContextMenuSeparator />
+    <ContextMenuItem destructive>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+        Right-click here
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Back
+          <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuItem disabled>Forward</ContextMenuItem>
+        <ContextMenuItem>Reload</ContextMenuItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem>Save page as…</ContextMenuItem>
+            <ContextMenuItem>Developer tools</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
+        <ContextMenuSeparator />
+        <ContextMenuLabel inset>People</ContextMenuLabel>
+        <ContextMenuRadioGroup defaultValue="pedro">
+          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+        <ContextMenuSeparator />
+        <ContextMenuItem destructive>Delete</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+        Right-click here
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Back
+          <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuItem disabled>Forward</ContextMenuItem>
+        <ContextMenuItem>Reload</ContextMenuItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem>Save page as…</ContextMenuItem>
+            <ContextMenuItem>Developer tools</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
+        <ContextMenuSeparator />
+        <ContextMenuLabel inset>People</ContextMenuLabel>
+        <ContextMenuRadioGroup defaultValue="pedro">
+          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+        <ContextMenuSeparator />
+        <ContextMenuItem destructive>Delete</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger],
+  template: `
+    <uf-context-menu>
+      <uf-context-menu-trigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+        Right-click here
+      </uf-context-menu-trigger>
+      <uf-context-menu-content>
+        <uf-context-menu-item>
+          Back
+          <uf-context-menu-shortcut>⌘[</uf-context-menu-shortcut>
+        </uf-context-menu-item>
+        <uf-context-menu-item [disabled]="true">Forward</uf-context-menu-item>
+        <uf-context-menu-item>Reload</uf-context-menu-item>
+        <uf-context-menu-sub>
+          <uf-context-menu-sub-trigger>More tools</uf-context-menu-sub-trigger>
+          <uf-context-menu-sub-content>
+            <uf-context-menu-item>Save page as…</uf-context-menu-item>
+            <uf-context-menu-item>Developer tools</uf-context-menu-item>
+          </uf-context-menu-sub-content>
+        </uf-context-menu-sub>
+        <uf-context-menu-separator />
+        <uf-context-menu-checkbox-item>Show bookmarks bar</uf-context-menu-checkbox-item>
+        <uf-context-menu-separator />
+        <uf-context-menu-label [inset]="true">People</uf-context-menu-label>
+        <uf-context-menu-radio-group defaultValue="pedro">
+          <uf-context-menu-radio-item value="pedro">Pedro Duarte</uf-context-menu-radio-item>
+          <uf-context-menu-radio-item value="colm">Colm Tuite</uf-context-menu-radio-item>
+        </uf-context-menu-radio-group>
+        <uf-context-menu-separator />
+        <uf-context-menu-item [destructive]="true">Delete</uf-context-menu-item>
+      </uf-context-menu-content>
+    </uf-context-menu>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/astro";
+---
+
+<ContextMenu>
+  <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+    Right-click here
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>
+      Back
+      <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuItem disabled>Forward</ContextMenuItem>
+    <ContextMenuItem>Reload</ContextMenuItem>
+    <ContextMenuSub>
+      <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
+      <ContextMenuSubContent>
+        <ContextMenuItem>Save page as…</ContextMenuItem>
+        <ContextMenuItem>Developer tools</ContextMenuItem>
+      </ContextMenuSubContent>
+    </ContextMenuSub>
+    <ContextMenuSeparator />
+    <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
+    <ContextMenuSeparator />
+    <ContextMenuLabel inset>People</ContextMenuLabel>
+    <ContextMenuRadioGroup defaultValue="pedro">
+      <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+    </ContextMenuRadioGroup>
+    <ContextMenuSeparator />
+    <ContextMenuItem destructive>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### ContextMenu
+
+Angular selector: `<uf-context-menu>`
+
+### ContextMenuCheckboxItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` |  |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | `onCheckedChange` |  |
+
+Angular selector: `<uf-context-menu-checkbox-item>`
+
+### ContextMenuContent
+
+Angular selector: `<uf-context-menu-content>`
+
+### ContextMenuItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Renders the item as a link. |
+| `disabled` | `boolean` | `false` |  |
+| `destructive` | `boolean` | `false` |  |
+| `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
+
+Angular selector: `<uf-context-menu-item>`
+
+### ContextMenuLabel
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `inset` | `boolean` | `false` | Indents the label to line up with checkbox and radio items. |
+
+Angular selector: `<uf-context-menu-label>`
+
+### ContextMenuRadioGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultValue` | `string` | `""` | The item selected at first, when the `value` model isn't bound. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+
+Angular selector: `<uf-context-menu-radio-group>`
+
+### ContextMenuRadioItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+
+\* Required.
+
+Angular selector: `<uf-context-menu-radio-item>`
+
+### ContextMenuSeparator
+
+Takes no children.
+
+Angular selector: `<uf-context-menu-separator>`
+
+### ContextMenuShortcut
+
+Angular selector: `<uf-context-menu-shortcut>`
+
+### ContextMenuSub
+
+Angular selector: `<uf-context-menu-sub>`
+
+### ContextMenuSubContent
+
+Angular selector: `<uf-context-menu-sub-content>`
+
+### ContextMenuSubTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` |  |
+| `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
+
+Angular selector: `<uf-context-menu-sub-trigger>`
+
+### ContextMenuTrigger
+
+Angular selector: `<uf-context-menu-trigger>`

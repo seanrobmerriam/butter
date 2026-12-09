@@ -1,0 +1,33 @@
+---
+import { buttonClasses } from "../button/styles";
+import type { HTMLAttributes } from "astro/types";
+
+export interface AlertDialogCancelProps {
+  disabled?: boolean;
+}
+
+interface Props extends AlertDialogCancelProps, Omit<HTMLAttributes<"button">, "disabled"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  disabled = false,
+  class: className,
+  style,
+  type,
+  "data-alert-dialog-cancel": dataAlertDialogCancel,
+  ...attrs
+} = Astro.props;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  class:list={[buttonClasses("outline", "sm"), className]}
+  disabled={disabled}
+  data-alert-dialog-cancel={"data-alert-dialog-cancel" in Astro.props ? dataAlertDialogCancel : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</button>

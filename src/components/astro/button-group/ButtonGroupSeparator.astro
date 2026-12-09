@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type ButtonGroupSeparatorOrientation = "horizontal" | "vertical";
+
+export interface ButtonGroupSeparatorProps {
+  orientation?: ButtonGroupSeparatorOrientation;
+}
+
+interface Props extends ButtonGroupSeparatorProps, Omit<HTMLAttributes<"div">, "orientation"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  orientation = "vertical",
+  class: className,
+  style,
+  role,
+  "aria-orientation": ariaOrientation,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "separator"}
+  aria-orientation={"aria-orientation" in Astro.props ? ariaOrientation : orientation}
+  class:list={["bg-border self-stretch", orientation === "horizontal" ? "h-px w-full" : "w-px", className]}
+  style={style}
+  {...attrs}
+></div>

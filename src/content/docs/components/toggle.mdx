@@ -1,0 +1,428 @@
+---
+title: Toggle
+description: "A button that switches between pressed and unpressed, alone or in a group."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/toggle/Usage.astro";
+import GroupExample from "@/examples/toggle/Group.astro";
+
+A two-state button (the `pressed` model).
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { HugeIcon, Toggle } from "@/components/react";
+import { TextBoldIcon } from "@/components/react/icon/icons";
+
+export function Example() {
+  return (
+    <Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { HugeIcon, Toggle } from "@/components/vue";
+import { TextBoldIcon } from "@/components/vue/icon/icons";
+</script>
+
+<template>
+  <Toggle aria-label="Bold"><HugeIcon :icon="TextBoldIcon" size="sm" /></Toggle>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { HugeIcon, Toggle } from "@/components/svelte";
+  import { TextBoldIcon } from "@/components/svelte/icon/icons";
+</script>
+
+<Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { HugeIcon, Toggle } from "@/components/solid";
+import { TextBoldIcon } from "@/components/solid/icon/icons";
+
+export function Example() {
+  return (
+    <Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { HugeIcon, Toggle } from "@/components/qwik";
+import { TextBoldIcon } from "@/components/qwik/icon/icons";
+
+export const Example = component$(() => {
+  return (
+    <Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { HugeIcon, Toggle } from "@/components/angular";
+import { TextBoldIcon } from "@/components/angular/icon/icons";
+
+@Component({
+  selector: "app-example",
+  imports: [HugeIcon, Toggle],
+  template: `
+    <uf-toggle [ufAttributes]="{ 'aria-label': 'Bold' }">
+      <uf-huge-icon [icon]="TextBoldIcon" size="sm" />
+    </uf-toggle>
+  `,
+})
+export class Example {
+  protected readonly TextBoldIcon = TextBoldIcon;
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { HugeIcon, Toggle } from "@/components/astro";
+import { TextBoldIcon } from "@/components/astro/icon/icons";
+---
+
+<Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+```
+
+</TabItem>
+</Tabs>
+
+## Group
+
+A `ToggleGroup` of `type="single"` allows one pressed item; `"multiple"` allows any. Its `value` model is an array of pressed values.
+
+<ComponentPreview>
+  <GroupExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/react";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/react/icon/icons";
+
+export function Example() {
+  return (
+    <ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+      <ToggleGroupItem value="bold" aria-label="Bold">
+        <HugeIcon icon={TextBoldIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic">
+        <HugeIcon icon={TextItalicIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline">
+        <HugeIcon icon={TextUnderlineIcon} size="sm" />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/vue";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/vue/icon/icons";
+</script>
+
+<template>
+  <ToggleGroup type="multiple" variant="outline" :defaultValue="['bold']">
+    <ToggleGroupItem value="bold" aria-label="Bold">
+      <HugeIcon :icon="TextBoldIcon" size="sm" />
+    </ToggleGroupItem>
+    <ToggleGroupItem value="italic" aria-label="Italic">
+      <HugeIcon :icon="TextItalicIcon" size="sm" />
+    </ToggleGroupItem>
+    <ToggleGroupItem value="underline" aria-label="Underline">
+      <HugeIcon :icon="TextUnderlineIcon" size="sm" />
+    </ToggleGroupItem>
+  </ToggleGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/svelte";
+  import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/svelte/icon/icons";
+</script>
+
+<ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+  <ToggleGroupItem value="bold" aria-label="Bold">
+    <HugeIcon icon={TextBoldIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic">
+    <HugeIcon icon={TextItalicIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="underline" aria-label="Underline">
+    <HugeIcon icon={TextUnderlineIcon} size="sm" />
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/solid";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/solid/icon/icons";
+
+export function Example() {
+  return (
+    <ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+      <ToggleGroupItem value="bold" aria-label="Bold">
+        <HugeIcon icon={TextBoldIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic">
+        <HugeIcon icon={TextItalicIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline">
+        <HugeIcon icon={TextUnderlineIcon} size="sm" />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/qwik";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/qwik/icon/icons";
+
+export const Example = component$(() => {
+  return (
+    <ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+      <ToggleGroupItem value="bold" aria-label="Bold">
+        <HugeIcon icon={TextBoldIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic">
+        <HugeIcon icon={TextItalicIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline">
+        <HugeIcon icon={TextUnderlineIcon} size="sm" />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/angular";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/angular/icon/icons";
+
+@Component({
+  selector: "app-example",
+  imports: [HugeIcon, ToggleGroup, ToggleGroupItem],
+  template: `
+    <uf-toggle-group type="multiple" variant="outline" [defaultValue]="["bold"]">
+      <uf-toggle-group-item value="bold" [ufAttributes]="{ 'aria-label': 'Bold' }">
+        <uf-huge-icon [icon]="TextBoldIcon" size="sm" />
+      </uf-toggle-group-item>
+      <uf-toggle-group-item value="italic" [ufAttributes]="{ 'aria-label': 'Italic' }">
+        <uf-huge-icon [icon]="TextItalicIcon" size="sm" />
+      </uf-toggle-group-item>
+      <uf-toggle-group-item
+        value="underline"
+        [ufAttributes]="{ 'aria-label': 'Underline' }"
+      >
+        <uf-huge-icon [icon]="TextUnderlineIcon" size="sm" />
+      </uf-toggle-group-item>
+    </uf-toggle-group>
+  `,
+})
+export class Example {
+  protected readonly TextBoldIcon = TextBoldIcon;
+  protected readonly TextItalicIcon = TextItalicIcon;
+  protected readonly TextUnderlineIcon = TextUnderlineIcon;
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/astro";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/astro/icon/icons";
+---
+
+<ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+  <ToggleGroupItem value="bold" aria-label="Bold">
+    <HugeIcon icon={TextBoldIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic">
+    <HugeIcon icon={TextItalicIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="underline" aria-label="Underline">
+    <HugeIcon icon={TextUnderlineIcon} size="sm" />
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Toggle
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `disabled` | `boolean` | `false` |  |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `pressed` | `boolean` | `onPressedChange` |  |
+
+Angular selector: `<uf-toggle>`
+
+### ToggleGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"single" \| "multiple"` | `"single"` | `single` presses at most one item; `multiple` any number. |
+| `variant` | `"default" \| "outline"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `disabled` | `boolean` | `false` |  |
+| `defaultValue` | `string[]` | `[]` | The items pressed at first, when the `value` model isn't bound. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string[]` | `onValueChange` |  |
+
+Angular selector: `<uf-toggle-group>`
+
+### ToggleGroupItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — |  |
+| `variant` | `"default" \| "outline"` | — | Defaults to the group's. |
+| `size` | `"default" \| "sm" \| "lg"` | — | Defaults to the group's. |
+| `disabled` | `boolean` | `false` |  |
+
+\* Required.
+
+Angular selector: `<uf-toggle-group-item>`

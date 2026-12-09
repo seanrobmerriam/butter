@@ -1,0 +1,1 @@
+{"version":3,"file":"command-separator.ts","sources":["../../../src/command/CommandSeparator.uf.tsx"],"sourcesContent":["export default function CommandSeparator() {\n\treturn <div class=\"-mx-1 h-px bg-border\" role=\"separator\" data-command-separator />;\n}\n"],"names":[],"mappings":""}

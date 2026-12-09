@@ -1,0 +1,192 @@
+---
+title: Textarea
+description: "A styled multi-line text field."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/textarea/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Textarea } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Textarea } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Textarea } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Textarea } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Textarea } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Textarea } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Textarea } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Textarea } from "@/components/react";
+
+export function Example() {
+  return (
+    <Textarea name="message" placeholder="Type your message…" rows={5} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Textarea } from "@/components/vue";
+</script>
+
+<template>
+  <Textarea name="message" placeholder="Type your message…" :rows="5" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Textarea } from "@/components/svelte";
+</script>
+
+<Textarea name="message" placeholder="Type your message…" rows={5} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Textarea } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Textarea name="message" placeholder="Type your message…" rows={5} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Textarea } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Textarea name="message" placeholder="Type your message…" rows={5} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Textarea } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Textarea],
+  template: `
+    <uf-textarea name="message" placeholder="Type your message…" [rows]="5" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Textarea } from "@/components/astro";
+---
+
+<Textarea name="message" placeholder="Type your message…" rows={5} />
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+| `required` | `boolean` | `false` |  |
+| `invalid` | `boolean` | `false` |  |
+| `name` | `string` | — |  |
+| `rows` | `number` | `4` |  |
+
+### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-textarea>`

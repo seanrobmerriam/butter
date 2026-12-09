@@ -1,0 +1,52 @@
+---
+import { type ButtonSize, type ButtonVariant, buttonClasses } from "./styles";
+import type { HTMLAttributes } from "astro/types";
+
+export interface ButtonProps {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  iconOnly?: boolean;
+  pill?: boolean;
+  href?: string;
+  disabled?: boolean;
+}
+
+interface Props
+  extends
+    ButtonProps,
+    Omit<
+      HTMLAttributes<"a"> & HTMLAttributes<"button">,
+      "variant" | "size" | "iconOnly" | "pill" | "href" | "disabled"
+    > {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  variant = "default",
+  size = "default",
+  iconOnly = false,
+  pill = false,
+  href,
+  disabled = false,
+  class: className,
+  style,
+  type,
+  ...attrs
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={Tag === "a" ? href : undefined}
+  type={"type" in Astro.props ? type : href ? undefined : "button"}
+  disabled={Tag === "button" ? href ? undefined : disabled : undefined}
+  class:list={[buttonClasses(variant, size, iconOnly, pill), className]}
+  style={style}
+  {...attrs}
+>
+  <slot name="leftIcon" />
+  <slot />
+  <slot name="rightIcon" />
+</Tag>

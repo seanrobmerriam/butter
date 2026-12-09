@@ -1,0 +1,39 @@
+---
+import type { DialogIdsKey, DialogOpenKey } from "./Dialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-dialog-trigger": dataDialogTrigger,
+  role,
+  tabindex,
+  "aria-haspopup": ariaHaspopup,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as DialogOpenKey;
+const ids = undefined as DialogIdsKey | undefined;
+---
+
+<span
+  data-dialog-trigger={"data-dialog-trigger" in Astro.props ? dataDialogTrigger : "true"}
+  class:list={["inline-block cursor-pointer", className]}
+  role={"role" in Astro.props ? role : "button"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "0"}
+  aria-haspopup={"aria-haspopup" in Astro.props ? ariaHaspopup : "dialog"}
+  aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : open ? "true" : "false"}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : ids?.content}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

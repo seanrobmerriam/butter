@@ -1,0 +1,50 @@
+---
+import {
+  type ToggleSize,
+  type ToggleVariant,
+  toggleBase,
+  toggleSizes,
+  toggleVariants,
+} from "./styles";
+import type { HTMLAttributes } from "astro/types";
+
+export interface ToggleProps {
+  variant?: ToggleVariant;
+  size?: ToggleSize;
+  disabled?: boolean;
+}
+
+interface Props
+  extends ToggleProps, Omit<HTMLAttributes<"button">, "variant" | "size" | "disabled" | "pressed"> {
+  pressed?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  variant = "default",
+  size = "default",
+  disabled = false,
+  pressed = false,
+  class: className,
+  style,
+  type,
+  "data-toggle": dataToggle,
+  "data-state": dataState,
+  "aria-pressed": ariaPressed,
+  ...attrs
+} = Astro.props;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  data-toggle={"data-toggle" in Astro.props ? dataToggle : "true"}
+  data-state={"data-state" in Astro.props ? dataState : pressed ? "on" : "off"}
+  aria-pressed={"aria-pressed" in Astro.props ? ariaPressed : pressed ? "true" : "false"}
+  disabled={disabled}
+  class:list={[toggleBase, toggleVariants[variant], toggleSizes[size], "rounded-md", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</button>

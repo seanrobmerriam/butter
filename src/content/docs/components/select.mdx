@@ -1,0 +1,308 @@
+---
+title: Select
+description: "A styled native `<select>` built from option data."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/select/Usage.astro";
+
+A native `<select>`. Its options are data rather than child components, since a `<select>` can only hold the `<option>`s it renders itself.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Select } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Select } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Select } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Select } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Select } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Select } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Select } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+`options` come first, then each of `groups` as an `<optgroup>`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Select } from "@/components/react";
+
+const groups = [
+  {
+    label: "Fruit",
+    options: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+    ],
+  },
+  {
+    label: "Vegetables",
+    options: [{ value: "carrot", label: "Carrot" }],
+  },
+];
+
+export function Example() {
+  return (
+    <Select name="food" placeholder="Pick one" groups={groups} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Select } from "@/components/vue";
+
+const groups = [
+  {
+    label: "Fruit",
+    options: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+    ],
+  },
+  {
+    label: "Vegetables",
+    options: [{ value: "carrot", label: "Carrot" }],
+  },
+];
+</script>
+
+<template>
+  <Select name="food" placeholder="Pick one" :groups="groups" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Select } from "@/components/svelte";
+
+  const groups = [
+    {
+      label: "Fruit",
+      options: [
+        { value: "apple", label: "Apple" },
+        { value: "banana", label: "Banana" },
+      ],
+    },
+    {
+      label: "Vegetables",
+      options: [{ value: "carrot", label: "Carrot" }],
+    },
+  ];
+</script>
+
+<Select name="food" placeholder="Pick one" groups={groups} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Select } from "@/components/solid";
+
+const groups = [
+  {
+    label: "Fruit",
+    options: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+    ],
+  },
+  {
+    label: "Vegetables",
+    options: [{ value: "carrot", label: "Carrot" }],
+  },
+];
+
+export function Example() {
+  return (
+    <Select name="food" placeholder="Pick one" groups={groups} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Select } from "@/components/qwik";
+
+const groups = [
+  {
+    label: "Fruit",
+    options: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+    ],
+  },
+  {
+    label: "Vegetables",
+    options: [{ value: "carrot", label: "Carrot" }],
+  },
+];
+
+export const Example = component$(() => {
+  return (
+    <Select name="food" placeholder="Pick one" groups={groups} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Select } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Select],
+  template: `
+    <uf-select name="food" placeholder="Pick one" [groups]="groups" />
+  `,
+})
+export class Example {
+  protected readonly groups = [
+    {
+      label: "Fruit",
+      options: [
+        { value: "apple", label: "Apple" },
+        { value: "banana", label: "Banana" },
+      ],
+    },
+    {
+      label: "Vegetables",
+      options: [{ value: "carrot", label: "Carrot" }],
+    },
+  ];
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Select } from "@/components/astro";
+
+const groups = [
+  {
+    label: "Fruit",
+    options: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+    ],
+  },
+  {
+    label: "Vegetables",
+    options: [{ value: "carrot", label: "Carrot" }],
+  },
+];
+---
+
+<Select name="food" placeholder="Pick one" groups={groups} />
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `SelectOptionData[]` | `[]` | Options outside any group. They come before the groups. |
+| `groups` | `SelectGroupData[]` | `[]` | Options in an `<optgroup>` each. |
+| `name` | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+| `required` | `boolean` | `false` |  |
+| `placeholder` | `string` | — | Shown, disabled, while no option is chosen. |
+
+### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-select>`
+
+### Types
+
+```ts
+export interface SelectOptionData {
+  value: string;
+  label: string;
+}
+
+export interface SelectGroupData {
+  label: string;
+  options: SelectOptionData[];
+}
+```

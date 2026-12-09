@@ -1,0 +1,43 @@
+---
+import type { MenubarActiveKey } from "./Menubar.astro";
+import type { MenubarMenuIdKey } from "./MenubarMenu.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  type,
+  "data-menubar-trigger": dataMenubarTrigger,
+  "data-menu-id": dataMenuId,
+  "data-state": dataState,
+  "aria-haspopup": ariaHaspopup,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
+  ...attrs
+} = Astro.props;
+
+const none = null as string | null;
+const active = none as MenubarActiveKey;
+const menu = "" as MenubarMenuIdKey;
+const open = active !== null && active === menu;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  class:list={["flex cursor-pointer select-none items-center rounded-sm px-3 py-1 text-sm font-medium outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground", className]}
+  data-menubar-trigger={"data-menubar-trigger" in Astro.props ? dataMenubarTrigger : "true"}
+  data-menu-id={"data-menu-id" in Astro.props ? dataMenuId : menu}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  aria-haspopup={"aria-haspopup" in Astro.props ? ariaHaspopup : "menu"}
+  aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : open ? "true" : "false"}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : `${menu}-content`}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</button>

@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface DropdownMenuProps {
+  /** When true, selecting an item does not close the menu (e.g. color pickers). */
+  keepOpen?: boolean;
+}
+
+export type DropdownMenuOpenKey = boolean;
+
+export type DropdownMenuContentIdKey = string;
+
+interface Props extends DropdownMenuProps, Omit<HTMLAttributes<"div">, "keepOpen" | "open"> {
+  open?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  keepOpen: _keepOpen,
+  open = false,
+  class: className,
+  style,
+  role,
+  "data-dropdown": dataDropdown,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["relative inline-block text-left", className]}
+  data-dropdown={"data-dropdown" in Astro.props ? dataDropdown : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

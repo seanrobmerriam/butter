@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface NavigationMenuLinkProps {
+  href: string;
+  /** Top-level style matching NavigationMenuTrigger, for items without a panel */
+  variant?: "default" | "trigger";
+  active?: boolean;
+}
+
+interface Props
+  extends NavigationMenuLinkProps, Omit<HTMLAttributes<"a">, "href" | "variant" | "active"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  href,
+  variant = "default",
+  active = false,
+  class: className,
+  style,
+  "data-navigation-menu-link": dataNavigationMenuLink,
+  "aria-current": ariaCurrent,
+  ...attrs
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[variant === "trigger"
+    ? "inline-flex h-9 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    : "block select-none rounded-md p-3 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground", active ? "bg-accent/50" : null, className]}
+  data-navigation-menu-link={"data-navigation-menu-link" in Astro.props ? dataNavigationMenuLink : "true"}
+  aria-current={"aria-current" in Astro.props ? ariaCurrent : active ? "page" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</a>

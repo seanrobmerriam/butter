@@ -1,0 +1,31 @@
+---
+import type { FileUploadOptionsKey } from "./FileUpload.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  type,
+  disabled,
+  "data-file-upload-trigger": dataFileUploadTrigger,
+  ...attrs
+} = Astro.props;
+
+const options = undefined as FileUploadOptionsKey | undefined;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  disabled={"disabled" in Astro.props ? disabled : options?.disabled ?? false}
+  class:list={["inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground ring-offset-background transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50", className]}
+  data-file-upload-trigger={"data-file-upload-trigger" in Astro.props ? dataFileUploadTrigger : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot>Choose File</slot>
+</button>

@@ -1,0 +1,41 @@
+---
+import type { FileUploadOptionsKey } from "./FileUpload.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface FileUploadInputProps {
+  name?: string;
+}
+
+interface Props extends FileUploadInputProps, Omit<HTMLAttributes<"input">, "name"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  name,
+  class: className,
+  style,
+  type,
+  multiple,
+  accept,
+  disabled,
+  tabindex,
+  "data-file-upload-input": dataFileUploadInput,
+  ...attrs
+} = Astro.props;
+
+const options = undefined as FileUploadOptionsKey | undefined;
+---
+
+<input
+  type={"type" in Astro.props ? type : "file"}
+  name={name}
+  multiple={"multiple" in Astro.props ? multiple : options?.multiple ?? false ? "" : undefined}
+  accept={"accept" in Astro.props ? accept : options?.accept || undefined}
+  disabled={"disabled" in Astro.props ? disabled : options?.disabled ?? false}
+  class:list={["sr-only", className]}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-file-upload-input={"data-file-upload-input" in Astro.props ? dataFileUploadInput : "true"}
+  style={style}
+  {...attrs}
+/>

@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-sidebar-content": dataSidebarContent,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["flex flex-1 flex-col gap-4 overflow-y-auto p-4", className]}
+  data-sidebar-content={"data-sidebar-content" in Astro.props ? dataSidebarContent : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

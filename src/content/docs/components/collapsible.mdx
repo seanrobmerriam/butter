@@ -1,0 +1,228 @@
+---
+title: Collapsible
+description: "Shows and hides a single region of content."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/collapsible/Usage.astro";
+
+Shows and hides its CollapsibleContent when its CollapsibleTrigger is clicked (the `open` model).
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>
+        <Button variant="ghost">Show advanced settings</Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <Collapsible>
+    <CollapsibleTrigger>
+      <Button variant="ghost">Show advanced settings</Button>
+    </CollapsibleTrigger>
+    <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+  </Collapsible>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/svelte";
+</script>
+
+<Collapsible>
+  <CollapsibleTrigger>
+    <Button variant="ghost">Show advanced settings</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+</Collapsible>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>
+        <Button variant="ghost">Show advanced settings</Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>
+        <Button variant="ghost">Show advanced settings</Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+    </Collapsible>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, Collapsible, CollapsibleContent, CollapsibleTrigger],
+  template: `
+    <uf-collapsible>
+      <uf-collapsible-trigger>
+        <uf-button variant="ghost">Show advanced settings</uf-button>
+      </uf-collapsible-trigger>
+      <uf-collapsible-content>
+        <p>These settings are for experienced users.</p>
+      </uf-collapsible-content>
+    </uf-collapsible>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/astro";
+---
+
+<Collapsible>
+  <CollapsibleTrigger>
+    <Button variant="ghost">Show advanced settings</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+</Collapsible>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Collapsible
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | `onOpenChange` |  |
+
+Angular selector: `<uf-collapsible>`
+
+### CollapsibleContent
+
+Angular selector: `<uf-collapsible-content>`
+
+### CollapsibleTrigger
+
+Angular selector: `<uf-collapsible-trigger>`

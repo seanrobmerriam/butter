@@ -1,0 +1,229 @@
+---
+title: Hover Card
+description: "Previews content in a card while the pointer or focus rests on a trigger."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/hover-card/Usage.astro";
+
+A card that opens while the pointer or focus rests on its HoverCardTrigger. The content sits inside this root, so moving the pointer from the trigger onto the content keeps it open. Escape closes it at once.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <HoverCard openDelay={300}>
+      <HoverCardTrigger><a href="/@butterui">@butterui</a></HoverCardTrigger>
+      <HoverCardContent align="start">
+        <p className="text-sm">Components for every framework. Joined December 2026.</p>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <HoverCard :openDelay="300">
+    <HoverCardTrigger><a href="/@butterui">@butterui</a></HoverCardTrigger>
+    <HoverCardContent align="start">
+      <p class="text-sm">Components for every framework. Joined December 2026.</p>
+    </HoverCardContent>
+  </HoverCard>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/svelte";
+</script>
+
+<HoverCard openDelay={300}>
+  <HoverCardTrigger><a href="/@butterui">@butterui</a></HoverCardTrigger>
+  <HoverCardContent align="start">
+    <p class="text-sm">Components for every framework. Joined December 2026.</p>
+  </HoverCardContent>
+</HoverCard>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <HoverCard openDelay={300}>
+      <HoverCardTrigger><a href="/@butterui">@butterui</a></HoverCardTrigger>
+      <HoverCardContent align="start">
+        <p class="text-sm">Components for every framework. Joined December 2026.</p>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <HoverCard openDelay={300}>
+      <HoverCardTrigger><a href="/@butterui">@butterui</a></HoverCardTrigger>
+      <HoverCardContent align="start">
+        <p class="text-sm">Components for every framework. Joined December 2026.</p>
+      </HoverCardContent>
+    </HoverCard>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [HoverCard, HoverCardContent, HoverCardTrigger],
+  template: `
+    <uf-hover-card [openDelay]="300">
+      <uf-hover-card-trigger><a href="/@butterui">@butterui</a></uf-hover-card-trigger>
+      <uf-hover-card-content align="start">
+        <p class="text-sm">Components for every framework. Joined December 2026.</p>
+      </uf-hover-card-content>
+    </uf-hover-card>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/astro";
+---
+
+<HoverCard openDelay={300}>
+  <HoverCardTrigger><a href="/@butterui">@butterui</a></HoverCardTrigger>
+  <HoverCardContent align="start">
+    <p class="text-sm">Components for every framework. Joined December 2026.</p>
+  </HoverCardContent>
+</HoverCard>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### HoverCard
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `openDelay` | `number` | `200` | Milliseconds the pointer or focus rests on the trigger before the card opens. |
+| `closeDelay` | `number` | `300` | Milliseconds after the pointer or focus leaves before the card closes. |
+
+Angular selector: `<uf-hover-card>`
+
+### HoverCardContent
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |  |
+| `side` | `"top" \| "bottom"` | `"bottom"` |  |
+| `sideOffset` | `number` | `4` | Pixels between the trigger and the card. |
+
+Angular selector: `<uf-hover-card-content>`
+
+### HoverCardTrigger
+
+Angular selector: `<uf-hover-card-trigger>`

@@ -1,0 +1,55 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Cancel01Icon } from "../icon/icons";
+import type { DialogIdsKey, DialogOpenKey } from "./Dialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  role,
+  "aria-modal": ariaModal,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
+  tabindex,
+  "data-dialog-content": dataDialogContent,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as DialogOpenKey;
+const ids = undefined as DialogIdsKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id : ids?.content}
+  role={"role" in Astro.props ? role : "dialog"}
+  aria-modal={"aria-modal" in Astro.props ? ariaModal : "true"}
+  aria-labelledby={"aria-labelledby" in Astro.props ? ariaLabelledby : ids?.title}
+  aria-describedby={"aria-describedby" in Astro.props ? ariaDescribedby : ids?.description}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-dialog-content={"data-dialog-content" in Astro.props ? dataDialogContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  class:list={["fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg focus:outline-none", open ? "grid" : "hidden", className]}
+  style={style}
+  {...attrs}
+>
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+  <slot />
+  <button
+    type="button"
+    data-dialog-close="true"
+    class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
+  >
+    <HugeIcon icon={Cancel01Icon} size={16} />
+    <span class="sr-only">Close</span>
+  </button>
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+</div>

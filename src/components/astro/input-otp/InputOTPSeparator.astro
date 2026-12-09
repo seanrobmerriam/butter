@@ -1,0 +1,32 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { CircleIcon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  "aria-orientation": ariaOrientation,
+  "data-otp-separator": dataOtpSeparator,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["flex items-center justify-center text-muted-foreground", className]}
+  role={"role" in Astro.props ? role : "separator"}
+  aria-orientation={"aria-orientation" in Astro.props ? ariaOrientation : "vertical"}
+  data-otp-separator={"data-otp-separator" in Astro.props ? dataOtpSeparator : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot>
+    <HugeIcon icon={CircleIcon} class="size-4" />
+  </slot>
+</div>

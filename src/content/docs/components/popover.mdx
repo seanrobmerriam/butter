@@ -1,0 +1,257 @@
+---
+title: Popover
+description: "Rich content in a floating panel, opened by a trigger."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/popover/Usage.astro";
+
+A non-modal popover (the `open` model). Its PopoverTrigger toggles it; a click outside or Escape closes it, and Escape gives focus back to the trigger.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger><Button variant="outline">Dimensions</Button></PopoverTrigger>
+      <PopoverContent side="bottom" align="start">
+        <Field>
+          <FieldLabel for="width">Width</FieldLabel>
+          <Input id="width" placeholder="100%" />
+        </Field>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <Popover>
+    <PopoverTrigger><Button variant="outline">Dimensions</Button></PopoverTrigger>
+    <PopoverContent side="bottom" align="start">
+      <Field>
+        <FieldLabel for="width">Width</FieldLabel>
+        <Input id="width" placeholder="100%" />
+      </Field>
+    </PopoverContent>
+  </Popover>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/svelte";
+</script>
+
+<Popover>
+  <PopoverTrigger><Button variant="outline">Dimensions</Button></PopoverTrigger>
+  <PopoverContent side="bottom" align="start">
+    <Field>
+      <FieldLabel for="width">Width</FieldLabel>
+      <Input id="width" placeholder="100%" />
+    </Field>
+  </PopoverContent>
+</Popover>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger><Button variant="outline">Dimensions</Button></PopoverTrigger>
+      <PopoverContent side="bottom" align="start">
+        <Field>
+          <FieldLabel for="width">Width</FieldLabel>
+          <Input id="width" placeholder="100%" />
+        </Field>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Popover>
+      <PopoverTrigger><Button variant="outline">Dimensions</Button></PopoverTrigger>
+      <PopoverContent side="bottom" align="start">
+        <Field>
+          <FieldLabel for="width">Width</FieldLabel>
+          <Input id="width" placeholder="100%" />
+        </Field>
+      </PopoverContent>
+    </Popover>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger],
+  template: `
+    <uf-popover>
+      <uf-popover-trigger>
+        <uf-button variant="outline">Dimensions</uf-button>
+      </uf-popover-trigger>
+      <uf-popover-content side="bottom" align="start">
+        <uf-field>
+          <uf-field-label [ufAttributes]="{ 'for': 'width' }">Width</uf-field-label>
+          <uf-input placeholder="100%" [ufAttributes]="{ 'id': 'width' }" />
+        </uf-field>
+      </uf-popover-content>
+    </uf-popover>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/astro";
+---
+
+<Popover>
+  <PopoverTrigger><Button variant="outline">Dimensions</Button></PopoverTrigger>
+  <PopoverContent side="bottom" align="start">
+    <Field>
+      <FieldLabel for="width">Width</FieldLabel>
+      <Input id="width" placeholder="100%" />
+    </Field>
+  </PopoverContent>
+</Popover>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Popover
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | `onOpenChange` |  |
+
+Angular selector: `<uf-popover>`
+
+### PopoverContent
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |  |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` |  |
+| `sideOffset` | `number` | `4` | Pixels between the trigger and the content. |
+
+Angular selector: `<uf-popover-content>`
+
+### PopoverTrigger
+
+Angular selector: `<uf-popover-trigger>`

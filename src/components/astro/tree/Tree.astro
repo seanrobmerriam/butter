@@ -1,0 +1,47 @@
+---
+import TreeBranch from "./TreeBranch.astro";
+import type { TreeNode } from "./nodes";
+import type { HTMLAttributes } from "astro/types";
+
+export interface TreeProps {
+  nodes: TreeNode[];
+  label?: string;
+  /** The branches open at first, when `v-model:expanded` isn't bound. */
+  defaultExpanded?: string[];
+}
+
+export type TreeExpandedKey = string[];
+
+interface Props
+  extends
+    TreeProps,
+    Omit<HTMLAttributes<"div">, "nodes" | "label" | "defaultExpanded" | "expanded" | "node"> {
+  expanded?: string[];
+  node?: (props: { node: TreeNode; open: boolean }) => unknown;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  nodes,
+  label = "Tree navigation",
+  defaultExpanded: _defaultExpanded,
+  expanded: _expanded,
+  node,
+  class: className,
+  style,
+  role,
+  "data-tree": dataTree,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["tree", className]}
+  data-tree={"data-tree" in Astro.props ? dataTree : "true"}
+  style={style}
+  {...attrs}
+>
+  <TreeBranch nodes={nodes} level={1} label={label} node={node} />
+</div>

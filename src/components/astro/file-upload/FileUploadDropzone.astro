@@ -1,0 +1,40 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Upload01Icon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  tabindex,
+  "data-file-upload-dropzone": dataFileUploadDropzone,
+  "data-drag-over": dataDragOver,
+  ...attrs
+} = Astro.props;
+
+const dragOver = false as boolean;
+---
+
+<div
+  role={"role" in Astro.props ? role : "button"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "0"}
+  class:list={["flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-muted-foreground/25 px-6 py-8 text-center transition-colors hover:border-muted-foreground/50 hover:bg-muted/50 data-[drag-over=true]:border-primary data-[drag-over=true]:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className]}
+  data-file-upload-dropzone={"data-file-upload-dropzone" in Astro.props ? dataFileUploadDropzone : "true"}
+  data-drag-over={"data-drag-over" in Astro.props ? dataDragOver : dragOver ? "true" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot>
+    <HugeIcon icon={Upload01Icon} class="size-6 text-muted-foreground" />
+    <div
+      class="text-sm text-muted-foreground"
+    ><span class="font-medium text-foreground">Click to upload</span> or drag and drop</div>
+    <p class="text-xs text-muted-foreground">SVG, PNG, JPG or GIF</p>
+  </slot>
+</div>

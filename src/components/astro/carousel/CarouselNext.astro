@@ -1,0 +1,39 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { ArrowRight01Icon } from "../icon/icons";
+import type { CarouselStateKey } from "./Carousel.astro";
+import { emptyCarouselState } from "./scroll";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  type,
+  disabled,
+  "data-carousel-next": dataCarouselNext,
+  "aria-label": ariaLabel,
+  ...attrs
+} = Astro.props;
+
+const none = emptyCarouselState();
+const carousel = none as CarouselStateKey;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  class:list={["absolute right-2 top-1/2 -translate-y-1/2 z-10 inline-flex size-8 items-center justify-center rounded-full bg-background/80 backdrop-blur-sm border shadow-sm hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 transition-colors", className]}
+  disabled={"disabled" in Astro.props ? disabled : !carousel.canNext}
+  data-carousel-next={"data-carousel-next" in Astro.props ? dataCarouselNext : "true"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "Next slide"}
+  style={style}
+  {...attrs}
+>
+  <slot>
+    <HugeIcon icon={ArrowRight01Icon} class="size-4" />
+  </slot>
+</button>

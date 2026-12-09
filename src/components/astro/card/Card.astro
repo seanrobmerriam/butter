@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type CardSize = "default" | "sm";
+
+export interface CardProps {
+  size?: CardSize;
+}
+
+interface Props extends CardProps, Omit<HTMLAttributes<"div">, "size"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  size = "default",
+  class: className,
+  style,
+  "data-slot": dataSlot,
+  "data-size": dataSize,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["rounded-lg border bg-card text-card-foreground", className]}
+  data-slot={"data-slot" in Astro.props ? dataSlot : "card"}
+  data-size={"data-size" in Astro.props ? dataSize : size}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

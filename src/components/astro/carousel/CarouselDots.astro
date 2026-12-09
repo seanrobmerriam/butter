@@ -1,0 +1,46 @@
+---
+import type { CarouselStateKey } from "./Carousel.astro";
+import { emptyCarouselState } from "./scroll";
+import type { HTMLAttributes } from "astro/types";
+
+export interface CarouselDotsProps {
+  /** How many dots; defaults to the number of slides. */
+  count?: number;
+}
+
+interface Props extends CarouselDotsProps, Omit<HTMLAttributes<"div">, "count"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  count,
+  class: className,
+  style,
+  "data-carousel-dots": dataCarouselDots,
+  ...attrs
+} = Astro.props;
+
+const none = emptyCarouselState();
+const carousel = none as CarouselStateKey;
+const dots = Array.from({ length: count ?? carousel.count }, (_, index) => index);
+---
+
+<div
+  class:list={["flex items-center justify-center gap-1.5 mt-4", className]}
+  data-carousel-dots={"data-carousel-dots" in Astro.props ? dataCarouselDots : "true"}
+  style={style}
+  {...attrs}
+>
+  {dots.map((index) => (
+    <button
+      type="button"
+      class="size-2 rounded-full bg-muted transition-colors data-[active]:bg-primary"
+      data-carousel-dot="true"
+      data-index={index}
+      data-active={carousel.index === index ? "true" : undefined}
+      aria-label={`Go to slide ${index + 1}`}
+      aria-current={carousel.index === index ? "true" : undefined}
+    ></button>
+  ))}
+</div>

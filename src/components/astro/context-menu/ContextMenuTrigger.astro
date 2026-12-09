@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  "data-context-menu-trigger": dataContextMenuTrigger,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  data-context-menu-trigger={"data-context-menu-trigger" in Astro.props ? dataContextMenuTrigger : "true"}
+  class:list={[className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

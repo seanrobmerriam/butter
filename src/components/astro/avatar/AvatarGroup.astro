@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import "./AvatarGroup.uf.tsx.css";
+
+export type AvatarGroupSize = "sm" | "default" | "lg";
+
+export interface AvatarGroupProps {
+  /** Shows at most this many avatars (1 to 12), then a "+N" for the rest. */
+  max?: number;
+  size?: AvatarGroupSize;
+}
+
+interface Props extends AvatarGroupProps, Omit<HTMLAttributes<"div">, "max" | "size"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const overflowSizes: Record<AvatarGroupSize, string> = {
+  sm: "size-8 text-xs",
+  default: "size-10 text-sm",
+  lg: "size-12 text-base",
+};
+
+const {
+  max,
+  size = "default",
+  class: className,
+  style,
+  "data-avatar-group": dataAvatarGroup,
+  "data-max": dataMax,
+  "data-size": dataSize,
+  ...attrs
+} = Astro.props;
+
+const count = 0 as number;
+const overflow = max !== undefined && max > 0 ? Math.max(0, count - max) : 0;
+---
+
+<div
+  class:list={["flex -space-x-3", className]}
+  data-avatar-group={"data-avatar-group" in Astro.props ? dataAvatarGroup : "true"}
+  data-max={"data-max" in Astro.props ? dataMax : max}
+  data-size={"data-size" in Astro.props ? dataSize : size}
+  style={style}
+  data-uf-ca572059=""
+  {...attrs}
+>
+  <slot />
+  {overflow > 0 ? (
+    <span
+      data-avatar-overflow="true"
+      class:list={["relative flex shrink-0 items-center justify-center rounded-full border-2 border-background bg-muted text-muted-foreground font-medium", overflowSizes[size]]}
+      data-uf-ca572059=""
+    >+{overflow}</span>
+  ) : null}
+</div>

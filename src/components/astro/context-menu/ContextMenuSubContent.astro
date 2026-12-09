@@ -1,0 +1,38 @@
+---
+import { subContentBase } from "../lib/menu-styles";
+import type { ContextMenuSubContentIdKey, ContextMenuSubOpenKey } from "./ContextMenuSub.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id: id_1,
+  role,
+  tabindex,
+  "data-menu-sub-content": dataMenuSubContent,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as ContextMenuSubOpenKey;
+const id = undefined as ContextMenuSubContentIdKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id_1 : id}
+  role={"role" in Astro.props ? role : "menu"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-menu-sub-content={"data-menu-sub-content" in Astro.props ? dataMenuSubContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  class:list={[subContentBase, open ? null : "hidden", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

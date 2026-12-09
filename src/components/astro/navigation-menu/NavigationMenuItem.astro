@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type NavigationMenuItemIdKey = string;
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-navigation-menu-item": dataNavigationMenuItem,
+  "data-item-id": dataItemId,
+  ...attrs
+} = Astro.props;
+
+function uniqueId(): string {
+  const locals = Astro.locals as { ufIdCount?: number };
+  locals.ufIdCount = (locals.ufIdCount ?? 0) + 1;
+  return `uf-id-${locals.ufIdCount}`;
+}
+
+const id = uniqueId();
+---
+
+<div
+  class:list={["relative", className]}
+  data-navigation-menu-item={"data-navigation-menu-item" in Astro.props ? dataNavigationMenuItem : "true"}
+  data-item-id={"data-item-id" in Astro.props ? dataItemId : id}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

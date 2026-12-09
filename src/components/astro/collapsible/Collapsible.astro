@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type CollapsibleOpenKey = boolean;
+
+export type CollapsibleContentIdKey = string;
+
+interface Props extends Omit<HTMLAttributes<"div">, "open"> {
+  open?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  open = false,
+  class: className,
+  style,
+  role,
+  "data-collapsible": dataCollapsible,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["w-full", className]}
+  data-collapsible={"data-collapsible" in Astro.props ? dataCollapsible : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

@@ -1,0 +1,1 @@
+{"version":3,"file":"MenubarGroup.tsx","sources":["../../../src/menubar/MenubarGroup.uf.tsx"],"sourcesContent":["import { defineSlots, type Element } from \"@uxfront/unframework\";\n\nexport default function MenubarGroup() {\n\tconst slots = defineSlots<{ default?(): Element }>();\n\treturn <div role=\"group\">{slots.default?.()}</div>;\n}\n"],"names":[],"mappings":""}

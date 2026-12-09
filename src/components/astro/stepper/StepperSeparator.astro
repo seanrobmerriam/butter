@@ -1,0 +1,37 @@
+---
+import type { StepperState, StepperStateKey } from "./Stepper.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface StepperSeparatorProps {
+  /** The step this separator follows; it shows completed once that step is done. */
+  step?: number;
+}
+
+interface Props extends StepperSeparatorProps, Omit<HTMLAttributes<"div">, "step"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  step,
+  class: className,
+  style,
+  "data-stepper-separator": dataStepperSeparator,
+  "data-state": dataState,
+  "aria-hidden": ariaHidden,
+  ...attrs
+} = Astro.props;
+
+const initial = { active: 0, total: 0, reached: 0, linear: false } as StepperState;
+const stepper = initial as StepperStateKey;
+const completed = step !== undefined && step < stepper.active;
+---
+
+<div
+  class:list={["rounded-full bg-border data-[state=completed]:bg-primary transition-colors [[data-orientation=horizontal]_&]:h-0.5 [[data-orientation=horizontal]_&]:flex-1 [[data-orientation=horizontal]_&]:min-w-3 [[data-orientation=horizontal]_&]:mx-3 [[data-orientation=vertical]_&]:w-0.5 [[data-orientation=vertical]_&]:h-8 [[data-orientation=vertical]_&]:flex-none [[data-orientation=vertical]_&]:my-1 [[data-orientation=vertical]_&]:ml-[15px]", className]}
+  data-stepper-separator={"data-stepper-separator" in Astro.props ? dataStepperSeparator : "true"}
+  data-state={"data-state" in Astro.props ? dataState : completed ? "completed" : "upcoming"}
+  aria-hidden={"aria-hidden" in Astro.props ? ariaHidden : "true"}
+  style={style}
+  {...attrs}
+></div>

@@ -1,0 +1,201 @@
+---
+title: Kbd
+description: "Displays a keyboard key or shortcut."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/kbd/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Kbd, KbdGroup } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Kbd, KbdGroup } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Kbd, KbdGroup } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Kbd, KbdGroup } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Kbd, KbdGroup } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Kbd, KbdGroup } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Kbd, KbdGroup } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/react";
+
+export function Example() {
+  return (
+    <KbdGroup>
+      <Kbd>⌘</Kbd>
+      <Kbd>Shift</Kbd>
+      <Kbd>P</Kbd>
+    </KbdGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Kbd, KbdGroup } from "@/components/vue";
+</script>
+
+<template>
+  <KbdGroup>
+    <Kbd>⌘</Kbd>
+    <Kbd>Shift</Kbd>
+    <Kbd>P</Kbd>
+  </KbdGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Kbd, KbdGroup } from "@/components/svelte";
+</script>
+
+<KbdGroup>
+  <Kbd>⌘</Kbd>
+  <Kbd>Shift</Kbd>
+  <Kbd>P</Kbd>
+</KbdGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/solid";
+
+export function Example() {
+  return (
+    <KbdGroup>
+      <Kbd>⌘</Kbd>
+      <Kbd>Shift</Kbd>
+      <Kbd>P</Kbd>
+    </KbdGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Kbd, KbdGroup } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <KbdGroup>
+      <Kbd>⌘</Kbd>
+      <Kbd>Shift</Kbd>
+      <Kbd>P</Kbd>
+    </KbdGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Kbd, KbdGroup } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Kbd, KbdGroup],
+  template: `
+    <uf-kbd-group>
+      <uf-kbd>⌘</uf-kbd>
+      <uf-kbd>Shift</uf-kbd>
+      <uf-kbd>P</uf-kbd>
+    </uf-kbd-group>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Kbd, KbdGroup } from "@/components/astro";
+---
+
+<KbdGroup>
+  <Kbd>⌘</Kbd>
+  <Kbd>Shift</Kbd>
+  <Kbd>P</Kbd>
+</KbdGroup>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Kbd
+
+Angular selector: `<uf-kbd>`
+
+### KbdGroup
+
+Angular selector: `<uf-kbd-group>`

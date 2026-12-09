@@ -1,0 +1,51 @@
+---
+import type { NavigationMenuActiveKey } from "./NavigationMenu.astro";
+import type { NavigationMenuItemIdKey } from "./NavigationMenuItem.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  type,
+  "data-navigation-menu-trigger": dataNavigationMenuTrigger,
+  "data-state": dataState,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
+  ...attrs
+} = Astro.props;
+
+const none = null as string | null;
+const active = none as NavigationMenuActiveKey;
+const item = "" as NavigationMenuItemIdKey;
+const open = active !== null && active === item;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  class:list={["group inline-flex h-9 w-max items-center justify-center gap-1 rounded-md bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent/50 data-[state=open]:text-accent-foreground", className]}
+  data-navigation-menu-trigger={"data-navigation-menu-trigger" in Astro.props ? dataNavigationMenuTrigger : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : open ? "true" : "false"}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : `${item}-content`}
+  style={style}
+  {...attrs}
+>
+  <slot />
+  <svg
+    class="size-3 transition-transform duration-200 group-data-[state=open]:rotate-180"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+</button>

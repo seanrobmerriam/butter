@@ -1,0 +1,310 @@
+---
+title: Input OTP
+description: "A one-time-code field split into single-character slots."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/input-otp/Usage.astro";
+
+A one-time-code field of InputOTPSlots (the `value` model). Typing fills a slot and moves to the next; Backspace in an empty slot clears the one before; arrows move between slots; a paste fills the slots from the focused one. Emits `complete` once every slot is filled.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Give each slot its `index`. The `complete` event fires once every slot is filled.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/react";
+
+export function Example() {
+  return (
+    <InputOTP maxLength={6} name="code">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/vue";
+</script>
+
+<template>
+  <InputOTP :maxLength="6" name="code">
+    <InputOTPGroup>
+      <InputOTPSlot :index="0" />
+      <InputOTPSlot :index="1" />
+      <InputOTPSlot :index="2" />
+    </InputOTPGroup>
+    <InputOTPSeparator />
+    <InputOTPGroup>
+      <InputOTPSlot :index="3" />
+      <InputOTPSlot :index="4" />
+      <InputOTPSlot :index="5" />
+    </InputOTPGroup>
+  </InputOTP>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/svelte";
+</script>
+
+<InputOTP maxLength={6} name="code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/solid";
+
+export function Example() {
+  return (
+    <InputOTP maxLength={6} name="code">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <InputOTP maxLength={6} name="code">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot],
+  template: `
+    <uf-input-otp [maxLength]="6" name="code">
+      <uf-input-otp-group>
+        <uf-input-otp-slot [index]="0" />
+        <uf-input-otp-slot [index]="1" />
+        <uf-input-otp-slot [index]="2" />
+      </uf-input-otp-group>
+      <uf-input-otp-separator />
+      <uf-input-otp-group>
+        <uf-input-otp-slot [index]="3" />
+        <uf-input-otp-slot [index]="4" />
+        <uf-input-otp-slot [index]="5" />
+      </uf-input-otp-group>
+    </uf-input-otp>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/astro";
+---
+
+<InputOTP maxLength={6} name="code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### InputOTP
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `maxLength` * | `number` | — | Maximum length of the OTP (number of slots) |
+| `pattern` | `string` | `"digits"` | "digits", "alphanumeric", or a regex of your own (default: digits) |
+| `disabled` | `boolean` | `false` |  |
+| `defaultValue` | `string` | `""` | Initial value, when the `value` model isn't bound. |
+| `name` | `string` | — | Name attribute for form submission |
+
+\* Required.
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+
+#### Events
+
+| Event | React / Solid prop | Payload | Description |
+| --- | --- | --- | --- |
+| `complete` | `onComplete` | `string` |  |
+
+Angular selector: `<uf-input-otp>`
+
+### InputOTPGroup
+
+Angular selector: `<uf-input-otp-group>`
+
+### InputOTPSeparator
+
+Angular selector: `<uf-input-otp-separator>`
+
+### InputOTPSlot
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `index` * | `number` | — | Index of the slot (0-based) |
+| `invalid` | `boolean` | `false` | Whether to show an invalid state |
+
+\* Required.
+
+Takes no children.
+
+Angular selector: `<uf-input-otp-slot>`

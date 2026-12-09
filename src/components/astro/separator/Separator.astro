@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface SeparatorProps {
+  orientation?: "horizontal" | "vertical";
+  /** A purely visual separator, hidden from assistive technology. */
+  decorative?: boolean;
+}
+
+interface Props extends SeparatorProps, Omit<HTMLAttributes<"div">, "orientation" | "decorative"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  orientation = "horizontal",
+  decorative = true,
+  class: className,
+  style,
+  role,
+  "aria-orientation": ariaOrientation,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["not-prose shrink-0 bg-border", orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]", className]}
+  role={"role" in Astro.props ? role : decorative ? "none" : "separator"}
+  aria-orientation={"aria-orientation" in Astro.props ? ariaOrientation : decorative ? undefined : orientation}
+  style={style}
+  {...attrs}
+></div>

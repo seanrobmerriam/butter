@@ -1,0 +1,213 @@
+---
+title: Skeleton
+description: "A pulsing placeholder shown while content loads."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/skeleton/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Skeleton } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Skeleton } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Skeleton } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Skeleton } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Skeleton } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Skeleton } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Skeleton } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Size and shape it with classes.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Skeleton } from "@/components/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <Skeleton className="size-12 rounded-full" />
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-48" />
+        <Skeleton className="h-4 w-32" />
+      </div>
+    </div>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Skeleton } from "@/components/vue";
+</script>
+
+<template>
+  <div class="flex items-center gap-4">
+    <Skeleton class="size-12 rounded-full" />
+    <div class="space-y-2">
+      <Skeleton class="h-4 w-48" />
+      <Skeleton class="h-4 w-32" />
+    </div>
+  </div>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Skeleton } from "@/components/svelte";
+</script>
+
+<div class="flex items-center gap-4">
+  <Skeleton class="size-12 rounded-full" />
+  <div class="space-y-2">
+    <Skeleton class="h-4 w-48" />
+    <Skeleton class="h-4 w-32" />
+  </div>
+</div>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Skeleton } from "@/components/solid";
+
+export function Example() {
+  return (
+    <div class="flex items-center gap-4">
+      <Skeleton class="size-12 rounded-full" />
+      <div class="space-y-2">
+        <Skeleton class="h-4 w-48" />
+        <Skeleton class="h-4 w-32" />
+      </div>
+    </div>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Skeleton } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex items-center gap-4">
+      <Skeleton class="size-12 rounded-full" />
+      <div class="space-y-2">
+        <Skeleton class="h-4 w-48" />
+        <Skeleton class="h-4 w-32" />
+      </div>
+    </div>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Skeleton } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Skeleton],
+  template: `
+    <div class="flex items-center gap-4">
+      <uf-skeleton class="size-12 rounded-full" />
+      <div class="space-y-2">
+        <uf-skeleton class="h-4 w-48" />
+        <uf-skeleton class="h-4 w-32" />
+      </div>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Skeleton } from "@/components/astro";
+---
+
+<div class="flex items-center gap-4">
+  <Skeleton class="size-12 rounded-full" />
+  <div class="space-y-2">
+    <Skeleton class="h-4 w-48" />
+    <Skeleton class="h-4 w-32" />
+  </div>
+</div>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+Takes no children.
+
+Angular selector: `<uf-skeleton>`

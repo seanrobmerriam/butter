@@ -1,0 +1,71 @@
+---
+import PaginationEllipsis from "./PaginationEllipsis.astro";
+import PaginationLink from "./PaginationLink.astro";
+import PaginationNext from "./PaginationNext.astro";
+import PaginationPrevious from "./PaginationPrevious.astro";
+import { pageHref, pageItems } from "./pages";
+import type { HTMLAttributes } from "astro/types";
+
+export interface PaginationProps {
+  /** The number of pages. */
+  total: number;
+  /** How many pages show on each side of the current one before an ellipsis. */
+  siblings?: number;
+  /** Links each page: `{page}` is replaced by its number. Without it, pages are buttons that set `page`. */
+  href?: string;
+}
+
+interface Props
+  extends PaginationProps, Omit<HTMLAttributes<"nav">, "total" | "siblings" | "href" | "page"> {
+  page?: number;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  total,
+  siblings = 1,
+  href,
+  page = 1,
+  class: className,
+  style,
+  "aria-label": ariaLabel,
+  ...attrs
+} = Astro.props;
+
+const items = pageItems(page, total, siblings);
+---
+
+<nav
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "pagination"}
+  class:list={["mx-auto flex w-full justify-center", className]}
+  style={style}
+  {...attrs}
+>
+  <ul class="flex flex-row items-center gap-1">
+    <li>
+      <PaginationPrevious
+        href={href !== undefined && page > 1 ? pageHref(href, page - 1) : undefined}
+        aria-disabled={page <= 1 ? "true" : undefined}
+      />
+    </li>
+    {items.map((item) => (
+      <li>
+        {item.page === null ? (
+          <PaginationEllipsis />
+        ) : (
+          <PaginationLink
+            href={href !== undefined ? pageHref(href, item.page) : undefined}
+            isActive={item.page === page}
+          >{item.page}</PaginationLink>
+        )}
+      </li>
+    ))}
+    <li>
+      <PaginationNext
+        href={href !== undefined && page < total ? pageHref(href, page + 1) : undefined}
+        aria-disabled={page >= total ? "true" : undefined}
+      />
+    </li>
+  </ul>
+</nav>

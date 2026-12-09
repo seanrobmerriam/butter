@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-sidebar-menu-item": dataSidebarMenuItem,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  data-sidebar-menu-item={"data-sidebar-menu-item" in Astro.props ? dataSidebarMenuItem : "true"}
+  class:list={[className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

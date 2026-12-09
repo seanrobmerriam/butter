@@ -1,0 +1,255 @@
+---
+title: Card
+description: "A container that groups related content and actions."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/card/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/react";
+
+export function Example() {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardTitle>Team plan</CardTitle>
+        <CardDescription>For growing teams that need more seats.</CardDescription>
+        <CardAction><Badge>Popular</Badge></CardAction>
+      </CardHeader>
+      <CardContent><p>$24 per seat, billed monthly.</p></CardContent>
+      <CardFooter><Button className="w-full">Upgrade</Button></CardFooter>
+    </Card>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/vue";
+</script>
+
+<template>
+  <Card class="max-w-sm">
+    <CardHeader>
+      <CardTitle>Team plan</CardTitle>
+      <CardDescription>For growing teams that need more seats.</CardDescription>
+      <CardAction><Badge>Popular</Badge></CardAction>
+    </CardHeader>
+    <CardContent><p>$24 per seat, billed monthly.</p></CardContent>
+    <CardFooter><Button class="w-full">Upgrade</Button></CardFooter>
+  </Card>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/svelte";
+</script>
+
+<Card class="max-w-sm">
+  <CardHeader>
+    <CardTitle>Team plan</CardTitle>
+    <CardDescription>For growing teams that need more seats.</CardDescription>
+    <CardAction><Badge>Popular</Badge></CardAction>
+  </CardHeader>
+  <CardContent><p>$24 per seat, billed monthly.</p></CardContent>
+  <CardFooter><Button class="w-full">Upgrade</Button></CardFooter>
+</Card>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Card class="max-w-sm">
+      <CardHeader>
+        <CardTitle>Team plan</CardTitle>
+        <CardDescription>For growing teams that need more seats.</CardDescription>
+        <CardAction><Badge>Popular</Badge></CardAction>
+      </CardHeader>
+      <CardContent><p>$24 per seat, billed monthly.</p></CardContent>
+      <CardFooter><Button class="w-full">Upgrade</Button></CardFooter>
+    </Card>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Card class="max-w-sm">
+      <CardHeader>
+        <CardTitle>Team plan</CardTitle>
+        <CardDescription>For growing teams that need more seats.</CardDescription>
+        <CardAction><Badge>Popular</Badge></CardAction>
+      </CardHeader>
+      <CardContent><p>$24 per seat, billed monthly.</p></CardContent>
+      <CardFooter><Button class="w-full">Upgrade</Button></CardFooter>
+    </Card>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle],
+  template: `
+    <uf-card class="max-w-sm">
+      <uf-card-header>
+        <uf-card-title>Team plan</uf-card-title>
+        <uf-card-description>For growing teams that need more seats.</uf-card-description>
+        <uf-card-action><uf-badge>Popular</uf-badge></uf-card-action>
+      </uf-card-header>
+      <uf-card-content><p>$24 per seat, billed monthly.</p></uf-card-content>
+      <uf-card-footer><uf-button class="w-full">Upgrade</uf-button></uf-card-footer>
+    </uf-card>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/astro";
+---
+
+<Card class="max-w-sm">
+  <CardHeader>
+    <CardTitle>Team plan</CardTitle>
+    <CardDescription>For growing teams that need more seats.</CardDescription>
+    <CardAction><Badge>Popular</Badge></CardAction>
+  </CardHeader>
+  <CardContent><p>$24 per seat, billed monthly.</p></CardContent>
+  <CardFooter><Button class="w-full">Upgrade</Button></CardFooter>
+</Card>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Card
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"default" \| "sm"` | `"default"` |  |
+
+Angular selector: `<uf-card>`
+
+### CardAction
+
+Angular selector: `<uf-card-action>`
+
+### CardContent
+
+Angular selector: `<uf-card-content>`
+
+### CardDescription
+
+Angular selector: `<uf-card-description>`
+
+### CardFooter
+
+Angular selector: `<uf-card-footer>`
+
+### CardHeader
+
+Angular selector: `<uf-card-header>`
+
+### CardTitle
+
+Angular selector: `<uf-card-title>`

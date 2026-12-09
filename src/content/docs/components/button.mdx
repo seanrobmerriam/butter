@@ -1,0 +1,479 @@
+---
+title: Button
+description: "Triggers an action, or navigates when given an `href`."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/button/Usage.astro";
+import VariantsAndSizesExample from "@/examples/button/VariantsAndSizes.astro";
+import WithAnIconExample from "@/examples/button/WithAnIcon.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Button } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Button } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Button } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Button } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Button } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Button } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Button } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button } from "@/components/react";
+
+export function Example() {
+  return (
+    <Button>Save changes</Button>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button } from "@/components/vue";
+</script>
+
+<template>
+  <Button>Save changes</Button>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button } from "@/components/svelte";
+</script>
+
+<Button>Save changes</Button>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Button>Save changes</Button>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Button>Save changes</Button>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button],
+  template: `
+    <uf-button>Save changes</uf-button>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button } from "@/components/astro";
+---
+
+<Button>Save changes</Button>
+```
+
+</TabItem>
+</Tabs>
+
+## Variants and sizes
+
+<ComponentPreview>
+  <VariantsAndSizesExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button } from "@/components/react";
+
+export function Example() {
+  return (
+    <>
+      <Button variant="outline" size="sm">Cancel</Button>
+      <Button variant="destructive">Delete</Button>
+      <Button variant="ghost" pill>Ghost</Button>
+      <Button variant="link" href="/pricing">See pricing</Button>
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button } from "@/components/vue";
+</script>
+
+<template>
+  <Button variant="outline" size="sm">Cancel</Button>
+  <Button variant="destructive">Delete</Button>
+  <Button variant="ghost" pill>Ghost</Button>
+  <Button variant="link" href="/pricing">See pricing</Button>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button } from "@/components/svelte";
+</script>
+
+<Button variant="outline" size="sm">Cancel</Button>
+<Button variant="destructive">Delete</Button>
+<Button variant="ghost" pill>Ghost</Button>
+<Button variant="link" href="/pricing">See pricing</Button>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button } from "@/components/solid";
+
+export function Example() {
+  return (
+    <>
+      <Button variant="outline" size="sm">Cancel</Button>
+      <Button variant="destructive">Delete</Button>
+      <Button variant="ghost" pill>Ghost</Button>
+      <Button variant="link" href="/pricing">See pricing</Button>
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Button variant="outline" size="sm">Cancel</Button>
+      <Button variant="destructive">Delete</Button>
+      <Button variant="ghost" pill>Ghost</Button>
+      <Button variant="link" href="/pricing">See pricing</Button>
+    </>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button],
+  template: `
+    <uf-button variant="outline" size="sm">Cancel</uf-button>
+    <uf-button variant="destructive">Delete</uf-button>
+    <uf-button variant="ghost" [pill]="true">Ghost</uf-button>
+    <uf-button variant="link" href="/pricing">See pricing</uf-button>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button } from "@/components/astro";
+---
+
+<Button variant="outline" size="sm">Cancel</Button>
+<Button variant="destructive">Delete</Button>
+<Button variant="ghost" pill>Ghost</Button>
+<Button variant="link" href="/pricing">See pricing</Button>
+```
+
+</TabItem>
+</Tabs>
+
+## With an icon
+
+Use the `leftIcon` and `rightIcon` slots, or set `iconOnly` for a square button (give it an `aria-label`).
+
+<ComponentPreview>
+  <WithAnIconExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, HugeIcon } from "@/components/react";
+import { MailSend01Icon, Settings01Icon } from "@/components/react/icon/icons";
+
+export function Example() {
+  return (
+    <>
+      <Button leftIcon={<HugeIcon icon={MailSend01Icon} size="sm" />}>Send</Button>
+      <Button variant="outline" iconOnly aria-label="Settings">
+        <HugeIcon icon={Settings01Icon} size="sm" />
+      </Button>
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, HugeIcon } from "@/components/vue";
+import { MailSend01Icon, Settings01Icon } from "@/components/vue/icon/icons";
+</script>
+
+<template>
+  <Button>
+    Send
+    <template #leftIcon>
+      <HugeIcon :icon="MailSend01Icon" size="sm" />
+    </template>
+  </Button>
+  <Button variant="outline" iconOnly aria-label="Settings">
+    <HugeIcon :icon="Settings01Icon" size="sm" />
+  </Button>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, HugeIcon } from "@/components/svelte";
+  import { MailSend01Icon, Settings01Icon } from "@/components/svelte/icon/icons";
+</script>
+
+<Button>
+  Send
+  {#snippet leftIcon()}
+    <HugeIcon icon={MailSend01Icon} size="sm" />
+  {/snippet}
+</Button>
+<Button variant="outline" iconOnly aria-label="Settings">
+  <HugeIcon icon={Settings01Icon} size="sm" />
+</Button>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, HugeIcon } from "@/components/solid";
+import { MailSend01Icon, Settings01Icon } from "@/components/solid/icon/icons";
+
+export function Example() {
+  return (
+    <>
+      <Button leftIcon={<HugeIcon icon={MailSend01Icon} size="sm" />}>Send</Button>
+      <Button variant="outline" iconOnly aria-label="Settings">
+        <HugeIcon icon={Settings01Icon} size="sm" />
+      </Button>
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, HugeIcon } from "@/components/qwik";
+import { MailSend01Icon, Settings01Icon } from "@/components/qwik/icon/icons";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Button leftIcon$={() => <HugeIcon icon={MailSend01Icon} size="sm" />}>Send</Button>
+      <Button variant="outline" iconOnly aria-label="Settings">
+        <HugeIcon icon={Settings01Icon} size="sm" />
+      </Button>
+    </>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, HugeIcon } from "@/components/angular";
+import { MailSend01Icon, Settings01Icon } from "@/components/angular/icon/icons";
+import { ButtonLeftIcon } from "@/components/angular/button/button";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, HugeIcon, ButtonLeftIcon],
+  template: `
+    <uf-button>
+      Send
+      <ng-template ufButtonLeftIcon>
+        <uf-huge-icon [icon]="MailSend01Icon" size="sm" />
+      </ng-template>
+    </uf-button>
+    <uf-button
+      variant="outline"
+      [iconOnly]="true"
+      [ufAttributes]="{ 'aria-label': 'Settings' }"
+    >
+      <uf-huge-icon [icon]="Settings01Icon" size="sm" />
+    </uf-button>
+  `,
+})
+export class Example {
+  protected readonly MailSend01Icon = MailSend01Icon;
+  protected readonly Settings01Icon = Settings01Icon;
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, HugeIcon } from "@/components/astro";
+import { MailSend01Icon, Settings01Icon } from "@/components/astro/icon/icons";
+---
+
+<Button>
+  Send
+  <HugeIcon slot="leftIcon" icon={MailSend01Icon} size="sm" />
+</Button>
+<Button variant="outline" iconOnly aria-label="Settings">
+  <HugeIcon icon={Settings01Icon} size="sm" />
+</Button>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` |  |
+| `iconOnly` | `boolean` | `false` |  |
+| `pill` | `boolean` | `false` |  |
+| `href` | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+
+### Slots
+
+| Slot | React / Solid prop | Description |
+| --- | --- | --- |
+| `default` | `children` | The component's content. |
+| `leftIcon` | `leftIcon` |  |
+| `rightIcon` | `rightIcon` |  |
+
+Angular selector: `<uf-button>`

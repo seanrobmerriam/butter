@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-hover-card-trigger": dataHoverCardTrigger,
+  ...attrs
+} = Astro.props;
+---
+
+<span
+  class:list={["cursor-pointer", className]}
+  data-hover-card-trigger={"data-hover-card-trigger" in Astro.props ? dataHoverCardTrigger : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

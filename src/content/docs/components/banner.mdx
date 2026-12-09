@@ -1,0 +1,239 @@
+---
+title: Banner
+description: "A full-width strip for site-wide announcements, optionally dismissible and pinned to the viewport."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/banner/Usage.astro";
+
+A notice strip. A dismissed banner hides and emits the `dismiss` event; with a `storageKey` it stays hidden on later visits, once the page's script runs (it may show briefly before).
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Banner } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Banner } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Banner } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Banner } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Banner } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Banner } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Banner } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+With a `storageKey`, a dismissed banner stays hidden on later visits.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Banner, Button } from "@/components/react";
+
+export function Example() {
+  return (
+    <Banner
+      dismissible
+      storageKey="launch-2026"
+      variant="muted"
+      actions={<Button size="sm" variant="link" href="/blog/launch">Read the announcement</Button>}
+    >
+      Butter UI 1.0 is here.
+    </Banner>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Banner, Button } from "@/components/vue";
+</script>
+
+<template>
+  <Banner dismissible storageKey="launch-2026" variant="muted">
+    Butter UI 1.0 is here.
+    <template #actions>
+      <Button size="sm" variant="link" href="/blog/launch">Read the announcement</Button>
+    </template>
+  </Banner>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Banner, Button } from "@/components/svelte";
+</script>
+
+<Banner dismissible storageKey="launch-2026" variant="muted">
+  Butter UI 1.0 is here.
+  {#snippet actions()}
+    <Button size="sm" variant="link" href="/blog/launch">Read the announcement</Button>
+  {/snippet}
+</Banner>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Banner, Button } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Banner
+      dismissible
+      storageKey="launch-2026"
+      variant="muted"
+      actions={<Button size="sm" variant="link" href="/blog/launch">Read the announcement</Button>}
+    >
+      Butter UI 1.0 is here.
+    </Banner>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Banner, Button } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Banner
+      dismissible
+      storageKey="launch-2026"
+      variant="muted"
+      actions$={() => <Button size="sm" variant="link" href="/blog/launch">Read the announcement</Button>}
+    >
+      Butter UI 1.0 is here.
+    </Banner>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Banner, Button } from "@/components/angular";
+import { BannerActions } from "@/components/angular/banner/banner";
+
+@Component({
+  selector: "app-example",
+  imports: [Banner, Button, BannerActions],
+  template: `
+    <uf-banner [dismissible]="true" storageKey="launch-2026" variant="muted">
+      Butter UI 1.0 is here.
+      <ng-template ufBannerActions>
+        <uf-button size="sm" variant="link" href="/blog/launch">Read the announcement</uf-button>
+      </ng-template>
+    </uf-banner>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Banner, Button } from "@/components/astro";
+---
+
+<Banner dismissible storageKey="launch-2026" variant="muted">
+  Butter UI 1.0 is here.
+  <Button slot="actions" size="sm" variant="link" href="/blog/launch">Read the announcement</Button>
+</Banner>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `storageKey` | `string` | — | Unique key. When set, dismissing the banner is remembered in localStorage so it stays hidden on future page loads. |
+| `dismissible` | `boolean` | `false` |  |
+| `variant` | `"default" \| "outline" \| "muted" \| "dark"` | `"default"` | "dark" inverts the theme tokens (near-black in light mode); "outline" is a clean bordered card on the page background. |
+| `position` | `"static" \| "top" \| "bottom"` | `"static"` | "static" renders in flow where placed; "top"/"bottom" pin the banner to the viewport edge. |
+| `floating` | `boolean` | `false` | Detach from the edge: margins, rounded corners, and a shadow. |
+| `align` | `"stretch" \| "start" \| "center" \| "end"` | `"stretch"` | Floating only. "stretch" spans the viewport width (minus margins); "start"/"center"/"end" shrink the banner to its content and place it. |
+
+### Events
+
+| Event | React / Solid prop | Payload | Description |
+| --- | --- | --- | --- |
+| `dismiss` | `onDismiss` | — |  |
+
+### Slots
+
+| Slot | React / Solid prop | Description |
+| --- | --- | --- |
+| `default` | `children` | The component's content. |
+| `actions` | `actions` |  |
+
+Angular selector: `<uf-banner>`

@@ -1,0 +1,222 @@
+---
+title: Icon
+description: "Renders a Hugeicons stroke icon from its icon data."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/icon/Usage.astro";
+
+Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which you need installed. Each framework's `icon/icons` module re-exports the icons the components use, under their official Hugeicons names; you can also import any icon from the package directly.
+
+Renders a Hugeicons stroke icon from `@hugeicons/core-free-icons` data.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { HugeIcon } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { HugeIcon } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { HugeIcon } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { HugeIcon } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { HugeIcon } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { HugeIcon } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { HugeIcon } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+`size` takes a named size (`xs` to `xl`) or a pixel number. The icon uses `currentColor` unless you set `color`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { HugeIcon } from "@/components/react";
+import { Rocket01Icon } from "@/components/react/icon/icons";
+
+export function Example() {
+  return (
+    <>
+      <HugeIcon icon={Rocket01Icon} />
+      <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+      <HugeIcon icon={Rocket01Icon} size={40} />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { HugeIcon } from "@/components/vue";
+import { Rocket01Icon } from "@/components/vue/icon/icons";
+</script>
+
+<template>
+  <HugeIcon :icon="Rocket01Icon" />
+  <HugeIcon :icon="Rocket01Icon" size="lg" color="tomato" />
+  <HugeIcon :icon="Rocket01Icon" :size="40" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { HugeIcon } from "@/components/svelte";
+  import { Rocket01Icon } from "@/components/svelte/icon/icons";
+</script>
+
+<HugeIcon icon={Rocket01Icon} />
+<HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+<HugeIcon icon={Rocket01Icon} size={40} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { HugeIcon } from "@/components/solid";
+import { Rocket01Icon } from "@/components/solid/icon/icons";
+
+export function Example() {
+  return (
+    <>
+      <HugeIcon icon={Rocket01Icon} />
+      <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+      <HugeIcon icon={Rocket01Icon} size={40} />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { HugeIcon } from "@/components/qwik";
+import { Rocket01Icon } from "@/components/qwik/icon/icons";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <HugeIcon icon={Rocket01Icon} />
+      <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+      <HugeIcon icon={Rocket01Icon} size={40} />
+    </>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { HugeIcon } from "@/components/angular";
+import { Rocket01Icon } from "@/components/angular/icon/icons";
+
+@Component({
+  selector: "app-example",
+  imports: [HugeIcon],
+  template: `
+    <uf-huge-icon [icon]="Rocket01Icon" />
+    <uf-huge-icon [icon]="Rocket01Icon" size="lg" color="tomato" />
+    <uf-huge-icon [icon]="Rocket01Icon" [size]="40" />
+  `,
+})
+export class Example {
+  protected readonly Rocket01Icon = Rocket01Icon;
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { HugeIcon } from "@/components/astro";
+import { Rocket01Icon } from "@/components/astro/icon/icons";
+---
+
+<HugeIcon icon={Rocket01Icon} />
+<HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+<HugeIcon icon={Rocket01Icon} size={40} />
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` * | `HugeIconData` | — |  |
+| `size` | `HugeIconSize \| number` | — | Named Tailwind size tokens, or a number (pixels) for width/height |
+| `color` | `string` | — | Forwarded to the root SVG (e.g. currentColor context) |
+
+\* Required.
+
+Takes no children.
+
+Angular selector: `<uf-huge-icon>`
+
+### Types
+
+```ts
+export type HugeIconSize = "xs" | "sm" | "base" | "md" | "lg" | "xl";
+
+export type HugeIconData = readonly (readonly (string | HugeIconAttributes)[])[];
+```

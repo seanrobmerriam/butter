@@ -1,0 +1,264 @@
+---
+title: Timeline
+description: "A vertical list of events in time order."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/timeline/Usage.astro";
+
+A vertical timeline. Its items are data rather than child components, since a list item must be the list's own child. Customize an item's text with the `item` slot (TimelineTitle, TimelineTime and TimelineDescription fit there).
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+The items are data. Mark the current one `active`.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Timeline } from "@/components/react";
+
+const items = [
+  { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+  { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+  { title: "Delivered", description: "Expected Dec 5" },
+];
+
+export function Example() {
+  return (
+    <Timeline items={items} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Timeline } from "@/components/vue";
+
+const items = [
+  { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+  { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+  { title: "Delivered", description: "Expected Dec 5" },
+];
+</script>
+
+<template>
+  <Timeline :items="items" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Timeline } from "@/components/svelte";
+
+  const items = [
+    { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+    { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+    { title: "Delivered", description: "Expected Dec 5" },
+  ];
+</script>
+
+<Timeline items={items} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Timeline } from "@/components/solid";
+
+const items = [
+  { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+  { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+  { title: "Delivered", description: "Expected Dec 5" },
+];
+
+export function Example() {
+  return (
+    <Timeline items={items} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Timeline } from "@/components/qwik";
+
+const items = [
+  { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+  { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+  { title: "Delivered", description: "Expected Dec 5" },
+];
+
+export const Example = component$(() => {
+  return (
+    <Timeline items={items} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Timeline } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Timeline],
+  template: `
+    <uf-timeline [items]="items" />
+  `,
+})
+export class Example {
+  protected readonly items = [
+    { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+    { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+    { title: "Delivered", description: "Expected Dec 5" },
+  ];
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Timeline } from "@/components/astro";
+
+const items = [
+  { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+  { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+  { title: "Delivered", description: "Expected Dec 5" },
+];
+---
+
+<Timeline items={items} />
+```
+
+</TabItem>
+</Tabs>
+
+`TimelineTitle`, `TimelineTime` and `TimelineDescription` are building blocks for Timeline's `item` slot, which receives `{ item, index }`.
+
+## API reference
+
+### Timeline
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` * | `TimelineItemData[]` | — |  |
+
+\* Required.
+
+#### Slots
+
+| Slot | React / Solid prop | Slot props | Description |
+| --- | --- | --- | --- |
+| `item` | `renderItem` | `{ item: TimelineItemData; index: number }` |  |
+
+Angular selector: `<uf-timeline>`
+
+### TimelineDescription
+
+Angular selector: `<uf-timeline-description>`
+
+### TimelineTime
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `datetime` | `string` | — |  |
+
+Angular selector: `<uf-timeline-time>`
+
+### TimelineTitle
+
+Angular selector: `<uf-timeline-title>`
+
+### Types
+
+```ts
+export interface TimelineItemData {
+  title: string;
+  /** The time as shown. */
+  time?: string;
+  /** The time as an ISO string, for the <time> element. */
+  datetime?: string;
+  description?: string;
+  /** Marks the current step — fills the dot with the primary color */
+  active?: boolean;
+}
+```

@@ -1,0 +1,32 @@
+---
+import type { CarouselStateKey } from "./Carousel.astro";
+import { emptyCarouselState } from "./scroll";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-carousel-content": dataCarouselContent,
+  ...attrs
+} = Astro.props;
+
+const initial = emptyCarouselState();
+const carousel = initial as CarouselStateKey;
+const perView = carousel.layout.slidesPerView;
+---
+
+<div
+  class:list={["flex snap-mandatory overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", carousel.vertical ? "flex-col overflow-y-auto snap-y h-full" : "overflow-x-auto snap-x", className]}
+  style={{ gap: `${carousel.layout.spacing}px`, "--carousel-slide": perView === "auto"
+    ? "auto"
+    : `calc((100% - ${(perView - 1) * carousel.layout.spacing}px) / ${perView})`, ...style }}
+  data-carousel-content={"data-carousel-content" in Astro.props ? dataCarouselContent : "true"}
+  {...attrs}
+>
+  <slot />
+</div>

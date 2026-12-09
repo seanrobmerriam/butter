@@ -1,0 +1,11 @@
+---
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/astro";
+---
+
+<InputGroup layout="block">
+  <InputGroupTextarea placeholder="Write a comment…" rows={3} />
+  <InputGroupAddon align="block-end">
+    <InputGroupText>Markdown supported</InputGroupText>
+    <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>

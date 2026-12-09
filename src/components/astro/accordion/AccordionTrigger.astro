@@ -1,0 +1,44 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { ArrowDown01Icon } from "../icon/icons";
+import type { AccordionItemInfoKey, AccordionItemOpenKey } from "./AccordionItem.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  type,
+  id,
+  "aria-controls": ariaControls,
+  "aria-expanded": ariaExpanded,
+  "data-accordion-trigger": dataAccordionTrigger,
+  "data-value": dataValue,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const isOpen = closed as AccordionItemOpenKey;
+const item = undefined as AccordionItemInfoKey | undefined;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  id={"id" in Astro.props ? id : item?.triggerId}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : item?.contentId}
+  aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : isOpen ? "true" : "false"}
+  data-accordion-trigger={"data-accordion-trigger" in Astro.props ? dataAccordionTrigger : "true"}
+  data-value={"data-value" in Astro.props ? dataValue : item?.value}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  class:list={["flex w-full flex-1 cursor-pointer items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+  <HugeIcon icon={ArrowDown01Icon} size={16} class="shrink-0 transition-transform duration-200" />
+</button>

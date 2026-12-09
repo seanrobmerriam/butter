@@ -1,0 +1,23 @@
+---
+import type { CommandState, CommandStateKey } from "./Command.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, "data-command-empty": dataCommandEmpty, ...attrs } = Astro.props;
+
+const empty = { query: "", active: "", matches: 1 } as CommandState;
+const state = empty as CommandStateKey;
+---
+
+<div
+  class:list={["py-6 text-center text-sm text-muted-foreground", state.matches > 0 ? "hidden" : null, className]}
+  data-command-empty={"data-command-empty" in Astro.props ? dataCommandEmpty : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot>No results found.</slot>
+</div>

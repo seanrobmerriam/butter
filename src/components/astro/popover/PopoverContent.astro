@@ -1,0 +1,53 @@
+---
+import { type FloatingAlign, type FloatingSide, floatingClasses } from "../lib/floating";
+import type { PopoverContentIdKey, PopoverOpenKey } from "./Popover.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface PopoverContentProps {
+  align?: FloatingAlign;
+  side?: FloatingSide;
+  /** Pixels between the trigger and the content. */
+  sideOffset?: number;
+}
+
+interface Props
+  extends PopoverContentProps, Omit<HTMLAttributes<"div">, "align" | "side" | "sideOffset"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  align = "center",
+  side = "bottom",
+  sideOffset = 4,
+  class: className,
+  style,
+  id: id_1,
+  "data-popover-content": dataPopoverContent,
+  "data-side": dataSide,
+  "data-align": dataAlign,
+  "data-state": dataState,
+  role,
+  "aria-modal": ariaModal,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as PopoverOpenKey;
+const id = undefined as PopoverContentIdKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id_1 : id}
+  class:list={["z-50 w-72 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-none", floatingClasses(side, align), open ? null : "hidden", className]}
+  style={{ margin: `${sideOffset}px`, ...style }}
+  data-popover-content={"data-popover-content" in Astro.props ? dataPopoverContent : "true"}
+  data-side={"data-side" in Astro.props ? dataSide : side}
+  data-align={"data-align" in Astro.props ? dataAlign : align}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  role={"role" in Astro.props ? role : "dialog"}
+  aria-modal={"aria-modal" in Astro.props ? ariaModal : "false"}
+  {...attrs}
+>
+  <slot />
+</div>

@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface LabelProps {
+  /** Shows a required marker after the text. */
+  required?: boolean;
+}
+
+interface Props extends LabelProps, Omit<HTMLAttributes<"label">, "required"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { required = false, class: className, style, ...attrs } = Astro.props;
+---
+
+<label
+  class:list={["text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+  {required ? (
+    <span class="text-destructive ml-1">*</span>
+  ) : null}
+</label>

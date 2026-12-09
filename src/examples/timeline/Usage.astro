@@ -1,0 +1,11 @@
+---
+import { Timeline } from "@/components/astro";
+
+const items = [
+  { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+  { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+  { title: "Delivered", description: "Expected Dec 5" },
+];
+---
+
+<Timeline items={items} />

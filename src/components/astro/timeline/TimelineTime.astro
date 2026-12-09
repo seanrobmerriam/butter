@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface TimelineTimeProps {
+  datetime?: string;
+}
+
+interface Props extends TimelineTimeProps, Omit<HTMLAttributes<"time">, "datetime"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  datetime,
+  class: className,
+  style,
+  "data-timeline-time": dataTimelineTime,
+  ...attrs
+} = Astro.props;
+---
+
+<time
+  class:list={["text-xs text-muted-foreground", className]}
+  datetime={datetime}
+  data-timeline-time={"data-timeline-time" in Astro.props ? dataTimelineTime : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</time>

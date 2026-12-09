@@ -1,0 +1,75 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface InputOTPContext {
+  /** The regex source each character must match. */
+  pattern: string;
+  disabled: boolean;
+}
+
+export interface InputOTPProps {
+  /** Maximum length of the OTP (number of slots) */
+  maxLength: number;
+  /** "digits", "alphanumeric", or a regex of your own (default: digits) */
+  pattern?: string;
+  disabled?: boolean;
+  /** Initial value, when `v-model:value` isn't bound. */
+  defaultValue?: string;
+  /** Name attribute for form submission */
+  name?: string;
+}
+
+export type InputOTPValueKey = string;
+
+export type InputOTPContextKey = InputOTPContext;
+
+interface Props
+  extends
+    InputOTPProps,
+    Omit<
+      HTMLAttributes<"div">,
+      "maxLength" | "pattern" | "disabled" | "defaultValue" | "name" | "value"
+    > {
+  value?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  maxLength: _maxLength,
+  pattern: _pattern,
+  disabled = false,
+  defaultValue = "",
+  name,
+  value,
+  class: className,
+  style,
+  role,
+  "data-input-otp": dataInputOtp,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+
+const current = value ?? defaultValue;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["flex items-center gap-2", disabled ? "opacity-50 cursor-not-allowed" : null, className]}
+  data-input-otp={"data-input-otp" in Astro.props ? dataInputOtp : "true"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "true" : undefined}
+  style={style}
+  {...attrs}
+>
+  <div role="group" aria-label="One-time password input" class="contents">
+    <slot />
+  </div>
+  {name ? (
+    <input
+      type="hidden"
+      name={name}
+      value={current.replace(/ /g, "")}
+      data-otp-hidden-input="true"
+    />
+  ) : null}
+</div>

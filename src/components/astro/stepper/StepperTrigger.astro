@@ -1,0 +1,65 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Link02Icon } from "../icon/icons";
+import type { StepperState, StepperStateKey } from "./Stepper.astro";
+import type { StepperItemStepKey } from "./StepperItem.astro";
+import { stepLabel, stepState } from "./steps";
+import type { HTMLAttributes } from "astro/types";
+
+export interface StepperTriggerProps {
+  /** Renders the trigger as a link. */
+  href?: string;
+}
+
+interface Props
+  extends StepperTriggerProps, Omit<HTMLAttributes<"a"> & HTMLAttributes<"button">, "href"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  href,
+  class: className,
+  style,
+  type,
+  "data-stepper-trigger": dataStepperTrigger,
+  "aria-label": ariaLabel,
+  "aria-disabled": ariaDisabled,
+  ...attrs
+} = Astro.props;
+
+const initial = { active: 0, total: 0, reached: 0, linear: false } as StepperState;
+const stepper = initial as StepperStateKey;
+const step = 0 as StepperItemStepKey;
+const state = stepState(step, stepper.active);
+const locked = stepper.linear && step > stepper.reached;
+
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={Tag === "a" ? href : undefined}
+  type={"type" in Astro.props ? type : href ? undefined : "button"}
+  data-stepper-trigger={"data-stepper-trigger" in Astro.props ? dataStepperTrigger : "true"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : stepLabel(step, stepper.total, state)}
+  aria-disabled={"aria-disabled" in Astro.props ? ariaDisabled : locked ? "true" : undefined}
+  class:list={["group relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium transition-colors bg-muted text-muted-foreground [[data-state=completed]_&]:bg-primary [[data-state=completed]_&]:text-primary-foreground [[data-state=active]_&]:bg-primary [[data-state=active]_&]:text-primary-foreground [[data-state=upcoming]_&]:bg-muted [[data-state=upcoming]_&]:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-50", className]}
+  style={style}
+  {...attrs}
+>
+  {href ? (
+    <>
+      <span class="transition-opacity group-hover:opacity-0">
+        <slot />
+      </span>
+      <HugeIcon
+        icon={Link02Icon}
+        class="absolute size-4 opacity-0 transition-opacity group-hover:opacity-100"
+      />
+    </>
+  ) : (
+    <>
+      <slot />
+    </>
+  )}
+</Tag>

@@ -1,0 +1,181 @@
+---
+title: Rating
+description: "A read-only star rating, including partial stars."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/rating/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Rating } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Rating } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Rating } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Rating } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Rating } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Rating } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Rating } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Fractional values fill part of a star. Screen readers announce the `label`, or “Rated 3.5 out of 5”.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Rating } from "@/components/react";
+
+export function Example() {
+  return (
+    <Rating value={3.5} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Rating } from "@/components/vue";
+</script>
+
+<template>
+  <Rating :value="3.5" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Rating } from "@/components/svelte";
+</script>
+
+<Rating value={3.5} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Rating } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Rating value={3.5} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Rating } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Rating value={3.5} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Rating } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Rating],
+  template: `
+    <uf-rating [value]="3.5" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Rating } from "@/components/astro";
+---
+
+<Rating value={3.5} />
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `number` | — | Rating value; fractions render partially filled stars (e.g. 4.5). |
+| `max` | `number` | `5` |  |
+| `label` | `string` | — | Custom accessible label. Defaults to "Rated \{value\} out of \{max\}". |
+
+\* Required.
+
+Takes no children.
+
+Angular selector: `<uf-rating>`

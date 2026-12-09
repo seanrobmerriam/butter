@@ -1,0 +1,33 @@
+---
+import type { CommandIdKey } from "./Command.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  "data-command-list": dataCommandList,
+  role,
+  "aria-label": ariaLabel,
+  ...attrs
+} = Astro.props;
+
+const base = "" as CommandIdKey;
+---
+
+<div
+  id={"id" in Astro.props ? id : `${base}-list`}
+  class:list={["max-h-[300px] overflow-y-auto overflow-x-hidden", className]}
+  data-command-list={"data-command-list" in Astro.props ? dataCommandList : "true"}
+  role={"role" in Astro.props ? role : "listbox"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "Suggestions"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

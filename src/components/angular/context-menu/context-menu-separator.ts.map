@@ -1,0 +1,1 @@
+{"version":3,"file":"context-menu-separator.ts","sources":["../../../src/context-menu/ContextMenuSeparator.uf.tsx"],"sourcesContent":["export default function ContextMenuSeparator() {\n\treturn <div class=\"-mx-1 my-1 h-px bg-border\" role=\"separator\" />;\n}\n"],"names":[],"mappings":""}

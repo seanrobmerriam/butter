@@ -1,0 +1,217 @@
+---
+title: Aspect Ratio
+description: "Keeps its content at a fixed width-to-height ratio as it resizes."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/aspect-ratio/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { AspectRatio } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { AspectRatio } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { AspectRatio } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { AspectRatio } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { AspectRatio } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { AspectRatio } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { AspectRatio } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+`ratio` is width divided by height; it defaults to 16 / 9.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { AspectRatio } from "@/components/react";
+
+export function Example() {
+  return (
+    <AspectRatio ratio={4 / 3}>
+      <img
+        src="/examples/mountain-lake.svg"
+        alt="A mountain lake at dawn"
+        className="size-full rounded-lg object-cover"
+      />
+    </AspectRatio>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { AspectRatio } from "@/components/vue";
+</script>
+
+<template>
+  <AspectRatio :ratio="4 / 3">
+    <img
+      src="/examples/mountain-lake.svg"
+      alt="A mountain lake at dawn"
+      class="size-full rounded-lg object-cover"
+    />
+  </AspectRatio>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { AspectRatio } from "@/components/svelte";
+</script>
+
+<AspectRatio ratio={4 / 3}>
+  <img
+    src="/examples/mountain-lake.svg"
+    alt="A mountain lake at dawn"
+    class="size-full rounded-lg object-cover"
+  />
+</AspectRatio>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { AspectRatio } from "@/components/solid";
+
+export function Example() {
+  return (
+    <AspectRatio ratio={4 / 3}>
+      <img
+        src="/examples/mountain-lake.svg"
+        alt="A mountain lake at dawn"
+        class="size-full rounded-lg object-cover"
+      />
+    </AspectRatio>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { AspectRatio } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <AspectRatio ratio={4 / 3}>
+      <img
+        src="/examples/mountain-lake.svg"
+        alt="A mountain lake at dawn"
+        class="size-full rounded-lg object-cover"
+      />
+    </AspectRatio>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { AspectRatio } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [AspectRatio],
+  template: `
+    <uf-aspect-ratio [ratio]="4 / 3">
+      <img
+        src="/examples/mountain-lake.svg"
+        alt="A mountain lake at dawn"
+        class="size-full rounded-lg object-cover"
+      />
+    </uf-aspect-ratio>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { AspectRatio } from "@/components/astro";
+---
+
+<AspectRatio ratio={4 / 3}>
+  <img
+    src="/examples/mountain-lake.svg"
+    alt="A mountain lake at dawn"
+    class="size-full rounded-lg object-cover"
+  />
+</AspectRatio>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ratio` | `number` | `1.7777777777777777` | Width divided by height (default 16 / 9). |
+
+Angular selector: `<uf-aspect-ratio>`

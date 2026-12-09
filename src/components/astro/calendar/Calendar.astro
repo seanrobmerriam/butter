@@ -1,0 +1,198 @@
+---
+import {
+  type DayState,
+  dayClasses,
+  monthGrid,
+  monthOf,
+  outsideBounds,
+  shiftDate,
+  todayISO,
+  weekdays,
+} from "./dates";
+import type { HTMLAttributes } from "astro/types";
+
+export interface CalendarProps {
+  /** "single" selects one date (`v-model:value`), "range" a pair (`v-model:from`, `v-model:to`). */
+  mode?: "single" | "range";
+  /** Number of months shown side by side (stacked on small screens) */
+  months?: number;
+  /** Earliest/latest selectable date, ISO format YYYY-MM-DD */
+  min?: string;
+  max?: string;
+  /** First day of the week: 0 = Sunday, 1 = Monday */
+  weekStartsOn?: 0 | 1;
+  /** Locale for month and day names. */
+  locale?: string;
+  /**
+   * Form field name. Single mode renders one hidden input; range mode
+   * renders `<name>-from` and `<name>-to`.
+   */
+  name?: string;
+}
+
+interface Props
+  extends
+    CalendarProps,
+    Omit<
+      HTMLAttributes<"div">,
+      | "mode"
+      | "months"
+      | "min"
+      | "max"
+      | "weekStartsOn"
+      | "locale"
+      | "name"
+      | "value"
+      | "from"
+      | "to"
+    > {
+  value?: string;
+  from?: string;
+  to?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const navButton =
+  "absolute top-3 z-10 inline-flex size-7 items-center justify-center rounded-md border bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+
+const {
+  mode = "single",
+  months = 1,
+  min,
+  max,
+  weekStartsOn = 1,
+  locale = "en-US",
+  name,
+  value = "",
+  from = "",
+  to = "",
+  class: className,
+  style,
+  "data-calendar": dataCalendar,
+  "data-mode": dataMode,
+  ...attrs
+} = Astro.props;
+
+const today = todayISO();
+const anchor = (mode === "range" ? from : value) || today;
+const viewMonth = "" as string;
+const focused = "" as string;
+const firstMonth = viewMonth || monthOf(anchor);
+const count = Math.max(1, months);
+const grid = Array.from({ length: count }, (_, offset) =>
+  monthGrid(monthOf(firstMonth, offset), weekStartsOn, locale),
+);
+const headers = weekdays(weekStartsOn, locale);
+const focusTarget = focused || anchor;
+const canPrev = !(min && shiftDate(firstMonth, -1) < min);
+const canNext = !(max && monthOf(firstMonth, count) > max);
+const liveLabel = grid.map((month) => month.label).join(" – ");
+
+function state(iso: string): DayState {
+  const start = mode === "range" ? from === iso : value === iso;
+  const end = mode === "range" && to !== "" && to === iso;
+  const inRange = mode === "range" && from !== "" && to !== "" && iso > from && iso < to;
+  return {
+    selected: start || end || inRange,
+    start,
+    end,
+    inRange,
+    today: iso === today,
+    disabled: outsideBounds(iso, min, max),
+    joinRight: mode === "range" && start && to !== "" && to !== iso,
+    joinLeft: mode === "range" && end && from !== iso,
+  };
+}
+---
+
+<div
+  class:list={["relative w-fit rounded-lg border bg-background p-3", className]}
+  data-calendar={"data-calendar" in Astro.props ? dataCalendar : "true"}
+  data-mode={"data-mode" in Astro.props ? dataMode : mode}
+  style={style}
+  {...attrs}
+>
+  <button
+    type="button"
+    aria-label="Previous month"
+    class:list={[navButton, "left-3"]}
+    disabled={!canPrev}
+  >
+    <svg
+      class="size-4"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    aria-label="Next month"
+    class:list={[navButton, "right-3"]}
+    disabled={!canNext}
+  >
+    <svg
+      class="size-4"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  </button>
+  <span class="sr-only" aria-live="polite">{liveLabel}</span>
+  <div role="presentation" class="flex flex-col gap-6 sm:flex-row" data-calendar-months="true">
+    {grid.map((month) => (
+      <div>
+        <div class="flex h-7 items-center justify-center text-sm font-medium">{month.label}</div>
+        <div role="grid" class="mt-3" aria-label={month.label}>
+          <div role="row" class="flex">
+            {headers.map((weekday) => (
+              <div
+                role="columnheader"
+                aria-label={weekday.long}
+                class="flex size-8 items-center justify-center text-xs font-normal text-muted-foreground"
+              >{weekday.short}</div>
+            ))}
+          </div>
+          {month.weeks.map((week) => (
+            <div role="row" class="flex">
+              {week.days.map((day) => (
+                <button
+                  type="button"
+                  role="gridcell"
+                  data-calendar-day={day.iso}
+                  aria-label={day.label}
+                  aria-selected={state(day.iso).selected ? "true" : undefined}
+                  disabled={state(day.iso).disabled || (day.outside && count > 1)}
+                  tabindex={day.iso === focusTarget && !(day.outside && count > 1) ? 0 : -1}
+                  class:list={[dayClasses(state(day.iso), day.outside, count > 1)]}
+                >{day.day}</button>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  {name && mode === "single" ? (
+    <input type="hidden" name={name} value={value} data-calendar-input="true" />
+  ) : null}
+  {name && mode === "range" ? (
+    <input type="hidden" name={`${name}-from`} value={from} data-calendar-input-from="true" />
+  ) : null}
+  {name && mode === "range" ? (
+    <input type="hidden" name={`${name}-to`} value={to} data-calendar-input-to="true" />
+  ) : null}
+</div>

@@ -1,0 +1,19 @@
+---
+import { Select } from "@/components/astro";
+
+const groups = [
+  {
+    label: "Fruit",
+    options: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+    ],
+  },
+  {
+    label: "Vegetables",
+    options: [{ value: "carrot", label: "Carrot" }],
+  },
+];
+---
+
+<Select name="food" placeholder="Pick one" groups={groups} />

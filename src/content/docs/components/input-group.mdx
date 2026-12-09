@@ -1,0 +1,455 @@
+---
+title: Input Group
+description: "Combines an input or textarea with addons such as icons, text and buttons."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/input-group/Usage.astro";
+import BlockLayoutExample from "@/examples/input-group/BlockLayout.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/react";
+import { Search01Icon } from "@/components/react/icon/icons";
+
+export function Example() {
+  return (
+    <InputGroup>
+      <InputGroupAddon><HugeIcon icon={Search01Icon} size="sm" /></InputGroupAddon>
+      <InputGroupInput placeholder="Search…" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton>Go</InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/vue";
+import { Search01Icon } from "@/components/vue/icon/icons";
+</script>
+
+<template>
+  <InputGroup>
+    <InputGroupAddon><HugeIcon :icon="Search01Icon" size="sm" /></InputGroupAddon>
+    <InputGroupInput placeholder="Search…" />
+    <InputGroupAddon align="inline-end">
+      <InputGroupButton>Go</InputGroupButton>
+    </InputGroupAddon>
+  </InputGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/svelte";
+  import { Search01Icon } from "@/components/svelte/icon/icons";
+</script>
+
+<InputGroup>
+  <InputGroupAddon><HugeIcon icon={Search01Icon} size="sm" /></InputGroupAddon>
+  <InputGroupInput placeholder="Search…" />
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton>Go</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/solid";
+import { Search01Icon } from "@/components/solid/icon/icons";
+
+export function Example() {
+  return (
+    <InputGroup>
+      <InputGroupAddon><HugeIcon icon={Search01Icon} size="sm" /></InputGroupAddon>
+      <InputGroupInput placeholder="Search…" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton>Go</InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/qwik";
+import { Search01Icon } from "@/components/qwik/icon/icons";
+
+export const Example = component$(() => {
+  return (
+    <InputGroup>
+      <InputGroupAddon><HugeIcon icon={Search01Icon} size="sm" /></InputGroupAddon>
+      <InputGroupInput placeholder="Search…" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton>Go</InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/angular";
+import { Search01Icon } from "@/components/angular/icon/icons";
+
+@Component({
+  selector: "app-example",
+  imports: [HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput],
+  template: `
+    <uf-input-group>
+      <uf-input-group-addon>
+        <uf-huge-icon [icon]="Search01Icon" size="sm" />
+      </uf-input-group-addon>
+      <uf-input-group-input placeholder="Search…" />
+      <uf-input-group-addon align="inline-end">
+        <uf-input-group-button>Go</uf-input-group-button>
+      </uf-input-group-addon>
+    </uf-input-group>
+  `,
+})
+export class Example {
+  protected readonly Search01Icon = Search01Icon;
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/astro";
+import { Search01Icon } from "@/components/astro/icon/icons";
+---
+
+<InputGroup>
+  <InputGroupAddon><HugeIcon icon={Search01Icon} size="sm" /></InputGroupAddon>
+  <InputGroupInput placeholder="Search…" />
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton>Go</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+</TabItem>
+</Tabs>
+
+## Block layout
+
+With `layout="block"`, `block-start` and `block-end` addons sit above and below the control.
+
+<ComponentPreview>
+  <BlockLayoutExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/react";
+
+export function Example() {
+  return (
+    <InputGroup layout="block">
+      <InputGroupTextarea placeholder="Write a comment…" rows={3} />
+      <InputGroupAddon align="block-end">
+        <InputGroupText>Markdown supported</InputGroupText>
+        <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/vue";
+</script>
+
+<template>
+  <InputGroup layout="block">
+    <InputGroupTextarea placeholder="Write a comment…" :rows="3" />
+    <InputGroupAddon align="block-end">
+      <InputGroupText>Markdown supported</InputGroupText>
+      <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
+    </InputGroupAddon>
+  </InputGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/svelte";
+</script>
+
+<InputGroup layout="block">
+  <InputGroupTextarea placeholder="Write a comment…" rows={3} />
+  <InputGroupAddon align="block-end">
+    <InputGroupText>Markdown supported</InputGroupText>
+    <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/solid";
+
+export function Example() {
+  return (
+    <InputGroup layout="block">
+      <InputGroupTextarea placeholder="Write a comment…" rows={3} />
+      <InputGroupAddon align="block-end">
+        <InputGroupText>Markdown supported</InputGroupText>
+        <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <InputGroup layout="block">
+      <InputGroupTextarea placeholder="Write a comment…" rows={3} />
+      <InputGroupAddon align="block-end">
+        <InputGroupText>Markdown supported</InputGroupText>
+        <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea],
+  template: `
+    <uf-input-group layout="block">
+      <uf-input-group-textarea placeholder="Write a comment…" [rows]="3" />
+      <uf-input-group-addon align="block-end">
+        <uf-input-group-text>Markdown supported</uf-input-group-text>
+        <uf-input-group-button variant="default" size="sm">Post</uf-input-group-button>
+      </uf-input-group-addon>
+    </uf-input-group>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/astro";
+---
+
+<InputGroup layout="block">
+  <InputGroupTextarea placeholder="Write a comment…" rows={3} />
+  <InputGroupAddon align="block-end">
+    <InputGroupText>Markdown supported</InputGroupText>
+    <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### InputGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `layout` | `"inline" \| "block"` | `"inline"` | `inline` lays the parts out in a row (for InputGroupInput), `block` in a column (for InputGroupTextarea). |
+
+Angular selector: `<uf-input-group>`
+
+### InputGroupAddon
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits: beside the input (`inline-*`) or above/below a textarea (`block-*`). |
+
+Angular selector: `<uf-input-group-addon>`
+
+### InputGroupButton
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "xs"` | `"xs"` |  |
+| `iconOnly` | `boolean` | `false` | Square button sized for a single icon (matches Button's iconOnly). |
+| `variant` | `"default" \| "destructive" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"ghost"` |  |
+| `disabled` | `boolean` | `false` |  |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` |  |
+
+Angular selector: `<uf-input-group-button>`
+
+### InputGroupInput
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"number" \| "text" \| "email" \| "password" \| "search" \| "tel" \| "url"` | `"text"` |  |
+| `placeholder` | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+| `required` | `boolean` | `false` |  |
+| `name` | `string` | — |  |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+| `numberValue` | `number` | `onNumberValueChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-input-group-input>`
+
+### InputGroupText
+
+Angular selector: `<uf-input-group-text>`
+
+### InputGroupTextarea
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+| `required` | `boolean` | `false` |  |
+| `name` | `string` | — |  |
+| `rows` | `number` | `4` |  |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-input-group-textarea>`

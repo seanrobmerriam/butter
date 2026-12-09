@@ -1,0 +1,34 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { ArrowRight01Icon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+export interface PaginationNextProps {
+  /** Renders an anchor when set, a button otherwise (matches Button). */
+  href?: string;
+}
+
+interface Props
+  extends PaginationNextProps, Omit<HTMLAttributes<"a"> & HTMLAttributes<"button">, "href"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { href, class: className, style, type, "aria-label": ariaLabel, ...attrs } = Astro.props;
+
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={Tag === "a" ? href : undefined}
+  type={"type" in Astro.props ? type : href ? undefined : "button"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "Go to next page"}
+  class:list={["inline-flex items-center justify-center gap-1 pl-4 pr-2.5 h-9 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground", className]}
+  style={style}
+  {...attrs}
+>
+  <span>
+    <slot>Next</slot>
+  </span>
+  <HugeIcon icon={ArrowRight01Icon} class="size-4" />
+</Tag>

@@ -1,0 +1,29 @@
+---
+import type { AlertDialogIdsKey } from "./AlertDialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"h2"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  "data-alert-dialog-title": dataAlertDialogTitle,
+  ...attrs
+} = Astro.props;
+
+const ids = undefined as AlertDialogIdsKey | undefined;
+---
+
+<h2
+  id={"id" in Astro.props ? id : ids?.title}
+  class:list={["text-lg font-semibold", className]}
+  data-alert-dialog-title={"data-alert-dialog-title" in Astro.props ? dataAlertDialogTitle : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</h2>

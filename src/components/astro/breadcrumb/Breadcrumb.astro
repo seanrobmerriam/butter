@@ -1,0 +1,69 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { ArrowRight01Icon } from "../icon/icons";
+import type { HTMLAttributes } from "astro/types";
+
+export interface BreadcrumbItemData {
+  label: string;
+  /** Links the item; the last item is the current page and never links. */
+  href?: string;
+}
+
+export interface BreadcrumbProps {
+  items: BreadcrumbItemData[];
+}
+
+interface Props extends BreadcrumbProps, Omit<HTMLAttributes<"nav">, "items" | "item"> {
+  item?: (props: { item: BreadcrumbItemData; index: number; current: boolean }) => unknown;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  items,
+  item: item_1,
+  class: className,
+  style,
+  "aria-label": ariaLabel,
+  ...attrs
+} = Astro.props;
+---
+
+<nav
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "breadcrumb"}
+  class:list={[className]}
+  style={style}
+  {...attrs}
+>
+  <ol
+    class="flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5"
+  >
+    {items.map((item, index) => (
+      <li class="inline-flex items-center gap-1.5">
+        {index > 0 ? (
+          <span role="presentation" aria-hidden="true" class="[&amp;>svg]:size-3.5">
+            <slot name="separator">
+              <HugeIcon icon={ArrowRight01Icon} />
+            </slot>
+          </span>
+        ) : null}
+        {item_1 ? item_1({ item, index, current: index === items.length - 1 }) : (
+          <>
+            {index === items.length - 1 ? (
+              <span
+                role="link"
+                aria-disabled="true"
+                aria-current="page"
+                class="font-normal text-foreground"
+              >{item.label}</span>
+            ) : item.href ? (
+              <a href={item.href} class="transition-colors hover:text-foreground">{item.label}</a>
+            ) : (
+              <span>{item.label}</span>
+            )}
+          </>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

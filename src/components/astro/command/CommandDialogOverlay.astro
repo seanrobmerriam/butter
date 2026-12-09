@@ -1,0 +1,30 @@
+---
+import type { CommandDialogOpenKey } from "./CommandDialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-command-dialog-overlay": dataCommandDialogOverlay,
+  "data-state": dataState,
+  "aria-hidden": ariaHidden,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as CommandDialogOpenKey;
+---
+
+<div
+  class:list={["fixed inset-0 z-50 bg-overlay/10 backdrop-blur-sm", open ? null : "hidden", className]}
+  data-command-dialog-overlay={"data-command-dialog-overlay" in Astro.props ? dataCommandDialogOverlay : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  aria-hidden={"aria-hidden" in Astro.props ? ariaHidden : "true"}
+  style={style}
+  {...attrs}
+></div>

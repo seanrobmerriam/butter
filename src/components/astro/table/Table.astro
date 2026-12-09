@@ -1,0 +1,174 @@
+---
+import { cellText, cellValue, compareCells } from "./sort";
+import type { HTMLAttributes } from "astro/types";
+
+export type SortDirection = "ascending" | "descending";
+
+export interface TableColumn {
+  /** The row field this column shows. */
+  key: string;
+  label: string;
+  /** Renders a sort button in the head; clicking cycles ascending/descending. */
+  sortable?: boolean;
+  /** Classes for the column's head and cells. */
+  class?: string;
+}
+
+export interface TableSort {
+  column: string;
+  direction: SortDirection;
+}
+
+export interface TableProps<T> {
+  columns: TableColumn[];
+  rows: T[];
+  /** The row field that identifies a row, for keyed updates. Defaults to the row's index. */
+  rowKey?: string;
+  caption?: string;
+}
+
+interface Props<T>
+  extends
+    TableProps<T>,
+    Omit<
+      HTMLAttributes<"div">,
+      "columns" | "rows" | "rowKey" | "caption" | "cell" | "head" | "footer"
+    > {
+  cell?: (props: { row: T; column: TableColumn; value: unknown }) => unknown;
+  head?: (props: { column: TableColumn }) => unknown;
+  footer?: (props: { columns: TableColumn[] }) => unknown;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const sortIcon = "size-3.5";
+
+const {
+  columns,
+  rows,
+  rowKey,
+  caption,
+  cell,
+  head,
+  footer,
+  class: className,
+  style,
+  ...attrs
+} = Astro.props;
+
+const sort = null as TableSort | null;
+
+function getSortedRows() {
+  const current = sort;
+  const indexed = rows.map((row, index) => ({
+    row,
+    key: rowKey ? String(cellValue(row, rowKey)) : String(index),
+  }));
+  if (!current) return indexed;
+  const factor = current.direction === "ascending" ? 1 : -1;
+  return [...indexed].sort(
+    (a, b) =>
+      compareCells(cellValue(a.row, current.column), cellValue(b.row, current.column)) * factor,
+  );
+}
+
+const sortedRows = getSortedRows();
+---
+
+<div class:list={["relative w-full overflow-auto", className]} style={style} {...attrs}>
+  <table class="w-full caption-bottom text-sm">
+    {caption ? (
+      <caption class="mt-4 text-sm text-muted-foreground">{caption}</caption>
+    ) : null}
+    <thead class="[&amp;_tr]:border-b">
+      <tr class="border-b transition-colors hover:bg-muted/50">
+        {columns.map((column) => (
+          <th
+            class:list={["h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0", column.class]}
+            aria-sort={sort?.column === column.key ? sort.direction : undefined}
+          >
+            {column.sortable ? (
+              <button
+                type="button"
+                class="inline-flex items-center gap-1.5 rounded-md transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {head ? head({ column }) : (
+                  <>{column.label}</>
+                )}
+                {sort?.column !== column.key ? (
+                  <svg
+                    class="size-3.5 opacity-50"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m7 15 5 5 5-5" />
+                    <path d="m7 9 5-5 5 5" />
+                  </svg>
+                ) : sort.direction === "ascending" ? (
+                  <svg
+                    class:list={[sortIcon]}
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m5 12 7-7 7 7" />
+                    <path d="M12 19V5" />
+                  </svg>
+                ) : (
+                  <svg
+                    class:list={[sortIcon]}
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 5v14" />
+                    <path d="m19 12-7 7-7-7" />
+                  </svg>
+                )}
+              </button>
+            ) : (
+              <>
+                {head ? head({ column }) : (
+                  <>{column.label}</>
+                )}
+              </>
+            )}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody class="[&amp;_tr:last-child]:border-0">
+      {sortedRows.map((entry) => (
+        <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+          {columns.map((column) => (
+            <td class:list={["p-4 align-middle [&:has([role=checkbox])]:pr-0", column.class]}>
+              {cell ? cell({ row: entry.row, column, value: cellValue(entry.row, column.key) }) : (
+                <>{cellText(cellValue(entry.row, column.key))}</>
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+    {footer ? (
+      <tfoot class="border-t bg-muted/50 font-medium [&amp;>tr]:last:border-b-0">
+        <tr>
+          <td class="p-4 align-middle" colspan={columns.length}>{footer?.({ columns })}</td>
+        </tr>
+      </tfoot>
+    ) : null}
+  </table>
+</div>

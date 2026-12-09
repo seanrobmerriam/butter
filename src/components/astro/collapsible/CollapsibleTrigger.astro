@@ -1,0 +1,39 @@
+---
+import type { CollapsibleContentIdKey, CollapsibleOpenKey } from "./Collapsible.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-collapsible-trigger": dataCollapsibleTrigger,
+  "data-state": dataState,
+  role,
+  tabindex,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as CollapsibleOpenKey;
+const contentId = undefined as CollapsibleContentIdKey | undefined;
+---
+
+<span
+  class:list={["cursor-pointer", className]}
+  data-collapsible-trigger={"data-collapsible-trigger" in Astro.props ? dataCollapsibleTrigger : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  role={"role" in Astro.props ? role : "button"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "0"}
+  aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : open ? "true" : "false"}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : contentId}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

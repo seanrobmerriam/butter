@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type NavigationMenuActiveKey = string | null;
+
+interface Props extends HTMLAttributes<"nav"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-navigation-menu": dataNavigationMenu,
+  ...attrs
+} = Astro.props;
+---
+
+<nav
+  class:list={["relative z-10 flex max-w-max flex-1 items-center justify-center", className]}
+  data-navigation-menu={"data-navigation-menu" in Astro.props ? dataNavigationMenu : "true"}
+  style={style}
+  {...attrs}
+>
+  <div role="presentation" class="contents">
+    <slot />
+  </div>
+</nav>

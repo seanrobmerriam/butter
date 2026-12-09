@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type AccordionType = "single" | "multiple";
+
+export interface AccordionProps {
+  /** `single` keeps at most one item open; `multiple` lets any number be open. */
+  type?: AccordionType;
+  /** The items open at first, when `v-model:value` isn't bound. */
+  defaultValue?: string[];
+}
+
+export type AccordionOpenKey = string[];
+
+interface Props
+  extends AccordionProps, Omit<HTMLAttributes<"div">, "type" | "defaultValue" | "value"> {
+  value?: string[];
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  type = "single",
+  defaultValue: _defaultValue,
+  value: _value,
+  class: className,
+  style,
+  role,
+  "data-accordion": dataAccordion,
+  "data-type": dataType,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["w-full", className]}
+  data-accordion={"data-accordion" in Astro.props ? dataAccordion : "true"}
+  data-type={"data-type" in Astro.props ? dataType : type}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

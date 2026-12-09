@@ -1,0 +1,64 @@
+---
+import { indicatorItemBase } from "../lib/menu-styles";
+import type { HTMLAttributes } from "astro/types";
+
+export interface DropdownMenuCheckboxItemProps {
+  disabled?: boolean;
+}
+
+interface Props
+  extends DropdownMenuCheckboxItemProps, Omit<HTMLAttributes<"button">, "disabled" | "checked"> {
+  checked?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  disabled = false,
+  checked = false,
+  class: className,
+  style,
+  type,
+  role,
+  "aria-checked": ariaChecked,
+  tabindex,
+  "data-menu-item": dataMenuItem,
+  "data-menu-checkbox-item": dataMenuCheckboxItem,
+  "data-checked": dataChecked,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  role={"role" in Astro.props ? role : "menuitemcheckbox"}
+  aria-checked={"aria-checked" in Astro.props ? ariaChecked : checked ? "true" : "false"}
+  disabled={disabled}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-menu-item={"data-menu-item" in Astro.props ? dataMenuItem : "true"}
+  data-menu-checkbox-item={"data-menu-checkbox-item" in Astro.props ? dataMenuCheckboxItem : "true"}
+  data-checked={"data-checked" in Astro.props ? dataChecked : checked ? "true" : "false"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "" : undefined}
+  class:list={[indicatorItemBase, className]}
+  style={style}
+  {...attrs}
+>
+  <span class="absolute left-2 flex size-3.5 items-center justify-center">
+    {checked ? (
+      <svg
+        class="size-4"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    ) : null}
+  </span>
+  <slot />
+</button>

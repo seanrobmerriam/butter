@@ -1,0 +1,101 @@
+---
+import { atLimit } from "./step";
+import type { HTMLAttributes } from "astro/types";
+
+export interface NumberInputProps {
+  name?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  disabled?: boolean;
+}
+
+interface Props
+  extends
+    NumberInputProps,
+    Omit<HTMLAttributes<"div">, "name" | "min" | "max" | "step" | "disabled" | "value"> {
+  value?: number;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const buttonClasses =
+  "flex w-8 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+
+const {
+  name,
+  min,
+  max,
+  step = 1,
+  disabled = false,
+  value,
+  class: className,
+  style,
+  "data-number-input": dataNumberInput,
+  ...attrs
+} = Astro.props;
+
+const atMin = atLimit(value, min, -1);
+const atMax = atLimit(value, max, 1);
+---
+
+<div
+  class:list={["flex h-9 w-fit items-stretch overflow-hidden rounded-md border border-input", "transition duration-300 ease-in-out", "focus-within:border-primary focus-within:ring-[3px] focus-within:ring-primary/5", disabled ? "pointer-events-none cursor-not-allowed bg-input/50 opacity-50" : null, className]}
+  data-number-input={"data-number-input" in Astro.props ? dataNumberInput : "true"}
+  style={style}
+  {...attrs}
+>
+  <button
+    type="button"
+    aria-label="Decrease"
+    tabindex="-1"
+    class:list={[buttonClasses, "border-r border-input"]}
+    disabled={disabled || atMin}
+    data-number-input-decrement="true"
+  >
+    <svg
+      class="size-3.5"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M5 12h14" />
+    </svg>
+  </button>
+  <input
+    type="number"
+    class="w-16 bg-transparent text-center text-sm outline-none [appearance:textfield] [&amp;::-webkit-inner-spin-button]:appearance-none [&amp;::-webkit-outer-spin-button]:appearance-none"
+    name={name}
+    min={min}
+    max={max}
+    step={step}
+    disabled={disabled}
+    data-number-input-field="true"
+    value={value}
+  />
+  <button
+    type="button"
+    aria-label="Increase"
+    tabindex="-1"
+    class:list={[buttonClasses, "border-l border-input"]}
+    disabled={disabled || atMax}
+    data-number-input-increment="true"
+  >
+    <svg
+      class="size-3.5"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </button>
+</div>

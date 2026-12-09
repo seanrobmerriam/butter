@@ -1,0 +1,176 @@
+---
+title: Progress
+description: "Shows how far a task has progressed."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/progress/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Progress } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Progress } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Progress } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Progress } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Progress } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Progress } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Progress } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Progress } from "@/components/react";
+
+export function Example() {
+  return (
+    <Progress value={60} aria-label="Upload progress" />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Progress } from "@/components/vue";
+</script>
+
+<template>
+  <Progress :value="60" aria-label="Upload progress" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Progress } from "@/components/svelte";
+</script>
+
+<Progress value={60} aria-label="Upload progress" />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Progress } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Progress value={60} aria-label="Upload progress" />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Progress } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Progress value={60} aria-label="Upload progress" />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Progress } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Progress],
+  template: `
+    <uf-progress [value]="60" [ufAttributes]="{ 'aria-label': 'Upload progress' }" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Progress } from "@/components/astro";
+---
+
+<Progress value={60} aria-label="Upload progress" />
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | `0` |  |
+| `max` | `number` | `100` |  |
+
+Takes no children.
+
+Angular selector: `<uf-progress>`

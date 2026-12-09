@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, "data-otp-group": dataOtpGroup, role, ...attrs } = Astro.props;
+---
+
+<div
+  class:list={["flex items-center [&>[data-otp-slot-wrapper]:not(:first-child):not(:last-child)_[data-otp-slot]]:rounded-none [&>[data-otp-slot-wrapper]:first-child:not(:last-child)_[data-otp-slot]]:rounded-r-none [&>[data-otp-slot-wrapper]:last-child:not(:first-child)_[data-otp-slot]]:rounded-l-none [&>[data-otp-slot-wrapper]:not(:first-child)_[data-otp-slot]]:-ml-px", className]}
+  data-otp-group={"data-otp-group" in Astro.props ? dataOtpGroup : "true"}
+  role={"role" in Astro.props ? role : "group"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

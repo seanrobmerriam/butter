@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"h5"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, ...attrs } = Astro.props;
+---
+
+<h5
+  class:list={["font-medium text-foreground leading-none tracking-tight", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</h5>

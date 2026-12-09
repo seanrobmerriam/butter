@@ -1,0 +1,43 @@
+---
+import type { CommandDialogIdsKey, CommandDialogOpenKey } from "./CommandDialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  role,
+  "aria-modal": ariaModal,
+  "aria-label": ariaLabel,
+  tabindex,
+  "data-command-dialog-content": dataCommandDialogContent,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as CommandDialogOpenKey;
+const ids = undefined as CommandDialogIdsKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id : ids?.content}
+  role={"role" in Astro.props ? role : "dialog"}
+  aria-modal={"aria-modal" in Astro.props ? ariaModal : "true"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "Command palette"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-command-dialog-content={"data-command-dialog-content" in Astro.props ? dataCommandDialogContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  class:list={["fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg border bg-popover shadow-lg focus:outline-none", open ? null : "hidden", className]}
+  style={style}
+  {...attrs}
+>
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+  <slot />
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+</div>

@@ -1,0 +1,223 @@
+---
+title: Toast
+description: "Brief notifications that appear in a corner of the screen and dismiss themselves."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+
+Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none.
+
+<Callout type="note">
+The Astro `Toaster` renders static markup and ships no client script, so it doesn't show toasts on its own. In an Astro page, render another framework's `Toaster` as an island (for example with `client:load`).
+</Callout>
+
+Shows the toasts `toast()` sends. A toast dismisses itself after its duration, paused while the pointer is on it. Put one Toaster in the page.
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Toaster } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Toaster } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Toaster } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Toaster } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Toaster } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Toaster } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Toaster } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Add the Toaster
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Toaster } from "@/components/react";
+
+export function Example() {
+  return (
+    <Toaster position="bottom-right" max={5} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Toaster } from "@/components/vue";
+</script>
+
+<template>
+  <Toaster position="bottom-right" :max="5" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Toaster } from "@/components/svelte";
+</script>
+
+<Toaster position="bottom-right" max={5} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Toaster } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Toaster position="bottom-right" max={5} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Toaster } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Toaster position="bottom-right" max={5} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Toaster } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Toaster],
+  template: `
+    <uf-toaster position="bottom-right" [max]="5" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Toaster } from "@/components/astro";
+---
+
+<Toaster position="bottom-right" max={5} />
+```
+
+</TabItem>
+</Tabs>
+
+## Show a toast
+
+`toast` lives in the `toast/toast` module of each framework's components:
+
+```ts
+import { toast } from "@/components/react/toast/toast";
+
+toast("Event created");
+toast({ title: "Saved", description: "Your changes are live.", duration: 6000 });
+toast.success("Payment received");
+toast.destructive({ title: "Upload failed", description: "The file is too large." });
+toast.warning("Your trial ends tomorrow");
+toast.info("A new version is available");
+
+// With an action
+toast({
+  title: "Message archived",
+  action: { label: "Undo", onClick: () => restore() },
+});
+
+// Loading, then success or error
+toast.promise(saveSettings(), {
+  loading: "Saving…",
+  success: "Settings saved",
+  error: (reason) => ({ title: "Couldn't save", description: String(reason) }),
+});
+
+// Dismiss early
+const id = toast("Uploading…");
+toast.dismiss(id);
+```
+
+`toast()` returns the toast's id. A `duration` of `0` keeps the toast until it's dismissed; the default is 4000 ms.
+
+### Toast options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `title` | `string` | Bold first line. |
+| `description` | `string` | Body text. Passing a string to `toast()` sets this. |
+| `type` | `"default" \| "success" \| "destructive" \| "warning" \| "info" \| "loading"` | The toast's tone and icon. |
+| `duration` | `number` | Milliseconds before it dismisses itself; `0` keeps it. Default `4000`. |
+| `action` | `{ label: string; onClick: () => void }` | A button in the toast. |
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` |  |
+| `max` | `number` | `5` | Maximum number of toasts shown at once; the oldest is dismissed when exceeded. |
+
+Takes no children.
+
+Angular selector: `<uf-toaster>`

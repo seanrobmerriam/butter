@@ -1,0 +1,195 @@
+---
+title: Number Input
+description: "A number field with increment and decrement buttons."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/number-input/Usage.astro";
+
+A number field with step buttons (the `value` model, empty while the field is).
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { NumberInput } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { NumberInput } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { NumberInput } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { NumberInput } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { NumberInput } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { NumberInput } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { NumberInput } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+The `value` model is a number, or `undefined` while the field is empty.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { NumberInput } from "@/components/react";
+
+export function Example() {
+  return (
+    <NumberInput name="quantity" min={1} max={10} step={1} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { NumberInput } from "@/components/vue";
+</script>
+
+<template>
+  <NumberInput name="quantity" :min="1" :max="10" :step="1" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { NumberInput } from "@/components/svelte";
+</script>
+
+<NumberInput name="quantity" min={1} max={10} step={1} />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { NumberInput } from "@/components/solid";
+
+export function Example() {
+  return (
+    <NumberInput name="quantity" min={1} max={10} step={1} />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { NumberInput } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <NumberInput name="quantity" min={1} max={10} step={1} />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { NumberInput } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [NumberInput],
+  template: `
+    <uf-number-input name="quantity" [min]="1" [max]="10" [step]="1" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { NumberInput } from "@/components/astro";
+---
+
+<NumberInput name="quantity" min={1} max={10} step={1} />
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — |  |
+| `min` | `number` | — |  |
+| `max` | `number` | — |  |
+| `step` | `number` | `1` |  |
+| `disabled` | `boolean` | `false` |  |
+
+### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | `onValueChange` |  |
+
+Takes no children.
+
+Angular selector: `<uf-number-input>`

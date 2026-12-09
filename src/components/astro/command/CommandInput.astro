@@ -1,0 +1,65 @@
+---
+import { scopeAttributes } from "../_unframework/scopeAttributes";
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Search01Icon } from "../icon/icons";
+import type { CommandIdKey, CommandState, CommandStateKey } from "./Command.astro";
+import { itemId } from "./match";
+import type { HTMLAttributes } from "astro/types";
+
+export interface CommandInputProps {
+  placeholder?: string;
+}
+
+interface Props extends CommandInputProps, Omit<HTMLAttributes<"input">, "placeholder"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  placeholder = "Search...",
+  class: className,
+  style,
+  type,
+  "data-command-input": dataCommandInput,
+  role,
+  "aria-expanded": ariaExpanded,
+  "aria-autocomplete": ariaAutocomplete,
+  "aria-haspopup": ariaHaspopup,
+  "aria-controls": ariaControls,
+  "aria-activedescendant": ariaActivedescendant,
+  autocomplete,
+  autocorrect,
+  spellcheck,
+  ...attrs
+} = Astro.props;
+
+/** What the consumer passes, but its styled parents' scope attributes, which the root keeps. */
+function withoutScope(rest: object): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(rest).filter(([key]) => !key.startsWith("data-uf-")));
+}
+
+const empty = { query: "", active: "", matches: 0 } as CommandState;
+const state = empty as CommandStateKey;
+const base = "" as CommandIdKey;
+---
+
+<div class="flex items-center gap-2 border-b px-3" {...scopeAttributes(Astro.props)}>
+  <HugeIcon icon={Search01Icon} class="size-4 shrink-0 text-muted-foreground" />
+  <input
+    type={"type" in Astro.props ? type : "text"}
+    data-command-input={"data-command-input" in Astro.props ? dataCommandInput : "true"}
+    role={"role" in Astro.props ? role : "combobox"}
+    aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : "true"}
+    aria-autocomplete={"aria-autocomplete" in Astro.props ? ariaAutocomplete : "list"}
+    aria-haspopup={"aria-haspopup" in Astro.props ? ariaHaspopup : "listbox"}
+    aria-controls={"aria-controls" in Astro.props ? ariaControls : `${base}-list`}
+    aria-activedescendant={"aria-activedescendant" in Astro.props ? ariaActivedescendant : state.active ? itemId(base, state.active) : undefined}
+    autocomplete={"autocomplete" in Astro.props ? autocomplete : "off"}
+    autocorrect={"autocorrect" in Astro.props ? autocorrect : "off"}
+    spellcheck={"spellcheck" in Astro.props ? spellcheck : "false"}
+    class:list={["flex h-10 w-full border-0 bg-transparent text-sm outline-none focus:ring-0 placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", className]}
+    placeholder={placeholder}
+    {...withoutScope(attrs)}
+    style={style}
+  />
+</div>

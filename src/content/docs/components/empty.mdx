@@ -1,0 +1,253 @@
+---
+title: Empty
+description: "A placeholder for when there's nothing to show yet, with a hint about what to do next."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/empty/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@/components/react";
+import { InboxIcon } from "@/components/react/icon/icons";
+
+export function Example() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon"><HugeIcon icon={InboxIcon} /></EmptyMedia>
+        <EmptyTitle>No messages</EmptyTitle>
+        <EmptyDescription>When someone writes to you, it shows up here.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent><Button>Compose</Button></EmptyContent>
+    </Empty>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@/components/vue";
+import { InboxIcon } from "@/components/vue/icon/icons";
+</script>
+
+<template>
+  <Empty>
+    <EmptyHeader>
+      <EmptyMedia variant="icon"><HugeIcon :icon="InboxIcon" /></EmptyMedia>
+      <EmptyTitle>No messages</EmptyTitle>
+      <EmptyDescription>When someone writes to you, it shows up here.</EmptyDescription>
+    </EmptyHeader>
+    <EmptyContent><Button>Compose</Button></EmptyContent>
+  </Empty>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@/components/svelte";
+  import { InboxIcon } from "@/components/svelte/icon/icons";
+</script>
+
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon"><HugeIcon icon={InboxIcon} /></EmptyMedia>
+    <EmptyTitle>No messages</EmptyTitle>
+    <EmptyDescription>When someone writes to you, it shows up here.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent><Button>Compose</Button></EmptyContent>
+</Empty>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@/components/solid";
+import { InboxIcon } from "@/components/solid/icon/icons";
+
+export function Example() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon"><HugeIcon icon={InboxIcon} /></EmptyMedia>
+        <EmptyTitle>No messages</EmptyTitle>
+        <EmptyDescription>When someone writes to you, it shows up here.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent><Button>Compose</Button></EmptyContent>
+    </Empty>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@/components/qwik";
+import { InboxIcon } from "@/components/qwik/icon/icons";
+
+export const Example = component$(() => {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon"><HugeIcon icon={InboxIcon} /></EmptyMedia>
+        <EmptyTitle>No messages</EmptyTitle>
+        <EmptyDescription>When someone writes to you, it shows up here.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent><Button>Compose</Button></EmptyContent>
+    </Empty>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@/components/angular";
+import { InboxIcon } from "@/components/angular/icon/icons";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon],
+  template: `
+    <uf-empty>
+      <uf-empty-header>
+        <uf-empty-media variant="icon"><uf-huge-icon [icon]="InboxIcon" /></uf-empty-media>
+        <uf-empty-title>No messages</uf-empty-title>
+        <uf-empty-description>When someone writes to you, it shows up here.</uf-empty-description>
+      </uf-empty-header>
+      <uf-empty-content><uf-button>Compose</uf-button></uf-empty-content>
+    </uf-empty>
+  `,
+})
+export class Example {
+  protected readonly InboxIcon = InboxIcon;
+}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@/components/astro";
+import { InboxIcon } from "@/components/astro/icon/icons";
+---
+
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon"><HugeIcon icon={InboxIcon} /></EmptyMedia>
+    <EmptyTitle>No messages</EmptyTitle>
+    <EmptyDescription>When someone writes to you, it shows up here.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent><Button>Compose</Button></EmptyContent>
+</Empty>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Empty
+
+Angular selector: `<uf-empty>`
+
+### EmptyContent
+
+Angular selector: `<uf-empty-content>`
+
+### EmptyDescription
+
+Angular selector: `<uf-empty-description>`
+
+### EmptyHeader
+
+Angular selector: `<uf-empty-header>`
+
+### EmptyMedia
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "icon"` | `"default"` |  |
+
+Angular selector: `<uf-empty-media>`
+
+### EmptyTitle
+
+Angular selector: `<uf-empty-title>`

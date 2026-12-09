@@ -1,0 +1,41 @@
+---
+import { contentBase } from "../lib/menu-styles";
+import type {
+  ContextMenuOpenKey,
+  ContextMenuPosition,
+  ContextMenuPositionKey,
+} from "./ContextMenu.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  tabindex,
+  "data-menu-content": dataMenuContent,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as ContextMenuOpenKey;
+const origin = { x: 0, y: 0 } as ContextMenuPosition;
+const position = origin as ContextMenuPositionKey;
+---
+
+<div
+  role={"role" in Astro.props ? role : "menu"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  class:list={[contentBase, "fixed", open ? null : "hidden", className]}
+  style={{ left: `${position.x}px`, top: `${position.y}px`, ...style }}
+  data-menu-content={"data-menu-content" in Astro.props ? dataMenuContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  {...attrs}
+>
+  <slot />
+</div>

@@ -1,0 +1,281 @@
+---
+title: Tabs
+description: "Switches between panels of content, one visible at a time."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/tabs/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/react";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">Change your account details here.</TabsContent>
+      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="billing">Billing is coming soon.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/vue";
+</script>
+
+<template>
+  <Tabs defaultValue="account">
+    <TabsList>
+      <TabsTrigger value="account">Account</TabsTrigger>
+      <TabsTrigger value="password">Password</TabsTrigger>
+      <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
+    </TabsList>
+    <TabsContent value="account">Change your account details here.</TabsContent>
+    <TabsContent value="password">Change your password here.</TabsContent>
+    <TabsContent value="billing">Billing is coming soon.</TabsContent>
+  </Tabs>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/svelte";
+</script>
+
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Change your account details here.</TabsContent>
+  <TabsContent value="password">Change your password here.</TabsContent>
+  <TabsContent value="billing">Billing is coming soon.</TabsContent>
+</Tabs>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">Change your account details here.</TabsContent>
+      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="billing">Billing is coming soon.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">Change your account details here.</TabsContent>
+      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="billing">Billing is coming soon.</TabsContent>
+    </Tabs>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Tabs, TabsContent, TabsList, TabsTrigger],
+  template: `
+    <uf-tabs defaultValue="account">
+      <uf-tabs-list>
+        <uf-tabs-trigger value="account">Account</uf-tabs-trigger>
+        <uf-tabs-trigger value="password">Password</uf-tabs-trigger>
+        <uf-tabs-trigger value="billing" [disabled]="true">Billing</uf-tabs-trigger>
+      </uf-tabs-list>
+      <uf-tabs-content value="account">Change your account details here.</uf-tabs-content>
+      <uf-tabs-content value="password">Change your password here.</uf-tabs-content>
+      <uf-tabs-content value="billing">Billing is coming soon.</uf-tabs-content>
+    </uf-tabs>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/astro";
+---
+
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Change your account details here.</TabsContent>
+  <TabsContent value="password">Change your password here.</TabsContent>
+  <TabsContent value="billing">Billing is coming soon.</TabsContent>
+</Tabs>
+```
+
+</TabItem>
+</Tabs>
+
+<Callout type="note">
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+</Callout>
+
+## API reference
+
+### Tabs
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultValue` | `string` | `""` | The tab selected at first, when the `value` model isn't bound. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `syncKey` | `string` | — | Sync the active tab with a URL search param of this name, so the selected tab survives reloads and can be shared as a link. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` |  |
+
+Angular selector: `<uf-tabs>`
+
+### TabsContent
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — |  |
+
+\* Required.
+
+Angular selector: `<uf-tabs-content>`
+
+### TabsList
+
+Angular selector: `<uf-tabs-list>`
+
+### TabsTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — |  |
+| `disabled` | `boolean` | `false` |  |
+
+\* Required.
+
+Angular selector: `<uf-tabs-trigger>`

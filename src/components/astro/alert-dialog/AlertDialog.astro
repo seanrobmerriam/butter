@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface AlertDialogIds {
+  content: string;
+  title: string;
+  description: string;
+}
+
+export type AlertDialogOpenKey = boolean;
+
+export type AlertDialogIdsKey = AlertDialogIds;
+
+interface Props extends Omit<HTMLAttributes<"div">, "open"> {
+  open?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  open = false,
+  class: className,
+  style,
+  role,
+  "data-alert-dialog": dataAlertDialog,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  data-alert-dialog={"data-alert-dialog" in Astro.props ? dataAlertDialog : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  class:list={[className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

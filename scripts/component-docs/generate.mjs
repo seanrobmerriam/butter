@@ -1,0 +1,211 @@
+// Generates src/content/docs/components/<component>.mdx for every component.
+// Run: node scripts/component-docs/generate.mjs
+//
+// The API reference comes from the component sources (see extract.mjs); the summaries and
+// examples come from content.mjs. Re-run after changing either.
+//
+// Each example is also written as an Astro file under src/examples/<component>/ and rendered
+// live on its page, above the per-framework code, with the library's Astro components.
+import fs from "node:fs";
+import path from "node:path";
+import { extract } from "./extract.mjs";
+import { FRAMEWORKS, importBase, renderExample } from "./render.mjs";
+import { CONTENT } from "./content.mjs";
+
+const outDir = path.resolve(import.meta.dirname, "../../src/content/docs/components");
+const examplesDir = path.resolve(import.meta.dirname, "../../src/examples");
+const api = extract();
+
+// ---------- text helpers ----------
+
+/** Plain prose from the sources, made safe for MDX and written framework-neutrally. */
+function prose(text) {
+  const neutral = text
+    .replace(/`v-model:(\w+)`/g, "the `$1` model")
+    .replace(/emits `(\w+)`/g, "emits the `$1` event")
+    .replace(/\s*\(from \.\/toast\)/, "");
+  // Only text outside code spans needs escaping for MDX.
+  return neutral
+    .split(/(`[^`]*`)/)
+    .map((piece, i) => (i % 2 ? piece : piece.replace(/<(\w+)>/g, "`<$1>`").replace(/([{}])/g, "\\$1")))
+    .join("");
+}
+
+const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+const code = (text) => (text ? `\`${cell(text)}\`` : "—");
+
+function table(head, rows) {
+  if (!rows.length) return "";
+  return [`| ${head.join(" | ")} |`, `| ${head.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${r.join(" | ")} |`)].join("\n");
+}
+
+/** The slot's name in Vue, Svelte, Qwik, Angular and Astro (React and Solid add `render`). */
+const slotName = (name) => (name === "children" ? "default" : name.replace(/^render([A-Z])/, (_, c) => c.toLowerCase()));
+/** The event's name without its React `on` prefix. */
+const eventName = (name) => name.replace(/^on([A-Z])/, (_, c) => c.toLowerCase());
+
+/** An event handler's argument type, e.g. `(sort: TableSort) => void` → `TableSort`. */
+function payload(type) {
+  const m = type.match(/^\(\w+\??: (.+)\) => void$/);
+  return m ? m[1] : type.startsWith("() =>") ? "" : type;
+}
+/** A scoped slot's props, e.g. `(props: { column: TableColumn }) => ReactNode` → `{ column: TableColumn }`. */
+function slotProps(type) {
+  return type?.match(/^\(props: (\{.*\})\) =>/)?.[1] ?? "";
+}
+
+// ---------- API reference ----------
+
+function partReference(part, single) {
+  const sections = [];
+  const heading = single ? "###" : "####";
+  const props = table(
+    ["Prop", "Type", "Default", "Description"],
+    part.props.map((p) => [`\`${p.name}\`${p.optional ? "" : " *"}`, code(p.type), code(p.default), cell(prose(p.doc))]),
+  );
+  if (props) sections.push(`${heading} Props\n\n${props}${part.props.some((p) => !p.optional) ? "\n\n\\* Required." : ""}`);
+
+  const values = part.models.filter((m) => !/^on[A-Z]/.test(m.name));
+  const models = table(
+    ["Model", "Type", "React / Solid callback", "Description"],
+    values.map((m) => {
+      const callback = part.models.find((c) => c.name === `on${m.name[0].toUpperCase()}${m.name.slice(1)}Change`);
+      return [`\`${m.name}\``, code(m.type), code(callback?.name), cell(prose(m.doc))];
+    }),
+  );
+  if (models) sections.push(`${heading} Models\n\nTwo-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).\n\n${models}`);
+
+  const events = table(
+    ["Event", "React / Solid prop", "Payload", "Description"],
+    part.events.map((ev) => [`\`${eventName(ev.name)}\``, `\`${ev.name}\``, code(payload(ev.type)), cell(prose(ev.doc))]),
+  );
+  if (events) sections.push(`${heading} Events\n\n${events}`);
+
+  const named = part.slots.filter((s) => s.name !== "children");
+  const scoped = part.slots.some((s) => slotProps(s.type));
+  const slots = table(
+    ["Slot", "React / Solid prop", ...(scoped ? ["Slot props"] : []), "Description"],
+    part.slots.map((s) => [
+      `\`${slotName(s.name)}\``,
+      `\`${s.name}\``,
+      ...(scoped ? [code(slotProps(s.type))] : []),
+      cell(prose(s.doc || (s.name === "children" ? "The component's content." : ""))),
+    ]),
+  );
+  if (slots && named.length) sections.push(`${heading} Slots\n\n${slots}`);
+  else if (!part.slots.length) sections.push(`${single ? "" : ""}Takes no children.`);
+
+  if (part.selector) sections.push(`Angular selector: \`<${part.selector}>\``);
+  return sections.join("\n\n");
+}
+
+// ---------- page ----------
+
+function importTabs(component) {
+  const names = component.parts.map((p) => p.name).join(", ");
+  const items = FRAMEWORKS.map(({ id, label, lang }) => {
+    const ext = lang === "tsx" || lang === "ts" ? "ts" : "ts";
+    return `<TabItem label="${label}">\n\n\`\`\`${ext}\nimport { ${names} } from "${importBase(id)}";\n\`\`\`\n\n</TabItem>`;
+  });
+  return `<Tabs syncKey="framework">\n${items.join("\n")}\n</Tabs>`;
+}
+
+function exampleTabs(example, apiLookup) {
+  const items = FRAMEWORKS.map(({ id, label, lang }) => {
+    const snippet = renderExample(id, example, apiLookup);
+    return `<TabItem label="${label}">\n\n\`\`\`${lang}\n${snippet}\n\`\`\`\n\n</TabItem>`;
+  });
+  return `<Tabs syncKey="framework">\n${items.join("\n")}\n</Tabs>`;
+}
+
+/** The live examples' Astro file names for one component, e.g. `Usage`, `Variants`. */
+function exampleNames(content) {
+  const used = new Set();
+  return (content.examples ?? []).map((example, i) => {
+    const title = example.title ?? (i === 0 ? "Usage" : `Example ${i + 1}`);
+    let name = title.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : "")).replace(/^./, (c) => c.toUpperCase());
+    if (/^\d/.test(name)) name = `Example${name}`;
+    while (used.has(name)) name += "2";
+    used.add(name);
+    return name;
+  });
+}
+
+function writeExamples(dir, content, lookup) {
+  const target = path.join(examplesDir, dir);
+  fs.rmSync(target, { recursive: true, force: true });
+  if ((content.examples ?? []).every((example) => example.preview === false)) return [];
+  fs.mkdirSync(target, { recursive: true });
+  const names = exampleNames(content);
+  // An example with `preview: false` (one with nothing to see without client script) gets no live preview.
+  return (content.examples ?? []).map((example, i) => {
+    if (example.preview === false) return null;
+    fs.writeFileSync(path.join(target, `${names[i]}.astro`), `${renderExample("astro", example, lookup)}\n`);
+    return names[i];
+  });
+}
+
+function page(dir, component, content) {
+  const parts = component.parts;
+  const lookup = {
+    part: (name) => {
+      const part = Object.values(api).flatMap((c) => c.parts).find((p) => p.name === name);
+      if (!part) throw new Error(`${dir}: unknown component ${name}`);
+      return part;
+    },
+    isInput: (part, key) =>
+      ["class", "style"].includes(key) || [...part.props, ...part.models, ...part.events].some((m) => m.name === key),
+  };
+  const interactive = parts.some((p) => p.models.length || p.events.length);
+  const previews = writeExamples(dir, content, lookup);
+  const rootDoc = parts.map((p) => p.doc).filter(Boolean);
+
+  const out = [];
+  out.push(`---\ntitle: ${content.title}\ndescription: ${JSON.stringify(content.summary)}\n---`);
+  out.push(
+    [
+      `import { Callout, TabItem, Tabs } from "@prosefly/astro-components";`,
+      `import ComponentPreview from "@/docs/ComponentPreview.astro";`,
+      ...previews.filter(Boolean).map((name) => `import ${name}Example from "@/examples/${dir}/${name}.astro";`),
+    ].join("\n"),
+  );
+  if (content.intro) out.push(content.intro);
+  for (const doc of rootDoc) out.push(prose(doc));
+
+  out.push(`## Import`);
+  out.push(importTabs(component));
+
+  for (const [i, example] of (content.examples ?? []).entries()) {
+    out.push(`## ${example.title ?? (i === 0 ? "Usage" : "Example")}`);
+    if (example.description) out.push(example.description);
+    if (previews[i]) out.push(`<ComponentPreview>\n  <${previews[i]}Example />\n</ComponentPreview>`);
+    out.push(exampleTabs(example, lookup));
+  }
+  if (content.extra) out.push(content.extra);
+
+  if (interactive) {
+    out.push(
+      `<Callout type="note">\nThe Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).\n</Callout>`,
+    );
+  }
+
+  out.push(`## API reference`);
+  const single = parts.length === 1;
+  for (const part of parts) {
+    if (!single) out.push(`### ${part.name}`);
+    out.push(partReference(part, single));
+  }
+  if (component.types.length) {
+    out.push(`### Types`);
+    out.push(`\`\`\`ts\n${component.types.map((t) => t.text.replace(/\t/g, "  ")).join("\n\n")}\n\`\`\``);
+  }
+  return `${out.join("\n\n")}\n`;
+}
+
+fs.mkdirSync(outDir, { recursive: true });
+const missing = Object.keys(api).filter((dir) => !CONTENT[dir]);
+if (missing.length) throw new Error(`No content for: ${missing.join(", ")}`);
+for (const [dir, component] of Object.entries(api)) {
+  fs.writeFileSync(path.join(outDir, `${dir}.mdx`), page(dir, component, CONTENT[dir]));
+}
+console.log(`Wrote ${Object.keys(api).length} pages to ${path.relative(process.cwd(), outDir)}`);

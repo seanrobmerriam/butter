@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface HoverCardProps {
+  /** Milliseconds the pointer or focus rests on the trigger before the card opens. */
+  openDelay?: number;
+  /** Milliseconds after the pointer or focus leaves before the card closes. */
+  closeDelay?: number;
+}
+
+export type HoverCardOpenKey = boolean;
+
+export type HoverCardContentIdKey = string;
+
+interface Props extends HoverCardProps, Omit<HTMLAttributes<"div">, "openDelay" | "closeDelay"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  openDelay: _openDelay,
+  closeDelay: _closeDelay,
+  class: className,
+  style,
+  role,
+  "data-hover-card": dataHoverCard,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const open = false as boolean;
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["relative inline-block", className]}
+  data-hover-card={"data-hover-card" in Astro.props ? dataHoverCard : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

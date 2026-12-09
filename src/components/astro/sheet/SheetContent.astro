@@ -1,0 +1,86 @@
+---
+import HugeIcon from "../icon/HugeIcon.astro";
+import { Cancel01Icon } from "../icon/icons";
+import type { SheetIdsKey, SheetOpenKey } from "./Sheet.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export type SheetSide = "top" | "right" | "bottom" | "left";
+
+export interface SheetContentProps {
+  side?: SheetSide;
+  /** Detach the panel from the screen edges with margins and rounded corners */
+  floating?: boolean;
+  showCloseButton?: boolean;
+}
+
+interface Props
+  extends SheetContentProps, Omit<HTMLAttributes<"div">, "side" | "floating" | "showCloseButton"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const sideStyles: Record<SheetSide, string> = {
+  top: "inset-x-0 top-0 border-b",
+  right: "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
+  bottom: "inset-x-0 bottom-0 border-t",
+  left: "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
+};
+
+const floatingSideStyles: Record<SheetSide, string> = {
+  top: "inset-x-2 top-2 rounded-lg border",
+  right: "inset-y-2 right-2 w-3/4 rounded-lg border sm:max-w-sm",
+  bottom: "inset-x-2 bottom-2 rounded-lg border",
+  left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
+};
+
+const {
+  side = "right",
+  floating = false,
+  showCloseButton = true,
+  class: className,
+  style,
+  id,
+  role,
+  "aria-modal": ariaModal,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
+  tabindex,
+  "data-sheet-content": dataSheetContent,
+  "data-side": dataSide,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as SheetOpenKey;
+const ids = undefined as SheetIdsKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id : ids?.content}
+  role={"role" in Astro.props ? role : "dialog"}
+  aria-modal={"aria-modal" in Astro.props ? ariaModal : "true"}
+  aria-labelledby={"aria-labelledby" in Astro.props ? ariaLabelledby : ids?.title}
+  aria-describedby={"aria-describedby" in Astro.props ? ariaDescribedby : ids?.description}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-sheet-content={"data-sheet-content" in Astro.props ? dataSheetContent : "true"}
+  data-side={"data-side" in Astro.props ? dataSide : side}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  class:list={["fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none", floating ? floatingSideStyles[side] : sideStyles[side], open ? null : "hidden", className]}
+  style={style}
+  {...attrs}
+>
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+  <slot />
+  {showCloseButton ? (
+    <button
+      type="button"
+      data-sheet-close="true"
+      class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
+    >
+      <HugeIcon icon={Cancel01Icon} class="size-4" />
+      <span class="sr-only">Close</span>
+    </button>
+  ) : null}
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+</div>

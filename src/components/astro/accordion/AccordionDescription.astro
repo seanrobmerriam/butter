@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-accordion-description": dataAccordionDescription,
+  ...attrs
+} = Astro.props;
+---
+
+<span
+  class:list={["block text-sm font-normal text-muted-foreground", className]}
+  data-accordion-description={"data-accordion-description" in Astro.props ? dataAccordionDescription : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

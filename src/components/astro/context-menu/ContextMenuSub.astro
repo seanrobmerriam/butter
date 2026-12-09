@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type ContextMenuSubOpenKey = boolean;
+
+export type ContextMenuSubContentIdKey = string;
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  "data-menu-sub": dataMenuSub,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const open = false as boolean;
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["relative", className]}
+  data-menu-sub={"data-menu-sub" in Astro.props ? dataMenuSub : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

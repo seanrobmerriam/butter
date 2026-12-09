@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, "data-field-group": dataFieldGroup, ...attrs } = Astro.props;
+---
+
+<div
+  class:list={["grid gap-6", className]}
+  data-field-group={"data-field-group" in Astro.props ? dataFieldGroup : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

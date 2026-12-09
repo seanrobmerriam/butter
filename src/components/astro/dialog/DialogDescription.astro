@@ -1,0 +1,29 @@
+---
+import type { DialogIdsKey } from "./Dialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  "data-dialog-description": dataDialogDescription,
+  ...attrs
+} = Astro.props;
+
+const ids = undefined as DialogIdsKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id : ids?.description}
+  class:list={["text-sm text-muted-foreground", className]}
+  data-dialog-description={"data-dialog-description" in Astro.props ? dataDialogDescription : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

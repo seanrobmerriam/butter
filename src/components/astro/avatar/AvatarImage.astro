@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface AvatarImageProps {
+  src: string;
+  alt: string;
+}
+
+interface Props extends AvatarImageProps, Omit<HTMLAttributes<"img">, "src" | "alt"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { src, alt, class: className, style, ...attrs } = Astro.props;
+
+const failed = false as boolean;
+---
+
+<img
+  src={src}
+  alt={alt}
+  class:list={["absolute inset-0 aspect-square h-full w-full object-cover z-10", failed ? "hidden" : null, className]}
+  style={style}
+  {...attrs}
+/>

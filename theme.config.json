@@ -3,7 +3,7 @@
   "name": "Lotus Starter",
   "description": "Documentation built with Astro Theme Lotus.",
   "favicon": "/favicon.svg",
-  "docsBase": "/",
+  "docsBase": "docs/",
   "siteNav": [
     {
       "label": "Docs",
@@ -39,7 +39,19 @@
       "items": [
         "overview",
         "installation",
-        "customization"
+        "customization",
+        "framework-conventions"
+      ]
+    },
+    {
+      "label": "Components",
+      "icon": "lucide:blocks",
+      "items": [
+        {
+          "autogenerate": {
+            "directory": "components"
+          }
+        }
       ]
     },
     {
@@ -115,5 +127,11 @@
         ]
       }
     ]
-  }
+  },
+  "head": [
+    {
+      "tag": "style",
+      "src": "src/styles/components.css"
+    }
+  ]
 }

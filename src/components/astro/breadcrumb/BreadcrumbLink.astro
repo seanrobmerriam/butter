@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface BreadcrumbLinkProps {
+  href: string;
+}
+
+interface Props extends BreadcrumbLinkProps, Omit<HTMLAttributes<"a">, "href"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { href, class: className, style, ...attrs } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={["transition-colors hover:text-foreground", className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</a>

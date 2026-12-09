@@ -1,0 +1,23 @@
+---
+import type { SheetIdsKey } from "./Sheet.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"h2"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const { class: className, style, id, "data-sheet-title": dataSheetTitle, ...attrs } = Astro.props;
+
+const ids = undefined as SheetIdsKey | undefined;
+---
+
+<h2
+  id={"id" in Astro.props ? id : ids?.title}
+  class:list={["text-lg font-semibold text-foreground", className]}
+  data-sheet-title={"data-sheet-title" in Astro.props ? dataSheetTitle : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</h2>

@@ -1,0 +1,79 @@
+---
+import type { CarouselBreakpointEntry, CarouselLayout } from "./scroll";
+import type { HTMLAttributes } from "astro/types";
+
+export interface CarouselState {
+  index: number;
+  count: number;
+  canPrev: boolean;
+  canNext: boolean;
+  vertical: boolean;
+  layout: CarouselLayout;
+}
+
+export interface CarouselProps {
+  loop?: boolean;
+  autoplay?: boolean;
+  autoplayDelay?: number;
+  pauseOnHover?: boolean;
+  slidesPerView?: number | "auto";
+  /** Gap between slides in px. */
+  spacing?: number;
+  orientation?: "horizontal" | "vertical";
+  /** Responsive overrides by media query, applied in order: `[{ query: "(min-width: 768px)", options: { slidesPerView: 2 } }]`. */
+  breakpoints?: CarouselBreakpointEntry[];
+}
+
+export type CarouselStateKey = CarouselState;
+
+interface Props
+  extends
+    CarouselProps,
+    Omit<
+      HTMLAttributes<"div">,
+      | "loop"
+      | "autoplay"
+      | "autoplayDelay"
+      | "pauseOnHover"
+      | "slidesPerView"
+      | "spacing"
+      | "orientation"
+      | "breakpoints"
+      | "index"
+    > {
+  index?: number;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  loop: _loop,
+  autoplay: _autoplay,
+  autoplayDelay: _autoplayDelay,
+  pauseOnHover: _pauseOnHover,
+  slidesPerView: _slidesPerView,
+  spacing: _spacing,
+  orientation = "horizontal",
+  breakpoints: _breakpoints,
+  index: _index,
+  class: className,
+  style,
+  role,
+  "data-carousel": dataCarousel,
+  "data-orientation": dataOrientation,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["relative", className]}
+  data-carousel={"data-carousel" in Astro.props ? dataCarousel : "true"}
+  data-orientation={"data-orientation" in Astro.props ? dataOrientation : orientation}
+  style={style}
+  {...attrs}
+>
+  <div role="region" aria-roledescription="carousel" aria-label="Carousel" class="contents">
+    <slot />
+  </div>
+</div>

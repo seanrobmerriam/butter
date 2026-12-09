@@ -1,0 +1,49 @@
+---
+import { type FloatingAlign, floatingClasses } from "../lib/floating";
+import type { HoverCardContentIdKey, HoverCardOpenKey } from "./HoverCard.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface HoverCardContentProps {
+  align?: FloatingAlign;
+  side?: "top" | "bottom";
+  /** Pixels between the trigger and the card. */
+  sideOffset?: number;
+}
+
+interface Props
+  extends HoverCardContentProps, Omit<HTMLAttributes<"div">, "align" | "side" | "sideOffset"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  align = "center",
+  side = "bottom",
+  sideOffset = 4,
+  class: className,
+  style,
+  id: id_1,
+  "data-hover-card-content": dataHoverCardContent,
+  "data-side": dataSide,
+  "data-align": dataAlign,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as HoverCardOpenKey;
+const id = undefined as HoverCardContentIdKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id_1 : id}
+  class:list={["z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none", floatingClasses(side, align), open ? null : "hidden", className]}
+  style={{ margin: `${sideOffset}px 0`, ...style }}
+  data-hover-card-content={"data-hover-card-content" in Astro.props ? dataHoverCardContent : "true"}
+  data-side={"data-side" in Astro.props ? dataSide : side}
+  data-align={"data-align" in Astro.props ? dataAlign : align}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  {...attrs}
+>
+  <slot />
+</div>

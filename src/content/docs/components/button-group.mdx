@@ -1,0 +1,357 @@
+---
+title: Button Group
+description: "Joins related buttons into a single attached control."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/button-group/Usage.astro";
+import WithTextExample from "@/examples/button-group/WithText.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/react";
+
+export function Example() {
+  return (
+    <ButtonGroup>
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <ButtonGroupSeparator />
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/vue";
+</script>
+
+<template>
+  <ButtonGroup>
+    <Button variant="outline">Archive</Button>
+    <Button variant="outline">Report</Button>
+    <ButtonGroupSeparator />
+    <Button variant="outline">Snooze</Button>
+  </ButtonGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/svelte";
+</script>
+
+<ButtonGroup>
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+  <ButtonGroupSeparator />
+  <Button variant="outline">Snooze</Button>
+</ButtonGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/solid";
+
+export function Example() {
+  return (
+    <ButtonGroup>
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <ButtonGroupSeparator />
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <ButtonGroup>
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <ButtonGroupSeparator />
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, ButtonGroup, ButtonGroupSeparator],
+  template: `
+    <uf-button-group>
+      <uf-button variant="outline">Archive</uf-button>
+      <uf-button variant="outline">Report</uf-button>
+      <uf-button-group-separator />
+      <uf-button variant="outline">Snooze</uf-button>
+    </uf-button-group>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/astro";
+---
+
+<ButtonGroup>
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+  <ButtonGroupSeparator />
+  <Button variant="outline">Snooze</Button>
+</ButtonGroup>
+```
+
+</TabItem>
+</Tabs>
+
+## With text
+
+`ButtonGroupText` adds a non-interactive segment such as a label or unit.
+
+<ComponentPreview>
+  <WithTextExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { ButtonGroup, ButtonGroupText, Input } from "@/components/react";
+
+export function Example() {
+  return (
+    <ButtonGroup>
+      <ButtonGroupText>https://</ButtonGroupText>
+      <Input placeholder="example.com" />
+    </ButtonGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { ButtonGroup, ButtonGroupText, Input } from "@/components/vue";
+</script>
+
+<template>
+  <ButtonGroup>
+    <ButtonGroupText>https://</ButtonGroupText>
+    <Input placeholder="example.com" />
+  </ButtonGroup>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { ButtonGroup, ButtonGroupText, Input } from "@/components/svelte";
+</script>
+
+<ButtonGroup>
+  <ButtonGroupText>https://</ButtonGroupText>
+  <Input placeholder="example.com" />
+</ButtonGroup>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { ButtonGroup, ButtonGroupText, Input } from "@/components/solid";
+
+export function Example() {
+  return (
+    <ButtonGroup>
+      <ButtonGroupText>https://</ButtonGroupText>
+      <Input placeholder="example.com" />
+    </ButtonGroup>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { ButtonGroup, ButtonGroupText, Input } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <ButtonGroup>
+      <ButtonGroupText>https://</ButtonGroupText>
+      <Input placeholder="example.com" />
+    </ButtonGroup>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { ButtonGroup, ButtonGroupText, Input } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [ButtonGroup, ButtonGroupText, Input],
+  template: `
+    <uf-button-group>
+      <uf-button-group-text>https://</uf-button-group-text>
+      <uf-input placeholder="example.com" />
+    </uf-button-group>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { ButtonGroup, ButtonGroupText, Input } from "@/components/astro";
+---
+
+<ButtonGroup>
+  <ButtonGroupText>https://</ButtonGroupText>
+  <Input placeholder="example.com" />
+</ButtonGroup>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### ButtonGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+
+Angular selector: `<uf-button-group>`
+
+### ButtonGroupSeparator
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |  |
+
+Takes no children.
+
+Angular selector: `<uf-button-group-separator>`
+
+### ButtonGroupText
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` |  |
+
+Angular selector: `<uf-button-group-text>`

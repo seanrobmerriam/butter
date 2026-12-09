@@ -1,0 +1,43 @@
+---
+import type { AccordionItemInfoKey, AccordionItemOpenKey } from "./AccordionItem.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  role,
+  "aria-labelledby": ariaLabelledby,
+  "data-accordion-content": dataAccordionContent,
+  "data-state": dataState,
+  inert,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const isOpen = closed as AccordionItemOpenKey;
+const item = undefined as AccordionItemInfoKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id : item?.contentId}
+  role={"role" in Astro.props ? role : "region"}
+  aria-labelledby={"aria-labelledby" in Astro.props ? ariaLabelledby : item?.triggerId}
+  data-accordion-content={"data-accordion-content" in Astro.props ? dataAccordionContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  inert={"inert" in Astro.props ? inert : !isOpen}
+  class:list={["grid text-sm transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]", className]}
+  style={style}
+  {...attrs}
+>
+  <div class="overflow-hidden">
+    <div class="pb-4 pt-0">
+      <slot />
+    </div>
+  </div>
+</div>

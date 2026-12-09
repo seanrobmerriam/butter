@@ -1,0 +1,45 @@
+---
+import type { AlertDialogIdsKey, AlertDialogOpenKey } from "./AlertDialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  id,
+  role,
+  "aria-modal": ariaModal,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
+  tabindex,
+  "data-alert-dialog-content": dataAlertDialogContent,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as AlertDialogOpenKey;
+const ids = undefined as AlertDialogIdsKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id : ids?.content}
+  role={"role" in Astro.props ? role : "alertdialog"}
+  aria-modal={"aria-modal" in Astro.props ? ariaModal : "true"}
+  aria-labelledby={"aria-labelledby" in Astro.props ? ariaLabelledby : ids?.title}
+  aria-describedby={"aria-describedby" in Astro.props ? ariaDescribedby : ids?.description}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  data-alert-dialog-content={"data-alert-dialog-content" in Astro.props ? dataAlertDialogContent : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  class:list={["fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 border bg-background shadow-lg rounded-lg text-balance focus:outline-none", open ? "grid" : "hidden", className]}
+  style={style}
+  {...attrs}
+>
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+  <slot />
+  <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>
+</div>

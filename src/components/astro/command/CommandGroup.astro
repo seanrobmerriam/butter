@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface CommandGroupProps {
+  heading?: string;
+}
+
+interface Props extends CommandGroupProps, Omit<HTMLAttributes<"div">, "heading"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  heading,
+  class: className,
+  style,
+  "data-command-group": dataCommandGroup,
+  role,
+  "aria-label": ariaLabel,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["overflow-hidden p-1 text-foreground [&:not(:has([data-command-item]:not(.hidden)))]:hidden", className]}
+  data-command-group={"data-command-group" in Astro.props ? dataCommandGroup : "true"}
+  role={"role" in Astro.props ? role : "group"}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : heading}
+  style={style}
+  {...attrs}
+>
+  {heading ? (
+    <div class="px-2 py-1.5 text-xs font-medium text-muted-foreground">{heading}</div>
+  ) : null}
+  <slot />
+</div>

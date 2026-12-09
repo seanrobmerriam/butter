@@ -1,0 +1,234 @@
+---
+title: Separator
+description: "A thin line that separates content, horizontally or vertically."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/separator/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Separator } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Separator } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Separator } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Separator } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Separator } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Separator } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Separator } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+Separators are `decorative` by default; set it to `false` when the division carries meaning, so assistive tech announces it.
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Separator } from "@/components/react";
+
+export function Example() {
+  return (
+    <div>
+      <p>Butter UI</p>
+      <Separator className="my-4" />
+      <div className="flex h-5 items-center gap-4">
+        <span>Docs</span>
+        <Separator orientation="vertical" />
+        <span>Blog</span>
+      </div>
+    </div>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Separator } from "@/components/vue";
+</script>
+
+<template>
+  <div>
+    <p>Butter UI</p>
+    <Separator class="my-4" />
+    <div class="flex h-5 items-center gap-4">
+      <span>Docs</span>
+      <Separator orientation="vertical" />
+      <span>Blog</span>
+    </div>
+  </div>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Separator } from "@/components/svelte";
+</script>
+
+<div>
+  <p>Butter UI</p>
+  <Separator class="my-4" />
+  <div class="flex h-5 items-center gap-4">
+    <span>Docs</span>
+    <Separator orientation="vertical" />
+    <span>Blog</span>
+  </div>
+</div>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Separator } from "@/components/solid";
+
+export function Example() {
+  return (
+    <div>
+      <p>Butter UI</p>
+      <Separator class="my-4" />
+      <div class="flex h-5 items-center gap-4">
+        <span>Docs</span>
+        <Separator orientation="vertical" />
+        <span>Blog</span>
+      </div>
+    </div>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Separator } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div>
+      <p>Butter UI</p>
+      <Separator class="my-4" />
+      <div class="flex h-5 items-center gap-4">
+        <span>Docs</span>
+        <Separator orientation="vertical" />
+        <span>Blog</span>
+      </div>
+    </div>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Separator } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Separator],
+  template: `
+    <div>
+      <p>Butter UI</p>
+      <uf-separator class="my-4" />
+      <div class="flex h-5 items-center gap-4">
+        <span>Docs</span>
+        <uf-separator orientation="vertical" />
+        <span>Blog</span>
+      </div>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Separator } from "@/components/astro";
+---
+
+<div>
+  <p>Butter UI</p>
+  <Separator class="my-4" />
+  <div class="flex h-5 items-center gap-4">
+    <span>Docs</span>
+    <Separator orientation="vertical" />
+    <span>Blog</span>
+  </div>
+</div>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `decorative` | `boolean` | `true` | A purely visual separator, hidden from assistive technology. |
+
+Takes no children.
+
+Angular selector: `<uf-separator>`

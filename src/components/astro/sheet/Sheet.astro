@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface SheetIds {
+  content: string;
+  title: string;
+  description: string;
+}
+
+export type SheetOpenKey = boolean;
+
+export type SheetIdsKey = SheetIds;
+
+interface Props extends Omit<HTMLAttributes<"div">, "open"> {
+  open?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  open = false,
+  class: className,
+  style,
+  role,
+  "data-sheet": dataSheet,
+  "data-state": dataState,
+  ...attrs
+} = Astro.props;
+
+const isOpen = open;
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  data-sheet={"data-sheet" in Astro.props ? dataSheet : "true"}
+  data-state={"data-state" in Astro.props ? dataState : isOpen ? "open" : "closed"}
+  class:list={[className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

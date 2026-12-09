@@ -1,0 +1,43 @@
+---
+import { type FloatingSide, floatingClasses } from "../lib/floating";
+import type { TooltipContentIdKey, TooltipOpenKey } from "./Tooltip.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface TooltipContentProps {
+  side?: FloatingSide;
+}
+
+interface Props extends TooltipContentProps, Omit<HTMLAttributes<"div">, "side"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  side = "top",
+  class: className,
+  style,
+  id: id_1,
+  "data-tooltip-content": dataTooltipContent,
+  "data-side": dataSide,
+  "data-state": dataState,
+  role,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as TooltipOpenKey;
+const id = undefined as TooltipContentIdKey | undefined;
+---
+
+<div
+  id={"id" in Astro.props ? id_1 : id}
+  class:list={["z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md whitespace-nowrap m-1", floatingClasses(side, "center"), open ? null : "invisible", className]}
+  data-tooltip-content={"data-tooltip-content" in Astro.props ? dataTooltipContent : "true"}
+  data-side={"data-side" in Astro.props ? dataSide : side}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  role={"role" in Astro.props ? role : "tooltip"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

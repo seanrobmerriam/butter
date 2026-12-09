@@ -1,0 +1,1 @@
+{"version":3,"file":"skeleton.ts","sources":["../../../src/skeleton/Skeleton.uf.tsx"],"sourcesContent":["export default function Skeleton() {\n\treturn <div class=\"animate-pulse rounded-md bg-muted\" aria-hidden=\"true\" />;\n}\n"],"names":[],"mappings":""}

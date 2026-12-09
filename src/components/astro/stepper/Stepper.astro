@@ -1,0 +1,60 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface StepperState {
+  /** The active step, from 0. */
+  active: number;
+  /** How many steps there are. */
+  total: number;
+  /** The furthest step reached, in linear mode; the steps past it are locked. */
+  reached: number;
+  linear: boolean;
+}
+
+export interface StepperProps {
+  orientation?: "horizontal" | "vertical";
+  /**
+   * Gate navigation: steps beyond the furthest step reached so far can't be
+   * clicked. Advance by setting `v-model:step` (from a Next button) instead.
+   */
+  linear?: boolean;
+}
+
+export type StepperStateKey = StepperState;
+
+interface Props
+  extends StepperProps, Omit<HTMLAttributes<"div">, "orientation" | "linear" | "step"> {
+  step?: number;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  orientation = "horizontal",
+  linear = false,
+  step = 0,
+  class: className,
+  style,
+  "data-stepper": dataStepper,
+  "data-orientation": dataOrientation,
+  "data-active-step": dataActiveStep,
+  "data-linear": dataLinear,
+  "aria-label": ariaLabel,
+  ...attrs
+} = Astro.props;
+---
+
+<div
+  class:list={["stepper flex", orientation === "horizontal" ? "w-full flex-row items-center" : "flex-col", className]}
+  data-stepper={"data-stepper" in Astro.props ? dataStepper : "true"}
+  data-orientation={"data-orientation" in Astro.props ? dataOrientation : orientation}
+  data-active-step={"data-active-step" in Astro.props ? dataActiveStep : step}
+  data-linear={"data-linear" in Astro.props ? dataLinear : linear ? "true" : undefined}
+  aria-label={"aria-label" in Astro.props ? ariaLabel : "Progress"}
+  style={style}
+  {...attrs}
+>
+  <nav role="presentation" class="contents">
+    <slot />
+  </nav>
+</div>

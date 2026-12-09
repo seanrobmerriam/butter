@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"p"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-timeline-description": dataTimelineDescription,
+  ...attrs
+} = Astro.props;
+---
+
+<p
+  class:list={["text-sm text-muted-foreground", className]}
+  data-timeline-description={"data-timeline-description" in Astro.props ? dataTimelineDescription : "true"}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</p>

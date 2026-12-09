@@ -1,0 +1,1 @@
+{"version":3,"file":"SidebarSeparator.tsx","sources":["../../../src/sidebar/SidebarSeparator.uf.tsx"],"sourcesContent":["export default function SidebarSeparator() {\n\treturn <div class=\"mx-2 h-px bg-sidebar-border\" role=\"separator\" />;\n}\n"],"names":[],"mappings":""}

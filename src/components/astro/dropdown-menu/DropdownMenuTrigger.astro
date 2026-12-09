@@ -1,0 +1,41 @@
+---
+import type { DropdownMenuContentIdKey, DropdownMenuOpenKey } from "./DropdownMenu.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  role,
+  tabindex,
+  "data-menu-trigger": dataMenuTrigger,
+  "data-state": dataState,
+  "aria-haspopup": ariaHaspopup,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as DropdownMenuOpenKey;
+const contentId = undefined as DropdownMenuContentIdKey | undefined;
+---
+
+<span
+  role={"role" in Astro.props ? role : "button"}
+  tabindex={"tabindex" in Astro.props ? tabindex : "0"}
+  class:list={["inline-flex cursor-pointer", className]}
+  data-menu-trigger={"data-menu-trigger" in Astro.props ? dataMenuTrigger : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  aria-haspopup={"aria-haspopup" in Astro.props ? ariaHaspopup : "menu"}
+  aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : open ? "true" : "false"}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : contentId}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</span>

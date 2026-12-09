@@ -1,0 +1,66 @@
+/*
+ * Theme tokens for the component library's Tailwind classes (bg-primary, text-muted-foreground,
+ * border-input, …), mapped onto the Lotus docs theme's own variables so the live examples follow
+ * the site's light/dark mode and accent colour.
+ *
+ * Loaded by the `head` entry in theme.config.json; Lotus appends it to its Tailwind entry file.
+ */
+@theme inline {
+  --color-background: var(--lotus-background);
+  --color-foreground: var(--lotus-text-strong);
+
+  --color-card: var(--lotus-background);
+  --color-card-foreground: var(--lotus-text-strong);
+  --color-popover: var(--lotus-background);
+  --color-popover-foreground: var(--lotus-text-strong);
+
+  --color-primary: var(--lotus-text-strong);
+  --color-primary-foreground: var(--lotus-background);
+  --color-secondary: var(--lotus-surface);
+  --color-secondary-foreground: var(--lotus-text-strong);
+  --color-muted: var(--lotus-surface);
+  --color-muted-foreground: var(--lotus-text-muted);
+  --color-accent: color-mix(in oklab, var(--lotus-text-muted) 14%, var(--lotus-background));
+  --color-accent-foreground: var(--lotus-text-strong);
+
+  --color-destructive: var(--lotus-danger);
+  --color-destructive-foreground: var(--lotus-danger-ink);
+  --color-success: var(--lotus-success);
+  --color-success-foreground: var(--lotus-success-ink);
+  --color-warning: var(--lotus-warning);
+  --color-warning-foreground: var(--lotus-warning-ink);
+  --color-info: var(--lotus-info);
+  --color-info-foreground: var(--lotus-info-ink);
+
+  --color-border: var(--lotus-border-muted);
+  --color-input: var(--lotus-border-muted);
+  --color-ring: var(--lotus-accent);
+
+  --color-sidebar: var(--lotus-surface);
+  --color-sidebar-foreground: var(--lotus-text);
+  --color-sidebar-border: var(--lotus-border-subtle);
+  --color-sidebar-accent: color-mix(in oklab, var(--lotus-text-muted) 14%, var(--lotus-surface));
+  --color-sidebar-accent-foreground: var(--lotus-text-strong);
+  --color-sidebar-ring: var(--lotus-accent);
+}
+
+/* The frame each live example renders in (see src/docs/ComponentPreview.astro). */
+.component-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 10rem;
+  margin-block: var(--lotus-prose-flow) 0.75rem;
+  padding: 2.5rem 1.5rem;
+  border: 1px solid var(--lotus-border-muted);
+  border-radius: var(--lotus-radius-lg);
+  background: var(--lotus-background);
+  color: var(--lotus-text-strong);
+  overflow-x: auto;
+}
+
+.component-preview > * {
+  max-width: 100%;
+}

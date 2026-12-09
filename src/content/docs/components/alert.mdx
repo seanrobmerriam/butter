@@ -1,0 +1,345 @@
+---
+title: Alert
+description: "A callout that draws attention to a short, important message."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/alert/Usage.astro";
+import VariantsExample from "@/examples/alert/Variants.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Alert, AlertDescription, AlertTitle } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Alert, AlertDescription, AlertTitle } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Alert, AlertDescription, AlertTitle } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Alert, AlertDescription, AlertTitle } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Alert, AlertDescription, AlertTitle } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Alert, AlertDescription, AlertTitle } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Alert, AlertDescription, AlertTitle } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/react";
+
+export function Example() {
+  return (
+    <Alert>
+      <AlertTitle>Heads up</AlertTitle>
+      <AlertDescription>You can add components to your app using the CLI.</AlertDescription>
+    </Alert>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Alert, AlertDescription, AlertTitle } from "@/components/vue";
+</script>
+
+<template>
+  <Alert>
+    <AlertTitle>Heads up</AlertTitle>
+    <AlertDescription>You can add components to your app using the CLI.</AlertDescription>
+  </Alert>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Alert, AlertDescription, AlertTitle } from "@/components/svelte";
+</script>
+
+<Alert>
+  <AlertTitle>Heads up</AlertTitle>
+  <AlertDescription>You can add components to your app using the CLI.</AlertDescription>
+</Alert>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Alert>
+      <AlertTitle>Heads up</AlertTitle>
+      <AlertDescription>You can add components to your app using the CLI.</AlertDescription>
+    </Alert>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Alert, AlertDescription, AlertTitle } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Alert>
+      <AlertTitle>Heads up</AlertTitle>
+      <AlertDescription>You can add components to your app using the CLI.</AlertDescription>
+    </Alert>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Alert, AlertDescription, AlertTitle } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Alert, AlertDescription, AlertTitle],
+  template: `
+    <uf-alert>
+      <uf-alert-title>Heads up</uf-alert-title>
+      <uf-alert-description>
+        You can add components to your app using the CLI.
+      </uf-alert-description>
+    </uf-alert>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Alert, AlertDescription, AlertTitle } from "@/components/astro";
+---
+
+<Alert>
+  <AlertTitle>Heads up</AlertTitle>
+  <AlertDescription>You can add components to your app using the CLI.</AlertDescription>
+</Alert>
+```
+
+</TabItem>
+</Tabs>
+
+## Variants
+
+Use `variant` to signal the message's tone: `default`, `destructive`, `success`, `warning` or `info`.
+
+<ComponentPreview>
+  <VariantsExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/react";
+
+export function Example() {
+  return (
+    <Alert variant="destructive">
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>
+        Your card was declined. Update your billing details and try again.
+      </AlertDescription>
+    </Alert>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Alert, AlertDescription, AlertTitle } from "@/components/vue";
+</script>
+
+<template>
+  <Alert variant="destructive">
+    <AlertTitle>Payment failed</AlertTitle>
+    <AlertDescription>
+      Your card was declined. Update your billing details and try again.
+    </AlertDescription>
+  </Alert>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Alert, AlertDescription, AlertTitle } from "@/components/svelte";
+</script>
+
+<Alert variant="destructive">
+  <AlertTitle>Payment failed</AlertTitle>
+  <AlertDescription>
+    Your card was declined. Update your billing details and try again.
+  </AlertDescription>
+</Alert>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/solid";
+
+export function Example() {
+  return (
+    <Alert variant="destructive">
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>
+        Your card was declined. Update your billing details and try again.
+      </AlertDescription>
+    </Alert>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Alert, AlertDescription, AlertTitle } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Alert variant="destructive">
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>
+        Your card was declined. Update your billing details and try again.
+      </AlertDescription>
+    </Alert>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Alert, AlertDescription, AlertTitle } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Alert, AlertDescription, AlertTitle],
+  template: `
+    <uf-alert variant="destructive">
+      <uf-alert-title>Payment failed</uf-alert-title>
+      <uf-alert-description>
+        Your card was declined. Update your billing details and try again.
+      </uf-alert-description>
+    </uf-alert>
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Alert, AlertDescription, AlertTitle } from "@/components/astro";
+---
+
+<Alert variant="destructive">
+  <AlertTitle>Payment failed</AlertTitle>
+  <AlertDescription>
+    Your card was declined. Update your billing details and try again.
+  </AlertDescription>
+</Alert>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Alert
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info"` | `"default"` |  |
+
+Angular selector: `<uf-alert>`
+
+### AlertDescription
+
+Angular selector: `<uf-alert-description>`
+
+### AlertTitle
+
+Angular selector: `<uf-alert-title>`

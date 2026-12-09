@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface SwitchProps {
+  /** Submits "on" or "off" under this name with a form. */
+  name?: string;
+  disabled?: boolean;
+}
+
+interface Props
+  extends SwitchProps, Omit<HTMLAttributes<"button">, "name" | "disabled" | "checked"> {
+  checked?: boolean;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  name,
+  disabled = false,
+  checked = false,
+  class: className,
+  style,
+  type,
+  role,
+  "aria-checked": ariaChecked,
+  "data-state": dataState,
+  "data-switch": dataSwitch,
+  ...attrs
+} = Astro.props;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  role={"role" in Astro.props ? role : "switch"}
+  aria-checked={"aria-checked" in Astro.props ? ariaChecked : checked ? "true" : "false"}
+  data-state={"data-state" in Astro.props ? dataState : checked ? "checked" : "unchecked"}
+  disabled={disabled}
+  data-switch={"data-switch" in Astro.props ? dataSwitch : "true"}
+  class:list={["peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input", className]}
+  style={style}
+  {...attrs}
+>
+  <span
+    class="pointer-events-none block size-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+    data-state={checked ? "checked" : "unchecked"}
+  ></span>
+  {name && checked ? (
+    <input type="hidden" name={name} value="on" data-switch-input="true" />
+  ) : null}
+  {name && !checked ? (
+    <input type="hidden" name={name} value="off" data-switch-input="true" />
+  ) : null}
+</button>

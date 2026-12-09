@@ -1,0 +1,30 @@
+---
+import type { AlertDialogOpenKey } from "./AlertDialog.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  class: className,
+  style,
+  "data-alert-dialog-overlay": dataAlertDialogOverlay,
+  "data-state": dataState,
+  "aria-hidden": ariaHidden,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as AlertDialogOpenKey;
+---
+
+<div
+  class:list={["fixed inset-0 z-50 bg-overlay/10 backdrop-blur-sm", open ? null : "hidden", className]}
+  data-alert-dialog-overlay={"data-alert-dialog-overlay" in Astro.props ? dataAlertDialogOverlay : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  aria-hidden={"aria-hidden" in Astro.props ? ariaHidden : "true"}
+  style={style}
+  {...attrs}
+></div>

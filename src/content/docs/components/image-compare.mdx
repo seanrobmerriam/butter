@@ -1,0 +1,225 @@
+---
+title: Image Compare
+description: "Compares two images with a draggable divider."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/image-compare/Usage.astro";
+
+Two images with a handle between them: drag anywhere, or move the focused handle with the arrows (Shift for bigger steps).
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { ImageCompare } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { ImageCompare } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { ImageCompare } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { ImageCompare } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { ImageCompare } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { ImageCompare } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { ImageCompare } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { ImageCompare } from "@/components/react";
+
+export function Example() {
+  return (
+    <ImageCompare
+      before="/examples/kitchen-before.svg"
+      after="/examples/kitchen-after.svg"
+      beforeAlt="Kitchen before the remodel"
+      afterAlt="Kitchen after the remodel"
+      defaultPosition={40}
+    />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { ImageCompare } from "@/components/vue";
+</script>
+
+<template>
+  <ImageCompare
+    before="/examples/kitchen-before.svg"
+    after="/examples/kitchen-after.svg"
+    beforeAlt="Kitchen before the remodel"
+    afterAlt="Kitchen after the remodel"
+    :defaultPosition="40"
+  />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { ImageCompare } from "@/components/svelte";
+</script>
+
+<ImageCompare
+  before="/examples/kitchen-before.svg"
+  after="/examples/kitchen-after.svg"
+  beforeAlt="Kitchen before the remodel"
+  afterAlt="Kitchen after the remodel"
+  defaultPosition={40}
+/>
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { ImageCompare } from "@/components/solid";
+
+export function Example() {
+  return (
+    <ImageCompare
+      before="/examples/kitchen-before.svg"
+      after="/examples/kitchen-after.svg"
+      beforeAlt="Kitchen before the remodel"
+      afterAlt="Kitchen after the remodel"
+      defaultPosition={40}
+    />
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { ImageCompare } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <ImageCompare
+      before="/examples/kitchen-before.svg"
+      after="/examples/kitchen-after.svg"
+      beforeAlt="Kitchen before the remodel"
+      afterAlt="Kitchen after the remodel"
+      defaultPosition={40}
+    />
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { ImageCompare } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [ImageCompare],
+  template: `
+    <uf-image-compare
+      before="/examples/kitchen-before.svg"
+      after="/examples/kitchen-after.svg"
+      beforeAlt="Kitchen before the remodel"
+      afterAlt="Kitchen after the remodel"
+      [defaultPosition]="40"
+    />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { ImageCompare } from "@/components/astro";
+---
+
+<ImageCompare
+  before="/examples/kitchen-before.svg"
+  after="/examples/kitchen-after.svg"
+  beforeAlt="Kitchen before the remodel"
+  afterAlt="Kitchen after the remodel"
+  defaultPosition={40}
+/>
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `before` * | `string` | — | Image shown on the left of the handle |
+| `after` * | `string` | — | Image shown on the right of the handle |
+| `beforeAlt` | `string` | `"Before"` |  |
+| `afterAlt` | `string` | `"After"` |  |
+| `defaultPosition` | `number` | `50` | Initial handle position, 0–100 |
+
+\* Required.
+
+Takes no children.
+
+Angular selector: `<uf-image-compare>`

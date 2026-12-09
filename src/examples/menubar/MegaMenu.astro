@@ -1,0 +1,26 @@
+---
+import { HugeIcon, Menubar, MenubarContent, MenubarGroup, MenubarMegaItem, MenubarMenu, MenubarTrigger } from "@/components/astro";
+import { ZapIcon } from "@/components/astro/icon/icons";
+---
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>Products</MenubarTrigger>
+    <MenubarContent variant="mega">
+      <MenubarGroup>
+        <MenubarMegaItem
+          title="Analytics"
+          description="Understand your traffic"
+          href="/analytics"
+        >
+          <HugeIcon slot="leftIcon" icon={ZapIcon} />
+        </MenubarMegaItem>
+        <MenubarMegaItem
+          title="Automations"
+          description="Workflows without code"
+          href="/automations"
+        />
+      </MenubarGroup>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>

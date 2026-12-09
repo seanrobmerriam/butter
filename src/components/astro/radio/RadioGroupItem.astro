@@ -1,0 +1,54 @@
+---
+import type { RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface RadioGroupItemProps {
+  value: string;
+  /** Group name for standalone use outside a RadioGroup (which sets it automatically). */
+  name?: string;
+  disabled?: boolean;
+}
+
+interface Props
+  extends RadioGroupItemProps, Omit<HTMLAttributes<"label">, "value" | "name" | "disabled"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value,
+  name,
+  disabled = false,
+  class: className,
+  style,
+  "data-radio-group-item": dataRadioGroupItem,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+
+const none = "" as string;
+const groupValue = none as RadioGroupValueKey;
+const group = undefined as RadioGroupContextKey | undefined;
+const picked = groupValue;
+const isDisabled = disabled || (group?.disabled ?? false);
+---
+
+<label
+  class:list={["aspect-square size-4 shrink-0 rounded-full border border-input cursor-pointer ring-offset-background transition-colors focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 has-[:checked]:border-primary", className]}
+  data-radio-group-item={"data-radio-group-item" in Astro.props ? dataRadioGroupItem : "true"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : isDisabled ? "true" : undefined}
+  style={style}
+  {...attrs}
+>
+  <input
+    type="radio"
+    name={group?.name ?? name ?? ""}
+    value={value}
+    disabled={isDisabled}
+    class="peer sr-only"
+    checked={picked === value}
+  />
+  <span
+    class="flex items-center justify-center size-full rounded-full after:content-[''] after:block after:size-2 after:rounded-full after:bg-primary after:scale-0 after:transition-transform peer-checked:after:scale-100"
+  ></span>
+</label>

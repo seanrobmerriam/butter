@@ -1,0 +1,1246 @@
+// Hand-written summaries and examples for each component page, keyed by component directory.
+// Examples are framework-neutral trees (see render.mjs) rendered once per framework.
+import { e, h, slot, v } from "./render.mjs";
+
+export const CONTENT = {
+  accordion: {
+    title: "Accordion",
+    summary: "A vertically stacked set of sections that each expand to reveal their content.",
+    examples: [
+      {
+        tree: h("Accordion", { type: "single" },
+          h("AccordionItem", { value: "shipping" },
+            h("AccordionTrigger", {}, "What are the shipping options?"),
+            h("AccordionContent", {}, "Standard shipping takes 3–5 business days. Express arrives the next day."),
+          ),
+          h("AccordionItem", { value: "returns" },
+            h("AccordionTrigger", {}, "Can I return an item?"),
+            h("AccordionContent", {}, "Yes. Unused items can be returned within 30 days."),
+          ),
+        ),
+      },
+      {
+        title: "Multiple open items",
+        description: "Set `type` to `\"multiple\"` to let several items stay open at once, and `defaultValue` to open some at first.",
+        tree: h("Accordion", { type: "multiple", defaultValue: e('["a"]') },
+          h("AccordionItem", { value: "a" },
+            h("AccordionTrigger", {},
+              h("AccordionLabel", {}, "Account"),
+              h("AccordionDescription", {}, "Profile and security"),
+            ),
+            h("AccordionContent", {}, "Change your name, email and password."),
+          ),
+          h("AccordionItem", { value: "b" },
+            h("AccordionTrigger", {},
+              h("AccordionLabel", {}, "Billing"),
+              h("AccordionDescription", {}, "Plans and invoices"),
+            ),
+            h("AccordionContent", {}, "Upgrade your plan or download past invoices."),
+          ),
+        ),
+      },
+    ],
+  },
+
+  alert: {
+    title: "Alert",
+    summary: "A callout that draws attention to a short, important message.",
+    examples: [
+      {
+        tree: h("Alert", {},
+          h("AlertTitle", {}, "Heads up"),
+          h("AlertDescription", {}, "You can add components to your app using the CLI."),
+        ),
+      },
+      {
+        title: "Variants",
+        description: "Use `variant` to signal the message's tone: `default`, `destructive`, `success`, `warning` or `info`.",
+        tree: h("Alert", { variant: "destructive" },
+          h("AlertTitle", {}, "Payment failed"),
+          h("AlertDescription", {}, "Your card was declined. Update your billing details and try again."),
+        ),
+      },
+    ],
+  },
+
+  "alert-dialog": {
+    title: "Alert Dialog",
+    summary: "A modal dialog that interrupts the user with an important decision and waits for a response.",
+    examples: [
+      {
+        tree: h("AlertDialog", {},
+          h("AlertDialogTrigger", {}, h("Button", { variant: "destructive" }, "Delete account")),
+          h("AlertDialogOverlay", {}),
+          h("AlertDialogContent", {},
+            h("AlertDialogHeader", {},
+              h("AlertDialogTitle", {}, "Are you absolutely sure?"),
+              h("AlertDialogDescription", {}, "This permanently deletes your account and all of its data."),
+            ),
+            h("AlertDialogFooter", {},
+              h("AlertDialogCancel", {}, "Cancel"),
+              h("AlertDialogAction", { variant: "destructive" }, "Delete"),
+            ),
+          ),
+        ),
+      },
+    ],
+  },
+
+  "aspect-ratio": {
+    title: "Aspect Ratio",
+    summary: "Keeps its content at a fixed width-to-height ratio as it resizes.",
+    examples: [
+      {
+        description: "`ratio` is width divided by height; it defaults to 16 / 9.",
+        tree: h("AspectRatio", { ratio: e("4 / 3") },
+          h("img", { src: "/examples/mountain-lake.svg", alt: "A mountain lake at dawn", class: "size-full rounded-lg object-cover" }),
+        ),
+      },
+    ],
+  },
+
+  avatar: {
+    title: "Avatar",
+    summary: "An image that represents a user, with a fallback for when the image can't load.",
+    examples: [
+      {
+        tree: h("Avatar", {},
+          h("AvatarImage", { src: "https://i.pravatar.cc/80?img=12", alt: "Ada Lovelace" }),
+          h("AvatarFallback", {}, "AL"),
+        ),
+      },
+      {
+        title: "Group",
+        description: "`AvatarGroup` overlaps its avatars. With `max`, it shows that many and a count of the rest.",
+        tree: h("AvatarGroup", { max: 3 },
+          h("Avatar", {}, h("AvatarFallback", {}, "AL")),
+          h("Avatar", {}, h("AvatarFallback", {}, "GH")),
+          h("Avatar", {}, h("AvatarFallback", {}, "KJ")),
+          h("Avatar", {}, h("AvatarFallback", {}, "MH")),
+        ),
+      },
+    ],
+  },
+
+  badge: {
+    title: "Badge",
+    summary: "A small label for a status, count or category.",
+    examples: [
+      {
+        description: "Pick a `variant`; pass `href` to render the badge as a link.",
+        tree: [
+          h("Badge", {}, "New"),
+          h("Badge", { variant: "success" }, "Paid"),
+          h("Badge", { variant: "outline", href: "/changelog" }, "v2.0"),
+        ],
+      },
+    ],
+  },
+
+  banner: {
+    title: "Banner",
+    summary: "A full-width strip for site-wide announcements, optionally dismissible and pinned to the viewport.",
+    examples: [
+      {
+        description: "With a `storageKey`, a dismissed banner stays hidden on later visits.",
+        tree: h("Banner", { dismissible: true, storageKey: "launch-2026", variant: "muted" },
+          "Butter UI 1.0 is here.",
+          slot("actions", h("Button", { size: "sm", variant: "link", href: "/blog/launch" }, "Read the announcement")),
+        ),
+      },
+    ],
+  },
+
+  breadcrumb: {
+    title: "Breadcrumb",
+    summary: "Shows where the current page sits in the site's hierarchy.",
+    examples: [
+      {
+        description: "The items are data. The last item is the current page and never links.",
+        data: {
+          items: `[
+  { label: "Home", href: "/" },
+  { label: "Docs", href: "/docs/" },
+  { label: "Breadcrumb" },
+]`,
+        },
+        tree: h("Breadcrumb", { items: v("items") }),
+      },
+    ],
+    extra: `\`BreadcrumbLink\`, \`BreadcrumbPage\` and \`BreadcrumbEllipsis\` are building blocks for Breadcrumb's \`item\` slot, which receives \`{ item, index, current }\` for each item. See [slots](/docs/framework-conventions/#slots) for how to pass a slot in each framework.`,
+  },
+
+  button: {
+    title: "Button",
+    summary: "Triggers an action, or navigates when given an `href`.",
+    examples: [
+      {
+        tree: h("Button", {}, "Save changes"),
+      },
+      {
+        title: "Variants and sizes",
+        tree: [
+          h("Button", { variant: "outline", size: "sm" }, "Cancel"),
+          h("Button", { variant: "destructive" }, "Delete"),
+          h("Button", { variant: "ghost", pill: true }, "Ghost"),
+          h("Button", { variant: "link", href: "/pricing" }, "See pricing"),
+        ],
+      },
+      {
+        title: "With an icon",
+        description: "Use the `leftIcon` and `rightIcon` slots, or set `iconOnly` for a square button (give it an `aria-label`).",
+        icons: ["MailSend01Icon", "Settings01Icon"],
+        tree: [
+          h("Button", {}, "Send", slot("leftIcon", h("HugeIcon", { icon: v("MailSend01Icon"), size: "sm" }))),
+          h("Button", { variant: "outline", iconOnly: true, "aria-label": "Settings" }, h("HugeIcon", { icon: v("Settings01Icon"), size: "sm" })),
+        ],
+      },
+    ],
+  },
+
+  "button-group": {
+    title: "Button Group",
+    summary: "Joins related buttons into a single attached control.",
+    examples: [
+      {
+        tree: h("ButtonGroup", {},
+          h("Button", { variant: "outline" }, "Archive"),
+          h("Button", { variant: "outline" }, "Report"),
+          h("ButtonGroupSeparator", {}),
+          h("Button", { variant: "outline" }, "Snooze"),
+        ),
+      },
+      {
+        title: "With text",
+        description: "`ButtonGroupText` adds a non-interactive segment such as a label or unit.",
+        tree: h("ButtonGroup", {},
+          h("ButtonGroupText", {}, "https://"),
+          h("Input", { placeholder: "example.com" }),
+        ),
+      },
+    ],
+  },
+
+  calendar: {
+    title: "Calendar",
+    summary: "A keyboard-accessible month grid for picking a date or a date range.",
+    examples: [
+      {
+        description: "Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date.",
+        tree: h("Calendar", { min: "2026-01-01", name: "date" }),
+      },
+      {
+        title: "Range",
+        description: "In `range` mode, the `from` and `to` models hold the range's ends. Show several months with `months`.",
+        tree: h("Calendar", { mode: "range", months: 2 }),
+      },
+    ],
+  },
+
+  card: {
+    title: "Card",
+    summary: "A container that groups related content and actions.",
+    examples: [
+      {
+        tree: h("Card", { class: "max-w-sm" },
+          h("CardHeader", {},
+            h("CardTitle", {}, "Team plan"),
+            h("CardDescription", {}, "For growing teams that need more seats."),
+            h("CardAction", {}, h("Badge", {}, "Popular")),
+          ),
+          h("CardContent", {}, h("p", {}, "$24 per seat, billed monthly.")),
+          h("CardFooter", {}, h("Button", { class: "w-full" }, "Upgrade")),
+        ),
+      },
+    ],
+  },
+
+  carousel: {
+    title: "Carousel",
+    summary: "A swipeable, scroll-snapping set of slides with previous/next controls, dots and thumbnails.",
+    examples: [
+      {
+        tree: h("Carousel", { loop: true },
+          h("CarouselContent", {},
+            h("CarouselItem", {}, h("img", { src: "/examples/slide-1.svg", alt: "Slide 1" })),
+            h("CarouselItem", {}, h("img", { src: "/examples/slide-2.svg", alt: "Slide 2" })),
+            h("CarouselItem", {}, h("img", { src: "/examples/slide-3.svg", alt: "Slide 3" })),
+          ),
+          h("CarouselPrevious", {}),
+          h("CarouselNext", {}),
+          h("CarouselDots", {}),
+        ),
+      },
+      {
+        title: "Responsive slides",
+        description: "`breakpoints` change `slidesPerView` and `spacing` per media query; later matches win.",
+        data: {
+          breakpoints: `[
+  { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
+  { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
+]`,
+        },
+        tree: h("Carousel", { breakpoints: v("breakpoints") },
+          h("CarouselContent", {},
+            h("CarouselItem", {}, h("Card", {}, h("CardContent", {}, "One"))),
+            h("CarouselItem", {}, h("Card", {}, h("CardContent", {}, "Two"))),
+            h("CarouselItem", {}, h("Card", {}, h("CardContent", {}, "Three"))),
+            h("CarouselItem", {}, h("Card", {}, h("CardContent", {}, "Four"))),
+          ),
+          h("CarouselPrevious", {}),
+          h("CarouselNext", {}),
+        ),
+      },
+    ],
+  },
+
+  checkbox: {
+    title: "Checkbox",
+    summary: "A native checkbox, styled, for toggling an option on or off.",
+    examples: [
+      {
+        description: "Pair it with a `Label`. Bind the `checked` model to read or set its state.",
+        tree: h("div", { class: "flex items-center gap-2" },
+          h("Checkbox", { id: "terms", name: "terms" }),
+          h("Label", { for: "terms" }, "Accept the terms and conditions"),
+        ),
+      },
+    ],
+  },
+
+  collapsible: {
+    title: "Collapsible",
+    summary: "Shows and hides a single region of content.",
+    examples: [
+      {
+        tree: h("Collapsible", {},
+          h("CollapsibleTrigger", {}, h("Button", { variant: "ghost" }, "Show advanced settings")),
+          h("CollapsibleContent", {}, h("p", {}, "These settings are for experienced users.")),
+        ),
+      },
+    ],
+  },
+
+  combobox: {
+    title: "Combobox",
+    summary: "A searchable select: a button that opens a filterable list of options.",
+    examples: [
+      {
+        description: "Options come in `groups`, each with an optional `heading`.",
+        data: {
+          groups: `[
+  {
+    heading: "Frameworks",
+    options: [
+      { value: "astro", label: "Astro" },
+      { value: "react", label: "React" },
+      { value: "vue", label: "Vue" },
+      { value: "svelte", label: "Svelte", description: "Compiled, no virtual DOM" },
+    ],
+  },
+]`,
+        },
+        tree: h("Combobox", { groups: v("groups"), name: "framework", placeholder: "Pick a framework", clearable: true }),
+      },
+    ],
+    extra: "`ComboboxTrigger` and `ComboboxItem` are the trigger button and the option rows the Combobox renders; they're exported for building a custom combobox.",
+  },
+
+  command: {
+    title: "Command",
+    summary: "A searchable command menu, inline or as a dialog opened with a hotkey.",
+    examples: [
+      {
+        tree: h("Command", { class: "rounded-lg border" },
+          h("CommandInput", { placeholder: "Type a command or search…" }),
+          h("CommandList", {},
+            h("CommandEmpty", {}, "No results found."),
+            h("CommandGroup", { heading: "Suggestions" },
+              h("CommandItem", { value: "calendar" }, "Calendar"),
+              h("CommandItem", { value: "search-emoji", keywords: e('["smiley"]') }, "Search emoji"),
+            ),
+            h("CommandSeparator", {}),
+            h("CommandGroup", { heading: "Settings" },
+              h("CommandItem", { value: "profile" }, "Profile", h("CommandShortcut", {}, "⌘P")),
+              h("CommandItem", { value: "billing", disabled: true }, "Billing"),
+            ),
+          ),
+        ),
+      },
+      {
+        title: "Dialog",
+        description: "`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.",
+        tree: h("CommandDialog", {},
+          h("CommandDialogTrigger", {}, h("Button", { variant: "outline" }, "Search… ", h("Kbd", {}, "⌘K"))),
+          h("CommandDialogOverlay", {}),
+          h("CommandDialogContent", {},
+            h("Command", {},
+              h("CommandInput", {}),
+              h("CommandList", {},
+                h("CommandEmpty", {}, "No results found."),
+                h("CommandItem", { value: "docs" }, "Documentation"),
+                h("CommandItem", { value: "changelog" }, "Changelog"),
+              ),
+            ),
+          ),
+        ),
+      },
+    ],
+  },
+
+  "context-menu": {
+    title: "Context Menu",
+    summary: "A menu that opens where the user right-clicks inside an area.",
+    examples: [
+      {
+        tree: h("ContextMenu", {},
+          h("ContextMenuTrigger", { class: "flex h-36 w-72 items-center justify-center rounded-md border border-dashed" }, "Right-click here"),
+          h("ContextMenuContent", {},
+            h("ContextMenuItem", {}, "Back", h("ContextMenuShortcut", {}, "⌘[")),
+            h("ContextMenuItem", { disabled: true }, "Forward"),
+            h("ContextMenuItem", {}, "Reload"),
+            h("ContextMenuSub", {},
+              h("ContextMenuSubTrigger", {}, "More tools"),
+              h("ContextMenuSubContent", {},
+                h("ContextMenuItem", {}, "Save page as…"),
+                h("ContextMenuItem", {}, "Developer tools"),
+              ),
+            ),
+            h("ContextMenuSeparator", {}),
+            h("ContextMenuCheckboxItem", {}, "Show bookmarks bar"),
+            h("ContextMenuSeparator", {}),
+            h("ContextMenuLabel", { inset: true }, "People"),
+            h("ContextMenuRadioGroup", { defaultValue: "pedro" },
+              h("ContextMenuRadioItem", { value: "pedro" }, "Pedro Duarte"),
+              h("ContextMenuRadioItem", { value: "colm" }, "Colm Tuite"),
+            ),
+            h("ContextMenuSeparator", {}),
+            h("ContextMenuItem", { destructive: true }, "Delete"),
+          ),
+        ),
+      },
+    ],
+  },
+
+  dialog: {
+    title: "Dialog",
+    summary: "A modal window over the page, for focused tasks like editing or confirming.",
+    examples: [
+      {
+        tree: h("Dialog", {},
+          h("DialogTrigger", {}, h("Button", { variant: "outline" }, "Edit profile")),
+          h("DialogOverlay", {}),
+          h("DialogContent", {},
+            h("DialogHeader", {},
+              h("DialogTitle", {}, "Edit profile"),
+              h("DialogDescription", {}, "Make changes to your profile, then save."),
+            ),
+            h("Field", {},
+              h("FieldLabel", { for: "name" }, "Name"),
+              h("Input", { id: "name", name: "name" }),
+            ),
+            h("DialogFooter", {},
+              h("DialogClose", {}, h("Button", { variant: "outline" }, "Cancel")),
+              h("Button", {}, "Save"),
+            ),
+          ),
+        ),
+      },
+    ],
+  },
+
+  "dropdown-menu": {
+    title: "Dropdown Menu",
+    summary: "A menu of actions or options that opens from a button.",
+    examples: [
+      {
+        tree: h("DropdownMenu", {},
+          h("DropdownMenuTrigger", {}, h("Button", { variant: "outline" }, "Options")),
+          h("DropdownMenuContent", { align: "start" },
+            h("DropdownMenuLabel", {}, "My account"),
+            h("DropdownMenuSeparator", {}),
+            h("DropdownMenuItem", { href: "/profile" }, "Profile"),
+            h("DropdownMenuItem", {}, "Settings"),
+            h("DropdownMenuSub", {},
+              h("DropdownMenuSubTrigger", {}, "Invite users"),
+              h("DropdownMenuSubContent", {},
+                h("DropdownMenuItem", {}, "Email"),
+                h("DropdownMenuItem", {}, "Message"),
+              ),
+            ),
+            h("DropdownMenuSeparator", {}),
+            h("DropdownMenuCheckboxItem", {}, "Show status bar"),
+            h("DropdownMenuRadioGroup", { defaultValue: "comfortable" },
+              h("DropdownMenuRadioItem", { value: "compact" }, "Compact"),
+              h("DropdownMenuRadioItem", { value: "comfortable" }, "Comfortable"),
+            ),
+            h("DropdownMenuSeparator", {}),
+            h("DropdownMenuItem", { destructive: true }, "Log out"),
+          ),
+        ),
+      },
+    ],
+  },
+
+  empty: {
+    title: "Empty",
+    summary: "A placeholder for when there's nothing to show yet, with a hint about what to do next.",
+    examples: [
+      {
+        icons: ["InboxIcon"],
+        tree: h("Empty", {},
+          h("EmptyHeader", {},
+            h("EmptyMedia", { variant: "icon" }, h("HugeIcon", { icon: v("InboxIcon") })),
+            h("EmptyTitle", {}, "No messages"),
+            h("EmptyDescription", {}, "When someone writes to you, it shows up here."),
+          ),
+          h("EmptyContent", {}, h("Button", {}, "Compose")),
+        ),
+      },
+    ],
+  },
+
+  field: {
+    title: "Field",
+    summary: "Lays out a form control with its label, description and error message.",
+    examples: [
+      {
+        description: "Set `invalid` on a Field to show its `FieldError` and mark the control invalid.",
+        tree: h("FieldGroup", {},
+          h("Field", {},
+            h("FieldLabel", { for: "email", required: true }, "Email"),
+            h("Input", { id: "email", type: "email", name: "email" }),
+            h("FieldDescription", {}, "We never share your email."),
+          ),
+          h("Field", { invalid: true },
+            h("FieldLabel", { for: "username" }, "Username"),
+            h("Input", { id: "username", name: "username" }),
+            h("FieldError", {}, "That username is taken."),
+          ),
+        ),
+      },
+    ],
+  },
+
+  "file-upload": {
+    title: "File Upload",
+    summary: "Picks files by browsing or by dragging them onto a dropzone, with validation and a preview list.",
+    examples: [
+      {
+        description: "Files that don't match `accept` or exceed `maxSize` (bytes) are left out and reported through the `reject` event.",
+        tree: h("FileUpload", { multiple: true, accept: "image/*", maxSize: 5_000_000 },
+          h("FileUploadDropzone", {},
+            h("p", {}, "Drag images here, or"),
+            h("FileUploadTrigger", {}, h("Button", { variant: "outline", size: "sm" }, "Browse files")),
+          ),
+          h("FileUploadInput", { name: "photos" }),
+          h("FileUploadPreview", {}),
+        ),
+      },
+    ],
+  },
+
+  "hover-card": {
+    title: "Hover Card",
+    summary: "Previews content in a card while the pointer or focus rests on a trigger.",
+    examples: [
+      {
+        tree: h("HoverCard", { openDelay: 300 },
+          h("HoverCardTrigger", {}, h("a", { href: "/@butterui" }, "@butterui")),
+          h("HoverCardContent", { align: "start" },
+            h("p", { class: "text-sm" }, "Components for every framework. Joined December 2026."),
+          ),
+        ),
+      },
+    ],
+  },
+
+  icon: {
+    title: "Icon",
+    summary: "Renders a Hugeicons stroke icon from its icon data.",
+    intro: "Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which you need installed. Each framework's `icon/icons` module re-exports the icons the components use, under their official Hugeicons names; you can also import any icon from the package directly.",
+    examples: [
+      {
+        description: "`size` takes a named size (`xs` to `xl`) or a pixel number. The icon uses `currentColor` unless you set `color`.",
+        icons: ["Rocket01Icon"],
+        tree: [
+          h("HugeIcon", { icon: v("Rocket01Icon") }),
+          h("HugeIcon", { icon: v("Rocket01Icon"), size: "lg", color: "tomato" }),
+          h("HugeIcon", { icon: v("Rocket01Icon"), size: 40 }),
+        ],
+      },
+    ],
+  },
+
+  "image-compare": {
+    title: "Image Compare",
+    summary: "Compares two images with a draggable divider.",
+    examples: [
+      {
+        tree: h("ImageCompare", {
+          before: "/examples/kitchen-before.svg",
+          after: "/examples/kitchen-after.svg",
+          beforeAlt: "Kitchen before the remodel",
+          afterAlt: "Kitchen after the remodel",
+          defaultPosition: 40,
+        }),
+      },
+    ],
+  },
+
+  input: {
+    title: "Input",
+    summary: "A styled single-line text field.",
+    examples: [
+      {
+        description: "Bind the `value` model for its text. For `type=\"number\"`, bind `numberValue` to get a number (or `undefined` while empty).",
+        tree: [
+          h("Input", { type: "email", name: "email", placeholder: "you@example.com", required: true }),
+          h("Input", { type: "search", placeholder: "Search…", disabled: true }),
+        ],
+      },
+    ],
+  },
+
+  "input-group": {
+    title: "Input Group",
+    summary: "Combines an input or textarea with addons such as icons, text and buttons.",
+    examples: [
+      {
+        icons: ["Search01Icon"],
+        tree: h("InputGroup", {},
+          h("InputGroupAddon", {}, h("HugeIcon", { icon: v("Search01Icon"), size: "sm" })),
+          h("InputGroupInput", { placeholder: "Search…" }),
+          h("InputGroupAddon", { align: "inline-end" }, h("InputGroupButton", {}, "Go")),
+        ),
+      },
+      {
+        title: "Block layout",
+        description: "With `layout=\"block\"`, `block-start` and `block-end` addons sit above and below the control.",
+        tree: h("InputGroup", { layout: "block" },
+          h("InputGroupTextarea", { placeholder: "Write a comment…", rows: 3 }),
+          h("InputGroupAddon", { align: "block-end" },
+            h("InputGroupText", {}, "Markdown supported"),
+            h("InputGroupButton", { variant: "default", size: "sm" }, "Post"),
+          ),
+        ),
+      },
+    ],
+  },
+
+  "input-otp": {
+    title: "Input OTP",
+    summary: "A one-time-code field split into single-character slots.",
+    examples: [
+      {
+        description: "Give each slot its `index`. The `complete` event fires once every slot is filled.",
+        tree: h("InputOTP", { maxLength: 6, name: "code" },
+          h("InputOTPGroup", {},
+            h("InputOTPSlot", { index: 0 }),
+            h("InputOTPSlot", { index: 1 }),
+            h("InputOTPSlot", { index: 2 }),
+          ),
+          h("InputOTPSeparator", {}),
+          h("InputOTPGroup", {},
+            h("InputOTPSlot", { index: 3 }),
+            h("InputOTPSlot", { index: 4 }),
+            h("InputOTPSlot", { index: 5 }),
+          ),
+        ),
+      },
+    ],
+  },
+
+  kbd: {
+    title: "Kbd",
+    summary: "Displays a keyboard key or shortcut.",
+    examples: [
+      {
+        tree: h("KbdGroup", {}, h("Kbd", {}, "⌘"), h("Kbd", {}, "Shift"), h("Kbd", {}, "P")),
+      },
+    ],
+  },
+
+  label: {
+    title: "Label",
+    summary: "An accessible label for a form control.",
+    examples: [
+      {
+        description: "Set `required` to mark the field as required.",
+        tree: [h("Label", { for: "company", required: true }, "Company"), h("Input", { id: "company", name: "company" })],
+      },
+    ],
+  },
+
+  marquee: {
+    title: "Marquee",
+    summary: "Scrolls its content horizontally in a continuous loop.",
+    examples: [
+      {
+        description: "`duration` is the seconds one loop takes. Motion stops for users who prefer reduced motion.",
+        tree: h("Marquee", { duration: 20, gap: 48 },
+          h("span", {}, "Astro"),
+          h("span", {}, "React"),
+          h("span", {}, "Vue"),
+          h("span", {}, "Svelte"),
+          h("span", {}, "Solid"),
+          h("span", {}, "Qwik"),
+          h("span", {}, "Angular"),
+        ),
+      },
+    ],
+  },
+
+  menubar: {
+    title: "Menubar",
+    summary: "A horizontal bar of menus, like a desktop application's menu bar.",
+    examples: [
+      {
+        tree: h("Menubar", {},
+          h("MenubarMenu", {},
+            h("MenubarTrigger", {}, "File"),
+            h("MenubarContent", {},
+              h("MenubarItem", {}, "New tab", h("MenubarShortcut", {}, "⌘T")),
+              h("MenubarItem", {}, "New window"),
+              h("MenubarSeparator", {}),
+              h("MenubarSub", {},
+                h("MenubarSubTrigger", {}, "Share"),
+                h("MenubarSubContent", {},
+                  h("MenubarItem", {}, "Email link"),
+                  h("MenubarItem", {}, "Messages"),
+                ),
+              ),
+            ),
+          ),
+          h("MenubarMenu", {},
+            h("MenubarTrigger", {}, "View"),
+            h("MenubarContent", {},
+              h("MenubarCheckboxItem", {}, "Show full URLs"),
+              h("MenubarSeparator", {}),
+              h("MenubarLabel", {}, "Zoom"),
+              h("MenubarRadioGroup", { defaultValue: "100" },
+                h("MenubarRadioItem", { value: "75" }, "75%"),
+                h("MenubarRadioItem", { value: "100" }, "100%"),
+              ),
+            ),
+          ),
+        ),
+      },
+      {
+        title: "Mega menu",
+        description: "A `MenubarContent` with `variant=\"mega\"` lays out `MenubarGroup`s of `MenubarMegaItem`s, each with a title, description and optional icon.",
+        icons: ["ZapIcon"],
+        tree: h("Menubar", {},
+          h("MenubarMenu", {},
+            h("MenubarTrigger", {}, "Products"),
+            h("MenubarContent", { variant: "mega" },
+              h("MenubarGroup", {},
+                h("MenubarMegaItem", { title: "Analytics", description: "Understand your traffic", href: "/analytics" },
+                  slot("leftIcon", h("HugeIcon", { icon: v("ZapIcon") })),
+                ),
+                h("MenubarMegaItem", { title: "Automations", description: "Workflows without code", href: "/automations" }),
+              ),
+            ),
+          ),
+        ),
+      },
+    ],
+  },
+
+  "navigation-menu": {
+    title: "Navigation Menu",
+    summary: "Site navigation whose items open panels of links.",
+    examples: [
+      {
+        tree: h("NavigationMenu", {},
+          h("NavigationMenuList", {},
+            h("NavigationMenuItem", {},
+              h("NavigationMenuTrigger", {}, "Getting started"),
+              h("NavigationMenuContent", {},
+                h("NavigationMenuLink", { href: "/docs/" }, "Introduction"),
+                h("NavigationMenuLink", { href: "/docs/installation/" }, "Installation"),
+              ),
+            ),
+            h("NavigationMenuItem", {},
+              h("NavigationMenuLink", { href: "/docs/components/", variant: "trigger", active: true }, "Components"),
+            ),
+          ),
+        ),
+      },
+    ],
+  },
+
+  "number-input": {
+    title: "Number Input",
+    summary: "A number field with increment and decrement buttons.",
+    examples: [
+      {
+        description: "The `value` model is a number, or `undefined` while the field is empty.",
+        tree: h("NumberInput", { name: "quantity", min: 1, max: 10, step: 1 }),
+      },
+    ],
+  },
+
+  pagination: {
+    title: "Pagination",
+    summary: "Page navigation with previous and next links and the pages around the current one.",
+    examples: [
+      {
+        description: "With `href`, pages are links, `{page}` in it replaced by each page's number; without it they're buttons that update the `page` model. `siblings` sets how many pages show on each side of the current one before an ellipsis.",
+        tree: h("Pagination", { total: 12, siblings: 1, href: "/blog?page={page}" }),
+      },
+    ],
+    extra: "`PaginationLink`, `PaginationPrevious`, `PaginationNext` and `PaginationEllipsis` are the pieces Pagination renders, exported for building a custom pager.",
+  },
+
+  popover: {
+    title: "Popover",
+    summary: "Rich content in a floating panel, opened by a trigger.",
+    examples: [
+      {
+        tree: h("Popover", {},
+          h("PopoverTrigger", {}, h("Button", { variant: "outline" }, "Dimensions")),
+          h("PopoverContent", { side: "bottom", align: "start" },
+            h("Field", {},
+              h("FieldLabel", { for: "width" }, "Width"),
+              h("Input", { id: "width", placeholder: "100%" }),
+            ),
+          ),
+        ),
+      },
+    ],
+  },
+
+  progress: {
+    title: "Progress",
+    summary: "Shows how far a task has progressed.",
+    examples: [{ tree: h("Progress", { value: 60, "aria-label": "Upload progress" }) }],
+  },
+
+  radio: {
+    title: "Radio Group",
+    summary: "A set of native radio buttons where only one can be checked.",
+    examples: [
+      {
+        tree: h("RadioGroup", { name: "plan", defaultValue: "pro" },
+          h("div", { class: "flex items-center gap-2" },
+            h("RadioGroupItem", { value: "free", id: "plan-free" }),
+            h("Label", { for: "plan-free" }, "Free"),
+          ),
+          h("div", { class: "flex items-center gap-2" },
+            h("RadioGroupItem", { value: "pro", id: "plan-pro" }),
+            h("Label", { for: "plan-pro" }, "Pro"),
+          ),
+        ),
+      },
+    ],
+  },
+
+  rating: {
+    title: "Rating",
+    summary: "A read-only star rating, including partial stars.",
+    examples: [
+      {
+        description: "Fractional values fill part of a star. Screen readers announce the `label`, or “Rated 3.5 out of 5”.",
+        tree: h("Rating", { value: 3.5 }),
+      },
+    ],
+  },
+
+  "scroll-area": {
+    title: "Scroll Area",
+    summary: "A scrollable region with thin, styled scrollbars.",
+    examples: [
+      {
+        tree: h("ScrollArea", { class: "h-48 w-56 rounded-md border p-4" },
+          h("p", {}, "Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows."),
+        ),
+      },
+    ],
+  },
+
+  select: {
+    title: "Select",
+    summary: "A styled native `<select>` built from option data.",
+    examples: [
+      {
+        description: "`options` come first, then each of `groups` as an `<optgroup>`.",
+        data: {
+          groups: `[
+  {
+    label: "Fruit",
+    options: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+    ],
+  },
+  {
+    label: "Vegetables",
+    options: [{ value: "carrot", label: "Carrot" }],
+  },
+]`,
+        },
+        tree: h("Select", { name: "food", placeholder: "Pick one", groups: v("groups") }),
+      },
+    ],
+  },
+
+  separator: {
+    title: "Separator",
+    summary: "A thin line that separates content, horizontally or vertically.",
+    examples: [
+      {
+        description: "Separators are `decorative` by default; set it to `false` when the division carries meaning, so assistive tech announces it.",
+        tree: h("div", {},
+          h("p", {}, "Butter UI"),
+          h("Separator", { class: "my-4" }),
+          h("div", { class: "flex h-5 items-center gap-4" },
+            h("span", {}, "Docs"),
+            h("Separator", { orientation: "vertical" }),
+            h("span", {}, "Blog"),
+          ),
+        ),
+      },
+    ],
+  },
+
+  sheet: {
+    title: "Sheet",
+    summary: "A modal panel that slides in from an edge of the screen.",
+    examples: [
+      {
+        tree: h("Sheet", {},
+          h("SheetTrigger", {}, h("Button", { variant: "outline" }, "Open cart")),
+          h("SheetOverlay", {}),
+          h("SheetContent", { side: "right" },
+            h("SheetHeader", {},
+              h("SheetTitle", {}, "Your cart"),
+              h("SheetDescription", {}, "2 items"),
+            ),
+            h("SheetFooter", {},
+              h("SheetClose", {}, h("Button", { variant: "outline" }, "Keep shopping")),
+              h("Button", {}, "Check out"),
+            ),
+          ),
+        ),
+      },
+    ],
+  },
+
+  sidebar: {
+    title: "Sidebar",
+    summary: "A collapsible side panel for app navigation.",
+    examples: [
+      {
+        description: "Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page.",
+        icons: ["Home01Icon", "Settings01Icon"],
+        tree: [
+          h("Sidebar", { id: "app-sidebar", collapsible: "icon", persist: "app-sidebar" },
+            h("SidebarHeader", {}, "Acme Inc."),
+            h("SidebarContent", {},
+              h("SidebarGroup", {},
+                h("SidebarGroupLabel", {}, "Application"),
+                h("SidebarMenu", {},
+                  h("SidebarMenuItem", {},
+                    h("SidebarMenuButton", { href: "/", isActive: true }, h("HugeIcon", { icon: v("Home01Icon"), size: "sm" }), h("span", {}, "Home")),
+                  ),
+                  h("SidebarMenuItem", {},
+                    h("SidebarMenuButton", { href: "/settings" }, h("HugeIcon", { icon: v("Settings01Icon"), size: "sm" }), h("span", {}, "Settings")),
+                  ),
+                ),
+              ),
+            ),
+            h("SidebarSeparator", {}),
+            h("SidebarFooter", {}, "v1.0"),
+          ),
+          h("SidebarTrigger", { target: "app-sidebar" }),
+        ],
+      },
+    ],
+  },
+
+  skeleton: {
+    title: "Skeleton",
+    summary: "A pulsing placeholder shown while content loads.",
+    examples: [
+      {
+        description: "Size and shape it with classes.",
+        tree: h("div", { class: "flex items-center gap-4" },
+          h("Skeleton", { class: "size-12 rounded-full" }),
+          h("div", { class: "space-y-2" },
+            h("Skeleton", { class: "h-4 w-48" }),
+            h("Skeleton", { class: "h-4 w-32" }),
+          ),
+        ),
+      },
+    ],
+  },
+
+  slider: {
+    title: "Slider",
+    summary: "Picks a number, or a range, by dragging thumbs along a track.",
+    examples: [
+      {
+        description: "The value is an array with one number per thumb.",
+        tree: [
+          h("Slider", { defaultValue: e("[50]"), max: 100, step: 1, "aria-label": "Volume" }),
+          h("Slider", { defaultValue: e("[20, 80]"), name: "price", "aria-label": "Price range" }),
+        ],
+      },
+    ],
+  },
+
+  spinner: {
+    title: "Spinner",
+    summary: "An animated indicator for work in progress.",
+    examples: [
+      {
+        tree: [h("Spinner", {}), h("Spinner", { size: "lg", label: "Saving" })],
+      },
+    ],
+  },
+
+  stepper: {
+    title: "Stepper",
+    summary: "Shows progress through a sequence of numbered steps.",
+    examples: [
+      {
+        description: "Steps count from 0. Bind the `step` model to render each step's content. With `linear`, steps past the furthest one reached can't be clicked.",
+        tree: h("Stepper", { linear: true },
+          h("StepperItem", { step: 0 },
+            h("StepperTrigger", {},
+              h("StepperTitle", {}, "Account"),
+              h("StepperDescription", {}, "Create your login"),
+            ),
+          ),
+          h("StepperSeparator", { step: 0 }),
+          h("StepperItem", { step: 1 },
+            h("StepperTrigger", {},
+              h("StepperTitle", {}, "Profile"),
+              h("StepperDescription", {}, "Tell us about you"),
+            ),
+          ),
+          h("StepperSeparator", { step: 1 }),
+          h("StepperItem", { step: 2 },
+            h("StepperTrigger", {}, h("StepperTitle", {}, "Done")),
+          ),
+        ),
+      },
+    ],
+  },
+
+  switch: {
+    title: "Switch",
+    summary: "A toggle between on and off, like a light switch.",
+    examples: [
+      {
+        tree: h("div", { class: "flex items-center gap-2" },
+          h("Switch", { id: "airplane", name: "airplane" }),
+          h("Label", { for: "airplane" }, "Airplane mode"),
+        ),
+      },
+    ],
+  },
+
+  table: {
+    title: "Table",
+    summary: "A data table rendered from column and row data, with optional sorting.",
+    examples: [
+      {
+        description: "Mark a column `sortable` to let users sort by it. Numeric values (currency and percent signs stripped) sort as numbers.",
+        data: {
+          columns: `[
+  { key: "invoice", label: "Invoice" },
+  { key: "status", label: "Status", sortable: true },
+  { key: "amount", label: "Amount", sortable: true, class: "text-right" },
+]`,
+          rows: `[
+  { invoice: "INV001", status: "Paid", amount: "$250.00" },
+  { invoice: "INV002", status: "Pending", amount: "$150.00" },
+  { invoice: "INV003", status: "Unpaid", amount: "$350.00" },
+]`,
+        },
+        tree: h("Table", { columns: v("columns"), rows: v("rows"), rowKey: "invoice", caption: "Recent invoices" }),
+      },
+    ],
+    extra: "Customize cells with the `cell` slot (`{ row, column, value }`), heads with `head` (`{ column }`), and add a footer row with `footer` (`{ columns }`). In React and Solid these are the `renderCell`, `renderHead` and `renderFooter` props. See [slots](/docs/framework-conventions/#slots).",
+  },
+
+  tabs: {
+    title: "Tabs",
+    summary: "Switches between panels of content, one visible at a time.",
+    examples: [
+      {
+        tree: h("Tabs", { defaultValue: "account" },
+          h("TabsList", {},
+            h("TabsTrigger", { value: "account" }, "Account"),
+            h("TabsTrigger", { value: "password" }, "Password"),
+            h("TabsTrigger", { value: "billing", disabled: true }, "Billing"),
+          ),
+          h("TabsContent", { value: "account" }, "Change your account details here."),
+          h("TabsContent", { value: "password" }, "Change your password here."),
+          h("TabsContent", { value: "billing" }, "Billing is coming soon."),
+        ),
+      },
+    ],
+  },
+
+  "tags-input": {
+    title: "Tags Input",
+    summary: "A text field that turns entries into removable tags.",
+    examples: [
+      {
+        description: "Enter, a comma or leaving the field adds a tag; Backspace in the empty field removes the last one. `max` caps the number of tags.",
+        tree: h("TagsInput", { name: "tags", defaultValue: e('["design", "ui"]'), max: 5 }),
+      },
+    ],
+  },
+
+  textarea: {
+    title: "Textarea",
+    summary: "A styled multi-line text field.",
+    examples: [
+      {
+        tree: h("Textarea", { name: "message", placeholder: "Type your message…", rows: 5 }),
+      },
+    ],
+  },
+
+  timeline: {
+    title: "Timeline",
+    summary: "A vertical list of events in time order.",
+    examples: [
+      {
+        description: "The items are data. Mark the current one `active`.",
+        data: {
+          items: `[
+  { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
+  { title: "Shipped", time: "Dec 3", datetime: "2026-12-03", description: "Left the warehouse", active: true },
+  { title: "Delivered", description: "Expected Dec 5" },
+]`,
+        },
+        tree: h("Timeline", { items: v("items") }),
+      },
+    ],
+    extra: "`TimelineTitle`, `TimelineTime` and `TimelineDescription` are building blocks for Timeline's `item` slot, which receives `{ item, index }`.",
+  },
+
+  toast: {
+    title: "Toast",
+    summary: "Brief notifications that appear in a corner of the screen and dismiss themselves.",
+    intro: "Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none.\n\n<Callout type=\"note\">\nThe Astro `Toaster` renders static markup and ships no client script, so it doesn't show toasts on its own. In an Astro page, render another framework's `Toaster` as an island (for example with `client:load`).\n</Callout>",
+    examples: [
+      {
+        title: "Add the Toaster",
+        // The Toaster is an empty, fixed-position container until toast() is called.
+        preview: false,
+        tree: h("Toaster", { position: "bottom-right", max: 5 }),
+      },
+    ],
+    extra: `## Show a toast
+
+\`toast\` lives in the \`toast/toast\` module of each framework's components:
+
+\`\`\`ts
+import { toast } from "@/components/react/toast/toast";
+
+toast("Event created");
+toast({ title: "Saved", description: "Your changes are live.", duration: 6000 });
+toast.success("Payment received");
+toast.destructive({ title: "Upload failed", description: "The file is too large." });
+toast.warning("Your trial ends tomorrow");
+toast.info("A new version is available");
+
+// With an action
+toast({
+  title: "Message archived",
+  action: { label: "Undo", onClick: () => restore() },
+});
+
+// Loading, then success or error
+toast.promise(saveSettings(), {
+  loading: "Saving…",
+  success: "Settings saved",
+  error: (reason) => ({ title: "Couldn't save", description: String(reason) }),
+});
+
+// Dismiss early
+const id = toast("Uploading…");
+toast.dismiss(id);
+\`\`\`
+
+\`toast()\` returns the toast's id. A \`duration\` of \`0\` keeps the toast until it's dismissed; the default is 4000 ms.
+
+### Toast options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| \`title\` | \`string\` | Bold first line. |
+| \`description\` | \`string\` | Body text. Passing a string to \`toast()\` sets this. |
+| \`type\` | \`"default" \\| "success" \\| "destructive" \\| "warning" \\| "info" \\| "loading"\` | The toast's tone and icon. |
+| \`duration\` | \`number\` | Milliseconds before it dismisses itself; \`0\` keeps it. Default \`4000\`. |
+| \`action\` | \`{ label: string; onClick: () => void }\` | A button in the toast. |`,
+  },
+
+  toggle: {
+    title: "Toggle",
+    summary: "A button that switches between pressed and unpressed, alone or in a group.",
+    examples: [
+      {
+        icons: ["TextBoldIcon"],
+        tree: h("Toggle", { "aria-label": "Bold" }, h("HugeIcon", { icon: v("TextBoldIcon"), size: "sm" })),
+      },
+      {
+        title: "Group",
+        description: "A `ToggleGroup` of `type=\"single\"` allows one pressed item; `\"multiple\"` allows any. Its `value` model is an array of pressed values.",
+        icons: ["TextBoldIcon", "TextItalicIcon", "TextUnderlineIcon"],
+        tree: h("ToggleGroup", { type: "multiple", variant: "outline", defaultValue: e('["bold"]') },
+          h("ToggleGroupItem", { value: "bold", "aria-label": "Bold" }, h("HugeIcon", { icon: v("TextBoldIcon"), size: "sm" })),
+          h("ToggleGroupItem", { value: "italic", "aria-label": "Italic" }, h("HugeIcon", { icon: v("TextItalicIcon"), size: "sm" })),
+          h("ToggleGroupItem", { value: "underline", "aria-label": "Underline" }, h("HugeIcon", { icon: v("TextUnderlineIcon"), size: "sm" })),
+        ),
+      },
+    ],
+  },
+
+  tooltip: {
+    title: "Tooltip",
+    summary: "A short label that appears while the pointer or focus is on an element.",
+    examples: [
+      {
+        icons: ["PlusSignIcon"],
+        tree: h("Tooltip", {},
+          h("TooltipTrigger", {},
+            h("Button", { variant: "outline", iconOnly: true, "aria-label": "Add to library" }, h("HugeIcon", { icon: v("PlusSignIcon"), size: "sm" })),
+          ),
+          h("TooltipContent", { side: "top" }, "Add to library"),
+        ),
+      },
+    ],
+  },
+
+  tree: {
+    title: "Tree",
+    summary: "A keyboard-navigable tree view of nested items, such as a file browser.",
+    examples: [
+      {
+        description: "Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique.",
+        data: {
+          nodes: `[
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+      { id: "main", label: "main.ts" },
+    ],
+  },
+  { id: "readme", label: "README.md", href: "/readme" },
+]`,
+        },
+        tree: h("Tree", { nodes: v("nodes"), label: "Files", defaultExpanded: e('["src"]') }),
+      },
+    ],
+    extra: "Customize a row with the `node` slot, which receives `{ node, open }` (the `renderNode` prop in React and Solid). `TreeBranch` is the level the Tree renders for each set of children; you don't use it directly.",
+  },
+};

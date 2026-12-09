@@ -1,0 +1,83 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface SelectOptionData {
+  value: string;
+  label: string;
+}
+
+export interface SelectGroupData {
+  label: string;
+  options: SelectOptionData[];
+}
+
+export interface SelectProps {
+  /** Options outside any group. They come before the groups. */
+  options?: SelectOptionData[];
+  /** Options in an <optgroup> each. */
+  groups?: SelectGroupData[];
+  name?: string;
+  disabled?: boolean;
+  required?: boolean;
+  /** Shown, disabled, while no option is chosen. */
+  placeholder?: string;
+}
+
+interface Props
+  extends
+    SelectProps,
+    Omit<
+      HTMLAttributes<"select">,
+      "options" | "groups" | "name" | "disabled" | "required" | "placeholder" | "value"
+    > {
+  value?: string;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const classes = [
+  "flex h-10 w-full items-center justify-between rounded-lg border border-input bg-background px-3 py-2 text-sm",
+  "ring-offset-background",
+  "placeholder:text-muted-foreground",
+  "focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "aria-invalid:border-destructive aria-invalid:focus:ring-destructive",
+  "disabled:cursor-not-allowed disabled:opacity-50",
+  "[&>span]:line-clamp-1",
+].join(" ");
+
+const {
+  options = [],
+  groups = [],
+  name,
+  disabled = false,
+  required = false,
+  placeholder,
+  value = "",
+  class: className,
+  style,
+  ...attrs
+} = Astro.props;
+---
+
+<select
+  name={name}
+  disabled={disabled}
+  required={required}
+  class:list={[classes, className]}
+  style={style}
+  {...attrs}
+>
+  {placeholder ? (
+    <option value="" disabled selected={value === ""}>{placeholder}</option>
+  ) : null}
+  {options.map((option) => (
+    <option value={option.value} selected={value === option.value}>{option.label}</option>
+  ))}
+  {groups.map((group) => (
+    <optgroup label={group.label}>
+      {group.options.map((option) => (
+        <option value={option.value} selected={value === option.value}>{option.label}</option>
+      ))}
+    </optgroup>
+  ))}
+</select>

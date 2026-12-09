@@ -1,0 +1,57 @@
+---
+import type { TabsContextKey, TabsValueKey } from "./Tabs.astro";
+import { tabId } from "./url";
+import type { HTMLAttributes } from "astro/types";
+
+export interface TabsTriggerProps {
+  value: string;
+  disabled?: boolean;
+}
+
+interface Props extends TabsTriggerProps, Omit<HTMLAttributes<"button">, "value" | "disabled"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  value,
+  disabled = false,
+  class: className,
+  style,
+  type,
+  role,
+  id,
+  "aria-controls": ariaControls,
+  "aria-selected": ariaSelected,
+  tabindex,
+  "data-tabs-trigger": dataTabsTrigger,
+  "data-value": dataValue,
+  "data-state": dataState,
+  "data-orientation": dataOrientation,
+  ...attrs
+} = Astro.props;
+
+const none = "" as string;
+const selected = none as TabsValueKey;
+const tabs = undefined as TabsContextKey | undefined;
+const active = selected === value;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  role={"role" in Astro.props ? role : "tab"}
+  id={"id" in Astro.props ? id : tabs ? tabId(tabs.idBase, "trigger", value) : undefined}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : tabs ? tabId(tabs.idBase, "panel", value) : undefined}
+  aria-selected={"aria-selected" in Astro.props ? ariaSelected : active ? "true" : "false"}
+  tabindex={"tabindex" in Astro.props ? tabindex : active ? 0 : -1}
+  disabled={disabled}
+  data-tabs-trigger={"data-tabs-trigger" in Astro.props ? dataTabsTrigger : "true"}
+  data-value={"data-value" in Astro.props ? dataValue : value}
+  data-state={"data-state" in Astro.props ? dataState : active ? "active" : "inactive"}
+  data-orientation={"data-orientation" in Astro.props ? dataOrientation : tabs?.orientation}
+  class:list={["relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5", "text-sm font-medium text-muted-foreground ring-offset-background transition-all", "hover:text-foreground", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", "disabled:pointer-events-none disabled:opacity-50", "data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm", tabs?.orientation === "vertical" ? "w-full justify-start" : null, className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</button>

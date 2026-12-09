@@ -1,0 +1,65 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface FileUploadOptions {
+  multiple: boolean;
+  accept: string;
+  disabled: boolean;
+}
+
+export interface FileUploadProps {
+  multiple?: boolean;
+  /** Accepted types: extensions (`.png`), wildcards (`image/*`) or exact types, comma-separated. */
+  accept?: string;
+  /** Maximum file size in bytes. */
+  maxSize?: number;
+  disabled?: boolean;
+}
+
+export type FileUploadFilesKey = File[];
+
+export type FileUploadOptionsKey = FileUploadOptions;
+
+interface Props
+  extends
+    FileUploadProps,
+    Omit<HTMLAttributes<"div">, "multiple" | "accept" | "maxSize" | "disabled" | "files"> {
+  files?: File[];
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  multiple: _multiple,
+  accept: _accept,
+  maxSize: _maxSize,
+  disabled = false,
+  files: _files,
+  class: className,
+  style,
+  role,
+  "data-file-upload": dataFileUpload,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+
+const errors = [] as string[];
+---
+
+<div
+  role={"role" in Astro.props ? role : "presentation"}
+  class:list={["file-upload", className]}
+  data-file-upload={"data-file-upload" in Astro.props ? dataFileUpload : "true"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "true" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot />
+  {errors.length > 0 ? (
+    <div data-file-upload-error="true" role="alert" class="space-y-1 text-sm text-destructive">
+      {errors.map((message) => (
+        <p>{message}</p>
+      ))}
+    </div>
+  ) : null}
+</div>

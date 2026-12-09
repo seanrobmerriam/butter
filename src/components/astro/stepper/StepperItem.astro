@@ -1,0 +1,44 @@
+---
+import type { StepperState, StepperStateKey } from "./Stepper.astro";
+import { stepState } from "./steps";
+import type { HTMLAttributes } from "astro/types";
+
+export interface StepperItemProps {
+  /** The step's index, from 0. */
+  step: number;
+}
+
+export type StepperItemStepKey = number;
+
+interface Props extends StepperItemProps, Omit<HTMLAttributes<"div">, "step"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  step,
+  class: className,
+  style,
+  "data-stepper-item": dataStepperItem,
+  "data-step": dataStep,
+  "data-state": dataState,
+  "aria-current": ariaCurrent,
+  ...attrs
+} = Astro.props;
+
+const initial = { active: 0, total: 0, reached: 0, linear: false } as StepperState;
+const stepper = initial as StepperStateKey;
+const state = stepState(step, stepper.active);
+---
+
+<div
+  class:list={["stepper-item flex min-w-0 items-center gap-3 [&>:not([data-stepper-trigger])]:min-w-0", className]}
+  data-stepper-item={"data-stepper-item" in Astro.props ? dataStepperItem : "true"}
+  data-step={"data-step" in Astro.props ? dataStep : step}
+  data-state={"data-state" in Astro.props ? dataState : state}
+  aria-current={"aria-current" in Astro.props ? ariaCurrent : state === "active" ? "step" : undefined}
+  style={style}
+  {...attrs}
+>
+  <slot />
+</div>

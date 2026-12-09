@@ -1,0 +1,190 @@
+---
+title: Spinner
+description: "An animated indicator for work in progress."
+---
+
+import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
+import ComponentPreview from "@/docs/ComponentPreview.astro";
+import UsageExample from "@/examples/spinner/Usage.astro";
+
+## Import
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```ts
+import { Spinner } from "@/components/react";
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```ts
+import { Spinner } from "@/components/vue";
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```ts
+import { Spinner } from "@/components/svelte";
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```ts
+import { Spinner } from "@/components/solid";
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```ts
+import { Spinner } from "@/components/qwik";
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Spinner } from "@/components/angular";
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```ts
+import { Spinner } from "@/components/astro";
+```
+
+</TabItem>
+</Tabs>
+
+## Usage
+
+<ComponentPreview>
+  <UsageExample />
+</ComponentPreview>
+
+<Tabs syncKey="framework">
+<TabItem label="React">
+
+```tsx
+import { Spinner } from "@/components/react";
+
+export function Example() {
+  return (
+    <>
+      <Spinner />
+      <Spinner size="lg" label="Saving" />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Spinner } from "@/components/vue";
+</script>
+
+<template>
+  <Spinner />
+  <Spinner size="lg" label="Saving" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Spinner } from "@/components/svelte";
+</script>
+
+<Spinner />
+<Spinner size="lg" label="Saving" />
+```
+
+</TabItem>
+<TabItem label="Solid">
+
+```tsx
+import { Spinner } from "@/components/solid";
+
+export function Example() {
+  return (
+    <>
+      <Spinner />
+      <Spinner size="lg" label="Saving" />
+    </>
+  );
+}
+```
+
+</TabItem>
+<TabItem label="Qwik">
+
+```tsx
+import { component$ } from "@builder.io/qwik";
+import { Spinner } from "@/components/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Spinner />
+      <Spinner size="lg" label="Saving" />
+    </>
+  );
+});
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import { Component } from "@angular/core";
+import { Spinner } from "@/components/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Spinner],
+  template: `
+    <uf-spinner />
+    <uf-spinner size="lg" label="Saving" />
+  `,
+})
+export class Example {}
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro
+---
+import { Spinner } from "@/components/astro";
+---
+
+<Spinner />
+<Spinner size="lg" label="Saving" />
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `label` | `string` | `"Loading"` | Accessible loading announcement for screen readers |
+| `color` | `string` | — |  |
+
+Takes no children.
+
+Angular selector: `<uf-spinner>`

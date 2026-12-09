@@ -1,0 +1,12 @@
+---
+import { Button, HugeIcon } from "@/components/astro";
+import { MailSend01Icon, Settings01Icon } from "@/components/astro/icon/icons";
+---
+
+<Button>
+  Send
+  <HugeIcon slot="leftIcon" icon={MailSend01Icon} size="sm" />
+</Button>
+<Button variant="outline" iconOnly aria-label="Settings">
+  <HugeIcon icon={Settings01Icon} size="sm" />
+</Button>

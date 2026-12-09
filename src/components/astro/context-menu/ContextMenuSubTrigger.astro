@@ -1,0 +1,70 @@
+---
+import { itemBase, subTriggerOpen } from "../lib/menu-styles";
+import type { ContextMenuSubContentIdKey, ContextMenuSubOpenKey } from "./ContextMenuSub.astro";
+import type { HTMLAttributes } from "astro/types";
+
+export interface ContextMenuSubTriggerProps {
+  disabled?: boolean;
+  /** Indents the item to line up with checkbox and radio items. */
+  inset?: boolean;
+}
+
+interface Props
+  extends ContextMenuSubTriggerProps, Omit<HTMLAttributes<"button">, "disabled" | "inset"> {
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const {
+  disabled = false,
+  inset = false,
+  class: className,
+  style,
+  type,
+  role,
+  tabindex,
+  "aria-haspopup": ariaHaspopup,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
+  "data-menu-item": dataMenuItem,
+  "data-menu-sub-trigger": dataMenuSubTrigger,
+  "data-state": dataState,
+  "data-disabled": dataDisabled,
+  ...attrs
+} = Astro.props;
+
+const closed = false as boolean;
+const open = closed as ContextMenuSubOpenKey;
+const contentId = undefined as ContextMenuSubContentIdKey | undefined;
+---
+
+<button
+  type={"type" in Astro.props ? type : "button"}
+  role={"role" in Astro.props ? role : "menuitem"}
+  disabled={disabled}
+  tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  aria-haspopup={"aria-haspopup" in Astro.props ? ariaHaspopup : "menu"}
+  aria-expanded={"aria-expanded" in Astro.props ? ariaExpanded : open ? "true" : "false"}
+  aria-controls={"aria-controls" in Astro.props ? ariaControls : contentId}
+  data-menu-item={"data-menu-item" in Astro.props ? dataMenuItem : "true"}
+  data-menu-sub-trigger={"data-menu-sub-trigger" in Astro.props ? dataMenuSubTrigger : "true"}
+  data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
+  data-disabled={"data-disabled" in Astro.props ? dataDisabled : disabled ? "" : undefined}
+  class:list={[itemBase, subTriggerOpen, inset ? "pl-8" : null, className]}
+  style={style}
+  {...attrs}
+>
+  <slot />
+  <svg
+    class="ml-auto size-4"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6" />
+  </svg>
+</button>
