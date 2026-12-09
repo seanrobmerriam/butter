@@ -5,12 +5,12 @@ description: "Picks files by browsing or by dragging them onto a dropzone, with 
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/file-upload/Usage.astro";
+import UsageExample from "@/examples/file-upload/Usage.vue";
 
 Files that don't match `accept` or exceed `maxSize` (bytes) are left out and reported through the `reject` event.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 Picks files (the `files` model) from its FileUploadInput, opened by a FileUploadTrigger or a click on the FileUploadDropzone, or dropped on the dropzone. Files that don't match `accept` or exceed `maxSize` are left out, listed as errors, and reported with `reject`.
@@ -75,16 +75,14 @@ import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, Fil
 <TabItem label="React">
 
 ```tsx
-import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/react";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/react";
 
 export function Example() {
   return (
     <FileUpload multiple accept="image/*" maxSize={5000000}>
       <FileUploadDropzone>
         <p>Drag images here, or</p>
-        <FileUploadTrigger>
-          <Button variant="outline" size="sm">Browse files</Button>
-        </FileUploadTrigger>
+        <FileUploadTrigger>Browse files</FileUploadTrigger>
       </FileUploadDropzone>
       <FileUploadInput name="photos" />
       <FileUploadPreview />
@@ -98,16 +96,14 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/vue";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/vue";
 </script>
 
 <template>
   <FileUpload multiple accept="image/*" :maxSize="5000000">
     <FileUploadDropzone>
       <p>Drag images here, or</p>
-      <FileUploadTrigger>
-        <Button variant="outline" size="sm">Browse files</Button>
-      </FileUploadTrigger>
+      <FileUploadTrigger>Browse files</FileUploadTrigger>
     </FileUploadDropzone>
     <FileUploadInput name="photos" />
     <FileUploadPreview />
@@ -120,15 +116,13 @@ import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPrev
 
 ```svelte
 <script lang="ts">
-  import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/svelte";
+  import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/svelte";
 </script>
 
 <FileUpload multiple accept="image/*" maxSize={5000000}>
   <FileUploadDropzone>
     <p>Drag images here, or</p>
-    <FileUploadTrigger>
-      <Button variant="outline" size="sm">Browse files</Button>
-    </FileUploadTrigger>
+    <FileUploadTrigger>Browse files</FileUploadTrigger>
   </FileUploadDropzone>
   <FileUploadInput name="photos" />
   <FileUploadPreview />
@@ -139,16 +133,14 @@ import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPrev
 <TabItem label="Solid">
 
 ```tsx
-import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/solid";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/solid";
 
 export function Example() {
   return (
     <FileUpload multiple accept="image/*" maxSize={5000000}>
       <FileUploadDropzone>
         <p>Drag images here, or</p>
-        <FileUploadTrigger>
-          <Button variant="outline" size="sm">Browse files</Button>
-        </FileUploadTrigger>
+        <FileUploadTrigger>Browse files</FileUploadTrigger>
       </FileUploadDropzone>
       <FileUploadInput name="photos" />
       <FileUploadPreview />
@@ -162,16 +154,14 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@builder.io/qwik";
-import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/qwik";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
   return (
     <FileUpload multiple accept="image/*" maxSize={5000000}>
       <FileUploadDropzone>
         <p>Drag images here, or</p>
-        <FileUploadTrigger>
-          <Button variant="outline" size="sm">Browse files</Button>
-        </FileUploadTrigger>
+        <FileUploadTrigger>Browse files</FileUploadTrigger>
       </FileUploadDropzone>
       <FileUploadInput name="photos" />
       <FileUploadPreview />
@@ -185,18 +175,16 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/angular";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/angular";
 
 @Component({
   selector: "app-example",
-  imports: [Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger],
+  imports: [FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger],
   template: `
     <uf-file-upload [multiple]="true" accept="image/*" [maxSize]="5000000">
       <uf-file-upload-dropzone>
         <p>Drag images here, or</p>
-        <uf-file-upload-trigger>
-          <uf-button variant="outline" size="sm">Browse files</uf-button>
-        </uf-file-upload-trigger>
+        <uf-file-upload-trigger>Browse files</uf-file-upload-trigger>
       </uf-file-upload-dropzone>
       <uf-file-upload-input name="photos" />
       <uf-file-upload-preview />
@@ -211,15 +199,13 @@ export class Example {}
 
 ```astro
 ---
-import { Button, FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/astro";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/astro";
 ---
 
 <FileUpload multiple accept="image/*" maxSize={5000000}>
   <FileUploadDropzone>
     <p>Drag images here, or</p>
-    <FileUploadTrigger>
-      <Button variant="outline" size="sm">Browse files</Button>
-    </FileUploadTrigger>
+    <FileUploadTrigger>Browse files</FileUploadTrigger>
   </FileUploadDropzone>
   <FileUploadInput name="photos" />
   <FileUploadPreview />

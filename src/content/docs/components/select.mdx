@@ -5,12 +5,12 @@ description: "A styled native `<select>` built from option data."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/select/Usage.astro";
+import UsageExample from "@/examples/select/Usage.vue";
 
 `options` come first, then each of `groups` as an `<optgroup>`.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A native `<select>`. Its options are data rather than child components, since a `<select>` can only hold the `<option>`s it renders itself.

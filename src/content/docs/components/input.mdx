@@ -5,12 +5,12 @@ description: "A styled single-line text field."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/input/Usage.astro";
+import UsageExample from "@/examples/input/Usage.vue";
 
 Bind the `value` model for its text. For `type="number"`, bind `numberValue` to get a number (or `undefined` while empty).
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Import

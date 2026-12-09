@@ -5,10 +5,10 @@ description: "Previews content in a card while the pointer or focus rests on a t
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/hover-card/Usage.astro";
+import UsageExample from "@/examples/hover-card/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A card that opens while the pointer or focus rests on its HoverCardTrigger. The content sits inside this root, so moving the pointer from the trigger onto the content keeps it open. Escape closes it at once.

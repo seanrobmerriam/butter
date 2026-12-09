@@ -1,9 +1,10 @@
+import vue from '@astrojs/vue';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import lotus from '@prosefly/astro-theme-lotus';
 
 export default defineConfig({
-  integrations: [lotus()],
+  integrations: [lotus(), vue()],
   vite: {
     resolve: {
       // `@/…` → `src/…`, as used by the docs pages, the live examples and the import paths the
@@ -11,10 +12,7 @@ export default defineConfig({
       alias: { '@/': fileURLToPath(new URL('./src/', import.meta.url)) },
     },
     optimizeDeps: {
-      // src/components holds the library's per-framework sources (React, Vue,
-      // Svelte, Solid, Qwik, Angular). The docs show them as code only, so keep
-      // Vite's dependency scan out of them; otherwise it looks for framework
-      // packages this site does not install.
+      // Only Vue and Astro are installed. Skip the other framework sources.
       entries: ['!src/components/**'],
     },
   },

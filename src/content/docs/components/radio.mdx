@@ -5,10 +5,10 @@ description: "A set of native radio buttons where only one can be checked."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/radio/Usage.astro";
+import UsageExample from "@/examples/radio/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 Native radio buttons sharing a `name`, so the browser gives them arrow-key navigation. The checked value is the `value` model, updated from the radios' change events.

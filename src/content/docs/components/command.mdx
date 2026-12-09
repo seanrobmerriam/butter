@@ -5,13 +5,13 @@ description: "A searchable command menu, inline or as a dialog opened with a hot
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/command/Usage.astro";
-import DialogExample from "@/examples/command/Dialog.astro";
+import UsageExample from "@/examples/command/Usage.vue";
+import DialogExample from "@/examples/command/Dialog.vue";
 
 ## Usage
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Dialog
@@ -19,7 +19,7 @@ import DialogExample from "@/examples/command/Dialog.astro";
 `CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.
 
 <ComponentPreview>
-  <DialogExample />
+  <DialogExample client:load />
 </ComponentPreview>
 
 A searchable list of commands. Typing in its CommandInput filters the CommandItems; Up and Down move the highlight, Enter or a click picks the highlighted item, which emits the `select` event.
@@ -309,7 +309,7 @@ export function Example() {
     <CommandDialog>
       <CommandDialogTrigger>
         <Button variant="outline">
-          Search… 
+          Search…
           <Kbd>⌘K</Kbd>
         </Button>
       </CommandDialogTrigger>
@@ -341,7 +341,7 @@ import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOver
   <CommandDialog>
     <CommandDialogTrigger>
       <Button variant="outline">
-        Search… 
+        Search…
         <Kbd>⌘K</Kbd>
       </Button>
     </CommandDialogTrigger>
@@ -371,7 +371,7 @@ import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOver
 <CommandDialog>
   <CommandDialogTrigger>
     <Button variant="outline">
-      Search… 
+      Search…
       <Kbd>⌘K</Kbd>
     </Button>
   </CommandDialogTrigger>
@@ -400,7 +400,7 @@ export function Example() {
     <CommandDialog>
       <CommandDialogTrigger>
         <Button variant="outline">
-          Search… 
+          Search…
           <Kbd>⌘K</Kbd>
         </Button>
       </CommandDialogTrigger>
@@ -432,7 +432,7 @@ export const Example = component$(() => {
     <CommandDialog>
       <CommandDialogTrigger>
         <Button variant="outline">
-          Search… 
+          Search…
           <Kbd>⌘K</Kbd>
         </Button>
       </CommandDialogTrigger>
@@ -466,7 +466,7 @@ import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOver
     <uf-command-dialog>
       <uf-command-dialog-trigger>
         <uf-button variant="outline">
-          Search… 
+          Search…
           <uf-kbd>⌘K</uf-kbd>
         </uf-button>
       </uf-command-dialog-trigger>
@@ -498,7 +498,7 @@ import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOver
 <CommandDialog>
   <CommandDialogTrigger>
     <Button variant="outline">
-      Search… 
+      Search…
       <Kbd>⌘K</Kbd>
     </Button>
   </CommandDialogTrigger>

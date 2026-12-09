@@ -5,13 +5,13 @@ description: "A vertically stacked set of sections that each expand to reveal th
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/accordion/Usage.astro";
-import MultipleOpenItemsExample from "@/examples/accordion/MultipleOpenItems.astro";
+import UsageExample from "@/examples/accordion/Usage.vue";
+import MultipleOpenItemsExample from "@/examples/accordion/MultipleOpenItems.vue";
 
 ## Usage
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Multiple open items
@@ -19,7 +19,7 @@ import MultipleOpenItemsExample from "@/examples/accordion/MultipleOpenItems.ast
 Set `type` to `"multiple"` to let several items stay open at once, and `defaultValue` to open some at first.
 
 <ComponentPreview>
-  <MultipleOpenItemsExample />
+  <MultipleOpenItemsExample client:load />
 </ComponentPreview>
 
 ## Import

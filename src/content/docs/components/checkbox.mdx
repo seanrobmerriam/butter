@@ -5,12 +5,12 @@ description: "A native checkbox, styled, for toggling an option on or off."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/checkbox/Usage.astro";
+import UsageExample from "@/examples/checkbox/Usage.vue";
 
 Pair it with a `Label`. Bind the `checked` model to read or set its state.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Import

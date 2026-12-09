@@ -5,12 +5,12 @@ description: "A collapsible side panel for app navigation."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/sidebar/Usage.astro";
+import UsageExample from "@/examples/sidebar/Usage.vue";
 
 Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A side panel (the `open` model). A SidebarTrigger anywhere toggles it. Below 768px it overlays the page with a backdrop that closes it, and starts closed.

@@ -5,10 +5,10 @@ description: "A menu of actions or options that opens from a button."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/dropdown-menu/Usage.astro";
+import UsageExample from "@/examples/dropdown-menu/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A menu that opens from its DropdownMenuTrigger (the `open` model). Its first item takes focus; arrows, Home and End move between items; choosing an item, Escape, Tab or a click outside closes it.

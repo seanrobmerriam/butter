@@ -5,10 +5,10 @@ description: "Rich content in a floating panel, opened by a trigger."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/popover/Usage.astro";
+import UsageExample from "@/examples/popover/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A non-modal popover (the `open` model). Its PopoverTrigger toggles it; a click outside or Escape closes it, and Escape gives focus back to the trigger.

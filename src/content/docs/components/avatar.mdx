@@ -5,13 +5,13 @@ description: "An image that represents a user, with a fallback for when the imag
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/avatar/Usage.astro";
-import GroupExample from "@/examples/avatar/Group.astro";
+import UsageExample from "@/examples/avatar/Usage.vue";
+import GroupExample from "@/examples/avatar/Group.vue";
 
 ## Usage
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Group
@@ -19,7 +19,7 @@ import GroupExample from "@/examples/avatar/Group.astro";
 `AvatarGroup` overlaps its avatars. With `max`, it shows that many and a count of the rest.
 
 <ComponentPreview>
-  <GroupExample />
+  <GroupExample client:load />
 </ComponentPreview>
 
 ## Import

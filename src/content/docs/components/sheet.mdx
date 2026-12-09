@@ -5,10 +5,10 @@ description: "A modal panel that slides in from an edge of the screen."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/sheet/Usage.astro";
+import UsageExample from "@/examples/sheet/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A modal sheet. It owns the open state (the `open` model), and handles its parts' events here: a SheetTrigger opens it, a SheetClose and the overlay close it, Escape closes it, and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back to where it was on close, and the page doesn't scroll under it.

@@ -5,13 +5,13 @@ description: "A swipeable, scroll-snapping set of slides with previous/next cont
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/carousel/Usage.astro";
-import ResponsiveSlidesExample from "@/examples/carousel/ResponsiveSlides.astro";
+import UsageExample from "@/examples/carousel/Usage.vue";
+import ResponsiveSlidesExample from "@/examples/carousel/ResponsiveSlides.vue";
 
 ## Usage
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 ## Responsive slides
@@ -19,7 +19,7 @@ import ResponsiveSlidesExample from "@/examples/carousel/ResponsiveSlides.astro"
 `breakpoints` change `slidesPerView` and `spacing` per media query; later matches win.
 
 <ComponentPreview>
-  <ResponsiveSlidesExample />
+  <ResponsiveSlidesExample client:load />
 </ComponentPreview>
 
 A slide carousel on native scroll snapping, so it swipes and scrolls like the page. Its CarouselPrevious/Next, CarouselDots and CarouselThumbnails move it; the current slide is the `index` model.

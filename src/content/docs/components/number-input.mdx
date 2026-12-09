@@ -5,12 +5,12 @@ description: "A number field with increment and decrement buttons."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/number-input/Usage.astro";
+import UsageExample from "@/examples/number-input/Usage.vue";
 
 The `value` model is a number, or `undefined` while the field is empty.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A number field with step buttons (the `value` model, empty while the field is).

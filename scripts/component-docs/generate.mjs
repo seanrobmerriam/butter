@@ -5,7 +5,7 @@
 // examples come from content.mjs. Re-run after changing either.
 //
 // Each example is also written as an Astro file under src/examples/<component>/ and rendered
-// live on its page, above the per-framework code, with the library's Astro components.
+// live on its page, above the per-framework code, with Astro components or hydrated Vue islands.
 import fs from "node:fs";
 import path from "node:path";
 import { extract } from "./extract.mjs";
@@ -131,7 +131,7 @@ function exampleNames(content) {
   });
 }
 
-function writeExamples(dir, content, lookup) {
+function writeExamples(dir, content, lookup, framework) {
   const target = path.join(examplesDir, dir);
   fs.rmSync(target, { recursive: true, force: true });
   if ((content.examples ?? []).every((example) => example.preview === false)) return [];
@@ -139,8 +139,9 @@ function writeExamples(dir, content, lookup) {
   const names = exampleNames(content);
   // An example with `preview: false` (one with nothing to see without client script) gets no live preview.
   return (content.examples ?? []).map((example, i) => {
+    if (example.previewComponent) return example.previewComponent;
     if (example.preview === false) return null;
-    fs.writeFileSync(path.join(target, `${names[i]}.astro`), `${renderExample("astro", example, lookup)}\n`);
+    fs.writeFileSync(path.join(target, `${names[i]}.${framework}`), `${renderExample(framework, example, lookup)}\n`);
     return names[i];
   });
 }
@@ -157,7 +158,10 @@ function page(dir, component, content) {
       ["class", "style"].includes(key) || [...part.props, ...part.models, ...part.events].some((m) => m.name === key),
   };
   const interactive = parts.some((p) => p.models.length || p.events.length);
-  const previews = writeExamples(dir, content, lookup);
+  // Some components rely on mounted DOM behavior without exposing a model or event.
+  const internalInteraction = ["avatar", "field", "hover-card", "image-compare", "navigation-menu", "tooltip", "toast"];
+  const framework = interactive || internalInteraction.includes(dir) ? "vue" : "astro";
+  const previews = writeExamples(dir, content, lookup, framework);
   const rootDoc = parts.map((p) => p.doc).filter(Boolean);
 
   const out = [];
@@ -166,7 +170,11 @@ function page(dir, component, content) {
     [
       `import { Callout, TabItem, Tabs } from "@prosefly/astro-components";`,
       `import ComponentPreview from "@/docs/ComponentPreview.astro";`,
-      ...previews.filter(Boolean).map((name) => `import ${name}Example from "@/examples/${dir}/${name}.astro";`),
+      ...previews.map((name, i) => {
+        if (!name) return null;
+        const folder = content.examples[i].previewComponent ? "docs" : `examples/${dir}`;
+        return `import ${name}Example from "@/${folder}/${name}.${framework}";`;
+      }).filter(Boolean),
     ].join("\n"),
   );
   const examples = content.examples ?? [];
@@ -175,7 +183,7 @@ function page(dir, component, content) {
     if (!previews[i]) continue;
     if (examples.length > 1) out.push(`## ${title(example, i)}`);
     if (example.description) out.push(example.description);
-    out.push(`<ComponentPreview>\n  <${previews[i]}Example />\n</ComponentPreview>`);
+    out.push(`<ComponentPreview>\n  <${previews[i]}Example${framework === "vue" ? " client:load" : ""} />\n</ComponentPreview>`);
   }
 
   if (content.intro) out.push(content.intro);

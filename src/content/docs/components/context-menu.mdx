@@ -5,10 +5,10 @@ description: "A menu that opens where the user right-clicks inside an area."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/context-menu/Usage.astro";
+import UsageExample from "@/examples/context-menu/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A menu that opens where its ContextMenuTrigger area is right-clicked (or gets the context-menu key). Choosing an item, Escape, Tab or a click elsewhere closes it.

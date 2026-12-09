@@ -5,10 +5,10 @@ description: "A short label that appears while the pointer or focus is on an ele
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/tooltip/Usage.astro";
+import UsageExample from "@/examples/tooltip/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A tooltip that shows while the pointer or focus is on its TooltipTrigger, which it describes. The content sits inside this root, so moving the pointer from the trigger onto the content keeps it open. Escape closes it at once.

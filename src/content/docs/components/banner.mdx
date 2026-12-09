@@ -5,12 +5,12 @@ description: "A full-width strip for site-wide announcements, optionally dismiss
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/banner/Usage.astro";
+import UsageExample from "@/examples/banner/Usage.vue";
 
 With a `storageKey`, a dismissed banner stays hidden on later visits.
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 A notice strip. A dismissed banner hides and emits the `dismiss` event; with a `storageKey` it stays hidden on later visits, once the page's script runs (it may show briefly before).

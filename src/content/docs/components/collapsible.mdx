@@ -5,10 +5,10 @@ description: "Shows and hides a single region of content."
 
 import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
-import UsageExample from "@/examples/collapsible/Usage.astro";
+import UsageExample from "@/examples/collapsible/Usage.vue";
 
 <ComponentPreview>
-  <UsageExample />
+  <UsageExample client:load />
 </ComponentPreview>
 
 Shows and hides its CollapsibleContent when its CollapsibleTrigger is clicked (the `open` model).
