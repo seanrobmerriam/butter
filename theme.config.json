@@ -1,13 +1,13 @@
 {
   "$schema": "https://prosefly.dev/schema/lotus.json",
-  "name": "Lotus Starter",
-  "description": "Documentation built with Astro Theme Lotus.",
+  "name": "Butter UI",
+  "description": "Clean, accessible, ownable, infinitely customizable components for (almost) every framework.",
   "favicon": "/favicon.svg",
   "docsBase": "docs/",
   "siteNav": [
     {
       "label": "Docs",
-      "href": "/overview/"
+      "href": "/docs/overview/"
     },
     {
       "label": "Theme",
