@@ -1,26 +1,302 @@
 ---
-import { SplashLayout } from "@prosefly/astro-theme-lotus/layouts";
+import { Code } from "astro:components";
+import { getCollection } from "astro:content";
+import { TabItem, Tabs } from "@prosefly/astro-components";
+import { CTA, FeatureCard, FeatureGrid, Hero, PageSection } from "@prosefly/astro-theme-lotus/blocks";
+import { BaseLayout, SiteFooter, SiteHeader } from "@prosefly/astro-theme-lotus/layouts";
+import HeroShowcase from "@/landing/HeroShowcase.vue";
+
+const docsHref = (slug: string) => `/docs/${slug}/`;
+
+const components = (await getCollection("docs"))
+  .filter((entry) => entry.id.startsWith("components/"))
+  .map((entry) => ({ title: entry.data.title, description: entry.data.description, href: docsHref(entry.id) }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+const frameworks = ["Astro", "React", "Vue", "Svelte", "Solid", "Qwik", "Angular"];
+
+// The same checkbox, bound the same way, in every framework (see the Framework conventions page).
+const snippets = [
+  {
+    label: "React",
+    lang: "tsx",
+    code: `import { Checkbox } from "@/components/react";
+
+const [checked, setChecked] = useState(false);
+
+<Checkbox checked={checked} onCheckedChange={setChecked} />;`,
+  },
+  {
+    label: "Vue",
+    lang: "vue",
+    code: `<script setup lang="ts">
+import { Checkbox } from "@/components/vue";
+const checked = ref(false);
+</script>
+
+<template>
+  <Checkbox v-model:checked="checked" />
+</template>`,
+  },
+  {
+    label: "Svelte",
+    lang: "svelte",
+    code: `<script lang="ts">
+  import { Checkbox } from "@/components/svelte";
+  let checked = $state(false);
+</script>
+
+<Checkbox bind:checked />`,
+  },
+  {
+    label: "Solid",
+    lang: "tsx",
+    code: `import { Checkbox } from "@/components/solid";
+
+const [checked, setChecked] = createSignal(false);
+
+<Checkbox checked={checked()} onCheckedChange={setChecked} />;`,
+  },
+  {
+    label: "Qwik",
+    lang: "tsx",
+    code: `import { Checkbox } from "@/components/qwik";
+
+const checked = useSignal(false);
+
+<Checkbox checked={checked.value} onCheckedChange$={(value) => (checked.value = value)} />;`,
+  },
+  {
+    label: "Angular",
+    lang: "html",
+    code: `<!-- import { Checkbox } from "@/components/angular"; -->
+
+<uf-checkbox [(checked)]="checked" />`,
+  },
+  {
+    label: "Astro",
+    lang: "astro",
+    code: `---
+import { Checkbox } from "@/components/astro";
 ---
 
-<SplashLayout
-    title="The last component library you will ever need."
-    description="Components for every framework, even Angular."
-    hero={{
-        title: "The last component library you will ever need.",
-        tagline: "Components for every framework, even Angular.",
-        actions: [
-            {
-                text: "Get started",
-                link: "/docs/overview/",
-                variant: "primary",
-            },
-            {
-                text: "View components",
-                link: "/docs/overview/",
-                variant: "primary",
-            },
-        ],
-    }}
+<Checkbox checked />`,
+  },
+];
+
+const features = [
+  {
+    icon: "lucide:layers",
+    title: "One API, seven frameworks",
+    description:
+      "Every component is generated from a single source. Props, models, events and slots keep the same names in Astro, React, Vue, Svelte, Solid, Qwik and Angular.",
+    href: docsHref("framework-conventions"),
+  },
+  {
+    icon: "lucide:folder-code",
+    title: "Code you own",
+    description:
+      "Components live in your project's src/components folder as plain source files. Read them, change them, and ship them without a runtime dependency to upgrade.",
+    href: docsHref("installation"),
+  },
+  {
+    icon: "lucide:accessibility",
+    title: "Accessible by default",
+    description:
+      "Roles, ARIA state and keyboard support are built in, so dialogs, menus, tabs and comboboxes work for everyone out of the box.",
+  },
+  {
+    icon: "lucide:palette",
+    title: "Themed with tokens",
+    description:
+      "Styled with Tailwind CSS and a small set of color tokens. Map them onto your own design system and every component follows, light and dark.",
+    href: docsHref("customization"),
+  },
+  {
+    icon: "lucide:zap",
+    title: "Zero JavaScript in Astro",
+    description:
+      "The Astro versions render on the server and ship no client-side script. When a page needs interactivity, drop in the same component from another framework as an island.",
+  },
+  {
+    icon: "lucide:blocks",
+    title: `${components.length} components and counting`,
+    description:
+      "From buttons and badges to calendars, comboboxes, carousels, trees and toasts: the building blocks of a real application.",
+    href: "#components",
+  },
+];
+---
+
+<BaseLayout
+  title="The last components you will ever install"
+  description="Clean, accessible, ownable, infinitely customizable components for Astro, React, Vue, Svelte, Solid, Qwik and Angular."
 >
-    <p>Use normal Astro, Markdown, or MDX content here.</p>
-</SplashLayout>
+  <SiteHeader />
+
+  <main>
+    <Hero
+      eyebrow={`${components.length} components · ${frameworks.length} frameworks`}
+      title="The last components you will ever install."
+      description="Butter UI is a component library for developers using any of the most popular front-end frameworks: Astro, React, Solid, Vue, Svelte, Qwik, and yes, even Angular."
+      actions={[
+        { label: "Get started", href: docsHref("installation"), trailingIcon: "lucide:arrow-right" },
+        { label: "Browse components", href: "#components" },
+      ]}
+      class="landing-hero"
+    >
+      <ul slot="footer" class="flex flex-wrap gap-2" aria-label="Supported frameworks">
+        {frameworks.map((framework) => (
+          <li class="rounded-full border border-(--lotus-border-muted) px-3 py-1 text-xs font-medium text-(--lotus-text-muted)">
+            {framework}
+          </li>
+        ))}
+      </ul>
+
+      <div slot="visual" class="flex w-full justify-center lg:justify-end">
+        <HeroShowcase client:load />
+      </div>
+    </Hero>
+
+    <PageSection>
+      <div class="mx-auto mb-10 max-w-2xl text-center">
+        <h2 class="text-3xl font-semibold leading-tight text-(--lotus-text-strong) sm:text-4xl">
+          Built to be yours
+        </h2>
+        <p class="mt-4 text-base leading-7 text-(--lotus-text-muted)">
+          Butter UI isn't a package you install and hope it fits. It's source code you drop into your project and
+          make your own.
+        </p>
+      </div>
+
+      <FeatureGrid columns={3}>
+        {features.map((feature) => (
+          <FeatureCard icon={feature.icon} title={feature.title} description={feature.description} href={feature.href} />
+        ))}
+      </FeatureGrid>
+    </PageSection>
+
+    <PageSection class="border-y border-(--lotus-border-subtle) bg-(--lotus-surface)/45">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
+        <div class="max-w-xl">
+          <p class="mb-4 font-mono text-xs font-medium uppercase text-(--lotus-text-muted)">Same API everywhere</p>
+          <h2 class="text-3xl font-semibold leading-tight text-(--lotus-text-strong) sm:text-4xl">
+            Learn it once. Use it in any framework.
+          </h2>
+          <p class="mt-4 text-base leading-7 text-(--lotus-text-muted)">
+            A checkbox has a <code class="landing-code">checked</code> model in every framework. Only the spelling
+            changes: a callback in React and Solid, <code class="landing-code">v-model</code> in Vue,
+            <code class="landing-code">bind:</code> in Svelte and a two-way binding in Angular. Switch teams or
+            stacks and your component knowledge comes with you.
+          </p>
+          <a
+            class="lotus-focus-ring mt-6 inline-flex items-center gap-1 text-sm font-medium text-(--lotus-accent) hover:underline"
+            href={docsHref("framework-conventions")}
+          >
+            Read the framework conventions →
+          </a>
+        </div>
+
+        <div class="landing-snippets min-w-0">
+          <Tabs syncKey="framework">
+            {snippets.map((snippet) => (
+              <TabItem label={snippet.label}>
+                <Code code={snippet.code} lang={snippet.lang} themes={{ light: "github-light", dark: "github-dark" }} />
+              </TabItem>
+            ))}
+          </Tabs>
+        </div>
+      </div>
+    </PageSection>
+
+    <PageSection id="components" class="scroll-mt-(--lotus-header-height)">
+      <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold leading-tight text-(--lotus-text-strong) sm:text-4xl">
+            Every component you need
+          </h2>
+          <p class="mt-4 text-base leading-7 text-(--lotus-text-muted)">
+            {components.length} components, each with live examples and code for every framework.
+          </p>
+        </div>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {components.map((component) => (
+          <li>
+            <a
+              class="lotus-focus-ring group block h-full rounded-[min(var(--lotus-radius-lg),1rem)] border border-(--lotus-border-muted) p-4 transition-colors hover:border-(--lotus-accent)"
+              href={component.href}
+            >
+              <span class="block text-sm font-semibold text-(--lotus-text-strong)">{component.title}</span>
+              {component.description && (
+                <span class="landing-clamp mt-1 block text-sm leading-6 text-(--lotus-text-muted)">
+                  {component.description.replace(/`/g, "")}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </PageSection>
+
+    <PageSection padding="md" class="pb-20 sm:pb-24">
+      <CTA
+        variant="accent"
+        title="Ready to make it yours?"
+        description="Copy the components for your framework into your project and start building."
+        actions={[
+          { label: "Install Butter UI", href: docsHref("installation"), trailingIcon: "lucide:terminal" },
+          { label: "Customize the theme", href: docsHref("customization") },
+        ]}
+      />
+    </PageSection>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .landing-hero :global(h1) {
+    letter-spacing: -0.02em;
+  }
+
+  .landing-code {
+    border-radius: 0.25rem;
+    background: var(--lotus-surface);
+    padding: 0.1em 0.35em;
+    font-size: 0.875em;
+    color: var(--lotus-text-strong);
+  }
+
+  .landing-snippets :global(pre) {
+    margin: 0;
+    overflow-x: auto;
+    border: 1px solid var(--lotus-border-muted);
+    border-radius: var(--lotus-radius-md);
+    padding: 1rem 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  :global(:root[data-theme="dark"]) .landing-snippets :global(.astro-code),
+  :global(:root[data-theme="dark"]) .landing-snippets :global(.astro-code span) {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root[data-theme="system"]) .landing-snippets :global(.astro-code),
+    :global(:root[data-theme="system"]) .landing-snippets :global(.astro-code span) {
+      color: var(--shiki-dark) !important;
+      background-color: var(--shiki-dark-bg) !important;
+    }
+  }
+
+  .landing-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+</style>
