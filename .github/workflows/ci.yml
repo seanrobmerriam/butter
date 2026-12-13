@@ -44,7 +44,7 @@ jobs:
         run: pnpm test:packages
 
       - name: Check generated docs are committed
-        run: node tools/component-docs/generate.mjs && git diff --exit-code -- apps/site/src/content/docs/components apps/site/src/examples
+        run: node tools/component-docs/generate.mjs && git diff --exit-code -- docs/components apps/site/src/examples
 
       - name: Check site types
         run: pnpm check

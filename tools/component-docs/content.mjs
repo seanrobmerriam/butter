@@ -1169,7 +1169,7 @@ export const CONTENT = {
   toast: {
     title: "Toast",
     summary: "Brief notifications that appear in a corner of the screen and dismiss themselves.",
-    intro: "Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none.\n\n<Callout type=\"note\">\nThe Astro `Toaster` renders static markup and ships no client script, so it doesn't show toasts on its own. In an Astro page, render another framework's `Toaster` as an island (for example with `client:load`).\n</Callout>",
+    intro: "Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none.\n\n:::note\nThe Astro `Toaster` renders static markup and ships no client script, so it doesn't show toasts on its own. In an Astro page, render another framework's `Toaster` as an island (for example with `client:load`).\n:::",
     examples: [
       {
         title: "Add the Toaster",
