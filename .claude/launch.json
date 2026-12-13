@@ -16,7 +16,7 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--dir",
-        "library",
+        "packages/source",
         "preview"
       ],
       "port": 5199
