@@ -1,0 +1,29 @@
+{
+  "name": "site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "latest",
+    "@astrojs/mdx": "latest",
+    "@astrojs/vue": "^7.1.6",
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@prosefly/astro-components": "^0.8.2",
+    "@prosefly/astro-theme-lotus": "^0.9.1",
+    "@tailwindcss/vite": "latest",
+    "astro": "^7.3.8",
+    "tailwindcss": "latest",
+    "typescript": "^6.0.3",
+    "vue": "^3.5.47"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@iconify-json/logos": "^1.2.21"
+  }
+}

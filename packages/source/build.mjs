@@ -1,4 +1,4 @@
-// Compiles src/ to every framework, applies overrides/, and writes the result to ../src/components.
+// Compiles src/ to every framework, applies overrides/, and writes the result to apps/site/src/components.
 // Run: pnpm build
 //
 // overrides/ holds hand-written outputs for the two components whose attributes (id, class, aria-*)
@@ -11,7 +11,7 @@ import path from "node:path";
 
 const root = import.meta.dirname;
 const dist = path.join(root, "dist");
-const out = path.resolve(root, "../src/components");
+const out = path.resolve(root, "../../apps/site/src/components");
 const OVERRIDDEN = {
   "input/Input.uf.tsx": "d747e224a2d4fa4c",
   "input-group/InputGroupInput.uf.tsx": "6aa7e2d46722e035",

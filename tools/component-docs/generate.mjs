@@ -1,10 +1,10 @@
-// Generates src/content/docs/components/<component>.mdx for every component.
+// Generates apps/site/src/content/docs/components/<component>.mdx for every component.
 // Run: node scripts/component-docs/generate.mjs
 //
 // The API reference comes from the component sources (see extract.mjs); the summaries and
 // examples come from content.mjs. Re-run after changing either.
 //
-// Each example is also written as an Astro file under src/examples/<component>/ and rendered
+// Each example is also written as an Astro file under apps/site/src/examples/<component>/ and rendered
 // live on its page, above the per-framework code, with Astro components or hydrated Vue islands.
 import fs from "node:fs";
 import path from "node:path";
@@ -13,8 +13,8 @@ import { FRAMEWORKS, importBase, renderExample } from "./render.mjs";
 import { CONTENT } from "./content.mjs";
 import { describe } from "./descriptions.mjs";
 
-const outDir = path.resolve(import.meta.dirname, "../../src/content/docs/components");
-const examplesDir = path.resolve(import.meta.dirname, "../../src/examples");
+const outDir = path.resolve(import.meta.dirname, "../../apps/site/src/content/docs/components");
+const examplesDir = path.resolve(import.meta.dirname, "../../apps/site/src/examples");
 const api = extract();
 
 // ---------- text helpers ----------

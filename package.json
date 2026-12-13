@@ -1,31 +1,18 @@
 {
-  "name": "astro-template-lotus-starter",
-  "version": "0.1.0",
+  "name": "butterui",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "docs:components": "node scripts/component-docs/generate.mjs",
-    "build:components": "pnpm --dir library build"
-  },
-  "dependencies": {
-    "@astrojs/check": "latest",
-    "@astrojs/mdx": "latest",
-    "@astrojs/vue": "^7.1.6",
-    "@hugeicons/core-free-icons": "^4.4.0",
-    "@prosefly/astro-components": "^0.8.2",
-    "@prosefly/astro-theme-lotus": "^0.9.1",
-    "@tailwindcss/vite": "latest",
-    "astro": "^7.3.8",
-    "tailwindcss": "latest",
-    "typescript": "^6.0.3",
-    "vue": "^3.5.47"
-  },
   "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter site dev",
+    "build": "pnpm --filter site build",
+    "preview": "pnpm --filter site preview",
+    "check": "pnpm --filter site check",
+    "build:components": "pnpm --filter @butterui/source build",
+    "docs:components": "node tools/component-docs/generate.mjs"
+  },
   "devDependencies": {
-    "@iconify-json/logos": "^1.2.21"
+    "typescript": "^6.0.3"
   }
 }
