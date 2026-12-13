@@ -46,7 +46,6 @@
     "@qwik.dev/core": "^2.0.0-rc.5"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }
