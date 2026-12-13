@@ -46,7 +46,6 @@
     "solid-js": "^1.9.0"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }

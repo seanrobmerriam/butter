@@ -19,3 +19,5 @@ The component pages in `docs/components/` are generated: edit `tools/component-d
 Edit components in `packages/source/src/`, then run `pnpm build:packages`, which writes every `packages/<framework>/dist/` (and `packages/source/dist/<framework>/`, the compiled sources the docs generator reads). The site imports `@butterui/astro` and `@butterui/vue` from the workspace, so `pnpm dev` and `pnpm build` build the packages first. Check the packages with `pnpm lint:packages` and `pnpm test:packages`. `Input` and `InputGroupInput` also have hand-written outputs in `packages/source/overrides/`, which `packages/source/build.mjs` puts into the packages.
 
 The default theme is `packages/source/theme.css`; the build copies it into every package.
+
+A pull request that changes what the packages ship needs a changeset: `pnpm changeset`, picking any `@butterui/<framework>` package (all seven are versioned together). Releases go out through the Version Packages pull request that `.github/workflows/release.yml` opens; see `docs/internal/releasing.md`. Never publish to npm by hand without the maintainer asking.

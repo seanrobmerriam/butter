@@ -25,3 +25,4 @@ Run these from the repository root after `pnpm install`.
 | `pnpm lint:packages` | Check each package's manifest and types with publint and attw. |
 | `pnpm test:packages` | Build a small app per framework against the packages. |
 | `pnpm docs:components` | Regenerate the component docs pages and examples. |
+| `pnpm changeset` | Record a change for the next release of the packages. |

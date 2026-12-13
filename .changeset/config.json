@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4/schema.json",
+  "changelog": ["@changesets/changelog-github", { "repo": "seanrobmerriam/butter" }],
+  "commit": false,
+  "fixed": [
+    [
+      "@butterui/astro",
+      "@butterui/react",
+      "@butterui/vue",
+      "@butterui/svelte",
+      "@butterui/solid",
+      "@butterui/qwik",
+      "@butterui/angular"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "format": false,
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}
