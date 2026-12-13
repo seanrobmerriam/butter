@@ -1,90 +1,76 @@
 <script setup lang="ts">
-// The live panel beside the landing page hero: a small settings screen built only from Butter UI
-// components, hydrated with Vue so every control works.
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  Badge,
-  Button,
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Label,
-  Progress,
-  Separator,
-  Slider,
-  Switch,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/vue";
-import { ref } from "vue";
+import { computed, shallowRef } from "vue";
+import { Button, Calendar, Card, HugeIcon, Rating } from "@/components/vue";
+import FavouriteIcon from "@hugeicons/core-free-icons/FavouriteIcon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import PackingList from "./PackingList.vue";
 
-const previews = ref(true);
+const saved = shallowRef(false);
+const from = shallowRef("2027-06-15");
+const to = shallowRef("2027-06-19");
+const dates = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+const trip = computed(() => to.value
+  ? dates.formatRange(new Date(from.value), new Date(to.value))
+  : dates.format(new Date(from.value)) + " – Pick an end date");
 </script>
 
 <template>
-  <Card class="w-full max-w-md shadow-xl shadow-black/5">
-    <CardHeader>
-      <CardTitle>Project settings</CardTitle>
-      <CardDescription>Every control here is a Butter UI component.</CardDescription>
-      <CardAction><Badge variant="secondary">Live</Badge></CardAction>
-    </CardHeader>
-    <CardContent>
-      <Tabs defaultValue="general">
-        <TabsList>
-          <TabsTrigger value="general">General</TabsTrigger>
-          <TabsTrigger value="team">Team</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="general" class="mt-4 space-y-5">
-          <div class="flex items-center justify-between gap-4">
-            <Label for="landing-previews">Deploy previews</Label>
-            <Switch id="landing-previews" name="previews" v-model:checked="previews" />
-          </div>
-          <div class="flex items-center justify-between gap-4">
-            <Label for="landing-notify">Email notifications</Label>
-            <Switch id="landing-notify" name="notify" />
-          </div>
-          <Separator />
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-medium">Build concurrency</span>
-              <span class="text-muted-foreground">Up to 8 jobs</span>
-            </div>
-            <Slider :defaultValue="[60]" :max="100" :step="1" aria-label="Build concurrency" />
-          </div>
-        </TabsContent>
-
-        <TabsContent value="team" class="mt-4 space-y-4">
-          <div class="flex items-center justify-between gap-4">
-            <AvatarGroup :max="3">
-              <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
-              <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
-              <Avatar><AvatarFallback>KJ</AvatarFallback></Avatar>
-              <Avatar><AvatarFallback>MH</AvatarFallback></Avatar>
-            </AvatarGroup>
-            <Button variant="outline" size="sm">Invite</Button>
-          </div>
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-medium">Seats used</span>
-              <span class="text-muted-foreground">4 of 5</span>
-            </div>
-            <Progress :value="80" aria-label="Seats used" />
-          </div>
-        </TabsContent>
-      </Tabs>
-    </CardContent>
-    <CardFooter class="justify-end gap-2">
-      <Button variant="ghost">Cancel</Button>
-      <Button>Save changes</Button>
-    </CardFooter>
-  </Card>
+  <section aria-label="Interactive trip planner demo"
+    class="showcase mx-auto flex max-w-5xl flex-col items-center justify-center gap-6 px-4 min-[940px]:flex-row">
+    <Calendar mode="range" v-model:from="from" v-model:to="to" class="panel calendar" />
+    <Card class="panel order-first w-full max-w-[338px] overflow-hidden min-[940px]:order-none">
+      <figure class="relative">
+        <img src="/alpine.svg" width="680" height="396" alt="Sunlit peaks above a turquoise alpine lake" class="w-full" />
+        <Button :iconOnly="true" pill variant="outline" class="absolute top-4 right-4"
+          aria-label="Save Lake Braies" :aria-pressed="saved" @click="saved = !saved">
+          <HugeIcon :icon="FavouriteIcon" :class="{ 'fill-rose-500 text-rose-500': saved }" />
+        </Button>
+        <figcaption class="p-5">
+          <span class="flex items-center justify-between gap-2">
+            <strong class="text-xl font-semibold tracking-tight">Lake Braies</strong>
+            <span class="flex items-center gap-1 text-sm font-medium">
+              <Rating :value="1" :max="1" label="Rated 4.9 out of 5" />4.9
+            </span>
+          </span>
+          <span class="mt-0.5 block text-sm text-muted-foreground">Dolomites, Italy</span>
+          <span aria-live="polite" class="mt-4 flex items-center gap-2 text-sm font-medium">
+            <HugeIcon :icon="Calendar03Icon" size="sm" />{{ trip }}
+          </span>
+        </figcaption>
+      </figure>
+    </Card>
+    <PackingList />
+  </section>
 </template>
+
+<style scoped>
+.showcase {
+  --lotus-text-strong: #201f19;
+  --lotus-background: white;
+  --lotus-text-muted: #696964;
+  --lotus-surface: #f2f1ec;
+  color: var(--lotus-text-strong);
+}
+:global(html[data-theme="dark"]) .showcase {
+  --lotus-text-strong: white;
+  --lotus-background: #242422;
+  --lotus-text-muted: #c4c3bb;
+  --lotus-surface: #41413d;
+}
+.panel, .showcase :deep([data-slot="card"]) {
+  border: 1px solid var(--lotus-border-muted);
+  border-radius: 20px;
+  box-shadow: 0 14px 32px -12px #412d091c, 0 3px 6px #412d0909;
+}
+.calendar { padding: 20px; }
+.calendar :deep([role="row"]) > * { width: 35px; }
+.calendar :deep(button) { border-color: var(--lotus-border-muted); }
+.calendar :deep([aria-selected]), .showcase :deep(.bg-primary) {
+  background: #fcd748;
+  color: #201f19;
+}
+.calendar :deep([aria-selected].rounded-none) { background: #fff2b7; }
+.showcase :deep([data-rating] .text-primary) { color: #f4ad2a; }
+</style>
