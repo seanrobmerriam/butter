@@ -12,7 +12,7 @@ const dates = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
 const trip = computed(() => to.value
-  ? dates.formatRange(new Date(from.value), new Date(to.value))
+  ? dates.formatRange(new Date(from.value), new Date(to.value)).replace(/\s/g, " ")
   : dates.format(new Date(from.value)) + " – Pick an end date");
 </script>
 
@@ -46,19 +46,6 @@ const trip = computed(() => to.value
 </template>
 
 <style scoped>
-.showcase {
-  --lotus-text-strong: #201f19;
-  --lotus-background: white;
-  --lotus-text-muted: #696964;
-  --lotus-surface: #f2f1ec;
-  color: var(--lotus-text-strong);
-}
-:global(html[data-theme="dark"]) .showcase {
-  --lotus-text-strong: white;
-  --lotus-background: #242422;
-  --lotus-text-muted: #c4c3bb;
-  --lotus-surface: #41413d;
-}
 .panel, .showcase :deep([data-slot="card"]) {
   border: 1px solid var(--lotus-border-muted);
   border-radius: 20px;

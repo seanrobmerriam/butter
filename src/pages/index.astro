@@ -1,369 +1,132 @@
 ---
-import { Code } from "astro:components";
 import { getCollection } from "astro:content";
-import { TabItem, Tabs } from "@prosefly/astro-components";
-import {
-    CTA,
-    FeatureCard,
-    FeatureGrid,
-    Hero,
-    PageSection,
-} from "@prosefly/astro-theme-lotus/blocks";
-import {
-    BaseLayout,
-    SiteFooter,
-    SiteHeader,
-} from "@prosefly/astro-theme-lotus/layouts";
+import { BaseLayout } from "@prosefly/astro-theme-lotus/layouts";
+import { icons } from "@iconify-json/logos";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon";
+import Sun03Icon from "@hugeicons/core-free-icons/Sun03Icon";
+import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
+import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
+import HugeIcon from "@/components/astro/icon/HugeIcon.astro";
+import Button from "@/components/astro/button/Button.astro";
 import HeroShowcase from "@/landing/HeroShowcase.vue";
-
-const docsHref = (slug: string) => `/docs/${slug}/`;
+import QuickStart from "@/landing/QuickStart.astro";
+import Directory from "@/landing/Directory.astro";
 
 const components = (await getCollection("docs"))
-    .filter((entry) => entry.id.startsWith("components/"))
-    .map((entry) => ({
-        title: entry.data.title,
-        description: entry.data.description,
-        href: docsHref(entry.id),
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title));
+  .filter(entry => entry.id.startsWith("components/"))
+  .map(entry => ({ title: entry.data.title, href: `/docs/${entry.id}/` }))
+  .sort((a, b) => a.title.localeCompare(b.title));
 
-const frameworks = [
-    "Astro",
-    "React",
-    "Vue",
-    "Svelte",
-    "Solid",
-    "Qwik",
-    "Angular",
-];
-
-// The same checkbox, bound the same way, in every framework (see the Framework conventions page).
-const snippets = [
-    {
-        label: "React",
-        lang: "tsx",
-        code: `import { Checkbox } from "@/components/react";
-
-const [checked, setChecked] = useState(false);
-
-<Checkbox checked={checked} onCheckedChange={setChecked} />;`,
-    },
-    {
-        label: "Vue",
-        lang: "vue",
-        code: `<script setup lang="ts">
-import { Checkbox } from "@/components/vue";
-const checked = ref(false);
-</script>
-
-<template>
-  <Checkbox v-model:checked="checked" />
-</template>`,
-    },
-    {
-        label: "Svelte",
-        lang: "svelte",
-        code: `<script lang="ts">
-  import { Checkbox } from "@/components/svelte";
-  let checked = $state(false);
-</script>
-
-<Checkbox bind:checked />`,
-    },
-    {
-        label: "Solid",
-        lang: "tsx",
-        code: `import { Checkbox } from "@/components/solid";
-
-const [checked, setChecked] = createSignal(false);
-
-<Checkbox checked={checked()} onCheckedChange={setChecked} />;`,
-    },
-    {
-        label: "Qwik",
-        lang: "tsx",
-        code: `import { Checkbox } from "@/components/qwik";
-
-const checked = useSignal(false);
-
-<Checkbox checked={checked.value} onCheckedChange$={(value) => (checked.value = value)} />;`,
-    },
-    {
-        label: "Angular",
-        lang: "html",
-        code: `<!-- import { Checkbox } from "@/components/angular"; -->
-
-<uf-checkbox [(checked)]="checked" />`,
-    },
-    {
-        label: "Astro",
-        lang: "astro",
-        code: `---
-import { Checkbox } from "@/components/astro";
+const frameworks = {
+  React: "react", Vue: "vue", Astro: "astro-icon", Svelte: "svelte-icon",
+  Solid: "solidjs-icon", Qwik: "qwik-icon", Angular: "angular-icon",
+};
+const guide = "/docs/framework-conventions/";
 ---
-
-<Checkbox checked />`,
-    },
-];
-
-const features = [
-    {
-        icon: "lucide:layers",
-        title: "One API, seven frameworks",
-        description:
-            "Every component is generated from a single source. Props, models, events and slots keep the same names in Astro, React, Vue, Svelte, Solid, Qwik and Angular.",
-        href: docsHref("framework-conventions"),
-    },
-    {
-        icon: "lucide:folder-code",
-        title: "Code you own",
-        description:
-            "Components live in your project's src/components folder as plain source files. Read them, change them, and ship them without a runtime dependency to upgrade.",
-        href: docsHref("installation"),
-    },
-    {
-        icon: "lucide:accessibility",
-        title: "Accessible by default",
-        description:
-            "Roles, ARIA state and keyboard support are built in, so dialogs, menus, tabs and comboboxes work for everyone out of the box.",
-    },
-    {
-        icon: "lucide:palette",
-        title: "Themed with tokens",
-        description:
-            "Styled with Tailwind CSS and a small set of color tokens. Map them onto your own design system and every component follows, light and dark.",
-        href: docsHref("customization"),
-    },
-    {
-        icon: "lucide:zap",
-        title: "Zero JavaScript in Astro",
-        description:
-            "The Astro versions render on the server and ship no client-side script. When a page needs interactivity, drop in the same component from another framework as an island.",
-    },
-    {
-        icon: "lucide:blocks",
-        title: `${components.length} components and counting`,
-        description:
-            "From buttons and badges to calendars, comboboxes, carousels, trees and toasts: the building blocks of a real application.",
-        href: "#components",
-    },
-];
----
-
 <BaseLayout
-    title="Simple components that you own, and can use and style however you like — for any framework."
-    description="Clean, accessible components for Astro, React, Vue, Svelte, Solid, Qwik and Angular."
+  title="Customizable UI components for seven frameworks"
+  description={`Explore ${components.length} Butter UI components for React, Vue, Astro, Svelte, Solid, Qwik and Angular. Copy the source and style it with Tailwind CSS.`}
 >
-    <SiteHeader />
-
-    <main>
-        <Hero
-            eyebrow={`${components.length} components · ${frameworks.length} frameworks`}
-            title="The last components you will ever install."
-            description="Butter UI is a component library for developers using any of the most popular front-end frameworks: Astro, React, Solid, Vue, Svelte, Qwik, and yes, even Angular."
-            actions={[
-                {
-                    label: "Get started",
-                    href: docsHref("installation"),
-                    trailingIcon: "lucide:arrow-right",
-                },
-                { label: "Browse components", href: "#components" },
-            ]}
-            class="landing-hero"
-        >
-            <ul
-                slot="footer"
-                class="flex flex-wrap gap-2"
-                aria-label="Supported frameworks"
-            >
-                {frameworks.map((framework) => (
-                    <li class="rounded-full border border-(--lotus-border-muted) px-3 py-1 text-xs font-medium text-(--lotus-text-muted)">
-                        {framework}
-                    </li>
-                ))}
-            </ul>
-
-            <div
-                slot="visual"
-                class="flex w-full justify-center lg:justify-end"
-            >
-                <HeroShowcase client:load />
-            </div>
-        </Hero>
-
-        <PageSection>
-            <div class="mx-auto mb-10 max-w-2xl text-center">
-                <h2 class="text-3xl font-semibold leading-tight text-(--lotus-text-strong) sm:text-4xl">
-                    Built to be yours
-                </h2>
-                <p class="mt-4 text-base leading-7 text-(--lotus-text-muted)">
-                    Butter UI isn't a package you install and hope it fits. It's
-                    source code you drop into your project and make your own.
-                </p>
-            </div>
-
-            <FeatureGrid columns={3}>
-                {features.map((feature) => (
-                    <FeatureCard
-                        icon={feature.icon}
-                        title={feature.title}
-                        description={feature.description}
-                        href={feature.href}
-                    />
-                ))}
-            </FeatureGrid>
-        </PageSection>
-
-        <PageSection class="border-y border-(--lotus-border-subtle) bg-(--lotus-surface)/45">
-            <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
-                <div class="max-w-xl">
-                    <p class="mb-4 font-mono text-xs font-medium uppercase text-(--lotus-text-muted)">
-                        Same API everywhere
-                    </p>
-                    <h2 class="text-3xl font-semibold leading-tight text-(--lotus-text-strong) sm:text-4xl">
-                        Learn it once. Use it in any framework.
-                    </h2>
-                    <p class="mt-4 text-base leading-7 text-(--lotus-text-muted)">
-                        A checkbox has a{" "}
-                        <code class="landing-code">checked</code> model in every
-                        framework. Only the spelling changes: a callback in
-                        React and Solid,{" "}
-                        <code class="landing-code">v-model</code> in Vue,
-                        <code class="landing-code">bind:</code> in Svelte and a
-                        two-way binding in Angular. Switch teams or stacks and
-                        your component knowledge comes with you.
-                    </p>
-                    <a
-                        class="lotus-focus-ring mt-6 inline-flex items-center gap-1 text-sm font-medium text-(--lotus-accent) hover:underline"
-                        href={docsHref("framework-conventions")}
-                    >
-                        Read the framework conventions →
-                    </a>
-                </div>
-
-                <div class="landing-snippets min-w-0">
-                    <Tabs syncKey="framework">
-                        {snippets.map((snippet) => (
-                            <TabItem label={snippet.label}>
-                                <Code
-                                    code={snippet.code}
-                                    lang={snippet.lang}
-                                    themes={{
-                                        light: "github-light",
-                                        dark: "github-dark",
-                                    }}
-                                />
-                            </TabItem>
-                        ))}
-                    </Tabs>
-                </div>
-            </div>
-        </PageSection>
-
-        <PageSection id="components" class="scroll-mt-(--lotus-header-height)">
-            <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div class="max-w-2xl">
-                    <h2 class="text-3xl font-semibold leading-tight text-(--lotus-text-strong) sm:text-4xl">
-                        Every component you need
-                    </h2>
-                    <p class="mt-4 text-base leading-7 text-(--lotus-text-muted)">
-                        {components.length} components, each with live examples
-                        and code for every framework.
-                    </p>
-                </div>
-            </div>
-
-            <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {components.map((component) => (
-                    <li>
-                        <a
-                            class="lotus-focus-ring group block h-full rounded-[min(var(--lotus-radius-lg),1rem)] border border-(--lotus-border-muted) p-4 transition-colors hover:border-(--lotus-accent)"
-                            href={component.href}
-                        >
-                            <span class="block text-sm font-semibold text-(--lotus-text-strong)">
-                                {component.title}
-                            </span>
-                            {component.description && (
-                                <span class="landing-clamp mt-1 block text-sm leading-6 text-(--lotus-text-muted)">
-                                    {component.description.replace(/`/g, "")}
-                                </span>
-                            )}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </PageSection>
-
-        <PageSection padding="md" class="pb-20 sm:pb-24">
-            <CTA
-                variant="accent"
-                title="Ready to make it yours?"
-                description="Copy the components for your framework into your project and start building."
-                actions={[
-                    {
-                        label: "Install Butter UI",
-                        href: docsHref("installation"),
-                        trailingIcon: "lucide:terminal",
-                    },
-                    {
-                        label: "Customize the theme",
-                        href: docsHref("customization"),
-                    },
-                ]}
-            />
-        </PageSection>
-    </main>
-
-    <SiteFooter />
+  <header class="mx-auto flex max-w-6xl items-center gap-8 px-5 py-5 text-sm font-medium text-foreground">
+    <a href="/" class="mr-auto flex items-center gap-2 text-xl font-bold tracking-tight">
+      <img src="/logo.svg" width="49" height="29" alt="" /> Butter UI
+    </a>
+    <nav aria-label="Main" class="hidden gap-7 sm:flex">
+      <a href="#components">Components</a>
+      <a href={guide}>Docs</a>
+      <a href="#start">Get started</a>
+    </nav>
+    <div role="group" aria-label="Site tools" class="flex items-center gap-1 sm:border-l sm:border-border sm:pl-5">
+      <a class="mr-3 sm:hidden" href={guide}>Docs</a>
+      <Button href="#filter" iconOnly variant="ghost" aria-label="Search components"><HugeIcon icon={Search01Icon} /></Button>
+      <Button id="theme-switch" iconOnly variant="ghost" aria-label="Toggle color theme">
+        <HugeIcon class="moon" icon={Moon02Icon} /><HugeIcon class="sun" icon={Sun03Icon} />
+      </Button>
+    </div>
+  </header>
+  <main class="text-foreground">
+    <section class="hero pt-12 pb-16 text-center sm:pt-15 sm:pb-20">
+      <h1 class="mx-auto max-w-6xl px-3 text-[clamp(min(12vw,3.2rem),6.1vw,5.4rem)] leading-[1.04] font-bold tracking-[-0.035em] text-balance">
+        UI components you <span class="relative inline-block">own.<svg aria-hidden="true" class="absolute top-[92%] -left-[3%] w-[106%]" viewBox="0 0 200 16">
+          <path fill="#fcd748" d="M2 11Q82 -7 192 5Q202 7 196 11Q95 8 5 16Q0 16 2 11"/>
+        </svg></span>
+      </h1>
+      <p class="mx-auto mt-7 max-w-[680px] px-5 text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+        Butter UI is a collection of {components.length} MIT-licensed components for seven frameworks. Copy the code and style it with Tailwind CSS.
+      </p>
+      <div role="group" aria-label="Explore Butter UI" class="mt-8 flex flex-wrap justify-center gap-3 px-2">
+        <Button class="primary" href="#start">Get started <HugeIcon icon={ArrowRight02Icon} /></Button>
+        <Button href="#components" variant="outline"><HugeIcon icon={GridViewIcon} />Browse components</Button>
+      </div>
+      <ul aria-label="Supported frameworks" class="mx-auto mt-8 mb-12 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 px-6 text-sm font-medium text-muted-foreground">
+        {Object.entries(frameworks).map(([name, key]) => {
+          const icon = icons.icons[key];
+          return <li class="flex items-center gap-2">
+            <svg aria-hidden="true" width="20" height="20" viewBox={`${icon.left ?? 0} ${icon.top ?? 0} ${icon.width ?? icons.width} ${icon.height ?? icons.height}`} set:html={icon.body} />
+            {name}
+          </li>;
+        })}
+      </ul>
+      <div id="examples" class="text-left"><HeroShowcase client:load /></div>
+    </section>
+    <QuickStart guide={guide} />
+    <Directory components={components} />
+    <section class="mx-auto max-w-5xl px-6 pb-16">
+      <h2 class="mb-6 text-3xl font-semibold tracking-tight">Common questions</h2>
+      {[
+        ["What changes between frameworks?", "The same component names and props carry over. Bind state with the syntax you already use, like v-model in Vue or bind:checked in Svelte. The framework guide covers events, slots and two-way bindings."],
+        ["How does interactivity work in Astro?", "Astro components render on the server without client JavaScript. For stateful controls, use a framework island. The trip planner above uses Vue to keep the calendar and trip dates in sync."],
+        ["How do I match my brand?", "Set shared colors in your Tailwind theme, then edit individual styles in the component files. For example, the calendar selection and packing progress above use Butter UI’s yellow."],
+        ["Can I use Butter UI in a commercial project?", "Yes. Butter UI uses the MIT license. Keep the copyright and license notices with any copies or substantial portions you distribute."],
+      ].map(([question, answer]) => (
+        <details class="border-t border-border py-5">
+          <summary class="cursor-pointer font-medium">{question}</summary>
+          <p class="mt-3 max-w-2xl leading-7 text-muted-foreground">{answer}</p>
+        </details>
+      ))}
+    </section>
+  </main>
+  <footer class="mx-auto flex max-w-5xl flex-wrap items-center gap-5 border-t border-border px-6 py-9 text-sm">
+    <a href="/" class="mr-auto flex items-center gap-2 font-semibold"><img src="/logo.svg" width="36" height="22" alt="" /> Butter UI</a>
+    <a href={guide}>Framework guide</a>
+    <a href="/license.txt">MIT License</a>
+  </footer>
 </BaseLayout>
 
+<script>
+  document.querySelector("#theme-switch")?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme === "dark" ||
+      (root.dataset.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    const theme = dark ? "light" : "dark";
+    root.dataset.theme = theme;
+    localStorage.setItem("lotus-theme", theme);
+  });
+</script>
+
 <style>
-    .landing-hero :global(h1) {
-        letter-spacing: -0.02em;
-    }
-
-    .landing-code {
-        border-radius: 0.25rem;
-        background: var(--lotus-surface);
-        padding: 0.1em 0.35em;
-        font-size: 0.875em;
-        color: var(--lotus-text-strong);
-    }
-
-    .landing-snippets :global(pre) {
-        margin: 0;
-        overflow-x: auto;
-        border: 1px solid var(--lotus-border-muted);
-        border-radius: var(--lotus-radius-md);
-        padding: 1rem 1.25rem;
-        font-size: 0.8125rem;
-        line-height: 1.6;
-    }
-
-    :global(:root[data-theme="dark"]) .landing-snippets :global(.astro-code),
-    :global(:root[data-theme="dark"])
-        .landing-snippets
-        :global(.astro-code span) {
-        color: var(--shiki-dark) !important;
-        background-color: var(--shiki-dark-bg) !important;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :global(:root[data-theme="system"])
-            .landing-snippets
-            :global(.astro-code),
-        :global(:root[data-theme="system"])
-            .landing-snippets
-            :global(.astro-code span) {
-            color: var(--shiki-dark) !important;
-            background-color: var(--shiki-dark-bg) !important;
-        }
-    }
-
-    .landing-clamp {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
-    }
+  h1 { word-spacing: .045em; }
+  .hero { position: relative; isolation: isolate; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 27% 0 0;
+    z-index: -1;
+    background: radial-gradient(circle, #b29a634a 1px, transparent 1.3px) center/18px 18px,
+      linear-gradient(transparent, #fcd74821);
+    mask-image: linear-gradient(transparent, black 54%, black 88%, transparent);
+  }
+  .hero :global(a) { height: 46px; border-radius: 10px; font-size: 15px; font-weight: 600; }
+  .hero :global(.primary) { background: #fcd748; color: #191916; padding-inline: 22px; }
+  .hero :global(.primary:hover) { background: #fac52b; }
+  nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  :global(html[data-theme="dark"] .moon), :global(html:not([data-theme="dark"]) .sun) { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(html[data-theme="system"] .moon) { display: none; }
+    :global(html[data-theme="system"] .sun) { display: inline; }
+  }
+  @media(max-width: 410px) {
+    .hero :global(a) { padding-inline: 10px; font-size: 13px; }
+  }
 </style>
