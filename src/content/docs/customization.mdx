@@ -1,41 +1,29 @@
 ---
 title: Customization
-description: Change navigation, sidebars, search, footer links, and source links.
-sidebar:
-  order: 3
+description: Change how a component looks and behaves in your page.
 ---
 
-Most starter customization happens in `theme.config.json`.
+## Choose a variant
 
-```json title="theme.config.json"
-{
-  "$schema": "https://astro-theme-lotus.prosefly.dev/schema.json",
-  "name": "Lotus Starter",
-  "description": "Documentation built with Astro Theme Lotus.",
-  "search": {
-    "provider": "local"
-  }
-}
+Use props for changes the component already supports. These two buttons share the same implementation.
+
+```vue
+<Button size="sm" variant="outline">Cancel</Button>
+<Button size="sm">Save changes</Button>
 ```
 
-## Navigation
+See [Button](/docs/components/button/) for all sizes and variants.
 
-Use `siteNav` for top-level links and `docsNav` for docs navigation.
+## Control state
 
-```json title="theme.config.json"
-{
-  "docsBase": "/",
-  "siteNav": [{ "label": "Docs", "href": "/overview/" }],
-  "docsNav": [
-    {
-      "label": "Start Here",
-      "items": ["overview", "installation", "customization"]
-    }
-  ]
-}
+When two controls need to stay in sync, keep their shared state in the parent. The trip planner on the homepage binds both ends of a [calendar range](/docs/components/calendar/) and displays those dates in a card.
+
+```vue
+<Calendar mode="range" v-model:from="start" v-model:to="end" />
 ```
 
-## Content
+See [Models](/docs/framework-conventions/#models) for the equivalent syntax in your framework.
 
-Add pages under `src/content/docs`. This starter sets `docsBase: '/'`, so
-`src/content/docs/guides/deploy.mdx` renders at `/guides/deploy/`.
+## Change a default
+
+In the [Vue button example](/docs/installation/), edit the variant classes in `button/styles.ts` to update every button that uses the variant. For colors shared across components, use [theme tokens](/docs/styling/).
