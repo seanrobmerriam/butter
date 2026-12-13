@@ -80,6 +80,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
       [attr.aria-labelledby]="'aria-labelledby' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-labelledby'] : ids?.title"
       [attr.aria-describedby]="'aria-describedby' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-describedby'] : ids?.description"
       tabindex="-1"
+      [attr.inert]="'inert' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['inert'] : !open.value ? '' : null"
       data-sheet-content="true"
       [attr.data-side]="'data-side' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-side'] : side"
       [attr.data-state]="'data-state' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-state'] : open.value ? 'open' : 'closed'"

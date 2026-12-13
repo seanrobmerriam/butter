@@ -67,6 +67,7 @@ function wrapTo(edge: "first" | "last") {
     :aria-labelledby="ids?.title"
     :aria-describedby="ids?.description"
     tabindex="-1"
+    :inert="!open"
     data-sheet-content="true"
     :data-side="side"
     :data-state="open ? 'open' : 'closed'"

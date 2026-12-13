@@ -65,6 +65,8 @@ export default function SheetContent({ side = "right", floating = false, showClo
 			aria-labelledby={ids?.title}
 			aria-describedby={ids?.description}
 			tabindex="-1"
+			// While it slides out it is still displayed, so keep focus and clicks out of it.
+			inert={!open.value}
 			data-sheet-content
 			data-side={side}
 			data-state={open.value ? "open" : "closed"}

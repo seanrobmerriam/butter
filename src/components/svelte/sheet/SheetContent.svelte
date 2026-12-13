@@ -103,6 +103,7 @@
   aria-labelledby={ids?.title}
   aria-describedby={ids?.description}
   tabindex="-1"
+  inert={!open.value}
   data-sheet-content="true"
   data-side={side}
   data-state={open.value ? "open" : "closed"}
