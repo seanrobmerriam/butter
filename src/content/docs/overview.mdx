@@ -1,29 +1,23 @@
 ---
 title: Overview
-description: Learn how the Lotus starter is organized.
-sidebar:
-  order: 1
+description: Butter UI is a collection of MIT-licensed components you can adapt to your project.
 ---
 
-This starter is a small Astro documentation project with Lotus already wired
-up. Use it when you want to start writing docs instead of assembling routing,
-navigation, search, and theme configuration from scratch.
 
-## Project Files
+## Choose a starting point
 
-- `astro.config.ts` registers the Lotus integration.
-- `theme.config.json` configures navigation, docs navigation, search, and footer links.
-- `src/content.config.ts` registers the docs content collection.
-- `src/content/docs` contains MDX pages rendered from the site root.
+[Browse the components](/docs/components/) to find a control by purpose. Each page shows working examples, the props you can pass, and the states you can control. Try the [calendar](/docs/components/calendar/) for date ranges or the [checkbox](/docs/components/checkbox/) for a task list.
 
-## Homepage
+For a small first project, follow [Installation](/docs/installation/) to add a button to a Vue page.
 
-The starter sets `docsBase: '/'`, so `src/content/docs/index.mdx` renders at
-`/` as a splash page. The docs entry page is this page, rendered at
-`/overview/`.
+## Pick your framework
 
-## Next Steps
+Butter UI generates components for Astro, React, Vue, Svelte, Solid, Qwik and Angular from a shared source. Names carry over between frameworks. The [Use guide](/docs/framework-conventions/) shows how to pass props, bind values and handle events in each one.
 
-1. Update the project name and links in `theme.config.json`.
-2. Replace the example pages in `src/content/docs`.
-3. Run `npm run check` and `npm run build` before deploying.
+Astro components render static HTML. For a calendar that responds to clicks, render a Vue or React calendar as a [client island](/docs/framework-conventions/#astro).
+
+## Make it yours
+
+Change one instance with [props and variants](/docs/customization/) or adjust your [Tailwind theme](/docs/styling/) to style the whole collection.
+
+Butter UI uses the [MIT license](/license.txt). Include the copyright and license notices when you redistribute the source.

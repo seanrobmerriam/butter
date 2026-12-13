@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import { docsNav } from "../../theme.config.json";
+const pages = new Map((await getCollection("docs"))
+  .filter(entry => entry.id.startsWith("components/"))
+  .map(entry => [entry.id, entry.data.title]));
+const groups = docsNav.find(section => section.label === "Components")!.items
+  .filter(group => typeof group !== "string");
+---
+<div class="not-prose component-gallery">
+  {groups.map(group => group.items.length > 0 && (
+    <section class="mb-12">
+      <h2 class="mb-5 text-xl font-semibold tracking-tight text-foreground">{group.label}</h2>
+      <ul class="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3 2xl:grid-cols-4">
+        {group.items.map(id => (
+          <li><a class="group block text-sm font-medium text-foreground" href={`/docs/${id}/`}>
+            {pages.get(id)}
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

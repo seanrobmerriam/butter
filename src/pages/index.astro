@@ -1,10 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { BaseLayout } from "@prosefly/astro-theme-lotus/layouts";
+import { BaseLayout, SiteHeader } from "@prosefly/astro-theme-lotus/layouts";
 import { icons } from "@iconify-json/logos";
-import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
-import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon";
-import Sun03Icon from "@hugeicons/core-free-icons/Sun03Icon";
 import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
 import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
 import HugeIcon from "@/components/astro/icon/HugeIcon.astro";
@@ -28,23 +25,7 @@ const guide = "/docs/framework-conventions/";
   title="Customizable UI components for seven frameworks"
   description={`Explore ${components.length} Butter UI components for React, Vue, Astro, Svelte, Solid, Qwik and Angular. Copy the source and style it with Tailwind CSS.`}
 >
-  <header class="mx-auto flex max-w-6xl items-center gap-8 px-5 py-5 text-sm font-medium text-foreground">
-    <a href="/" class="mr-auto flex items-center gap-2 text-xl font-bold tracking-tight">
-      <img src="/logo.svg" width="49" height="29" alt="" /> Butter UI
-    </a>
-    <nav aria-label="Main" class="hidden gap-7 sm:flex">
-      <a href="#components">Components</a>
-      <a href={guide}>Docs</a>
-      <a href="#start">Get started</a>
-    </nav>
-    <div role="group" aria-label="Site tools" class="flex items-center gap-1 sm:border-l sm:border-border sm:pl-5">
-      <a class="mr-3 sm:hidden" href={guide}>Docs</a>
-      <Button href="#filter" iconOnly variant="ghost" aria-label="Search components"><HugeIcon icon={Search01Icon} /></Button>
-      <Button id="theme-switch" iconOnly variant="ghost" aria-label="Toggle color theme">
-        <HugeIcon class="moon" icon={Moon02Icon} /><HugeIcon class="sun" icon={Sun03Icon} />
-      </Button>
-    </div>
-  </header>
+  <SiteHeader surface={false} />
   <main class="text-foreground">
     <section class="hero pt-12 pb-16 text-center sm:pt-15 sm:pb-20">
       <h1 class="mx-auto max-w-6xl px-3 text-[clamp(min(12vw,3.2rem),6.1vw,5.4rem)] leading-[1.04] font-bold tracking-[-0.035em] text-balance">
@@ -94,17 +75,6 @@ const guide = "/docs/framework-conventions/";
   </footer>
 </BaseLayout>
 
-<script>
-  document.querySelector("#theme-switch")?.addEventListener("click", () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme === "dark" ||
-      (root.dataset.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-    const theme = dark ? "light" : "dark";
-    root.dataset.theme = theme;
-    localStorage.setItem("lotus-theme", theme);
-  });
-</script>
-
 <style>
   h1 { word-spacing: .045em; }
   .hero { position: relative; isolation: isolate; }
@@ -120,12 +90,7 @@ const guide = "/docs/framework-conventions/";
   .hero :global(a) { height: 46px; border-radius: 10px; font-size: 15px; font-weight: 600; }
   .hero :global(.primary) { background: #fcd748; color: #191916; padding-inline: 22px; }
   .hero :global(.primary:hover) { background: #fac52b; }
-  nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  :global(html[data-theme="dark"] .moon), :global(html:not([data-theme="dark"]) .sun) { display: none; }
-  @media (prefers-color-scheme: dark) {
-    :global(html[data-theme="system"] .moon) { display: none; }
-    :global(html[data-theme="system"] .sun) { display: inline; }
-  }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   @media(max-width: 410px) {
     .hero :global(a) { padding-inline: 10px; font-size: 13px; }
   }
