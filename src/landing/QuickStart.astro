@@ -1,0 +1,53 @@
+---
+import { Code } from "astro:components";
+import button from "@/components/vue/button/Button.vue?raw";
+import styles from "@/components/vue/button/styles.ts?raw";
+const download = (source: string) => "data:text/plain;charset=utf-8," + encodeURIComponent(source);
+interface Props { guide: string }
+const { guide } = Astro.props;
+const example = `<script setup lang="ts">
+import Button from "./button/Button.vue";
+</script>
+
+<template>
+  <Button variant="outline" href="/trips">
+    View trips
+  </Button>
+</template>`;
+---
+<section id="start" class="mx-auto grid max-w-5xl items-center gap-10 border-b border-border px-6 py-16 md:grid-cols-2">
+  <article>
+    <h2 class="text-4xl font-semibold tracking-tight">Start with a button</h2>
+    <p class="mt-5 leading-7 text-muted-foreground">
+      In a Vue 3 project, create a <code>button</code> folder next to your page.
+      Download <a href={download(button)} download="Button.vue">Button.vue</a> and
+      <a href={download(styles)} download="styles.ts">styles.ts</a> into it, then copy the example into your page.
+    </p>
+    <p class="mt-4 leading-7 text-muted-foreground">
+      With Tailwind CSS scanning those files, map <code>background</code>, <code>input</code> and <code>accent</code>
+      to your palette or edit the classes in <code>styles.ts</code>.
+    </p>
+    <p class="mt-5"><a href={guide}>See imports and bindings for all seven frameworks</a></p>
+  </article>
+  <figure class="min-w-0 overflow-hidden rounded-2xl bg-[#24292e] text-sm text-white">
+    <figcaption class="flex items-center justify-between border-b border-white/15 px-5 py-3">
+      Trips.vue <button class="cursor-pointer rounded-md px-2 py-1 hover:bg-white/10" aria-live="polite">Copy code</button>
+    </figcaption>
+    <Code code={example} lang="vue" theme="github-dark" class="p-5 leading-6" />
+  </figure>
+</section>
+<style>
+  a { color: var(--lotus-text-strong); text-decoration: underline; text-underline-offset: 4px; }
+</style>
+<script>
+  const copy = document.querySelector("#start button")!;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector("#start pre")!.textContent ?? "");
+      copy.textContent = "Copied";
+    } catch {
+      copy.textContent = "Select code to copy";
+    }
+    setTimeout(() => copy.textContent = "Copy code", 2500);
+  });
+</script>
