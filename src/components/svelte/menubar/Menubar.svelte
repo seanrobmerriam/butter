@@ -69,13 +69,13 @@
 
   function onClick(event: MouseEvent) {
     const trigger = ownTarget(event.target, event.currentTarget, "[data-menubar-trigger]", scope);
-    const menu = trigger?.dataset.menuId;
+    const menu = trigger?.dataset["menuId"];
     if (menu !== undefined) active = active === menu ? null : menu;
     else if (closesMenu(event.target, root)) active = null;
   }
 
   function follow(target: EventTarget | null, self: EventTarget | null) {
-    const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset.menuId;
+    const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset["menuId"];
     if (active !== null && menu !== undefined && menu !== active) active = menu;
   }
 
@@ -97,7 +97,7 @@
     if (inSubmenu(target, root) || within(target, "[data-menu-sub-trigger]")) return;
     const trigger = ownTarget(target, event.currentTarget, "[data-menubar-trigger]", scope);
     if (event.key === "ArrowDown") {
-      const menu = trigger?.dataset.menuId;
+      const menu = trigger?.dataset["menuId"];
       if (menu !== undefined) active = menu;
       return;
     }
@@ -105,7 +105,7 @@
       stepMegaItem(target, event.key === "ArrowRight" ? 1 : -1);
       return;
     }
-    const from = trigger?.dataset.menuId ?? active;
+    const from = trigger?.dataset["menuId"] ?? active;
     if (from === null || from === undefined) return;
     const next = adjacentMenu(root, from, event.key === "ArrowRight" ? 1 : -1);
     if (next === null) return;

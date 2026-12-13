@@ -1,9 +1,10 @@
-import { FileUploadOptionsKey } from "./FileUpload";
+import { type FileUploadOptions, FileUploadOptionsKey } from "./FileUpload";
 import {
   type CSSProperties,
   type ClassList,
   type PropsOf,
   component$,
+  useComputed$,
   useContext,
 } from "@qwik.dev/core";
 
@@ -18,15 +19,18 @@ export default component$<
       style?: CSSProperties;
     }
 >(({ name, class: className, style, ...attributes }) => {
-  const options = useContext(FileUploadOptionsKey, (provided?) => provided);
+  const alone = useComputed$((): FileUploadOptions | undefined => undefined);
+  const options = useContext(FileUploadOptionsKey, (provided?) =>
+    provided === undefined ? alone : provided,
+  );
 
   return (
     <input
       type="file"
       name={name}
-      multiple={options?.multiple ?? false}
-      accept={options?.accept || undefined}
-      disabled={options?.disabled ?? false}
+      multiple={options.value?.multiple ?? false}
+      accept={options.value?.accept || undefined}
+      disabled={options.value?.disabled ?? false}
       class={["sr-only", className]}
       tabIndex={-1}
       data-file-upload-input="true"

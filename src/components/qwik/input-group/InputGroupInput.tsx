@@ -1,6 +1,14 @@
 import { modelText } from "../_unframework/modelText";
-import { scopeAttributes } from "../_unframework/scopeAttributes";
-import { $, type QRL, component$, useComputed$, useSignal } from "@qwik.dev/core";
+import {
+  $,
+  type CSSProperties,
+  type ClassList,
+  type PropsOf,
+  type QRL,
+  component$,
+  useComputed$,
+  useSignal,
+} from "@qwik.dev/core";
 
 export type InputGroupInputType =
   | "text"
@@ -26,7 +34,25 @@ export interface InputGroupInputModels {
   onNumberValueChange$?: QRL<(numberValue: number) => void>;
 }
 
-export default component$<InputGroupInputProps & InputGroupInputModels>(
+export default component$<
+  InputGroupInputProps &
+    InputGroupInputModels &
+    Omit<
+      PropsOf<"input">,
+      | "type"
+      | "placeholder"
+      | "disabled"
+      | "required"
+      | "name"
+      | "value"
+      | "onValueChange$"
+      | "numberValue"
+      | "onNumberValueChange$"
+      | "ref"
+      | "class"
+      | "style"
+    > & { class?: ClassList; style?: CSSProperties }
+>(
   ({
     type = "text",
     placeholder,
@@ -37,6 +63,9 @@ export default component$<InputGroupInputProps & InputGroupInputModels>(
     onValueChange$,
     numberValue: numberValueProp,
     onNumberValueChange$,
+    class: className,
+    style,
+    onInput$,
     ...attributes
   }) => {
     const valueLocal = useSignal<string>("");
@@ -71,7 +100,10 @@ export default component$<InputGroupInputProps & InputGroupInputModels>(
         {type === "number" ? (
           <input
             type="number"
-            class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            class={[
+              "flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+              className,
+            ]}
             placeholder={placeholder}
             disabled={disabled}
             required={required}
@@ -79,21 +111,29 @@ export default component$<InputGroupInputProps & InputGroupInputModels>(
             data-slot="input-group-control"
             ref={numberValueInput}
             value={modelText.shown(numberValueInput.value, currentNumberValue, { number: true })}
-            onInput$={(_, element) => setNumberValue(modelText.read(element, { number: true }))}
-            {...scopeAttributes(attributes)}
+            onInput$={[
+              $((_, element) => setNumberValue(modelText.read(element, { number: true }))),
+              onInput$,
+            ]}
+            style={style}
+            {...attributes}
           />
         ) : (
           <input
             type={textType.value}
-            class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            class={[
+              "flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+              className,
+            ]}
             placeholder={placeholder}
             disabled={disabled}
             required={required}
             name={name}
             data-slot="input-group-control"
             value={currentValue}
-            onInput$={(_, element) => setValue(element.value)}
-            {...scopeAttributes(attributes)}
+            onInput$={[$((_, element) => setValue(element.value)), onInput$]}
+            style={style}
+            {...attributes}
           />
         )}
       </>

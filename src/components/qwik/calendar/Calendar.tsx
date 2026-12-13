@@ -141,7 +141,7 @@ export default component$<
     const canNext = useComputed$(() => !(max && monthOf(firstMonth.value, count.value) > max));
     const liveLabel = useComputed$(() => grid.value.map((month) => month.label).join(" – "));
 
-    function state(iso: string): DayState {
+    function dayState(iso: string): DayState {
       const start = mode === "range" ? from.value === iso : value.value === iso;
       const end = mode === "range" && to.value !== "" && to.value === iso;
       const inRange =
@@ -328,14 +328,14 @@ export default component$<
                         role="gridcell"
                         data-calendar-day={day.iso}
                         aria-label={day.label}
-                        aria-selected={state(day.iso).selected ? "true" : undefined}
-                        disabled={state(day.iso).disabled || (day.outside && count.value > 1)}
+                        aria-selected={dayState(day.iso).selected ? "true" : undefined}
+                        disabled={dayState(day.iso).disabled || (day.outside && count.value > 1)}
                         tabIndex={
                           day.iso === focusTarget.value && !(day.outside && count.value > 1)
                             ? 0
                             : -1
                         }
-                        class={dayClasses(state(day.iso), day.outside, count.value > 1)}
+                        class={dayClasses(dayState(day.iso), day.outside, count.value > 1)}
                       >
                         {day.day}
                       </button>

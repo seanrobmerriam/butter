@@ -45,9 +45,9 @@ export const InputOTPValueKey = new InjectionToken<{ readonly value: string }>(
   "astroaccess.input-otp.value",
 );
 
-export const InputOTPContextKey = new InjectionToken<InputOTPContext>(
-  "astroaccess.input-otp.context",
-);
+export const InputOTPContextKey = new InjectionToken<{
+  readonly value: InputOTPContext | undefined;
+}>("astroaccess.input-otp.context");
 
 /** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
 function refObject<T>(ref: () => T): { readonly value: T } {
@@ -63,13 +63,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
   imports: [ScopeAttributes, Fallthrough],
   providers: [
     { provide: InputOTPValueKey, useFactory: () => refObject(inject(InputOTP).current) },
-    {
-      provide: InputOTPContextKey,
-      useFactory: () => {
-        const inputOTP = inject(InputOTP);
-        return { pattern: patternSource(inputOTP.pattern()), disabled: inputOTP.disabled() };
-      },
-    },
+    { provide: InputOTPContextKey, useFactory: () => refObject(inject(InputOTP).context) },
   ],
   host: { "[attr.class]": "null", "[attr.style]": "'display: contents;'" },
   preserveWhitespaces: false,
@@ -126,6 +120,10 @@ export default class InputOTP {
   readonly ufElement = viewChild<ElementRef<HTMLDivElement>>("ufElement");
   readonly current = computed(() => this.value() ?? this.defaultValue());
   private readonly source = computed(() => patternSource(this.pattern()));
+  readonly context = computed((): InputOTPContext | undefined => ({
+    pattern: patternSource(this.pattern()),
+    disabled: this.disabled(),
+  }));
 
   private write(next: string) {
     this.value.set(next);

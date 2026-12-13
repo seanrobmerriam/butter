@@ -79,7 +79,7 @@ export function Example() {
   return (
     <div className="flex items-center gap-2">
       <Checkbox id="terms" name="terms" />
-      <Label for="terms">Accept the terms and conditions</Label>
+      <Label htmlFor="terms">Accept the terms and conditions</Label>
     </div>
   );
 }
@@ -135,7 +135,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Checkbox, Label } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -195,9 +195,9 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
-| `required` | `boolean` | `false` |  |
-| `name` | `string` | — |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
+| `name` | `string` | — | The form field name the value is submitted under. |
 | `value` | `string` | `"on"` | Submitted with the form when checked (default "on", as the browser does). |
 
 ### Models
@@ -206,7 +206,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `checked` | `boolean` | `onCheckedChange` |  |
+| `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
 Takes no children.
 

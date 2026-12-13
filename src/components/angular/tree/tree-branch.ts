@@ -3,7 +3,7 @@ import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
 import HugeIcon from "../icon/huge-icon";
 import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
-import type { TreeNode } from "./nodes";
+import type { TreeNodeData } from "./nodes";
 import { TreeExpandedKey } from "./tree";
 import { NgTemplateOutlet } from "@angular/common";
 import {
@@ -22,7 +22,7 @@ import {
 } from "@angular/core";
 
 export interface TreeBranchProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   /** 1 for the tree's top level. */
   level: number;
   /** The tree's accessible name, at the top level. */
@@ -42,7 +42,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
 }
 
 /** What a template of `TreeBranch`'s `node` slot reads: the slot's props. */
-export type TreeBranchNodeContext = { node: TreeNode; open: boolean };
+export type TreeBranchNodeContext = { node: TreeNodeData; open: boolean };
 
 /** A template of `TreeBranch`'s `node` slot, its `let-` variables typed (ADR-0056). */
 @Directive({ selector: "ng-template[ufTreeBranchNode]" })
@@ -162,7 +162,7 @@ export class TreeBranchNode {
   `,
 })
 export default class TreeBranch implements OnInit {
-  readonly nodes = input.required<TreeNode[]>();
+  readonly nodes = input.required<TreeNodeData[]>();
   readonly level = input.required<number>();
   readonly label = input<string>();
   readonly class = input<string>();

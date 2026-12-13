@@ -1,5 +1,5 @@
 import { cx } from "../_unframework/cx";
-import { TabsContextKey, TabsValueKey } from "./Tabs";
+import { type TabsContext, TabsContextKey, TabsValueKey } from "./Tabs";
 import { tabId } from "./url";
 import { type ComponentProps, type JSX, createMemo, splitProps, useContext } from "solid-js";
 
@@ -24,14 +24,19 @@ export default function TabsContent(
       return none();
     },
   };
-  const tabs = useContext(TabsContextKey);
+  const alone = createMemo((): TabsContext | undefined => undefined);
+  const tabs = useContext(TabsContextKey) ?? {
+    get value() {
+      return alone();
+    },
+  };
   const active = createMemo(() => selected.value === props.value);
 
   return (
     <div
       role="tabpanel"
-      id={tabs ? tabId(tabs.idBase, "panel", props.value) : undefined}
-      aria-labelledby={tabs ? tabId(tabs.idBase, "trigger", props.value) : undefined}
+      id={tabs.value ? tabId(tabs.value.idBase, "panel", props.value) : undefined}
+      aria-labelledby={tabs.value ? tabId(tabs.value.idBase, "trigger", props.value) : undefined}
       tabindex="0"
       data-tabs-content="true"
       data-value={props.value}

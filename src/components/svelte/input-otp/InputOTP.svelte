@@ -34,12 +34,12 @@
     readonly __value: { readonly value: string };
   };
   export const InputOTPContextKey = Symbol("astroaccess.input-otp.context") as symbol & {
-    readonly __value: InputOTPContext;
+    readonly __value: { readonly value: InputOTPContext | undefined };
   };
 </script>
 
 <script lang="ts">
-  import { type Snippet, setContext, untrack } from "svelte";
+  import { type Snippet, setContext } from "svelte";
   import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
   type Props = Omit<
@@ -91,9 +91,14 @@
     refObject(() => current),
   );
 
+  const context = $derived.by((): InputOTPContext | undefined => ({
+    pattern: patternSource(pattern),
+    disabled,
+  }));
+
   setContext(
     InputOTPContextKey,
-    untrack(() => ({ pattern: patternSource(pattern), disabled })),
+    refObject(() => context),
   );
 
   function write(next: string) {

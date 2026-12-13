@@ -9,7 +9,6 @@ import {
   createSignal,
   mergeProps,
   splitProps,
-  untrack,
 } from "solid-js";
 
 export interface ToggleGroupContext {
@@ -40,7 +39,9 @@ export interface ToggleGroupSlots {
 
 export const ToggleGroupValueKey = createContext<{ readonly value: string[] }>();
 
-export const ToggleGroupContextKey = createContext<ToggleGroupContext>();
+export const ToggleGroupContextKey = createContext<{
+  readonly value: ToggleGroupContext | undefined;
+}>();
 
 const joined = {
   horizontal:
@@ -108,10 +109,15 @@ export default function ToggleGroup(
   }
 
   const pressed = createMemo(() => value() ?? props.defaultValue);
+  const context = createMemo((): ToggleGroupContext | undefined => ({
+    variant: props.variant,
+    size: props.size,
+    disabled: props.disabled,
+  }));
 
   function onClick(event: MouseEvent) {
     const item = ownTarget(event.target, event.currentTarget, "[data-toggle-group-item]", scope);
-    const itemValue = item?.dataset.value;
+    const itemValue = item?.dataset["value"];
     if (itemValue === undefined || item?.hasAttribute("disabled")) return;
     const current = pressed();
     if (current.includes(itemValue)) setValue(current.filter((v) => v !== itemValue));
@@ -127,11 +133,11 @@ export default function ToggleGroup(
       }}
     >
       <ToggleGroupContextKey.Provider
-        value={untrack(() => ({
-          variant: props.variant,
-          size: props.size,
-          disabled: props.disabled,
-        }))}
+        value={{
+          get value() {
+            return context();
+          },
+        }}
       >
         <div
           role="presentation"

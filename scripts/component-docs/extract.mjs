@@ -152,6 +152,11 @@ export function extract() {
       const src = sources.find((s) => s.f === `${kebab}.ts`) ?? sources.find((s) => s.text.includes(`export default class ${part.name} `));
       if (!src) continue;
       part.angularFile = `${dir}/${src.f.replace(/\.ts$/, "")}`;
+      // An output that would clash with a native DOM event gets a `uf` prefix, e.g. `ufSelect`.
+      for (const event of part.events) {
+        const prefixed = `uf${event.name.slice(2)}`;
+        if (new RegExp(`\\b${prefixed} = output\\b`).test(src.text)) event.angularName = prefixed;
+      }
       part.selector = src.text.match(/@Component\(\{\s*selector: "([^"]+)"/)?.[1];
       part.slotDirectives = [...src.text.matchAll(/@Directive\(\{ selector: "ng-template\[(\w+)\]" \}\)\s*export class (\w+)/g)].map(
         (m) => ({ attribute: m[1], className: m[2] }),

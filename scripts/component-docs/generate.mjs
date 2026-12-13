@@ -11,6 +11,7 @@ import path from "node:path";
 import { extract } from "./extract.mjs";
 import { FRAMEWORKS, importBase, renderExample } from "./render.mjs";
 import { CONTENT } from "./content.mjs";
+import { describe } from "./descriptions.mjs";
 
 const outDir = path.resolve(import.meta.dirname, "../../src/content/docs/components");
 const examplesDir = path.resolve(import.meta.dirname, "../../src/examples");
@@ -61,7 +62,7 @@ function partReference(part, single) {
   const heading = single ? "###" : "####";
   const props = table(
     ["Prop", "Type", "Default", "Description"],
-    part.props.map((p) => [`\`${p.name}\`${p.optional ? "" : " *"}`, code(p.type), code(p.default), cell(prose(p.doc))]),
+    part.props.map((p) => [`\`${p.name}\`${p.optional ? "" : " *"}`, code(p.type), code(p.default), cell(prose(describe(part, "props", p)))]),
   );
   if (props) sections.push(`${heading} Props\n\n${props}${part.props.some((p) => !p.optional) ? "\n\n\\* Required." : ""}`);
 
@@ -70,16 +71,19 @@ function partReference(part, single) {
     ["Model", "Type", "React / Solid callback", "Description"],
     values.map((m) => {
       const callback = part.models.find((c) => c.name === `on${m.name[0].toUpperCase()}${m.name.slice(1)}Change`);
-      return [`\`${m.name}\``, code(m.type), code(callback?.name), cell(prose(m.doc))];
+      return [`\`${m.name}\``, code(m.type), code(callback?.name), cell(prose(describe(part, "models", m)))];
     }),
   );
   if (models) sections.push(`${heading} Models\n\nTwo-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).\n\n${models}`);
 
   const events = table(
     ["Event", "React / Solid prop", "Payload", "Description"],
-    part.events.map((ev) => [`\`${eventName(ev.name)}\``, `\`${ev.name}\``, code(payload(ev.type)), cell(prose(ev.doc))]),
+    part.events.map((ev) => [`\`${eventName(ev.name)}\``, `\`${ev.name}\``, code(payload(ev.type)), cell(prose(describe(part, "events", ev)))]),
   );
   if (events) sections.push(`${heading} Events\n\n${events}`);
+  for (const ev of part.events.filter((ev) => ev.angularName)) {
+    sections.push(`In Angular, \`${eventName(ev.name)}\` is named \`${ev.angularName}\`, so it doesn't clash with the native event: \`(${ev.angularName})="…"\`.`);
+  }
 
   const named = part.slots.filter((s) => s.name !== "children");
   const scoped = part.slots.some((s) => slotProps(s.type));
@@ -89,7 +93,7 @@ function partReference(part, single) {
       `\`${slotName(s.name)}\``,
       `\`${s.name}\``,
       ...(scoped ? [code(slotProps(s.type))] : []),
-      cell(prose(s.doc || (s.name === "children" ? "The component's content." : ""))),
+      cell(prose(s.name === "children" ? s.doc || "The component's content." : describe(part, "slots", s))),
     ]),
   );
   if (slots && named.length) sections.push(`${heading} Slots\n\n${slots}`);

@@ -36,7 +36,7 @@
   );
 
   function cancelClose() {
-    if (timer !== null) clearTimeout(timer);
+    clearTimeout(timer ?? undefined);
     timer = null;
   }
 
@@ -48,7 +48,7 @@
   }
 
   function itemOf(target: EventTarget | null, self: EventTarget | null): string | null {
-    return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset.itemId ?? null;
+    return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset["itemId"] ?? null;
   }
 
   function onDocumentClick(event: MouseEvent) {
@@ -70,7 +70,8 @@
     if (!ownTarget(event.target, self, "[data-navigation-menu-trigger]", scope)) return;
     const item = itemOf(event.target, self);
     cancelClose();
-    active = active === item ? null : item;
+    // Hovering or tapping opens the panel before its click arrives, so only a keyboard click (detail 0) closes it.
+    active = event.detail === 0 && active === item ? null : item;
   }
 
   function onOver(target: EventTarget | null, self: EventTarget | null) {

@@ -1,5 +1,5 @@
 ---
-import type { FileUploadOptionsKey } from "./FileUpload.astro";
+import type { FileUploadOptions, FileUploadOptionsKey } from "./FileUpload.astro";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"button"> {
@@ -16,7 +16,8 @@ const {
   ...attrs
 } = Astro.props;
 
-const options = undefined as FileUploadOptionsKey | undefined;
+const alone = undefined as FileUploadOptions | undefined;
+const options = alone as FileUploadOptionsKey;
 ---
 
 <button

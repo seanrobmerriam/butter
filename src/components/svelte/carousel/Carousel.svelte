@@ -144,7 +144,7 @@
 
   onMount(() => () => {
     window.removeEventListener("resize", onResize);
-    if (timer !== null) clearInterval(timer);
+    clearInterval(timer ?? undefined);
   });
 
   function onClick(event: MouseEvent) {
@@ -154,7 +154,7 @@
     else if (ownTarget(target, self, "[data-carousel-next]", scope)) goTo(index + 1);
     else {
       const jump = ownTarget(target, self, "[data-carousel-dot], [data-carousel-thumbnail]", scope)
-        ?.dataset.index;
+        ?.dataset["index"];
       if (jump !== undefined) goTo(Number(jump));
     }
   }

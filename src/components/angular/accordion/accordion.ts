@@ -81,7 +81,7 @@ export default class Accordion {
       "[data-accordion-trigger]",
       "[data-accordion]",
     );
-    const item = trigger?.dataset.value;
+    const item = trigger?.dataset["value"];
     if (item === undefined) return;
     const current = this.open();
     if (current.includes(item)) this.value.set(current.filter((v) => v !== item));

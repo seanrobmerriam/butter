@@ -195,7 +195,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Combobox } from "@/components/qwik";
 
 const groups = [
@@ -303,13 +303,13 @@ The Astro version renders this component's initial state as static markup and sh
 | --- | --- | --- | --- |
 | `groups` * | `ComboboxGroup[]` | — | The options, in groups; one group without a heading for a flat list. |
 | `defaultValue` | `string` | `""` | The value chosen at first, when the `value` model isn't bound. |
-| `name` | `string` | — |  |
-| `placeholder` | `string` | `"Select an option"` |  |
-| `searchPlaceholder` | `string` | `"Search..."` |  |
-| `emptyMessage` | `string` | `"No results found."` |  |
-| `disabled` | `boolean` | `false` |  |
-| `clearable` | `boolean` | `false` |  |
-| `inputGroupControl` | `boolean` | `false` |  |
+| `name` | `string` | — | The form field name the value is submitted under. |
+| `placeholder` | `string` | `"Select an option"` | Shown on the button while no option is chosen. |
+| `searchPlaceholder` | `string` | `"Search..."` | Placeholder for the search field. |
+| `emptyMessage` | `string` | `"No results found."` | Shown when no option matches the search. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `clearable` | `boolean` | `false` | Shows a button that clears the chosen value. |
+| `inputGroupControl` | `boolean` | `false` | Styles it as a control inside an InputGroup. |
 
 \* Required.
 
@@ -319,7 +319,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The chosen option's `value`; empty when none is chosen. |
 
 Takes no children.
 
@@ -331,11 +331,11 @@ Angular selector: `<uf-combobox>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
-| `label` | `string` | — |  |
-| `description` | `string` | — |  |
-| `meta` | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
+| `value` * | `string` | — | What choosing the option reports. |
+| `label` | `string` | — | The text shown for the option. |
+| `description` | `string` | — | Supporting text shown below the main text. |
+| `meta` | `string` | — | Secondary text shown in the option's row. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `checked` | `boolean` | `false` | Marks the chosen option with a check. |
 
 \* Required.
@@ -345,8 +345,8 @@ Angular selector: `<uf-combobox>`
 | Slot | React / Solid prop | Description |
 | --- | --- | --- |
 | `default` | `children` | The component's content. |
-| `leftIcon` | `leftIcon` |  |
-| `rightIcon` | `rightIcon` |  |
+| `leftIcon` | `leftIcon` | An icon shown before the content. |
+| `rightIcon` | `rightIcon` | An icon shown after the content. |
 
 Angular selector: `<uf-combobox-item>`
 
@@ -357,7 +357,7 @@ Angular selector: `<uf-combobox-item>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | `"Select an option"` | The chosen option's label, or the placeholder. |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `clearable` | `boolean` | `false` | Shows a clear button, which emits the `clear` event. |
 | `inputGroupControl` | `boolean` | `false` | Styles it as a control inside an InputGroup. |
 
@@ -365,13 +365,13 @@ Angular selector: `<uf-combobox-item>`
 
 | Event | React / Solid prop | Payload | Description |
 | --- | --- | --- | --- |
-| `clear` | `onClear` | — |  |
+| `clear` | `onClear` | — | Fires when the clear button is clicked. |
 
 #### Slots
 
 | Slot | React / Solid prop | Description |
 | --- | --- | --- |
-| `rightIcon` | `rightIcon` |  |
+| `rightIcon` | `rightIcon` | An icon shown after the content. |
 
 Angular selector: `<uf-combobox-trigger>`
 

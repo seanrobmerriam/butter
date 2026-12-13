@@ -229,7 +229,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { HugeIcon, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarSeparator, SidebarTrigger } from "@/components/qwik";
 import { Home01Icon, Settings01Icon } from "@/components/qwik/icon/icons";
 
@@ -366,7 +366,7 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `side` | `"left" \| "right"` | `"left"` |  |
+| `side` | `"left" \| "right"` | `"left"` | The side of the page the sidebar sits on. |
 | `collapsible` | `false \| true \| "icon"` | `true` | true: collapses off-canvas (width 0). "icon": collapses to a 3rem icon rail on desktop (labels hidden). false: cannot collapse. |
 | `defaultOpen` | `boolean` | `true` | Open at first, when the `open` model isn't bound. |
 | `persist` | `string` | — | localStorage key. When set, the open/collapsed state survives page loads (desktop only; mobile always starts closed). |
@@ -377,7 +377,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `open` | `boolean` | `onOpenChange` |  |
+| `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
 Angular selector: `<uf-sidebar>`
 
@@ -412,8 +412,8 @@ Angular selector: `<uf-sidebar-menu>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders the button as a link. |
-| `isActive` | `boolean` | `false` |  |
-| `type` | `"button" \| "submit" \| "reset"` | `"button"` |  |
+| `isActive` | `boolean` | `false` | Marks the current page. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | The button's `type` attribute. |
 
 Angular selector: `<uf-sidebar-menu-button>`
 

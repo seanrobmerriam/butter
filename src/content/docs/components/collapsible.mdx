@@ -143,7 +143,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -215,7 +215,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `open` | `boolean` | `onOpenChange` |  |
+| `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
 Angular selector: `<uf-collapsible>`
 

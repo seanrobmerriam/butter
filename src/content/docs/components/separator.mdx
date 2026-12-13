@@ -155,7 +155,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Separator } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -226,7 +226,7 @@ import { Separator } from "@/components/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `decorative` | `boolean` | `true` | A purely visual separator, hidden from assistive technology. |
 
 Takes no children.

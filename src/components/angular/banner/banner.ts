@@ -64,19 +64,6 @@ const floatingAlign: Record<BannerAlign, string> = {
   end: "right-4 w-max max-w-[calc(100vw-2rem)]",
 };
 
-/**
- * Class names as Vue's `normalizeClass` reads them (ADR-0065): a string as it is, an array's
- * entries and an object's keys whose values are truthy, Angular's `[class]` taking the string.
- */
-function classNames(value: unknown): string {
-  if (typeof value === "string") return value;
-  if (Array.isArray(value)) return value.map(classNames).filter(Boolean).join(" ");
-  if (!value || typeof value !== "object") return "";
-  return Object.entries(value)
-    .flatMap(([key, on]) => (on ? [key] : []))
-    .join(" ");
-}
-
 /** A template of `Banner`'s `actions` slot, which takes no `let-` variable (ADR-0056). */
 @Directive({ selector: "ng-template[ufBannerActions]" })
 export class BannerActions {
@@ -103,13 +90,13 @@ export class BannerActions {
     @let edge = this.edge();
     <div
       class="flex w-full flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 text-sm"
-      [class]="classNames([variantClasses[variant], floating
-        ? ['fixed z-50 rounded-lg shadow-lg', edge === 'top' ? 'top-4' : 'bottom-4', floatingAlign[align]]
+      [class]="[variantClasses[variant], floating
+        ? 'fixed z-50 rounded-lg shadow-lg ' + (edge === 'top' ? 'top-4' : 'bottom-4') + ' ' + floatingAlign[align]
         : edge === 'top'
         	? 'fixed inset-x-0 top-0 z-50'
         	: edge === 'bottom'
         		? 'fixed inset-x-0 bottom-0 z-50'
-        		: null, dismissed ? 'hidden' : null, this.class()])"
+        		: null, dismissed ? 'hidden' : null, this.class()].join(' ')"
       data-banner="true"
       [attr.data-banner-key]="'data-banner-key' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-banner-key'] : storageKey"
       [style]="this.style()"
@@ -190,7 +177,6 @@ export default class Banner {
   );
   protected readonly floatingAlign = floatingAlign;
   protected readonly variantClasses = variantClasses;
-  protected readonly classNames = classNames;
 
   constructor() {
     afterNextRender(() => {

@@ -69,7 +69,7 @@ export default component$<
         "[data-accordion-trigger]",
         "[data-accordion]",
       );
-      const item = trigger?.dataset.value;
+      const item = trigger?.dataset["value"];
       if (item === undefined) return;
       const current = open.value;
       if (current.includes(item)) await setValue(current.filter((v) => v !== item));

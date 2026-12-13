@@ -155,7 +155,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Marquee } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -230,8 +230,8 @@ import { Marquee } from "@/components/astro";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `duration` | `number` | `30` | Seconds for one full loop. Lower is faster. |
-| `direction` | `"left" \| "right"` | `"left"` |  |
-| `pauseOnHover` | `boolean` | `true` |  |
+| `direction` | `"left" \| "right"` | `"left"` | The direction the content scrolls. |
+| `pauseOnHover` | `boolean` | `true` | Pauses the motion while the pointer is over it. |
 | `fade` | `boolean` | `true` | Fade the edges out with a mask. |
 | `gap` | `number` | `32` | Gap between items in px. |
 

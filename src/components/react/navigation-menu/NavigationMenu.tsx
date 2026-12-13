@@ -30,7 +30,7 @@ export const NavigationMenuActiveKey = createContext<{ readonly value: string | 
 );
 
 function itemOf(target: EventTarget | null, self: EventTarget | null): string | null {
-  return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset.itemId ?? null;
+  return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset["itemId"] ?? null;
 }
 
 export default function NavigationMenu({
@@ -49,7 +49,7 @@ export default function NavigationMenu({
   const navigationMenuActiveValue = refObject(current);
 
   function cancelClose() {
-    if (timerRef.current !== null) clearTimeout(timerRef.current);
+    clearTimeout(timerRef.current ?? undefined);
     timerRef.current = null;
     setTimer(timerRef.current);
   }
@@ -87,7 +87,8 @@ export default function NavigationMenu({
     if (!ownTarget(event.target, self, "[data-navigation-menu-trigger]", scope)) return;
     const item = itemOf(event.target, self);
     cancelClose();
-    activeRef.current = activeRef.current === item ? null : item;
+    // Hovering or tapping opens the panel before its click arrives, so only a keyboard click (detail 0) closes it.
+    activeRef.current = event.detail === 0 && activeRef.current === item ? null : item;
     setActive(activeRef.current);
   }
 

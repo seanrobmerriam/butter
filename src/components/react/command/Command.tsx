@@ -76,8 +76,8 @@ export default function Command({
     const items = selectableItems(root.current);
     matchesRef.current = items.length;
     setMatches(matchesRef.current);
-    if (!items.some((item) => item.dataset.value === activeRef.current)) {
-      activeRef.current = items[0]?.dataset.value ?? "";
+    if (!items.some((item) => item.dataset["value"] === activeRef.current)) {
+      activeRef.current = items[0]?.dataset["value"] ?? "";
       setActive(activeRef.current);
     }
   }
@@ -109,15 +109,15 @@ export default function Command({
 
   function onClick(event: MouseEvent) {
     const item = ownTarget(event.target, event.currentTarget, "[data-command-item]", scope);
-    const value = item?.dataset.value;
-    if (value === undefined || item?.dataset.disabled === "true") return;
+    const value = item?.dataset["value"];
+    if (value === undefined || item?.dataset["disabled"] === "true") return;
     activeRef.current = value;
     setActive(activeRef.current);
     onSelect?.(value);
   }
 
   function onPoint(target: EventTarget | null, self: EventTarget | null) {
-    const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset.value;
+    const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset["value"];
     if (value !== undefined) {
       activeRef.current = value;
       setActive(activeRef.current);

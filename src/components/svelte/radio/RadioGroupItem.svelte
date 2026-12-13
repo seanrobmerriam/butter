@@ -1,6 +1,8 @@
 <svelte:options runes={true} preserveWhitespace={false} />
 
 <script lang="ts" module>
+  import type { RadioGroupContext } from "./RadioGroup.svelte";
+
   export interface RadioGroupItemProps {
     value: string;
     /** Group name for standalone use outside a RadioGroup (which sets it automatically). */
@@ -38,11 +40,12 @@
   const groupValue = hasContext(RadioGroupValueKey)
     ? getContext<(typeof RadioGroupValueKey)["__value"]>(RadioGroupValueKey)
     : refObject(() => none);
-  const group = getContext<(typeof RadioGroupContextKey)["__value"] | undefined>(
-    RadioGroupContextKey,
-  );
+  const alone = $derived.by((): RadioGroupContext | undefined => undefined);
+  const group = hasContext(RadioGroupContextKey)
+    ? getContext<(typeof RadioGroupContextKey)["__value"]>(RadioGroupContextKey)
+    : refObject(() => alone);
   let picked = $state.raw(groupValue.value);
-  const isDisabled = $derived(disabled || (group?.disabled ?? false));
+  const isDisabled = $derived(disabled || (group.value?.disabled ?? false));
 
   let previousGroupValue = untrack(() => groupValue.value);
   $effect.pre(() => {
@@ -73,7 +76,7 @@
 >
   <input
     type="radio"
-    name={group?.name ?? name ?? ""}
+    name={group.value?.name ?? name ?? ""}
     {value}
     disabled={isDisabled}
     class="peer sr-only"

@@ -78,8 +78,8 @@ export default component$<
       () => {
         const items = selectableItems(root.value ?? null);
         matches.value = items.length;
-        if (!items.some((item) => item.dataset.value === active.value))
-          active.value = items[0]?.dataset.value ?? "";
+        if (!items.some((item) => item.dataset["value"] === active.value))
+          active.value = items[0]?.dataset["value"] ?? "";
       },
       { strategy: "document-ready" },
     );
@@ -92,8 +92,8 @@ export default component$<
         previousQuery.value = value;
         const items = selectableItems(root.value ?? null);
         matches.value = items.length;
-        if (!items.some((item) => item.dataset.value === active.value))
-          active.value = items[0]?.dataset.value ?? "";
+        if (!items.some((item) => item.dataset["value"] === active.value))
+          active.value = items[0]?.dataset["value"] ?? "";
       },
       { strategy: "document-ready" },
     );
@@ -110,14 +110,14 @@ export default component$<
 
     const onClick = $((event: MouseEvent, element: Element) => {
       const item = ownTarget(event.target, element, "[data-command-item]", scope);
-      const value = item?.dataset.value;
-      if (value === undefined || item?.dataset.disabled === "true") return;
+      const value = item?.dataset["value"];
+      if (value === undefined || item?.dataset["disabled"] === "true") return;
       active.value = value;
       onSelect$?.(value);
     });
 
     const onPoint = $((target: EventTarget | null, self: EventTarget | null) => {
-      const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset.value;
+      const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset["value"];
       if (value !== undefined) active.value = value;
     });
 

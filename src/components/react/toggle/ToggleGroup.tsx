@@ -63,7 +63,9 @@ export const ToggleGroupValueKey = createContext<{ readonly value: string[] } | 
   undefined,
 );
 
-export const ToggleGroupContextKey = createContext<ToggleGroupContext | undefined>(undefined);
+export const ToggleGroupContextKey = createContext<
+  { readonly value: ToggleGroupContext | undefined } | undefined
+>(undefined);
 
 export default function ToggleGroup({
   type = "single",
@@ -97,11 +99,15 @@ export default function ToggleGroup({
   }
 
   const toggleGroupValueValue = refObject(pressed);
-  const [toggleGroupContextValue] = useState({ variant, size, disabled });
+  const context = useMemo(
+    (): ToggleGroupContext | undefined => ({ variant, size, disabled }),
+    [variant, size, disabled],
+  );
+  const toggleGroupContextValue = refObject(context);
 
   function onClick(event: MouseEvent) {
     const item = ownTarget(event.target, event.currentTarget, "[data-toggle-group-item]", scope);
-    const itemValue = item?.dataset.value;
+    const itemValue = item?.dataset["value"];
     if (itemValue === undefined || item?.hasAttribute("disabled")) return;
     const current = currentPressed();
     if (current.includes(itemValue)) {

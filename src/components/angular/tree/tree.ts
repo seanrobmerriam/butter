@@ -1,7 +1,14 @@
 import { Fallthrough } from "../_unframework/Fallthrough";
 import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
-import { type TreeNode, firstChildRow, focusRow, parentRow, rowHasChildren, rowId } from "./nodes";
+import {
+  type TreeNodeData,
+  firstChildRow,
+  focusRow,
+  parentRow,
+  rowHasChildren,
+  rowId,
+} from "./nodes";
 import TreeBranch, { TreeBranchNode } from "./tree-branch";
 import { NgTemplateOutlet } from "@angular/common";
 import {
@@ -19,7 +26,7 @@ import {
 } from "@angular/core";
 
 export interface TreeProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   label?: string;
   /** The branches open at first, when `v-model:expanded` isn't bound. */
   defaultExpanded?: string[];
@@ -39,7 +46,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
 }
 
 /** What a template of `Tree`'s `node` slot reads: the slot's props. */
-export type TreeNodeContext = { node: TreeNode; open: boolean };
+export type TreeNodeContext = { node: TreeNodeData; open: boolean };
 
 /** A template of `Tree`'s `node` slot, its `let-` variables typed (ADR-0056). */
 @Directive({ selector: "ng-template[ufTreeNode]" })
@@ -86,7 +93,7 @@ export class TreeNode {
   `,
 })
 export default class Tree {
-  readonly nodes = input.required<TreeNode[]>();
+  readonly nodes = input.required<TreeNodeData[]>();
   readonly label = input<string, string | undefined>("Tree navigation", {
     transform: (value) => (value === undefined ? "Tree navigation" : value),
   });

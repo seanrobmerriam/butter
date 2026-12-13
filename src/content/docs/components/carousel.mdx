@@ -16,7 +16,7 @@ import ResponsiveSlidesExample from "@/examples/carousel/ResponsiveSlides.vue";
 
 ## Responsive slides
 
-`breakpoints` change `slidesPerView` and `spacing` per media query; later matches win.
+`breakpoints` change `slidesPerView` and `spacing` per media query; later matches win. The side padding makes room for the arrows beside the slides.
 
 <ComponentPreview>
   <ResponsiveSlidesExample client:load />
@@ -88,7 +88,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export function Example() {
   return (
-    <Carousel loop>
+    <Carousel loop className="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -111,7 +111,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 </script>
 
 <template>
-  <Carousel loop>
+  <Carousel loop class="w-full max-w-sm">
     <CarouselContent>
       <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
       <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -132,7 +132,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
   import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/svelte";
 </script>
 
-<Carousel loop>
+<Carousel loop class="w-full max-w-sm">
   <CarouselContent>
     <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
     <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -152,7 +152,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export function Example() {
   return (
-    <Carousel loop>
+    <Carousel loop class="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -170,12 +170,12 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/qwik";
 
 export const Example = component$(() => {
   return (
-    <Carousel loop>
+    <Carousel loop class="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -200,7 +200,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
   selector: "app-example",
   imports: [Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious],
   template: `
-    <uf-carousel [loop]="true">
+    <uf-carousel [loop]="true" class="w-full max-w-sm">
       <uf-carousel-content>
         <uf-carousel-item><img src="/examples/slide-1.svg" alt="Slide 1" /></uf-carousel-item>
         <uf-carousel-item><img src="/examples/slide-2.svg" alt="Slide 2" /></uf-carousel-item>
@@ -223,7 +223,7 @@ export class Example {}
 import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/astro";
 ---
 
-<Carousel loop>
+<Carousel loop class="w-full max-w-sm">
   <CarouselContent>
     <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
     <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -253,7 +253,7 @@ const breakpoints = [
 
 export function Example() {
   return (
-    <Carousel breakpoints={breakpoints}>
+    <Carousel breakpoints={breakpoints} className="w-full min-w-0 px-12">
       <CarouselContent>
         <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
         <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -281,7 +281,7 @@ const breakpoints = [
 </script>
 
 <template>
-  <Carousel :breakpoints="breakpoints">
+  <Carousel :breakpoints="breakpoints" class="w-full min-w-0 px-12">
     <CarouselContent>
       <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
       <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -307,7 +307,7 @@ const breakpoints = [
   ];
 </script>
 
-<Carousel breakpoints={breakpoints}>
+<Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
   <CarouselContent>
     <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
     <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -332,7 +332,7 @@ const breakpoints = [
 
 export function Example() {
   return (
-    <Carousel breakpoints={breakpoints}>
+    <Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
       <CarouselContent>
         <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
         <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -350,7 +350,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/qwik";
 
 const breakpoints = [
@@ -360,7 +360,7 @@ const breakpoints = [
 
 export const Example = component$(() => {
   return (
-    <Carousel breakpoints={breakpoints}>
+    <Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
       <CarouselContent>
         <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
         <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -385,7 +385,7 @@ import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNex
   selector: "app-example",
   imports: [Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious],
   template: `
-    <uf-carousel [breakpoints]="breakpoints">
+    <uf-carousel [breakpoints]="breakpoints" class="w-full min-w-0 px-12">
       <uf-carousel-content>
         <uf-carousel-item>
           <uf-card><uf-card-content>One</uf-card-content></uf-card>
@@ -426,7 +426,7 @@ const breakpoints = [
 ];
 ---
 
-<Carousel breakpoints={breakpoints}>
+<Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
   <CarouselContent>
     <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
     <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -453,13 +453,13 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `loop` | `boolean` | `false` |  |
-| `autoplay` | `boolean` | `false` |  |
-| `autoplayDelay` | `number` | `4000` |  |
-| `pauseOnHover` | `boolean` | `true` |  |
-| `slidesPerView` | `number \| "auto"` | `1` |  |
+| `loop` | `boolean` | `false` | Wraps around from the last slide to the first, and back. |
+| `autoplay` | `boolean` | `false` | Advances the slides automatically. |
+| `autoplayDelay` | `number` | `4000` | Milliseconds between automatic advances. |
+| `pauseOnHover` | `boolean` | `true` | Pauses the motion while the pointer is over it. |
+| `slidesPerView` | `number \| "auto"` | `1` | How many slides show at once; `auto` uses each slide's own width. |
 | `spacing` | `number` | `16` | Gap between slides in px. |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `breakpoints` | `CarouselBreakpointEntry[]` | `[]` | Responsive overrides by media query, applied in order: `[{ query: "(min-width: 768px)", options: { slidesPerView: 2 } }]`. |
 
 #### Models
@@ -468,7 +468,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `index` | `number` | `onIndexChange` |  |
+| `index` | `number` | `onIndexChange` | The current slide, counted from 0. |
 
 Angular selector: `<uf-carousel>`
 

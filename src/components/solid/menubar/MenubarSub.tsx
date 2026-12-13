@@ -62,7 +62,7 @@ export default function MenubarSub(
   );
 
   function clearTimer() {
-    if (timer() !== null) clearTimeout(timer());
+    clearTimeout(timer() ?? undefined);
     setTimer(null);
   }
 

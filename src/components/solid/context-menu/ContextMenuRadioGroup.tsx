@@ -64,7 +64,7 @@ export default function ContextMenuRadioGroup(
       "[data-menu-radio-item]",
       "[data-menu-radio-group]",
     );
-    const next = item?.dataset.value;
+    const next = item?.dataset["value"];
     if (next !== undefined && !item?.hasAttribute("data-disabled")) setValue(next);
   }
 

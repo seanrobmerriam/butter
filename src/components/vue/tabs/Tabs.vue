@@ -21,7 +21,9 @@ export interface TabsProps {
 }
 
 export const TabsValueKey: InjectionKey<ComputedRef<string>> = Symbol("astroaccess.tabs.value");
-export const TabsContextKey: InjectionKey<TabsContext> = Symbol("astroaccess.tabs.context");
+export const TabsContextKey: InjectionKey<ComputedRef<TabsContext | undefined>> = Symbol(
+  "astroaccess.tabs.context",
+);
 </script>
 
 <script setup lang="ts">
@@ -44,7 +46,9 @@ const selected = computed(() => value.value ?? defaultValue);
 
 provide(TabsValueKey, selected);
 
-provide(TabsContextKey, { idBase: id, orientation });
+const context = computed((): TabsContext | undefined => ({ idBase: id, orientation }));
+
+provide(TabsContextKey, context);
 
 onMounted(() => {
   const fromUrl = syncKey ? readSearchParam(syncKey) : null;
@@ -57,7 +61,7 @@ watch(selected, (next) => {
 
 function onClick(event: MouseEvent) {
   const trigger = ownTarget(event.target, event.currentTarget, "[data-tabs-trigger]", scope);
-  const next = trigger?.dataset.value;
+  const next = trigger?.dataset["value"];
   if (next !== undefined && !trigger?.hasAttribute("disabled")) value.value = next;
 }
 </script>

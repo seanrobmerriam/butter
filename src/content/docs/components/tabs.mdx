@@ -157,7 +157,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -238,7 +238,7 @@ The Astro version renders this component's initial state as static markup and sh
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `defaultValue` | `string` | `""` | The tab selected at first, when the `value` model isn't bound. |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `syncKey` | `string` | — | Sync the active tab with a URL search param of this name, so the selected tab survives reloads and can be shared as a link. |
 
 #### Models
@@ -247,7 +247,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The selected tab's `value`. |
 
 Angular selector: `<uf-tabs>`
 
@@ -257,7 +257,7 @@ Angular selector: `<uf-tabs>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
+| `value` * | `string` | — | The `value` of the tab that shows this panel. |
 
 \* Required.
 
@@ -273,8 +273,8 @@ Angular selector: `<uf-tabs-list>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
+| `value` * | `string` | — | Identifies this tab in the Tabs' value. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
 

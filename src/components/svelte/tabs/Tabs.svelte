@@ -29,7 +29,7 @@
     readonly __value: { readonly value: string };
   };
   export const TabsContextKey = Symbol("astroaccess.tabs.context") as symbol & {
-    readonly __value: TabsContext;
+    readonly __value: { readonly value: TabsContext | undefined };
   };
 </script>
 
@@ -71,9 +71,11 @@
     refObject(() => selected),
   );
 
+  const context = $derived.by((): TabsContext | undefined => ({ idBase: id, orientation }));
+
   setContext(
     TabsContextKey,
-    untrack(() => ({ idBase: id, orientation })),
+    refObject(() => context),
   );
 
   onMount(() => {
@@ -93,7 +95,7 @@
 
   function onClick(event: MouseEvent) {
     const trigger = ownTarget(event.target, event.currentTarget, "[data-tabs-trigger]", scope);
-    const next = trigger?.dataset.value;
+    const next = trigger?.dataset["value"];
     if (next !== undefined && !trigger?.hasAttribute("disabled")) value = next;
   }
 

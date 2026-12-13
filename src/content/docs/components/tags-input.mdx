@@ -125,7 +125,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { TagsInput } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -178,9 +178,9 @@ The Astro version renders this component's initial state as static markup and sh
 | --- | --- | --- | --- |
 | `name` | `string` | — | Form field name — a hidden input carries each tag. |
 | `defaultValue` | `string[]` | `[]` | Initial tags, when the `value` model isn't bound. |
-| `placeholder` | `string` | `"Add tag…"` |  |
+| `placeholder` | `string` | `"Add tag…"` | Text shown while the field is empty. |
 | `max` | `number` | — | Maximum number of tags |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 ### Models
 
@@ -188,7 +188,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string[]` | `onValueChange` |  |
+| `value` | `string[]` | `onValueChange` | The tags entered. |
 
 Takes no children.
 

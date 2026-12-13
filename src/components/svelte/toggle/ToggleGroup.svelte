@@ -33,12 +33,12 @@
     readonly __value: { readonly value: string[] };
   };
   export const ToggleGroupContextKey = Symbol("astroaccess.toggle-group.context") as symbol & {
-    readonly __value: ToggleGroupContext;
+    readonly __value: { readonly value: ToggleGroupContext | undefined };
   };
 </script>
 
 <script lang="ts">
-  import { type Snippet, setContext, untrack } from "svelte";
+  import { type Snippet, setContext } from "svelte";
   import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
   type Props = Omit<
@@ -86,14 +86,16 @@
     refObject(() => pressed),
   );
 
+  const context = $derived.by((): ToggleGroupContext | undefined => ({ variant, size, disabled }));
+
   setContext(
     ToggleGroupContextKey,
-    untrack(() => ({ variant, size, disabled })),
+    refObject(() => context),
   );
 
   function onClick(event: MouseEvent) {
     const item = ownTarget(event.target, event.currentTarget, "[data-toggle-group-item]", scope);
-    const itemValue = item?.dataset.value;
+    const itemValue = item?.dataset["value"];
     if (itemValue === undefined || item?.hasAttribute("disabled")) return;
     const current = pressed;
     if (current.includes(itemValue)) value = current.filter((v) => v !== itemValue);

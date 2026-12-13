@@ -185,7 +185,7 @@ export default class Slider {
   }
 
   private onThumbKey(target: EventTarget | null, key: string) {
-    const index = target instanceof HTMLElement ? Number(target.dataset.index ?? "-1") : -1;
+    const index = target instanceof HTMLElement ? Number(target.dataset["index"] ?? "-1") : -1;
     if (index < 0) return;
     const next = keyValue(
       key,

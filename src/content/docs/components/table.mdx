@@ -176,7 +176,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Table } from "@/components/qwik";
 
 const columns = [
@@ -269,10 +269,10 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `columns` * | `TableColumn[]` | — |  |
-| `rows` * | `T[]` | — |  |
+| `columns` * | `TableColumn[]` | — | The columns to show, in order. |
+| `rows` * | `T[]` | — | The data, one object per row. |
 | `rowKey` | `string` | — | The row field that identifies a row, for keyed updates. Defaults to the row's index. |
-| `caption` | `string` | — |  |
+| `caption` | `string` | — | A caption shown below the table. |
 
 \* Required.
 
@@ -280,15 +280,15 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Event | React / Solid prop | Payload | Description |
 | --- | --- | --- | --- |
-| `sort` | `onSort` | `TableSort` |  |
+| `sort` | `onSort` | `TableSort` | Fires with the sorted column and direction after a sort button is clicked. |
 
 ### Slots
 
 | Slot | React / Solid prop | Slot props | Description |
 | --- | --- | --- | --- |
-| `cell` | `renderCell` | `{ row: T; column: TableColumn; value: unknown }` |  |
-| `head` | `renderHead` | `{ column: TableColumn }` |  |
-| `footer` | `renderFooter` | `{ columns: TableColumn[] }` |  |
+| `cell` | `renderCell` | `{ row: T; column: TableColumn; value: unknown }` | Replaces a body cell's content. |
+| `head` | `renderHead` | `{ column: TableColumn }` | Replaces a column head's content. |
+| `footer` | `renderFooter` | `{ columns: TableColumn[] }` | The content of a footer cell that spans every column. |
 
 Angular selector: `<uf-table>`
 

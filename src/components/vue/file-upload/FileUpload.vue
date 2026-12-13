@@ -19,9 +19,8 @@ export interface FileUploadProps {
 export const FileUploadFilesKey: InjectionKey<ComputedRef<File[]>> = Symbol(
   "astroaccess.file-upload.files",
 );
-export const FileUploadOptionsKey: InjectionKey<FileUploadOptions> = Symbol(
-  "astroaccess.file-upload.options",
-);
+export const FileUploadOptionsKey: InjectionKey<ComputedRef<FileUploadOptions | undefined>> =
+  Symbol("astroaccess.file-upload.options");
 </script>
 
 <script setup lang="ts">
@@ -47,7 +46,9 @@ const current = computed(() => files.value);
 
 provide(FileUploadFilesKey, current);
 
-provide(FileUploadOptionsKey, { multiple, accept, disabled });
+const context = computed((): FileUploadOptions | undefined => ({ multiple, accept, disabled }));
+
+provide(FileUploadOptionsKey, context);
 
 function input(): HTMLInputElement | null {
   const part = ownPart(root.value, "[data-file-upload-input]", scope);
@@ -74,7 +75,7 @@ function onClick(event: MouseEvent) {
   const self = event.currentTarget;
   const removeButton = ownTarget(event.target, self, "[data-file-upload-remove]", scope);
   if (removeButton) {
-    remove(Number(removeButton.dataset.index ?? "-1"));
+    remove(Number(removeButton.dataset["index"] ?? "-1"));
     return;
   }
   if (disabled) return;

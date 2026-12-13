@@ -8,7 +8,11 @@ import {
   toggleSizes,
   toggleVariants,
 } from "./styles";
-import { ToggleGroupContextKey, ToggleGroupValueKey } from "./toggle-group";
+import {
+  type ToggleGroupContext,
+  ToggleGroupContextKey,
+  ToggleGroupValueKey,
+} from "./toggle-group";
 import {
   Component,
   ElementRef,
@@ -57,9 +61,9 @@ function refObject<T>(ref: () => T): { readonly value: T } {
       [attr.data-value]="'data-value' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-value'] : value"
       [attr.data-state]="'data-state' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-state'] : pressed ? 'on' : 'off'"
       [attr.aria-pressed]="'aria-pressed' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-pressed'] : pressed ? 'true' : 'false'"
-      [attr.disabled]="'disabled' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['disabled'] : disabled || (group?.disabled ?? false) ? '' : null"
+      [attr.disabled]="'disabled' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['disabled'] : disabled || (group.value?.disabled ?? false) ? '' : null"
       class="rounded-md"
-      [class]="[toggleBase, toggleVariants[variant ?? group?.variant ?? 'default'], toggleSizes[size ?? group?.size ?? 'default'], this.class()].join(' ')"
+      [class]="[toggleBase, toggleVariants[variant ?? group.value?.variant ?? 'default'], toggleSizes[size ?? group.value?.size ?? 'default'], this.class()].join(' ')"
       [style]="this.style()"
       [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
       [ufScope]="this.host"
@@ -90,11 +94,12 @@ export default class ToggleGroupItem implements OnInit {
         refObject(this.none),
     ),
   );
+  private readonly alone = computed((): ToggleGroupContext | undefined => undefined);
   protected readonly group = computed(() =>
     untracked(
       () =>
         this.injector.get(ToggleGroupContextKey, null, { optional: true, skipSelf: true }) ??
-        undefined,
+        refObject(this.alone),
     ),
   );
   protected readonly pressed = computed(() => this.pressedValues().value.includes(this.value()));

@@ -1,0 +1,65 @@
+import { computed, defineModel } from "@uxfront/unframework";
+import PaginationEllipsis from "./PaginationEllipsis.uf.tsx";
+import PaginationLink from "./PaginationLink.uf.tsx";
+import PaginationNext from "./PaginationNext.uf.tsx";
+import PaginationPrevious from "./PaginationPrevious.uf.tsx";
+import { pageHref, pageItems } from "./pages";
+
+export interface PaginationProps {
+	/** The number of pages. */
+	total: number;
+	/** How many pages show on each side of the current one before an ellipsis. */
+	siblings?: number;
+	/** Links each page: `{page}` is replaced by its number. Without it, pages are buttons that set `page`. */
+	href?: string;
+}
+
+/**
+ * Page navigation: previous, the pages around the current one, and next. The list is built here,
+ * since a list item must be the list's own child (a component's host element can't sit between).
+ */
+export default function Pagination({ total, siblings = 1, href }: PaginationProps) {
+	/** The current page, from 1. */
+	const page = defineModel<number>("page", { default: 1 });
+	const items = computed(() => pageItems(page.value, total, siblings));
+
+	function selectPage(next: number | null) {
+		if (next !== null) page.value = next;
+	}
+
+	return (
+		<nav aria-label="pagination" class="mx-auto flex w-full justify-center">
+			<ul class="flex flex-row items-center gap-1">
+				<li>
+					<PaginationPrevious
+						href={href !== undefined && page.value > 1 ? pageHref(href, page.value - 1) : undefined}
+						aria-disabled={page.value <= 1 ? "true" : undefined}
+						onClick={() => (page.value = Math.max(1, page.value - 1))}
+					/>
+				</li>
+				{items.value.map((item) => (
+					<li key={item.key}>
+						{item.page === null ? (
+							<PaginationEllipsis />
+						) : (
+							<PaginationLink
+								href={href !== undefined ? pageHref(href, item.page) : undefined}
+								isActive={item.page === page.value}
+								onClick={() => selectPage(item.page)}
+							>
+								{item.page}
+							</PaginationLink>
+						)}
+					</li>
+				))}
+				<li>
+					<PaginationNext
+						href={href !== undefined && page.value < total ? pageHref(href, page.value + 1) : undefined}
+						aria-disabled={page.value >= total ? "true" : undefined}
+						onClick={() => (page.value = Math.min(total, page.value + 1))}
+					/>
+				</li>
+			</ul>
+		</nav>
+	);
+}

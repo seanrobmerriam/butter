@@ -149,7 +149,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Timeline } from "@/components/qwik";
 
 const items = [
@@ -218,7 +218,7 @@ const items = [
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` * | `TimelineItemData[]` | — |  |
+| `items` * | `TimelineItemData[]` | — | The items to show, in order. |
 
 \* Required.
 
@@ -226,7 +226,7 @@ const items = [
 
 | Slot | React / Solid prop | Slot props | Description |
 | --- | --- | --- | --- |
-| `item` | `renderItem` | `{ item: TimelineItemData; index: number }` |  |
+| `item` | `renderItem` | `{ item: TimelineItemData; index: number }` | Replaces an item's content. |
 
 Angular selector: `<uf-timeline>`
 
@@ -240,7 +240,7 @@ Angular selector: `<uf-timeline-description>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `datetime` | `string` | — |  |
+| `datetime` | `string` | — | The time as an ISO string, for the `time` element. |
 
 Angular selector: `<uf-timeline-time>`
 

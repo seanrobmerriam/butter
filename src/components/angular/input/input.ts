@@ -1,7 +1,9 @@
+import { Fallthrough } from "../_unframework/Fallthrough";
+import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
 import { modelText } from "../_unframework/modelText";
 import { writeModelText } from "../_unframework/writeModelText";
-import { Component, ElementRef, computed, inject, input, model } from "@angular/core";
+import { Component, ElementRef, computed, inject, input, model, viewChild } from "@angular/core";
 
 export type InputType = "text" | "email" | "password" | "search" | "tel" | "url" | "number";
 
@@ -26,8 +28,8 @@ const classes = [
 
 @Component({
   selector: "uf-input",
-  imports: [ScopeAttributes],
-  host: { style: "display: contents" },
+  imports: [ScopeAttributes, Fallthrough],
+  host: { "[attr.class]": "null", "[attr.style]": "'display: contents;'" },
   preserveWhitespaces: false,
   template: `
     @let type = this.type();
@@ -39,7 +41,7 @@ const classes = [
     @if (type === "number") {
       <input
         type="number"
-        [class]="classes"
+        [class]="[classes, this.class()].join(' ')"
         [attr.placeholder]="placeholder"
         [attr.disabled]="disabled ? '' : null"
         [attr.required]="required ? '' : null"
@@ -47,12 +49,15 @@ const classes = [
         #numberValueField
         [value]="modelText(numberValueField, this.numberValue(), { number: true })"
         (input)="writeModelText(this.numberValue, numberValueField, { number: true })"
+        [style]="this.style()"
+        [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
         [ufScope]="this.host"
+        #ufElement
       />
     } @else {
       <input
         [attr.type]="textType"
-        [class]="classes"
+        [class]="[classes, this.class()].join(' ')"
         [attr.placeholder]="placeholder"
         [attr.disabled]="disabled ? '' : null"
         [attr.required]="required ? '' : null"
@@ -60,7 +65,10 @@ const classes = [
         #valueField
         [value]="this.value()"
         (input)="this.value.set(valueField.value)"
+        [style]="this.style()"
+        [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
         [ufScope]="this.host"
+        #ufElement
       />
     }
   `,
@@ -77,6 +85,10 @@ export default class Input {
     transform: (value) => (value === undefined ? false : value),
   });
   readonly name = input<string>();
+  readonly class = input<string>();
+  readonly style = input<Record<string, string | null | undefined>>();
+  readonly ufAttributes = input<Record<string, unknown>>();
+  readonly ufListeners = input<Listeners>();
   readonly value = model<string>("");
   readonly numberValue = model<number>();
   protected readonly textType = computed(
@@ -88,6 +100,7 @@ export default class Input {
   protected readonly classes = classes;
   protected readonly modelText = modelText;
   protected readonly writeModelText = writeModelText;
+  readonly ufElement = viewChild<ElementRef<HTMLInputElement>>("ufElement");
   protected readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 }
 //# sourceMappingURL=input.ts.map

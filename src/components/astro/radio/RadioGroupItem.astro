@@ -1,5 +1,9 @@
 ---
-import type { RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup.astro";
+import type {
+  RadioGroupContext,
+  RadioGroupContextKey,
+  RadioGroupValueKey,
+} from "./RadioGroup.astro";
 import type { HTMLAttributes } from "astro/types";
 
 export interface RadioGroupItemProps {
@@ -28,7 +32,8 @@ const {
 
 const none = "" as string;
 const groupValue = none as RadioGroupValueKey;
-const group = undefined as RadioGroupContextKey | undefined;
+const alone = undefined as RadioGroupContext | undefined;
+const group = alone as RadioGroupContextKey;
 const picked = groupValue;
 const isDisabled = disabled || (group?.disabled ?? false);
 ---

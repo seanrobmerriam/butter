@@ -79,7 +79,7 @@ export function Example() {
   return (
     <div className="flex items-center gap-2">
       <Switch id="airplane" name="airplane" />
-      <Label for="airplane">Airplane mode</Label>
+      <Label htmlFor="airplane">Airplane mode</Label>
     </div>
   );
 }
@@ -135,7 +135,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Label, Switch } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -196,7 +196,7 @@ The Astro version renders this component's initial state as static markup and sh
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | — | Submits "on" or "off" under this name with a form. |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 ### Models
 
@@ -204,7 +204,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `checked` | `boolean` | `onCheckedChange` |  |
+| `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
 Takes no children.
 

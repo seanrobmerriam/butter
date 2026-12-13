@@ -1,9 +1,9 @@
 <script lang="ts">
-import type { TreeNode } from "./nodes";
+import type { TreeNodeData } from "./nodes";
 import type { ComputedRef, InjectionKey } from "vue";
 
 export interface TreeProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   label?: string;
   /** The branches open at first, when `v-model:expanded` isn't bound. */
   defaultExpanded?: string[];
@@ -20,7 +20,7 @@ import { firstChildRow, focusRow, parentRow, rowHasChildren, rowId } from "./nod
 import { computed, provide, useTemplateRef } from "vue";
 
 const { nodes, label = "Tree navigation", defaultExpanded = [] } = defineProps<TreeProps>();
-const slots = defineSlots<{ node?(props: { node: TreeNode; open: boolean }): unknown }>();
+const slots = defineSlots<{ node?(props: { node: TreeNodeData; open: boolean }): unknown }>();
 const expanded = defineModel<string[] | undefined>("expanded", { default: undefined });
 
 const root = useTemplateRef<HTMLDivElement>("root");

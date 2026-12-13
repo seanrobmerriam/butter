@@ -121,7 +121,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Progress } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -168,8 +168,8 @@ import { Progress } from "@/components/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `number` | `0` |  |
-| `max` | `number` | `100` |  |
+| `value` | `number` | `0` | How much is complete, from 0 to `max`. |
+| `max` | `number` | `100` | The value that means complete. |
 
 Takes no children.
 

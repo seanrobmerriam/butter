@@ -43,9 +43,9 @@ export const ToggleGroupValueKey = new InjectionToken<{ readonly value: string[]
   "astroaccess.toggle-group.value",
 );
 
-export const ToggleGroupContextKey = new InjectionToken<ToggleGroupContext>(
-  "astroaccess.toggle-group.context",
-);
+export const ToggleGroupContextKey = new InjectionToken<{
+  readonly value: ToggleGroupContext | undefined;
+}>("astroaccess.toggle-group.context");
 
 /** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
 function refObject<T>(ref: () => T): { readonly value: T } {
@@ -61,17 +61,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
   imports: [ScopeAttributes, Fallthrough],
   providers: [
     { provide: ToggleGroupValueKey, useFactory: () => refObject(inject(ToggleGroup).pressed) },
-    {
-      provide: ToggleGroupContextKey,
-      useFactory: () => {
-        const toggleGroup = inject(ToggleGroup);
-        return {
-          variant: toggleGroup.variant(),
-          size: toggleGroup.size(),
-          disabled: toggleGroup.disabled(),
-        };
-      },
-    },
+    { provide: ToggleGroupContextKey, useFactory: () => refObject(inject(ToggleGroup).context) },
   ],
   host: { "[attr.class]": "null", "[attr.style]": "'display: contents;'" },
   preserveWhitespaces: false,
@@ -130,11 +120,16 @@ export default class ToggleGroup {
   readonly value = model<string[]>();
   readonly ufElement = viewChild<ElementRef<HTMLDivElement>>("ufElement");
   readonly pressed = computed(() => this.value() ?? this.defaultValue());
+  readonly context = computed((): ToggleGroupContext | undefined => ({
+    variant: this.variant(),
+    size: this.size(),
+    disabled: this.disabled(),
+  }));
   protected readonly joined = joined;
 
   protected onClick(event: MouseEvent) {
     const item = ownTarget(event.target, event.currentTarget, "[data-toggle-group-item]", scope);
-    const itemValue = item?.dataset.value;
+    const itemValue = item?.dataset["value"];
     if (itemValue === undefined || item?.hasAttribute("disabled")) return;
     const current = this.pressed();
     if (current.includes(itemValue)) this.value.set(current.filter((v) => v !== itemValue));

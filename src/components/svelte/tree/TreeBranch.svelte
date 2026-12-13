@@ -2,10 +2,10 @@
 
 <script lang="ts" module>
   import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
-  import type { TreeNode } from "./nodes";
+  import type { TreeNodeData } from "./nodes";
 
   export interface TreeBranchProps {
-    nodes: TreeNode[];
+    nodes: TreeNodeData[];
     /** 1 for the tree's top level. */
     level: number;
     /** The tree's accessible name, at the top level. */
@@ -28,7 +28,7 @@
     "nodes" | "level" | "label" | "node" | "children" | "class" | "style" | "ref"
   > &
     TreeBranchProps & {
-      node?: Snippet<[{ node: TreeNode; open: boolean }]>;
+      node?: Snippet<[{ node: TreeNodeData; open: boolean }]>;
       class?: ClassValue;
       style?: string;
       ref?: HTMLElementTagNameMap["ul"] | null;

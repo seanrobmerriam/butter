@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TabsContextKey, TabsValueKey } from "./Tabs.vue";
+import { type TabsContext, TabsContextKey, TabsValueKey } from "./Tabs.vue";
 import { tabId } from "./url";
 import { computed, inject } from "vue";
 
@@ -13,7 +13,8 @@ defineSlots<{ default?(): unknown }>();
 
 const none = computed(() => "");
 const selected = inject(TabsValueKey, none);
-const tabs = inject(TabsContextKey, undefined);
+const alone = computed((): TabsContext | undefined => undefined);
+const tabs = inject(TabsContextKey, alone);
 const active = computed(() => selected.value === value);
 </script>
 

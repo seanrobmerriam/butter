@@ -1,6 +1,15 @@
+import { cx } from "../_unframework/cx";
 import { modelText } from "../_unframework/modelText";
-import { scopeAttributes } from "../_unframework/scopeAttributes";
-import { Show, createMemo, createSignal, mergeProps, untrack } from "solid-js";
+import {
+  type ComponentProps,
+  type JSX,
+  Show,
+  createMemo,
+  createSignal,
+  mergeProps,
+  splitProps,
+  untrack,
+} from "solid-js";
 
 export type InputGroupInputType =
   | "text"
@@ -26,11 +35,43 @@ export interface InputGroupInputModels {
   onNumberValueChange?: (value: number) => void;
 }
 
-export default function InputGroupInput(rawProps: InputGroupInputProps & InputGroupInputModels) {
+export default function InputGroupInput(
+  rawProps: InputGroupInputProps &
+    InputGroupInputModels &
+    Omit<
+      ComponentProps<"input">,
+      | "type"
+      | "placeholder"
+      | "disabled"
+      | "required"
+      | "name"
+      | "value"
+      | "children"
+      | "style"
+      | "onInput"
+    > & {
+      style?: JSX.CSSProperties;
+      onInput?: Extract<ComponentProps<"input">["onInput"], (event: never) => void>;
+    },
+) {
   const props = mergeProps(
     { type: "text", disabled: false, required: false } satisfies Partial<InputGroupInputProps>,
     rawProps,
   );
+  const [, others] = splitProps(props, [
+    "type",
+    "placeholder",
+    "disabled",
+    "required",
+    "name",
+    "value",
+    "numberValue",
+    "onValueChange",
+    "onNumberValueChange",
+    "class",
+    "onInput",
+  ]);
+
   const [localValue, setLocalValue] = createSignal<string>("");
   const value = () => (props.value === undefined ? localValue() : props.value);
 
@@ -60,21 +101,30 @@ export default function InputGroupInput(rawProps: InputGroupInputProps & InputGr
         fallback={
           <input
             type={textType()}
-            class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            class={cx(
+              "flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+              props.class,
+            )}
             placeholder={props.placeholder}
             disabled={props.disabled}
             required={props.required}
             name={props.name}
             data-slot="input-group-control"
             value={value()}
-            onInput={(event) => setValue(event.currentTarget.value)}
-            {...scopeAttributes(props)}
+            onInput={(event) => {
+              setValue(event.currentTarget.value);
+              props.onInput?.(event);
+            }}
+            {...others}
           />
         }
       >
         <input
           type="number"
-          class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          class={cx(
+              "flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+              props.class,
+            )}
           placeholder={props.placeholder}
           disabled={props.disabled}
           required={props.required}
@@ -82,7 +132,8 @@ export default function InputGroupInput(rawProps: InputGroupInputProps & InputGr
           data-slot="input-group-control"
           value={untrack(numberValue) ?? ""}
           ref={modelText(numberValue, setNumberValue, { number: true })}
-          {...scopeAttributes(props)}
+          onInput={(event) => props.onInput?.(event)}
+          {...others}
         />
       </Show>
     </>

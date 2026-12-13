@@ -1,5 +1,12 @@
 import TreeBranch from "./TreeBranch";
-import { type TreeNode, firstChildRow, focusRow, parentRow, rowHasChildren, rowId } from "./nodes";
+import {
+  type TreeNodeData,
+  firstChildRow,
+  focusRow,
+  parentRow,
+  rowHasChildren,
+  rowId,
+} from "./nodes";
 import {
   type ComponentProps,
   type JSX,
@@ -12,7 +19,7 @@ import {
 } from "solid-js";
 
 export interface TreeProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   label?: string;
   /** The branches open at first, when `v-model:expanded` isn't bound. */
   defaultExpanded?: string[];
@@ -24,7 +31,7 @@ export interface TreeModels {
 }
 
 export interface TreeSlots {
-  node?: (props: { node: TreeNode; open: boolean }) => JSX.Element;
+  node?: (props: { node: TreeNodeData; open: boolean }) => JSX.Element;
 }
 
 export const TreeExpandedKey = createContext<{ readonly value: string[] }>();

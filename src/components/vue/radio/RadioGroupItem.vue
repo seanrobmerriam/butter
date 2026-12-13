@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup.vue";
+import { type RadioGroupContext, RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup.vue";
 import { computed, inject, shallowRef, watch } from "vue";
 
 export interface RadioGroupItemProps {
@@ -13,9 +13,10 @@ const { value, name = undefined, disabled = false } = defineProps<RadioGroupItem
 
 const none = computed(() => "");
 const groupValue = inject(RadioGroupValueKey, none);
-const group = inject(RadioGroupContextKey, undefined);
+const alone = computed((): RadioGroupContext | undefined => undefined);
+const group = inject(RadioGroupContextKey, alone);
 const picked = shallowRef(groupValue.value);
-const isDisabled = computed(() => disabled || (group?.disabled ?? false));
+const isDisabled = computed(() => disabled || (group.value?.disabled ?? false));
 
 watch(
   () => groupValue.value,

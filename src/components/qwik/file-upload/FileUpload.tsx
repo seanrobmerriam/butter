@@ -45,7 +45,7 @@ const scope = "[data-file-upload]";
 export const FileUploadFilesKey = createContextId<ReadonlySignal<File[]>>(
   "astroaccess.file-upload.files",
 );
-export const FileUploadOptionsKey = createContextId<FileUploadOptions>(
+export const FileUploadOptionsKey = createContextId<ReadonlySignal<FileUploadOptions | undefined>>(
   "astroaccess.file-upload.options",
 );
 
@@ -97,7 +97,13 @@ export default component$<
 
     useContextProvider(FileUploadFilesKey, current);
 
-    useContextProvider(FileUploadOptionsKey, { multiple, accept, disabled });
+    const context = useComputed$((): FileUploadOptions | undefined => ({
+      multiple,
+      accept,
+      disabled,
+    }));
+
+    useContextProvider(FileUploadOptionsKey, context);
 
     const input = $((): HTMLInputElement | null => {
       const part = ownPart(root.value ?? null, "[data-file-upload-input]", scope);
@@ -124,7 +130,7 @@ export default component$<
       const self = element;
       const removeButton = ownTarget(event.target, self, "[data-file-upload-remove]", scope);
       if (removeButton) {
-        await remove(Number(removeButton.dataset.index ?? "-1"));
+        await remove(Number(removeButton.dataset["index"] ?? "-1"));
         return;
       }
       if (disabled) return;

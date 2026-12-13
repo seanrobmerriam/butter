@@ -1,5 +1,5 @@
 import { scopeAttributes } from "../_unframework/scopeAttributes";
-import { InputOTPContextKey, InputOTPValueKey } from "./InputOTP";
+import { type InputOTPContext, InputOTPContextKey, InputOTPValueKey } from "./InputOTP";
 import { cleanChar } from "./otp";
 import {
   $,
@@ -33,7 +33,10 @@ export default component$<
   const value = useContext(InputOTPValueKey, (provided?) =>
     provided === undefined ? empty : provided,
   );
-  const otp = useContext(InputOTPContextKey, (provided?) => provided);
+  const alone = useComputed$((): InputOTPContext | undefined => undefined);
+  const otp = useContext(InputOTPContextKey, (provided?) =>
+    provided === undefined ? alone : provided,
+  );
   const char = useSignal((value.value[index] ?? "").trim());
 
   const nextSource = useComputed$(() => value.value[index] ?? "");
@@ -49,7 +52,7 @@ export default component$<
   );
 
   const sanitize = $(() => {
-    char.value = cleanChar(char.value, otp?.pattern ?? "^[0-9]*$");
+    char.value = cleanChar(char.value, otp.value?.pattern ?? "^[0-9]*$");
   });
 
   const currentChar = char.value;
@@ -65,7 +68,7 @@ export default component$<
         type="text"
         inputMode="numeric"
         autocomplete="one-time-code"
-        disabled={otp?.disabled ?? false}
+        disabled={otp.value?.disabled ?? false}
         class={[
           "relative w-10 h-12 text-center text-lg font-medium",
           "bg-background border border-input rounded-md",

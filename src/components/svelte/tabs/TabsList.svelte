@@ -1,9 +1,9 @@
 <svelte:options runes={true} preserveWhitespace={false} />
 
 <script lang="ts">
-  import { TabsContextKey } from "./Tabs.svelte";
+  import { type TabsContext, TabsContextKey } from "./Tabs.svelte";
   import { moveTabFocus } from "./keys";
-  import { type Snippet, getContext } from "svelte";
+  import { type Snippet, getContext, hasContext } from "svelte";
   import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
   type Props = Omit<SvelteHTMLElements["div"], "children" | "class" | "style" | "ref"> & {
@@ -22,8 +22,19 @@
     ...attributes
   }: Props = $props();
 
-  const tabs = getContext<(typeof TabsContextKey)["__value"] | undefined>(TabsContextKey);
-  const vertical = tabs?.orientation === "vertical";
+  const alone = $derived.by((): TabsContext | undefined => undefined);
+  const tabs = hasContext(TabsContextKey)
+    ? getContext<(typeof TabsContextKey)["__value"]>(TabsContextKey)
+    : refObject(() => alone);
+  const vertical = $derived(tabs.value?.orientation === "vertical");
+
+  function refObject<T>(get: () => T): { readonly value: T } {
+    return {
+      get value() {
+        return get();
+      },
+    };
+  }
 </script>
 
 <div
@@ -32,7 +43,7 @@
   aria-orientation={vertical ? "vertical" : "horizontal"}
   class={["relative flex rounded-lg bg-muted p-1 text-muted-foreground gap-1", vertical ? "flex-col h-auto w-full" : "w-fit h-10 items-center justify-center", className]}
   data-tabs-list="true"
-  data-orientation={tabs?.orientation}
+  data-orientation={tabs.value?.orientation}
   onkeydown={(event) => {
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) event.preventDefault();
     moveTabFocus(event.currentTarget, event.key);

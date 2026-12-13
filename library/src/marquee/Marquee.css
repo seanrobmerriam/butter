@@ -1,0 +1,27 @@
+.group {
+	gap: var(--marquee-gap);
+	padding-right: var(--marquee-gap);
+}
+.track {
+	animation: marquee var(--marquee-duration) linear infinite;
+}
+.marquee[data-direction="right"] .track {
+	animation-direction: reverse;
+}
+.marquee[data-pause-on-hover]:hover .track {
+	animation-play-state: paused;
+}
+.marquee[data-fade] {
+	mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+/* The track is two identical groups, so -50% shifts exactly one group */
+@keyframes marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.track {
+		animation: none;
+	}
+}

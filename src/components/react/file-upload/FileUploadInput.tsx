@@ -1,6 +1,6 @@
 import { cx } from "../_unframework/cx";
-import { FileUploadOptionsKey } from "./FileUpload";
-import { type ComponentPropsWithRef, use } from "react";
+import { type FileUploadOptions, FileUploadOptionsKey } from "./FileUpload";
+import { type ComponentPropsWithRef, use, useMemo } from "react";
 
 export interface FileUploadInputProps {
   name?: string;
@@ -14,15 +14,16 @@ export default function FileUploadInput({
   style,
   ...attributes
 }: FileUploadInputProps & FileUploadInputAttributes) {
-  const options = use(FileUploadOptionsKey);
+  const alone = useMemo((): FileUploadOptions | undefined => undefined, []);
+  const options = use(FileUploadOptionsKey) ?? refObject(alone);
 
   return (
     <input
       type="file"
       name={name}
-      multiple={options?.multiple ?? false}
-      accept={options?.accept || undefined}
-      disabled={options?.disabled ?? false}
+      multiple={options.value?.multiple ?? false}
+      accept={options.value?.accept || undefined}
+      disabled={options.value?.disabled ?? false}
       className={cx("sr-only", className)}
       tabIndex={-1}
       data-file-upload-input="true"
@@ -30,5 +31,14 @@ export default function FileUploadInput({
       {...attributes}
     />
   );
+}
+
+/** A provided ref as its consumers read it: a `value` getter over the state. */
+function refObject<T>(value: T): { readonly value: T } {
+  return {
+    get value() {
+      return value;
+    },
+  };
 }
 //# sourceMappingURL=FileUploadInput.tsx.map

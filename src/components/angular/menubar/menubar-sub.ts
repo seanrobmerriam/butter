@@ -116,7 +116,7 @@ export default class MenubarSub implements OnInit, OnDestroy {
   }
 
   private clearTimer() {
-    if (this.timer() !== null) clearTimeout(this.timer());
+    clearTimeout(this.timer() ?? undefined);
     this.timer.set(null);
   }
 

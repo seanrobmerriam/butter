@@ -184,7 +184,7 @@ export default class Carousel implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener("resize", this.onResize);
-      if (this.timer() !== null) clearInterval(this.timer());
+      clearInterval(this.timer() ?? undefined);
     }
   }
 
@@ -214,7 +214,7 @@ export default class Carousel implements OnInit, OnDestroy {
     else if (ownTarget(target, self, "[data-carousel-next]", scope)) this.goTo(this.index() + 1);
     else {
       const jump = ownTarget(target, self, "[data-carousel-dot], [data-carousel-thumbnail]", scope)
-        ?.dataset.index;
+        ?.dataset["index"];
       if (jump !== undefined) this.goTo(Number(jump));
     }
   }

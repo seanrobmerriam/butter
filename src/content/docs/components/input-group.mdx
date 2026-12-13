@@ -160,7 +160,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/qwik";
 import { Search01Icon } from "@/components/qwik/icon/icons";
 
@@ -238,7 +238,7 @@ export function Example() {
   return (
     <InputGroup layout="block">
       <InputGroupTextarea placeholder="Write a comment…" rows={3} />
-      <InputGroupAddon align="block-end">
+      <InputGroupAddon align="block-end" className="gap-3">
         <InputGroupText>Markdown supported</InputGroupText>
         <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
       </InputGroupAddon>
@@ -258,7 +258,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 <template>
   <InputGroup layout="block">
     <InputGroupTextarea placeholder="Write a comment…" :rows="3" />
-    <InputGroupAddon align="block-end">
+    <InputGroupAddon align="block-end" class="gap-3">
       <InputGroupText>Markdown supported</InputGroupText>
       <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
     </InputGroupAddon>
@@ -276,7 +276,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 
 <InputGroup layout="block">
   <InputGroupTextarea placeholder="Write a comment…" rows={3} />
-  <InputGroupAddon align="block-end">
+  <InputGroupAddon align="block-end" class="gap-3">
     <InputGroupText>Markdown supported</InputGroupText>
     <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
   </InputGroupAddon>
@@ -293,7 +293,7 @@ export function Example() {
   return (
     <InputGroup layout="block">
       <InputGroupTextarea placeholder="Write a comment…" rows={3} />
-      <InputGroupAddon align="block-end">
+      <InputGroupAddon align="block-end" class="gap-3">
         <InputGroupText>Markdown supported</InputGroupText>
         <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
       </InputGroupAddon>
@@ -306,14 +306,14 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/qwik";
 
 export const Example = component$(() => {
   return (
     <InputGroup layout="block">
       <InputGroupTextarea placeholder="Write a comment…" rows={3} />
-      <InputGroupAddon align="block-end">
+      <InputGroupAddon align="block-end" class="gap-3">
         <InputGroupText>Markdown supported</InputGroupText>
         <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
       </InputGroupAddon>
@@ -335,7 +335,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
   template: `
     <uf-input-group layout="block">
       <uf-input-group-textarea placeholder="Write a comment…" [rows]="3" />
-      <uf-input-group-addon align="block-end">
+      <uf-input-group-addon align="block-end" class="gap-3">
         <uf-input-group-text>Markdown supported</uf-input-group-text>
         <uf-input-group-button variant="default" size="sm">Post</uf-input-group-button>
       </uf-input-group-addon>
@@ -355,7 +355,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 
 <InputGroup layout="block">
   <InputGroupTextarea placeholder="Write a comment…" rows={3} />
-  <InputGroupAddon align="block-end">
+  <InputGroupAddon align="block-end" class="gap-3">
     <InputGroupText>Markdown supported</InputGroupText>
     <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
   </InputGroupAddon>
@@ -397,11 +397,11 @@ Angular selector: `<uf-input-group-addon>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"sm" \| "xs"` | `"xs"` |  |
+| `size` | `"sm" \| "xs"` | `"xs"` | The component's size. |
 | `iconOnly` | `boolean` | `false` | Square button sized for a single icon (matches Button's iconOnly). |
-| `variant` | `"default" \| "destructive" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"ghost"` |  |
-| `disabled` | `boolean` | `false` |  |
-| `type` | `"button" \| "submit" \| "reset"` | `"button"` |  |
+| `variant` | `"default" \| "destructive" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"ghost"` | The visual style. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | The button's `type` attribute. |
 
 Angular selector: `<uf-input-group-button>`
 
@@ -411,11 +411,11 @@ Angular selector: `<uf-input-group-button>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `"number" \| "text" \| "email" \| "password" \| "search" \| "tel" \| "url"` | `"text"` |  |
-| `placeholder` | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
-| `required` | `boolean` | `false` |  |
-| `name` | `string` | — |  |
+| `type` | `"number" \| "text" \| "email" \| "password" \| "search" \| "tel" \| "url"` | `"text"` | The kind of text the field takes. `number` uses the `numberValue` model. |
+| `placeholder` | `string` | — | Text shown while the field is empty. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
+| `name` | `string` | — | The form field name the value is submitted under. |
 
 #### Models
 
@@ -423,8 +423,8 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
-| `numberValue` | `number` | `onNumberValueChange` |  |
+| `value` | `string` | `onValueChange` | The text entered. |
+| `numberValue` | `number` | `onNumberValueChange` | The number entered when `type` is `number`; `undefined` while empty. |
 
 Takes no children.
 
@@ -440,11 +440,11 @@ Angular selector: `<uf-input-group-text>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placeholder` | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
-| `required` | `boolean` | `false` |  |
-| `name` | `string` | — |  |
-| `rows` | `number` | `4` |  |
+| `placeholder` | `string` | — | Text shown while the field is empty. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
+| `name` | `string` | — | The form field name the value is submitted under. |
+| `rows` | `number` | `4` | The number of visible text lines. |
 
 #### Models
 
@@ -452,7 +452,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The text entered. |
 
 Takes no children.
 

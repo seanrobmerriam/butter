@@ -35,6 +35,11 @@ export interface SheetIds {
   description: string;
 }
 
+export interface SheetProps {
+  /** Milliseconds the panel takes to slide in and out. */
+  duration?: number;
+}
+
 const scope = "[data-sheet]";
 
 const idCounter = new InjectionToken<{ next: number }>("idCounter", {
@@ -46,6 +51,10 @@ export const SheetOpenKey = new InjectionToken<{ readonly value: boolean }>(
 );
 
 export const SheetIdsKey = new InjectionToken<SheetIds>("astroaccess.sheet.ids");
+
+export const SheetDurationKey = new InjectionToken<{ readonly value: number }>(
+  "astroaccess.sheet.duration",
+);
 
 /** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
 function refObject<T>(ref: () => T): { readonly value: T } {
@@ -61,6 +70,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
   imports: [ScopeAttributes, Fallthrough],
   providers: [
     { provide: SheetOpenKey, useFactory: () => refObject(inject(Sheet).isOpen) },
+    { provide: SheetDurationKey, useFactory: () => refObject(inject(Sheet).slideDuration) },
     {
       provide: SheetIdsKey,
       useFactory: () => {
@@ -95,6 +105,9 @@ function refObject<T>(ref: () => T): { readonly value: T } {
   `,
 })
 export default class Sheet implements OnInit, OnDestroy {
+  readonly duration = input<number, number | undefined>(500, {
+    transform: (value) => (value === undefined ? 500 : value),
+  });
   readonly class = input<string>();
   readonly style = input<Record<string, string | null | undefined>>();
   readonly ufAttributes = input<Record<string, unknown>>();
@@ -107,6 +120,7 @@ export default class Sheet implements OnInit, OnDestroy {
   private readonly returnFocus = signal<HTMLElement | null>(null);
   readonly id = `uf-id-sheet-${inject(idCounter).next++}`;
   readonly isOpen = computed(() => this.open());
+  readonly slideDuration = computed(() => this.duration());
 
   ngOnInit(): void {
     let lastOpen = this.open();

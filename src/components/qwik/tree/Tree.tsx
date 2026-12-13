@@ -1,5 +1,12 @@
 import TreeBranch from "./TreeBranch";
-import { type TreeNode, firstChildRow, focusRow, parentRow, rowHasChildren, rowId } from "./nodes";
+import {
+  type TreeNodeData,
+  firstChildRow,
+  focusRow,
+  parentRow,
+  rowHasChildren,
+  rowId,
+} from "./nodes";
 import {
   $,
   type CSSProperties,
@@ -18,7 +25,7 @@ import {
 } from "@qwik.dev/core";
 
 export interface TreeProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   label?: string;
   /** The branches open at first, when `v-model:expanded` isn't bound. */
   defaultExpanded?: string[];
@@ -30,7 +37,7 @@ export interface TreeModels {
 }
 
 export interface TreeSlots {
-  node$?: QRL<(props: { node: TreeNode; open: boolean }) => JSXOutput>;
+  node$?: QRL<(props: { node: TreeNodeData; open: boolean }) => JSXOutput>;
 }
 
 export const TreeExpandedKey = createContextId<ReadonlySignal<string[]>>(

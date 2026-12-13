@@ -217,7 +217,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -349,7 +349,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `open` | `boolean` | `onOpenChange` |  |
+| `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
 Angular selector: `<uf-dropdown-menu>`
 
@@ -359,7 +359,7 @@ Angular selector: `<uf-dropdown-menu>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
 
@@ -367,7 +367,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `checked` | `boolean` | `onCheckedChange` |  |
+| `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
 Angular selector: `<uf-dropdown-menu-checkbox-item>`
 
@@ -377,8 +377,8 @@ Angular selector: `<uf-dropdown-menu-checkbox-item>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `align` | `"start" \| "center" \| "end"` | `"end"` |  |
-| `side` | `"bottom" \| "left" \| "right"` | `"bottom"` |  |
+| `align` | `"start" \| "center" \| "end"` | `"end"` | How the panel lines up with its trigger. |
+| `side` | `"bottom" \| "left" \| "right"` | `"bottom"` | The side of the trigger the panel opens on. |
 
 Angular selector: `<uf-dropdown-menu-content>`
 
@@ -389,8 +389,8 @@ Angular selector: `<uf-dropdown-menu-content>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders the item as a link. |
-| `disabled` | `boolean` | `false` |  |
-| `destructive` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `destructive` | `boolean` | `false` | Styles the item as a dangerous action. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
 Angular selector: `<uf-dropdown-menu-item>`
@@ -419,7 +419,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The checked item's `value`. |
 
 Angular selector: `<uf-dropdown-menu-radio-group>`
 
@@ -429,8 +429,8 @@ Angular selector: `<uf-dropdown-menu-radio-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
+| `value` * | `string` | — | Identifies this item in its group's value. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
 
@@ -456,7 +456,7 @@ Angular selector: `<uf-dropdown-menu-sub-content>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
 Angular selector: `<uf-dropdown-menu-sub-trigger>`

@@ -7,17 +7,25 @@ export interface SheetIds {
   description: string;
 }
 
+export interface SheetProps {
+  /** Milliseconds the panel takes to slide in and out. */
+  duration?: number;
+}
+
 export type SheetOpenKey = boolean;
 
 export type SheetIdsKey = SheetIds;
 
-interface Props extends Omit<HTMLAttributes<"div">, "open"> {
+export type SheetDurationKey = number;
+
+interface Props extends SheetProps, Omit<HTMLAttributes<"div">, "duration" | "open"> {
   open?: boolean;
   class?: string;
   style?: Record<string, string | number | undefined>;
 }
 
 const {
+  duration: _duration,
   open = false,
   class: className,
   style,

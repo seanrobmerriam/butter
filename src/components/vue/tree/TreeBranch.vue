@@ -2,11 +2,11 @@
 import HugeIcon from "../icon/HugeIcon.vue";
 import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
 import { TreeExpandedKey } from "./Tree.vue";
-import type { TreeNode } from "./nodes";
+import type { TreeNodeData } from "./nodes";
 import { computed, inject } from "vue";
 
 export interface TreeBranchProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   /** 1 for the tree's top level. */
   level: number;
   /** The tree's accessible name, at the top level. */
@@ -17,7 +17,7 @@ const rowClasses =
   "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const { nodes, level, label = undefined } = defineProps<TreeBranchProps>();
-const slots = defineSlots<{ node?(props: { node: TreeNode; open: boolean }): unknown }>();
+const slots = defineSlots<{ node?(props: { node: TreeNodeData; open: boolean }): unknown }>();
 defineOptions({ name: "TreeBranch" });
 
 const none = computed((): string[] => []);

@@ -1,7 +1,7 @@
 import { Fallthrough } from "../_unframework/Fallthrough";
 import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
-import { InputOTPContextKey, InputOTPValueKey } from "./input-otp";
+import { type InputOTPContext, InputOTPContextKey, InputOTPValueKey } from "./input-otp";
 import { cleanChar } from "./otp";
 import {
   Component,
@@ -48,7 +48,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
         type="text"
         inputmode="numeric"
         autocomplete="one-time-code"
-        [attr.disabled]="'disabled' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['disabled'] : otp?.disabled ?? false ? '' : null"
+        [attr.disabled]="'disabled' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['disabled'] : otp.value?.disabled ?? false ? '' : null"
         class="relative w-10 h-12 text-center text-lg font-medium bg-background border border-input rounded-md transition-all duration-150 focus:z-10 focus:border-primary focus:ring-[3px] focus:ring-primary/10 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         [class]="[invalid ? 'border-destructive focus:border-destructive focus:ring-destructive/10' : null, this.class()].join(' ')"
         data-otp-slot="true"
@@ -92,11 +92,12 @@ export default class InputOTPSlot implements OnInit {
         refObject(this.empty),
     ),
   );
+  private readonly alone = computed((): InputOTPContext | undefined => undefined);
   protected readonly otp = computed(() =>
     untracked(
       () =>
         this.injector.get(InputOTPContextKey, null, { optional: true, skipSelf: true }) ??
-        undefined,
+        refObject(this.alone),
     ),
   );
   protected readonly char = linkedSignal(() =>
@@ -125,7 +126,7 @@ export default class InputOTPSlot implements OnInit {
   }
 
   protected sanitize() {
-    this.char.set(cleanChar(this.char(), this.otp()?.pattern ?? "^[0-9]*$"));
+    this.char.set(cleanChar(this.char(), this.otp().value?.pattern ?? "^[0-9]*$"));
   }
 
   protected onFocus(event: FocusEvent) {

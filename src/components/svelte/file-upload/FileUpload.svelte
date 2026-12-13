@@ -25,12 +25,12 @@
     readonly __value: { readonly value: File[] };
   };
   export const FileUploadOptionsKey = Symbol("astroaccess.file-upload.options") as symbol & {
-    readonly __value: FileUploadOptions;
+    readonly __value: { readonly value: FileUploadOptions | undefined };
   };
 </script>
 
 <script lang="ts">
-  import { type Snippet, setContext, untrack } from "svelte";
+  import { type Snippet, setContext } from "svelte";
   import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
   type Props = Omit<
@@ -81,9 +81,15 @@
     refObject(() => current),
   );
 
+  const context = $derived.by((): FileUploadOptions | undefined => ({
+    multiple,
+    accept,
+    disabled,
+  }));
+
   setContext(
     FileUploadOptionsKey,
-    untrack(() => ({ multiple, accept, disabled })),
+    refObject(() => context),
   );
 
   function input(): HTMLInputElement | null {
@@ -111,7 +117,7 @@
     const self = event.currentTarget;
     const removeButton = ownTarget(event.target, self, "[data-file-upload-remove]", scope);
     if (removeButton) {
-      remove(Number(removeButton.dataset.index ?? "-1"));
+      remove(Number(removeButton.dataset["index"] ?? "-1"));
       return;
     }
     if (disabled) return;

@@ -52,7 +52,9 @@ const scope = "[data-tabs]";
 
 export const TabsValueKey = createContext<{ readonly value: string } | undefined>(undefined);
 
-export const TabsContextKey = createContext<TabsContext | undefined>(undefined);
+export const TabsContextKey = createContext<
+  { readonly value: TabsContext | undefined } | undefined
+>(undefined);
 
 export default function Tabs({
   defaultValue = "",
@@ -77,7 +79,11 @@ export default function Tabs({
   const id = `uf-id-${useId()}`;
   const selected = useMemo(() => value ?? defaultValue, [value, defaultValue]);
   const tabsValueValue = refObject(selected);
-  const [tabsContextValue] = useState({ idBase: id, orientation });
+  const context = useMemo(
+    (): TabsContext | undefined => ({ idBase: id, orientation }),
+    [id, orientation],
+  );
+  const tabsContextValue = refObject(context);
 
   const onMount = useEffectEvent(() => {
     const fromUrl = syncKey ? readSearchParam(syncKey) : null;
@@ -104,7 +110,7 @@ export default function Tabs({
 
   function onClick(event: MouseEvent) {
     const trigger = ownTarget(event.target, event.currentTarget, "[data-tabs-trigger]", scope);
-    const next = trigger?.dataset.value;
+    const next = trigger?.dataset["value"];
     if (next !== undefined && !trigger?.hasAttribute("disabled")) {
       valueRef.current = next;
       setLocalValue({ value: valueRef.current });

@@ -76,13 +76,13 @@ export default component$<
 
     const onClick = $((event: MouseEvent, element: Element) => {
       const trigger = ownTarget(event.target, element, "[data-menubar-trigger]", scope);
-      const menu = trigger?.dataset.menuId;
+      const menu = trigger?.dataset["menuId"];
       if (menu !== undefined) active.value = active.value === menu ? null : menu;
       else if (closesMenu(event.target, root.value ?? null)) active.value = null;
     });
 
     const follow = $((target: EventTarget | null, self: EventTarget | null) => {
-      const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset.menuId;
+      const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset["menuId"];
       if (active.value !== null && menu !== undefined && menu !== active.value) active.value = menu;
     });
 
@@ -109,7 +109,7 @@ export default component$<
         return;
       const trigger = ownTarget(target, element, "[data-menubar-trigger]", scope);
       if (event.key === "ArrowDown") {
-        const menu = trigger?.dataset.menuId;
+        const menu = trigger?.dataset["menuId"];
         if (menu !== undefined) active.value = menu;
         return;
       }
@@ -117,7 +117,7 @@ export default component$<
         stepMegaItem(target, event.key === "ArrowRight" ? 1 : -1);
         return;
       }
-      const from = trigger?.dataset.menuId ?? active.value;
+      const from = trigger?.dataset["menuId"] ?? active.value;
       if (from === null || from === undefined) return;
       const next = adjacentMenu(root.value ?? null, from, event.key === "ArrowRight" ? 1 : -1);
       if (next === null) return;

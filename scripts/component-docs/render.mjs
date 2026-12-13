@@ -60,6 +60,7 @@ function split(children) {
 
 function jsxAttr(fw, key, val) {
   if (fw === "react" && key === "class") key = "className";
+  if (fw === "react" && key === "for") key = "htmlFor";
   if (val === true) return key;
   if (typeof val === "string") return `${key}=${JSON.stringify(val)}`;
   if (isExpr(val)) return `${key}={${val.code}}`;
@@ -191,7 +192,7 @@ export function renderExample(fw, example, api) {
 
   if (fw === "react" || fw === "solid" || fw === "qwik") {
     const body = roots.length === 1 ? jsxNode(fw, roots[0]) : block("<>", roots.map((r) => jsxNode(fw, r)), "</>");
-    const head = [...(fw === "qwik" ? [`import { component$ } from "@builder.io/qwik";`] : []), ...extra, ...imports];
+    const head = [...(fw === "qwik" ? [`import { component$ } from "@qwik.dev/core";`] : []), ...extra, ...imports];
     const fn = fw === "qwik"
       ? `export const Example = component$(() => {\n  return (\n${indent(body, 4)}\n  );\n});`
       : `export function Example() {\n  return (\n${indent(body, 4)}\n  );\n}`;

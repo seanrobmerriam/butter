@@ -74,7 +74,7 @@ function onThumbMove(clientX: number, clientY: number) {
 }
 
 function onThumbKey(target: EventTarget | null, key: string) {
-  const index = target instanceof HTMLElement ? Number(target.dataset.index ?? "-1") : -1;
+  const index = target instanceof HTMLElement ? Number(target.dataset["index"] ?? "-1") : -1;
   if (index < 0) return;
   const next = keyValue(key, values.value[index] ?? min, min, max, step);
   if (next !== null) setValue(index, next);

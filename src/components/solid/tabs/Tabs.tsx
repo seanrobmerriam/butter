@@ -13,7 +13,6 @@ import {
   onCleanup,
   onMount,
   splitProps,
-  untrack,
 } from "solid-js";
 
 export type TabsOrientation = "horizontal" | "vertical";
@@ -46,7 +45,7 @@ export interface TabsSlots {
 
 export const TabsValueKey = createContext<{ readonly value: string }>();
 
-export const TabsContextKey = createContext<TabsContext>();
+export const TabsContextKey = createContext<{ readonly value: TabsContext | undefined }>();
 
 const scope = "[data-tabs]";
 
@@ -87,6 +86,10 @@ export default function Tabs(
 
   const id = `uf-id-${createUniqueId()}`;
   const selected = createMemo(() => value() ?? props.defaultValue);
+  const context = createMemo((): TabsContext | undefined => ({
+    idBase: id,
+    orientation: props.orientation,
+  }));
 
   onMount(() => {
     const fromUrl = props.syncKey ? readSearchParam(props.syncKey) : null;
@@ -99,7 +102,7 @@ export default function Tabs(
 
   function onClick(event: MouseEvent) {
     const trigger = ownTarget(event.target, event.currentTarget, "[data-tabs-trigger]", scope);
-    const next = trigger?.dataset.value;
+    const next = trigger?.dataset["value"];
     if (next !== undefined && !trigger?.hasAttribute("disabled")) setValue(next);
   }
 
@@ -112,7 +115,11 @@ export default function Tabs(
       }}
     >
       <TabsContextKey.Provider
-        value={untrack(() => ({ idBase: id, orientation: props.orientation }))}
+        value={{
+          get value() {
+            return context();
+          },
+        }}
       >
         <div
           role="presentation"

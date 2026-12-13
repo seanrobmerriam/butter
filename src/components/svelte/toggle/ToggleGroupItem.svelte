@@ -1,6 +1,7 @@
 <svelte:options runes={true} preserveWhitespace={false} />
 
 <script lang="ts" module>
+  import type { ToggleGroupContext } from "./ToggleGroup.svelte";
   import {
     type ToggleSize,
     type ToggleVariant,
@@ -51,9 +52,10 @@
   const pressedValues = hasContext(ToggleGroupValueKey)
     ? getContext<(typeof ToggleGroupValueKey)["__value"]>(ToggleGroupValueKey)
     : refObject(() => none);
-  const group = getContext<(typeof ToggleGroupContextKey)["__value"] | undefined>(
-    ToggleGroupContextKey,
-  );
+  const alone = $derived.by((): ToggleGroupContext | undefined => undefined);
+  const group = hasContext(ToggleGroupContextKey)
+    ? getContext<(typeof ToggleGroupContextKey)["__value"]>(ToggleGroupContextKey)
+    : refObject(() => alone);
   const pressed = $derived(pressedValues.value.includes(value));
 
   function refObject<T>(get: () => T): { readonly value: T } {
@@ -71,8 +73,8 @@
   data-value={value}
   data-state={pressed ? "on" : "off"}
   aria-pressed={pressed ? "true" : "false"}
-  disabled={disabled || (group?.disabled ?? false)}
-  class={[toggleBase, toggleVariants[variant ?? group?.variant ?? "default"], toggleSizes[size ?? group?.size ?? "default"], "rounded-md", className]}
+  disabled={disabled || (group.value?.disabled ?? false)}
+  class={[toggleBase, toggleVariants[variant ?? group.value?.variant ?? "default"], toggleSizes[size ?? group.value?.size ?? "default"], "rounded-md", className]}
   {style}
   bind:this={ref}
   {...attributes}

@@ -5,7 +5,7 @@ function menuIds(menubar: Element | null): string[] {
 	if (!menubar) return [];
 	return Array.from(menubar.querySelectorAll<HTMLElement>("[data-menubar-trigger]"))
 		.filter((trigger) => trigger.closest("[data-menubar]") === menubar)
-		.map((trigger) => trigger.dataset.menuId ?? "")
+		.map((trigger) => trigger.dataset["menuId"] ?? "")
 		.filter((id) => id !== "");
 }
 

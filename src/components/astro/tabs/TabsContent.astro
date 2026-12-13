@@ -1,5 +1,5 @@
 ---
-import type { TabsContextKey, TabsValueKey } from "./Tabs.astro";
+import type { TabsContext, TabsContextKey, TabsValueKey } from "./Tabs.astro";
 import { tabId } from "./url";
 import type { HTMLAttributes } from "astro/types";
 
@@ -28,7 +28,8 @@ const {
 
 const none = "" as string;
 const selected = none as TabsValueKey;
-const tabs = undefined as TabsContextKey | undefined;
+const alone = undefined as TabsContext | undefined;
+const tabs = alone as TabsContextKey;
 const active = selected === value;
 ---
 

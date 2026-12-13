@@ -22,7 +22,7 @@ provide(TooltipOpenKey, isOpen);
 provide(TooltipContentIdKey, `${id}-content`);
 
 function clearTimer() {
-  if (timer.value !== null) clearTimeout(timer.value);
+  clearTimeout(timer.value ?? undefined);
   timer.value = null;
 }
 

@@ -99,7 +99,7 @@ export default class HoverCard implements OnDestroy {
   }
 
   private clearTimer() {
-    if (this.timer() !== null) clearTimeout(this.timer());
+    clearTimeout(this.timer() ?? undefined);
     this.timer.set(null);
   }
 

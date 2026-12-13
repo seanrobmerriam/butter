@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { ToggleGroupContextKey, ToggleGroupValueKey } from "./ToggleGroup.vue";
+import {
+  type ToggleGroupContext,
+  ToggleGroupContextKey,
+  ToggleGroupValueKey,
+} from "./ToggleGroup.vue";
 import {
   type ToggleSize,
   type ToggleVariant,
@@ -28,7 +32,8 @@ defineSlots<{ default?(): unknown }>();
 
 const none = computed((): string[] => []);
 const pressedValues = inject(ToggleGroupValueKey, none);
-const group = inject(ToggleGroupContextKey, undefined);
+const alone = computed((): ToggleGroupContext | undefined => undefined);
+const group = inject(ToggleGroupContextKey, alone);
 const pressed = computed(() => pressedValues.value.includes(value));
 </script>
 

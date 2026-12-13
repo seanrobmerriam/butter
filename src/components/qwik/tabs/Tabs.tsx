@@ -45,7 +45,9 @@ export interface TabsModels {
 const scope = "[data-tabs]";
 
 export const TabsValueKey = createContextId<ReadonlySignal<string>>("astroaccess.tabs.value");
-export const TabsContextKey = createContextId<TabsContext>("astroaccess.tabs.context");
+export const TabsContextKey = createContextId<ReadonlySignal<TabsContext | undefined>>(
+  "astroaccess.tabs.context",
+);
 
 export default component$<
   TabsProps &
@@ -79,7 +81,9 @@ export default component$<
 
     useContextProvider(TabsValueKey, selected);
 
-    useContextProvider(TabsContextKey, { idBase: id, orientation });
+    const context = useComputed$((): TabsContext | undefined => ({ idBase: id, orientation }));
+
+    useContextProvider(TabsContextKey, context);
 
     useVisibleTask$(
       async () => {
@@ -102,7 +106,7 @@ export default component$<
 
     const onClick = $(async (event: MouseEvent, element: Element) => {
       const trigger = ownTarget(event.target, element, "[data-tabs-trigger]", scope);
-      const next = trigger?.dataset.value;
+      const next = trigger?.dataset["value"];
       if (next !== undefined && !trigger?.hasAttribute("disabled")) await setValue(next);
     });
 

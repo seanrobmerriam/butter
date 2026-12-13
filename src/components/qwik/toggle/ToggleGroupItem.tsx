@@ -1,4 +1,4 @@
-import { ToggleGroupContextKey, ToggleGroupValueKey } from "./ToggleGroup";
+import { type ToggleGroupContext, ToggleGroupContextKey, ToggleGroupValueKey } from "./ToggleGroup";
 import {
   type ToggleSize,
   type ToggleVariant,
@@ -36,7 +36,10 @@ export default component$<
   const pressedValues = useContext(ToggleGroupValueKey, (provided?) =>
     provided === undefined ? none : provided,
   );
-  const group = useContext(ToggleGroupContextKey, (provided?) => provided);
+  const alone = useComputed$((): ToggleGroupContext | undefined => undefined);
+  const group = useContext(ToggleGroupContextKey, (provided?) =>
+    provided === undefined ? alone : provided,
+  );
   const pressed = useComputed$(() => pressedValues.value.includes(value));
 
   return (
@@ -46,11 +49,11 @@ export default component$<
       data-value={value}
       data-state={pressed.value ? "on" : "off"}
       aria-pressed={pressed.value ? "true" : "false"}
-      disabled={disabled || (group?.disabled ?? false)}
+      disabled={disabled || (group.value?.disabled ?? false)}
       class={[
         toggleBase,
-        toggleVariants[variant ?? group?.variant ?? "default"],
-        toggleSizes[size ?? group?.size ?? "default"],
+        toggleVariants[variant ?? group.value?.variant ?? "default"],
+        toggleSizes[size ?? group.value?.size ?? "default"],
         "rounded-md",
         className,
       ]}

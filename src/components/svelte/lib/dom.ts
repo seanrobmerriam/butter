@@ -4,9 +4,9 @@
  */
 
 /**
- * The element matching `selector` that the event started in, if it belongs to the component whose
- * root is `self` (the event's `currentTarget`): the nearest `root` selector above it must be that root, so a nested
- * component of the same kind keeps its own events.
+ * The element matching `selector` that the event started in, if it belongs to the component that
+ * listens on `self` (the event's `currentTarget`): the nearest `root` selector above it must be that
+ * component's root, so a nested component of the same kind keeps its own events.
  */
 export function ownTarget(
 	start: EventTarget | null,
@@ -17,7 +17,12 @@ export function ownTarget(
 	if (!(start instanceof Element) || !(self instanceof HTMLElement)) return null;
 	const match = start.closest(selector);
 	if (!(match instanceof HTMLElement) || !self.contains(match)) return null;
-	return match.closest(root) === self ? match : null;
+	return match.closest(root) === ownRoot(self, root) ? match : null;
+}
+
+/** The root of the component listening on `self`: `self`, or for a layout-less wrapper, the root directly around or inside it. */
+function ownRoot(self: HTMLElement, root: string): Element | null {
+	return [self, self.parentElement, self.firstElementChild].find((element) => element?.matches(root)) ?? null;
 }
 
 const FOCUSABLE = [
@@ -84,15 +89,15 @@ export function activeElement(): HTMLElement | null {
 /** Stops the page scrolling under a modal; every lock needs its `unlockScroll`. */
 export function lockScroll(): void {
 	const root = document.documentElement;
-	const locks = Number(root.dataset.scrollLocks ?? "0");
+	const locks = Number(root.dataset["scrollLocks"] ?? "0");
 	if (locks === 0) root.style.overflow = "hidden";
-	root.dataset.scrollLocks = String(locks + 1);
+	root.dataset["scrollLocks"] = String(locks + 1);
 }
 
 export function unlockScroll(): void {
 	const root = document.documentElement;
-	const locks = Math.max(0, Number(root.dataset.scrollLocks ?? "0") - 1);
-	root.dataset.scrollLocks = String(locks);
+	const locks = Math.max(0, Number(root.dataset["scrollLocks"] ?? "0") - 1);
+	root.dataset["scrollLocks"] = String(locks);
 	if (locks === 0) root.style.overflow = "";
 }
 

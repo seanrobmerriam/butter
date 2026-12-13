@@ -48,7 +48,9 @@ export const TabsValueKey = new InjectionToken<{ readonly value: string }>(
   "astroaccess.tabs.value",
 );
 
-export const TabsContextKey = new InjectionToken<TabsContext>("astroaccess.tabs.context");
+export const TabsContextKey = new InjectionToken<{ readonly value: TabsContext | undefined }>(
+  "astroaccess.tabs.context",
+);
 
 /** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
 function refObject<T>(ref: () => T): { readonly value: T } {
@@ -64,13 +66,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
   imports: [ScopeAttributes, Fallthrough],
   providers: [
     { provide: TabsValueKey, useFactory: () => refObject(inject(Tabs).selected) },
-    {
-      provide: TabsContextKey,
-      useFactory: () => {
-        const tabs = inject(Tabs);
-        return { idBase: tabs.id, orientation: tabs.orientation() };
-      },
-    },
+    { provide: TabsContextKey, useFactory: () => refObject(inject(Tabs).context) },
   ],
   host: { "[attr.class]": "null", "[attr.style]": "'display: contents;'" },
   preserveWhitespaces: false,
@@ -107,8 +103,12 @@ export default class Tabs implements OnInit {
   readonly value = model<string>();
   readonly ufElement = viewChild<ElementRef<HTMLDivElement>>("ufElement");
   private readonly injector = inject(Injector);
-  readonly id = `uf-id-tabs-${inject(idCounter).next++}`;
+  private readonly id = `uf-id-tabs-${inject(idCounter).next++}`;
   readonly selected = computed(() => this.value() ?? this.defaultValue());
+  readonly context = computed((): TabsContext | undefined => ({
+    idBase: this.id,
+    orientation: this.orientation(),
+  }));
 
   constructor() {
     afterNextRender(() => {
@@ -134,7 +134,7 @@ export default class Tabs implements OnInit {
 
   protected onClick(event: MouseEvent) {
     const trigger = ownTarget(event.target, event.currentTarget, "[data-tabs-trigger]", scope);
-    const next = trigger?.dataset.value;
+    const next = trigger?.dataset["value"];
     if (next !== undefined && !trigger?.hasAttribute("disabled")) this.value.set(next);
   }
   protected readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

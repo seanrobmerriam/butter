@@ -131,7 +131,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Input } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -192,11 +192,11 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `"number" \| "text" \| "email" \| "password" \| "search" \| "tel" \| "url"` | `"text"` |  |
-| `placeholder` | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
-| `required` | `boolean` | `false` |  |
-| `name` | `string` | — |  |
+| `type` | `"number" \| "text" \| "email" \| "password" \| "search" \| "tel" \| "url"` | `"text"` | The kind of text the field takes. `number` uses the `numberValue` model. |
+| `placeholder` | `string` | — | Text shown while the field is empty. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
+| `name` | `string` | — | The form field name the value is submitted under. |
 
 ### Models
 
@@ -204,8 +204,8 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
-| `numberValue` | `number` | `onNumberValueChange` |  |
+| `value` | `string` | `onValueChange` | The text entered. |
+| `numberValue` | `number` | `onNumberValueChange` | The number entered when `type` is `number`; `undefined` while empty. |
 
 Takes no children.
 

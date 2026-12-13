@@ -15,6 +15,7 @@ import {
   createReaction,
   createSignal,
   createUniqueId,
+  mergeProps,
   onCleanup,
   onMount,
   splitProps,
@@ -24,6 +25,11 @@ export interface SheetIds {
   content: string;
   title: string;
   description: string;
+}
+
+export interface SheetProps {
+  /** Milliseconds the panel takes to slide in and out. */
+  duration?: number;
 }
 
 export interface SheetModels {
@@ -39,18 +45,26 @@ export const SheetOpenKey = createContext<{ readonly value: boolean }>();
 
 export const SheetIdsKey = createContext<SheetIds>();
 
+export const SheetDurationKey = createContext<{ readonly value: number }>();
+
 const scope = "[data-sheet]";
 
 export default function Sheet(
-  props: SheetModels &
+  rawProps: SheetProps &
+    SheetModels &
     SheetSlots &
-    Omit<ComponentProps<"div">, "children" | "open" | "style" | "onClick" | "onKeyDown"> & {
+    Omit<
+      ComponentProps<"div">,
+      "duration" | "children" | "open" | "style" | "onClick" | "onKeyDown"
+    > & {
       style?: JSX.CSSProperties;
       onClick?: Extract<ComponentProps<"div">["onClick"], (event: never) => void>;
       onKeyDown?: Extract<ComponentProps<"div">["onKeyDown"], (event: never) => void>;
     },
 ) {
+  const props = mergeProps({ duration: 500 } satisfies Partial<SheetProps>, rawProps);
   const [, others] = splitProps(props, [
+    "duration",
     "children",
     "open",
     "onOpenChange",
@@ -70,6 +84,7 @@ export default function Sheet(
   const [returnFocus, setReturnFocus] = createSignal<HTMLElement | null>(null);
   const id = `uf-id-${createUniqueId()}`;
   const isOpen = createMemo(() => open());
+  const slideDuration = createMemo(() => props.duration);
 
   onMount(() =>
     onCleanup(() => {
@@ -121,32 +136,44 @@ export default function Sheet(
         },
       }}
     >
-      <SheetIdsKey.Provider
-        value={{ content: `${id}-content`, title: `${id}-title`, description: `${id}-description` }}
+      <SheetDurationKey.Provider
+        value={{
+          get value() {
+            return slideDuration();
+          },
+        }}
       >
-        <div
-          ref={(element) => {
-            root = element;
-            onCleanup(() => {
-              root = null;
-            });
+        <SheetIdsKey.Provider
+          value={{
+            content: `${id}-content`,
+            title: `${id}-title`,
+            description: `${id}-description`,
           }}
-          role="presentation"
-          data-sheet="true"
-          data-state={isOpen() ? "open" : "closed"}
-          onClick={(event) => {
-            onClick(event);
-            props.onClick?.(event);
-          }}
-          onKeyDown={(event) => {
-            onKeydown(event);
-            props.onKeyDown?.(event);
-          }}
-          {...others}
         >
-          {props.children}
-        </div>
-      </SheetIdsKey.Provider>
+          <div
+            ref={(element) => {
+              root = element;
+              onCleanup(() => {
+                root = null;
+              });
+            }}
+            role="presentation"
+            data-sheet="true"
+            data-state={isOpen() ? "open" : "closed"}
+            onClick={(event) => {
+              onClick(event);
+              props.onClick?.(event);
+            }}
+            onKeyDown={(event) => {
+              onKeydown(event);
+              props.onKeyDown?.(event);
+            }}
+            {...others}
+          >
+            {props.children}
+          </div>
+        </SheetIdsKey.Provider>
+      </SheetDurationKey.Provider>
     </SheetOpenKey.Provider>
   );
 }

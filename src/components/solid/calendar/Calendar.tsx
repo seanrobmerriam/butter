@@ -148,7 +148,7 @@ export default function Calendar(
       .join(" – "),
   );
 
-  function state(iso: string): DayState {
+  function dayState(iso: string): DayState {
     const start = props.mode === "range" ? from() === iso : value() === iso;
     const end = props.mode === "range" && to() !== "" && to() === iso;
     const inRange =
@@ -327,9 +327,9 @@ export default function Calendar(
                             role="gridcell"
                             data-calendar-day={day.value.iso}
                             aria-label={day.value.label}
-                            aria-selected={state(day.value.iso).selected ? "true" : undefined}
+                            aria-selected={dayState(day.value.iso).selected ? "true" : undefined}
                             disabled={
-                              state(day.value.iso).disabled || (day.value.outside && count() > 1)
+                              dayState(day.value.iso).disabled || (day.value.outside && count() > 1)
                             }
                             tabindex={
                               day.value.iso === focusTarget() && !(day.value.outside && count() > 1)
@@ -337,7 +337,7 @@ export default function Calendar(
                                 : -1
                             }
                             class={cx(
-                              dayClasses(state(day.value.iso), day.value.outside, count() > 1),
+                              dayClasses(dayState(day.value.iso), day.value.outside, count() > 1),
                             )}
                           >
                             {day.value.day}

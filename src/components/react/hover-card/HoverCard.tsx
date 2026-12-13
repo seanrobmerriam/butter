@@ -64,7 +64,7 @@ export default function HoverCard({
   const [hoverCardContentIdValue] = useState(`${id}-content`);
 
   function clearTimer() {
-    if (timerRef.current !== null) clearTimeout(timerRef.current);
+    clearTimeout(timerRef.current ?? undefined);
     timerRef.current = null;
     setTimer(timerRef.current);
   }

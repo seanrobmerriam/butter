@@ -133,7 +133,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Slider } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -199,11 +199,11 @@ The Astro version renders this component's initial state as static markup and sh
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `defaultValue` | `number[]` | `[0]` | The values at first, when the `value` model isn't bound: one for a slider, two for a range. |
-| `min` | `number` | `0` |  |
-| `max` | `number` | `100` |  |
-| `step` | `number` | `1` |  |
-| `disabled` | `boolean` | `false` |  |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `min` | `number` | `0` | The lowest value allowed. |
+| `max` | `number` | `100` | The highest value allowed. |
+| `step` | `number` | `1` | The amount each step changes the value by. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `name` | `string` | — | Submits each value under this name with a form. |
 
 ### Models
@@ -212,7 +212,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `number[]` | `onValueChange` |  |
+| `value` | `number[]` | `onValueChange` | One number per thumb. |
 
 Takes no children.
 

@@ -77,13 +77,15 @@ import { AspectRatio } from "@/components/react";
 
 export function Example() {
   return (
-    <AspectRatio ratio={4 / 3}>
-      <img
-        src="/examples/mountain-lake.svg"
-        alt="A mountain lake at dawn"
-        className="size-full rounded-lg object-cover"
-      />
-    </AspectRatio>
+    <div className="w-full max-w-xs">
+      <AspectRatio ratio={4 / 3}>
+        <img
+          src="/examples/mountain-lake.svg"
+          alt="A mountain lake at dawn"
+          className="size-full rounded-lg object-cover"
+        />
+      </AspectRatio>
+    </div>
   );
 }
 ```
@@ -97,13 +99,15 @@ import { AspectRatio } from "@/components/vue";
 </script>
 
 <template>
-  <AspectRatio :ratio="4 / 3">
-    <img
-      src="/examples/mountain-lake.svg"
-      alt="A mountain lake at dawn"
-      class="size-full rounded-lg object-cover"
-    />
-  </AspectRatio>
+  <div class="w-full max-w-xs">
+    <AspectRatio :ratio="4 / 3">
+      <img
+        src="/examples/mountain-lake.svg"
+        alt="A mountain lake at dawn"
+        class="size-full rounded-lg object-cover"
+      />
+    </AspectRatio>
+  </div>
 </template>
 ```
 
@@ -115,13 +119,15 @@ import { AspectRatio } from "@/components/vue";
   import { AspectRatio } from "@/components/svelte";
 </script>
 
-<AspectRatio ratio={4 / 3}>
-  <img
-    src="/examples/mountain-lake.svg"
-    alt="A mountain lake at dawn"
-    class="size-full rounded-lg object-cover"
-  />
-</AspectRatio>
+<div class="w-full max-w-xs">
+  <AspectRatio ratio={4 / 3}>
+    <img
+      src="/examples/mountain-lake.svg"
+      alt="A mountain lake at dawn"
+      class="size-full rounded-lg object-cover"
+    />
+  </AspectRatio>
+</div>
 ```
 
 </TabItem>
@@ -132,13 +138,15 @@ import { AspectRatio } from "@/components/solid";
 
 export function Example() {
   return (
-    <AspectRatio ratio={4 / 3}>
-      <img
-        src="/examples/mountain-lake.svg"
-        alt="A mountain lake at dawn"
-        class="size-full rounded-lg object-cover"
-      />
-    </AspectRatio>
+    <div class="w-full max-w-xs">
+      <AspectRatio ratio={4 / 3}>
+        <img
+          src="/examples/mountain-lake.svg"
+          alt="A mountain lake at dawn"
+          class="size-full rounded-lg object-cover"
+        />
+      </AspectRatio>
+    </div>
   );
 }
 ```
@@ -147,18 +155,20 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { AspectRatio } from "@/components/qwik";
 
 export const Example = component$(() => {
   return (
-    <AspectRatio ratio={4 / 3}>
-      <img
-        src="/examples/mountain-lake.svg"
-        alt="A mountain lake at dawn"
-        class="size-full rounded-lg object-cover"
-      />
-    </AspectRatio>
+    <div class="w-full max-w-xs">
+      <AspectRatio ratio={4 / 3}>
+        <img
+          src="/examples/mountain-lake.svg"
+          alt="A mountain lake at dawn"
+          class="size-full rounded-lg object-cover"
+        />
+      </AspectRatio>
+    </div>
   );
 });
 ```
@@ -174,13 +184,15 @@ import { AspectRatio } from "@/components/angular";
   selector: "app-example",
   imports: [AspectRatio],
   template: `
-    <uf-aspect-ratio [ratio]="4 / 3">
-      <img
-        src="/examples/mountain-lake.svg"
-        alt="A mountain lake at dawn"
-        class="size-full rounded-lg object-cover"
-      />
-    </uf-aspect-ratio>
+    <div class="w-full max-w-xs">
+      <uf-aspect-ratio [ratio]="4 / 3">
+        <img
+          src="/examples/mountain-lake.svg"
+          alt="A mountain lake at dawn"
+          class="size-full rounded-lg object-cover"
+        />
+      </uf-aspect-ratio>
+    </div>
   `,
 })
 export class Example {}
@@ -194,13 +206,15 @@ export class Example {}
 import { AspectRatio } from "@/components/astro";
 ---
 
-<AspectRatio ratio={4 / 3}>
-  <img
-    src="/examples/mountain-lake.svg"
-    alt="A mountain lake at dawn"
-    class="size-full rounded-lg object-cover"
-  />
-</AspectRatio>
+<div class="w-full max-w-xs">
+  <AspectRatio ratio={4 / 3}>
+    <img
+      src="/examples/mountain-lake.svg"
+      alt="A mountain lake at dawn"
+      class="size-full rounded-lg object-cover"
+    />
+  </AspectRatio>
+</div>
 ```
 
 </TabItem>

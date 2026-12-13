@@ -80,11 +80,11 @@ export function Example() {
     <RadioGroup name="plan" defaultValue="pro">
       <div className="flex items-center gap-2">
         <RadioGroupItem value="free" id="plan-free" />
-        <Label for="plan-free">Free</Label>
+        <Label htmlFor="plan-free">Free</Label>
       </div>
       <div className="flex items-center gap-2">
         <RadioGroupItem value="pro" id="plan-pro" />
-        <Label for="plan-pro">Pro</Label>
+        <Label htmlFor="plan-pro">Pro</Label>
       </div>
     </RadioGroup>
   );
@@ -159,7 +159,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Label, RadioGroup, RadioGroupItem } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -239,11 +239,11 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` * | `string` | — |  |
+| `name` * | `string` | — | The form field name, shared by the group's radio buttons. |
 | `defaultValue` | `string` | `""` | The option checked at first, when the `value` model isn't bound. |
-| `disabled` | `boolean` | `false` |  |
-| `required` | `boolean` | `false` |  |
-| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Marks the group as required for assistive technology. |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | The direction the component is laid out in. |
 
 \* Required.
 
@@ -253,7 +253,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The checked item's `value`. |
 
 Angular selector: `<uf-radio-group>`
 
@@ -263,9 +263,9 @@ Angular selector: `<uf-radio-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
+| `value` * | `string` | — | Identifies this item in its group's value. |
 | `name` | `string` | — | Group name for standalone use outside a RadioGroup (which sets it automatically). |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
 

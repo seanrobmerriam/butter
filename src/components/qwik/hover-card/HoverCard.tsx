@@ -55,7 +55,7 @@ export default component$<
     useContextProvider(HoverCardContentIdKey, `${id}-content`);
 
     const clearTimer = $(() => {
-      if (timer.value !== null) clearTimeout(timer.value);
+      clearTimeout(timer.value ?? undefined);
       timer.value = null;
     });
 
@@ -83,7 +83,7 @@ export default component$<
     useVisibleTask$(
       ({ cleanup }) => {
         cleanup(() => {
-          if (timer.value !== null) clearTimeout(timer.value);
+          clearTimeout(timer.value ?? undefined);
           timer.value = null;
         });
       },

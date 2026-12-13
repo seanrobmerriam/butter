@@ -1,0 +1,80 @@
+import {
+	computed,
+	defineSlots,
+	onUnmounted,
+	provide,
+	ref,
+	useId,
+	type ComputedRef,
+	type Element,
+	type InjectionKey,
+} from "@uxfront/unframework";
+
+export interface HoverCardProps {
+	/** Milliseconds the pointer or focus rests on the trigger before the card opens. */
+	openDelay?: number;
+	/** Milliseconds after the pointer or focus leaves before the card closes. */
+	closeDelay?: number;
+}
+
+export const HoverCardOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.hover-card.open");
+export const HoverCardContentIdKey: InjectionKey<string> = Symbol("astroaccess.hover-card.content-id");
+
+/**
+ * A card that opens while the pointer or focus rests on its HoverCardTrigger. The content sits inside this root, so moving the pointer from the trigger onto the
+ * content keeps it open. Escape closes it at once.
+ */
+export default function HoverCard({ openDelay = 200, closeDelay = 300 }: HoverCardProps) {
+	const slots = defineSlots<{ default?(): Element }>();
+	const open = ref(false);
+	const timer = ref<ReturnType<typeof setTimeout> | null>(null);
+	const id = useId();
+	const isOpen = computed(() => open.value);
+
+	provide(HoverCardOpenKey, isOpen);
+	provide(HoverCardContentIdKey, `${id}-content`);
+
+	function clearTimer() {
+		clearTimeout(timer.value ?? undefined);
+		timer.value = null;
+	}
+
+	function show() {
+		clearTimer();
+		timer.value = setTimeout(() => {
+			open.value = true;
+		}, openDelay);
+	}
+
+	function hide() {
+		clearTimer();
+		timer.value = setTimeout(() => {
+			open.value = false;
+		}, closeDelay);
+	}
+
+	function onKeydown(event: KeyboardEvent) {
+		if (event.key === "Escape") {
+			clearTimer();
+			open.value = false;
+		}
+	}
+
+	onUnmounted(() => clearTimer());
+
+	return (
+		<div
+			role="presentation"
+			class="relative inline-block"
+			data-hover-card
+			data-state={isOpen.value ? "open" : "closed"}
+			onMouseenter={() => show()}
+			onMouseleave={() => hide()}
+			onFocusin={() => show()}
+			onFocusout={() => hide()}
+			onKeydown={(event) => onKeydown(event)}
+		>
+			{slots.default?.()}
+		</div>
+	);
+}

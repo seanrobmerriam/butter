@@ -3,7 +3,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 </script>
 
 <template>
-  <Carousel loop>
+  <Carousel loop class="w-full max-w-sm">
     <CarouselContent>
       <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
       <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>

@@ -106,7 +106,7 @@ export default component$<
     const onClick = $(async (event: MouseEvent, element: Element) => {
       const trigger = ownTarget(event.target, element, "[data-stepper-trigger]", scope);
       const item = trigger?.closest<HTMLElement>("[data-stepper-item]");
-      const next = Number(item?.dataset.step ?? "-1");
+      const next = Number(item?.dataset["step"] ?? "-1");
       if (next < 0 || (linear && next > reached.value)) return;
       await setStep(next);
     });

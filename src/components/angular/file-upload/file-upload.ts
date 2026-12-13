@@ -37,9 +37,9 @@ export const FileUploadFilesKey = new InjectionToken<{ readonly value: File[] }>
   "astroaccess.file-upload.files",
 );
 
-export const FileUploadOptionsKey = new InjectionToken<FileUploadOptions>(
-  "astroaccess.file-upload.options",
-);
+export const FileUploadOptionsKey = new InjectionToken<{
+  readonly value: FileUploadOptions | undefined;
+}>("astroaccess.file-upload.options");
 
 /** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
 function refObject<T>(ref: () => T): { readonly value: T } {
@@ -55,17 +55,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
   imports: [ScopeAttributes, Fallthrough],
   providers: [
     { provide: FileUploadFilesKey, useFactory: () => refObject(inject(FileUpload).current) },
-    {
-      provide: FileUploadOptionsKey,
-      useFactory: () => {
-        const fileUpload = inject(FileUpload);
-        return {
-          multiple: fileUpload.multiple(),
-          accept: fileUpload.accept(),
-          disabled: fileUpload.disabled(),
-        };
-      },
-    },
+    { provide: FileUploadOptionsKey, useFactory: () => refObject(inject(FileUpload).context) },
   ],
   host: { "[attr.class]": "null", "[attr.style]": "'display: contents;'" },
   preserveWhitespaces: false,
@@ -121,6 +111,11 @@ export default class FileUpload {
   readonly ufElement = viewChild<ElementRef<HTMLDivElement>>("ufElement");
   protected readonly errors = signal<string[]>([]);
   readonly current = computed(() => this.files());
+  readonly context = computed((): FileUploadOptions | undefined => ({
+    multiple: this.multiple(),
+    accept: this.accept(),
+    disabled: this.disabled(),
+  }));
 
   private input(): HTMLInputElement | null {
     const part = ownPart(this.root()?.nativeElement ?? null, "[data-file-upload-input]", scope);
@@ -147,7 +142,7 @@ export default class FileUpload {
     const self = event.currentTarget;
     const removeButton = ownTarget(event.target, self, "[data-file-upload-remove]", scope);
     if (removeButton) {
-      this.remove(Number(removeButton.dataset.index ?? "-1"));
+      this.remove(Number(removeButton.dataset["index"] ?? "-1"));
       return;
     }
     if (this.disabled()) return;

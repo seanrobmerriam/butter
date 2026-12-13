@@ -149,7 +149,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Banner, Button } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -217,7 +217,7 @@ The Astro version renders this component's initial state as static markup and sh
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `storageKey` | `string` | — | Unique key. When set, dismissing the banner is remembered in localStorage so it stays hidden on future page loads. |
-| `dismissible` | `boolean` | `false` |  |
+| `dismissible` | `boolean` | `false` | Shows a button that dismisses the banner. |
 | `variant` | `"default" \| "outline" \| "muted" \| "dark"` | `"default"` | "dark" inverts the theme tokens (near-black in light mode); "outline" is a clean bordered card on the page background. |
 | `position` | `"static" \| "top" \| "bottom"` | `"static"` | "static" renders in flow where placed; "top"/"bottom" pin the banner to the viewport edge. |
 | `floating` | `boolean` | `false` | Detach from the edge: margins, rounded corners, and a shadow. |
@@ -227,13 +227,13 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Event | React / Solid prop | Payload | Description |
 | --- | --- | --- | --- |
-| `dismiss` | `onDismiss` | — |  |
+| `dismiss` | `onDismiss` | — | Fires when the banner is dismissed. |
 
 ### Slots
 
 | Slot | React / Solid prop | Description |
 | --- | --- | --- |
 | `default` | `children` | The component's content. |
-| `actions` | `actions` |  |
+| `actions` | `actions` | Buttons or links shown after the banner's content. |
 
 Angular selector: `<uf-banner>`

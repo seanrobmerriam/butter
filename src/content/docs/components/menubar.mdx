@@ -260,7 +260,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -536,7 +536,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { HugeIcon, Menubar, MenubarContent, MenubarGroup, MenubarMegaItem, MenubarMenu, MenubarTrigger } from "@/components/qwik";
 import { ZapIcon } from "@/components/qwik/icon/icons";
 
@@ -660,7 +660,7 @@ Angular selector: `<uf-menubar>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
 
@@ -668,7 +668,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `checked` | `boolean` | `onCheckedChange` |  |
+| `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
 Angular selector: `<uf-menubar-checkbox-item>`
 
@@ -678,7 +678,7 @@ Angular selector: `<uf-menubar-checkbox-item>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `align` | `"start" \| "center" \| "end"` | `"start"` |  |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | How the panel lines up with its trigger. |
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the menu. |
 | `variant` | `"default" \| "mega"` | `"default"` | `mega` is a wide panel of MenubarMegaItems. |
 
@@ -695,8 +695,8 @@ Angular selector: `<uf-menubar-group>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders the item as a link. |
-| `disabled` | `boolean` | `false` |  |
-| `destructive` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `destructive` | `boolean` | `false` | Styles the item as a dangerous action. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
 Angular selector: `<uf-menubar-item>`
@@ -717,11 +717,11 @@ Angular selector: `<uf-menubar-label>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` * | `string` | — |  |
-| `description` | `string` | — |  |
+| `title` * | `string` | — | The item's main text. |
+| `description` | `string` | — | Supporting text shown below the main text. |
 | `href` | `string` | — | Links the item, unless it's disabled. |
-| `disabled` | `boolean` | `false` |  |
-| `variant` | `"default" \| "simple"` | `"default"` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `variant` | `"default" \| "simple"` | `"default"` | The visual style. |
 
 \* Required.
 
@@ -730,7 +730,7 @@ Angular selector: `<uf-menubar-label>`
 | Slot | React / Solid prop | Description |
 | --- | --- | --- |
 | `default` | `children` | The component's content. |
-| `leftIcon` | `leftIcon` |  |
+| `leftIcon` | `leftIcon` | An icon shown before the content. |
 
 Angular selector: `<uf-menubar-mega-item>`
 
@@ -752,7 +752,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The checked item's `value`. |
 
 Angular selector: `<uf-menubar-radio-group>`
 
@@ -762,8 +762,8 @@ Angular selector: `<uf-menubar-radio-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
+| `value` * | `string` | — | Identifies this item in its group's value. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
 
@@ -793,7 +793,7 @@ Angular selector: `<uf-menubar-sub-content>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
 Angular selector: `<uf-menubar-sub-trigger>`

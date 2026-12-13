@@ -61,6 +61,31 @@
   overflow-x: auto;
 }
 
-.component-preview > * {
-  max-width: 100%;
+/* In the base layer, so an example's own max-w-* class wins. */
+@layer base {
+  .component-preview > * {
+    max-width: 100%;
+  }
+}
+
+/* Panels open below their trigger: start at the top and leave room for them, and never clip them. */
+.component-preview:has(
+    [data-navigation-menu],
+    [data-menubar],
+    [data-dropdown],
+    [data-popover],
+    [data-hover-card]
+  ) {
+  align-items: flex-start;
+  align-content: flex-start;
+  min-height: 16rem;
+  overflow: visible;
+}
+
+.component-preview:has([data-combobox]) {
+  min-height: 25rem;
+}
+
+.component-preview:has([data-dropdown]) {
+  min-height: 27.5rem;
 }

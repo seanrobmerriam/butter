@@ -123,7 +123,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Rating } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -171,7 +171,7 @@ import { Rating } from "@/components/astro";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` * | `number` | — | Rating value; fractions render partially filled stars (e.g. 4.5). |
-| `max` | `number` | `5` |  |
+| `max` | `number` | `5` | The number of stars. |
 | `label` | `string` | — | Custom accessible label. Defaults to "Rated \{value\} out of \{max\}". |
 
 \* Required.

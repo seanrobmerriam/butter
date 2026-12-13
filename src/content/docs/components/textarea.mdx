@@ -121,7 +121,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Textarea } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -172,12 +172,12 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placeholder` | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
-| `required` | `boolean` | `false` |  |
-| `invalid` | `boolean` | `false` |  |
-| `name` | `string` | — |  |
-| `rows` | `number` | `4` |  |
+| `placeholder` | `string` | — | Text shown while the field is empty. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
+| `invalid` | `boolean` | `false` | Shows the invalid style and sets `aria-invalid`. |
+| `name` | `string` | — | The form field name the value is submitted under. |
+| `rows` | `number` | `4` | The number of visible text lines. |
 
 ### Models
 
@@ -185,7 +185,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The text entered. |
 
 Takes no children.
 

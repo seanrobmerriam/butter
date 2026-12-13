@@ -1,7 +1,7 @@
 ---
 import HugeIcon from "../icon/HugeIcon.astro";
 import { Cancel01Icon } from "../icon/icons";
-import type { SheetIdsKey, SheetOpenKey } from "./Sheet.astro";
+import type { SheetDurationKey, SheetIdsKey, SheetOpenKey } from "./Sheet.astro";
 import type { HTMLAttributes } from "astro/types";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
@@ -33,6 +33,20 @@ const floatingSideStyles: Record<SheetSide, string> = {
   left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
 };
 
+const closedStyles: Record<SheetSide, string> = {
+  top: "hidden -translate-y-full",
+  right: "hidden translate-x-full",
+  bottom: "hidden translate-y-full",
+  left: "hidden -translate-x-full",
+};
+
+const openStyles: Record<SheetSide, string> = {
+  top: "translate-y-0 starting:-translate-y-full",
+  right: "translate-x-0 starting:translate-x-full",
+  bottom: "translate-y-0 starting:translate-y-full",
+  left: "translate-x-0 starting:-translate-x-full",
+};
+
 const {
   side = "right",
   floating = false,
@@ -45,6 +59,7 @@ const {
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
   tabindex,
+  inert,
   "data-sheet-content": dataSheetContent,
   "data-side": dataSide,
   "data-state": dataState,
@@ -53,6 +68,8 @@ const {
 
 const closed = false as boolean;
 const open = closed as SheetOpenKey;
+const standard = 500 as number;
+const duration = standard as SheetDurationKey;
 const ids = undefined as SheetIdsKey | undefined;
 ---
 
@@ -63,11 +80,12 @@ const ids = undefined as SheetIdsKey | undefined;
   aria-labelledby={"aria-labelledby" in Astro.props ? ariaLabelledby : ids?.title}
   aria-describedby={"aria-describedby" in Astro.props ? ariaDescribedby : ids?.description}
   tabindex={"tabindex" in Astro.props ? tabindex : "-1"}
+  inert={"inert" in Astro.props ? inert : !open}
   data-sheet-content={"data-sheet-content" in Astro.props ? dataSheetContent : "true"}
   data-side={"data-side" in Astro.props ? dataSide : side}
   data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
-  class:list={["fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none", floating ? floatingSideStyles[side] : sideStyles[side], open ? null : "hidden", className]}
-  style={style}
+  class:list={["fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none", "transition-[translate,display] transition-discrete ease-in-out motion-reduce:transition-none", floating ? floatingSideStyles[side] : sideStyles[side], open ? openStyles[side] : closedStyles[side], className]}
+  style={{ transitionDuration: `${duration}ms`, ...style }}
   {...attrs}
 >
   <span tabindex="0" aria-hidden="true" data-focus-guard="true"></span>

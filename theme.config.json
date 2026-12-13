@@ -2,7 +2,8 @@
   "$schema": "https://prosefly.dev/schema/lotus.json",
   "name": "Butter UI",
   "description": "Clean, accessible, ownable, infinitely customizable components for (almost) every framework.",
-  "favicon": "/favicon.svg",
+  "logo": "/logo.svg",
+  "favicon": "/logo.svg",
   "docsBase": "docs/",
   "siteNav": [
     {
@@ -19,7 +20,7 @@
   "socials": [
     {
       "label": "GitHub",
-      "href": "https://github.com/prosefly/astro-template-lotus-starter",
+      "href": "https://github.com/seanrobmerriam/butter",
       "external": true,
       "icon": "github"
     }
@@ -28,7 +29,7 @@
     "provider": "local"
   },
   "source": {
-    "github": "prosefly/astro-template-lotus-starter",
+    "github": "seanrobmerriam/butter",
     "branch": "main"
   },
   "editLink": true,

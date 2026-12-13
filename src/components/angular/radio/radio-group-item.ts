@@ -1,7 +1,7 @@
 import { Fallthrough } from "../_unframework/Fallthrough";
 import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
-import { RadioGroupContextKey, RadioGroupValueKey } from "./radio-group";
+import { type RadioGroupContext, RadioGroupContextKey, RadioGroupValueKey } from "./radio-group";
 import {
   Component,
   ElementRef,
@@ -54,7 +54,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
     >
       <input
         type="radio"
-        [attr.name]="group?.name ?? name ?? ''"
+        [attr.name]="group.value?.name ?? name ?? ''"
         [attr.value]="value"
         [attr.disabled]="isDisabled ? '' : null"
         class="peer sr-only"
@@ -87,16 +87,17 @@ export default class RadioGroupItem implements OnInit {
         refObject(this.none),
     ),
   );
+  private readonly alone = computed((): RadioGroupContext | undefined => undefined);
   protected readonly group = computed(() =>
     untracked(
       () =>
         this.injector.get(RadioGroupContextKey, null, { optional: true, skipSelf: true }) ??
-        undefined,
+        refObject(this.alone),
     ),
   );
   protected readonly picked = linkedSignal(() => untracked(() => this.groupValue().value));
   protected readonly isDisabled = computed(
-    () => this.disabled() || (this.group()?.disabled ?? false),
+    () => this.disabled() || (this.group().value?.disabled ?? false),
   );
 
   ngOnInit(): void {

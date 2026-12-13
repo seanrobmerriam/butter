@@ -54,7 +54,7 @@ export default function Tooltip(
   const isOpen = createMemo(() => open());
 
   function clearTimer() {
-    if (timer() !== null) clearTimeout(timer());
+    clearTimeout(timer() ?? undefined);
     setTimer(null);
   }
 

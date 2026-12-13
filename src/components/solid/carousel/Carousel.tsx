@@ -192,7 +192,7 @@ export default function Carousel(
   onMount(() =>
     onCleanup(() => {
       window.removeEventListener("resize", onResize);
-      if (timer() !== null) clearInterval(timer());
+      clearInterval(timer() ?? undefined);
     }),
   );
 
@@ -203,7 +203,7 @@ export default function Carousel(
     else if (ownTarget(target, self, "[data-carousel-next]", scope)) goTo(index() + 1);
     else {
       const jump = ownTarget(target, self, "[data-carousel-dot], [data-carousel-thumbnail]", scope)
-        ?.dataset.index;
+        ?.dataset["index"];
       if (jump !== undefined) goTo(Number(jump));
     }
   }

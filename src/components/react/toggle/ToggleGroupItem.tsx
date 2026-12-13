@@ -1,5 +1,5 @@
 import { cx } from "../_unframework/cx";
-import { ToggleGroupContextKey, ToggleGroupValueKey } from "./ToggleGroup";
+import { type ToggleGroupContext, ToggleGroupContextKey, ToggleGroupValueKey } from "./ToggleGroup";
 import {
   type ToggleSize,
   type ToggleVariant,
@@ -39,7 +39,8 @@ export default function ToggleGroupItem({
 }: ToggleGroupItemProps & ToggleGroupItemSlots & ToggleGroupItemAttributes) {
   const none = useMemo((): string[] => [], []);
   const pressedValues = use(ToggleGroupValueKey) ?? refObject(none);
-  const group = use(ToggleGroupContextKey);
+  const alone = useMemo((): ToggleGroupContext | undefined => undefined, []);
+  const group = use(ToggleGroupContextKey) ?? refObject(alone);
   const pressed = useMemo(() => pressedValues.value.includes(value), [pressedValues, value]);
 
   return (
@@ -49,11 +50,11 @@ export default function ToggleGroupItem({
       data-value={value}
       data-state={pressed ? "on" : "off"}
       aria-pressed={pressed ? "true" : "false"}
-      disabled={disabled || (group?.disabled ?? false)}
+      disabled={disabled || (group.value?.disabled ?? false)}
       className={cx(
         toggleBase,
-        toggleVariants[variant ?? group?.variant ?? "default"],
-        toggleSizes[size ?? group?.size ?? "default"],
+        toggleVariants[variant ?? group.value?.variant ?? "default"],
+        toggleSizes[size ?? group.value?.size ?? "default"],
         "rounded-md",
         className,
       )}

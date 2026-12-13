@@ -152,7 +152,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -276,7 +276,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { ButtonGroup, ButtonGroupText, Input } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -334,7 +334,7 @@ import { ButtonGroup, ButtonGroupText, Input } from "@/components/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 
 Angular selector: `<uf-button-group>`
 
@@ -344,7 +344,7 @@ Angular selector: `<uf-button-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |  |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | The direction the component is laid out in. |
 
 Takes no children.
 
@@ -356,6 +356,6 @@ Angular selector: `<uf-button-group-separator>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 
 Angular selector: `<uf-button-group-text>`

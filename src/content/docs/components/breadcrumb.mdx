@@ -149,7 +149,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Breadcrumb } from "@/components/qwik";
 
 const items = [
@@ -218,7 +218,7 @@ const items = [
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` * | `BreadcrumbItemData[]` | — |  |
+| `items` * | `BreadcrumbItemData[]` | — | The items to show, in order. |
 
 \* Required.
 
@@ -226,8 +226,8 @@ const items = [
 
 | Slot | React / Solid prop | Slot props | Description |
 | --- | --- | --- | --- |
-| `item` | `renderItem` | `{ item: BreadcrumbItemData; index: number; current: boolean }` |  |
-| `separator` | `separator` | — |  |
+| `item` | `renderItem` | `{ item: BreadcrumbItemData; index: number; current: boolean }` | Replaces an item's content. |
+| `separator` | `separator` | — | Replaces the separator between items. |
 
 Angular selector: `<uf-breadcrumb>`
 
@@ -243,7 +243,7 @@ Angular selector: `<uf-breadcrumb-ellipsis>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `href` * | `string` | — |  |
+| `href` * | `string` | — | The URL of the page this item links to. |
 
 \* Required.
 

@@ -1,7 +1,9 @@
+import { Fallthrough } from "../_unframework/Fallthrough";
+import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
 import { modelText } from "../_unframework/modelText";
 import { writeModelText } from "../_unframework/writeModelText";
-import { Component, ElementRef, computed, inject, input, model } from "@angular/core";
+import { Component, ElementRef, computed, inject, input, model, viewChild } from "@angular/core";
 
 export type InputGroupInputType =
   | "text"
@@ -22,8 +24,8 @@ export interface InputGroupInputProps {
 
 @Component({
   selector: "uf-input-group-input",
-  imports: [ScopeAttributes],
-  host: { style: "display: contents" },
+  imports: [ScopeAttributes, Fallthrough],
+  host: { "[attr.class]": "null", "[attr.style]": "'display: contents;'" },
   preserveWhitespaces: false,
   template: `
     @let type = this.type();
@@ -36,6 +38,7 @@ export interface InputGroupInputProps {
       <input
         type="number"
         class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        [class]="this.class()"
         [attr.placeholder]="placeholder"
         [attr.disabled]="disabled ? '' : null"
         [attr.required]="required ? '' : null"
@@ -44,12 +47,16 @@ export interface InputGroupInputProps {
         #numberValueField
         [value]="modelText(numberValueField, this.numberValue(), { number: true })"
         (input)="writeModelText(this.numberValue, numberValueField, { number: true })"
+        [style]="this.style()"
+        [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
         [ufScope]="this.host"
+        #ufElement
       />
     } @else {
       <input
         [attr.type]="textType"
         class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        [class]="this.class()"
         [attr.placeholder]="placeholder"
         [attr.disabled]="disabled ? '' : null"
         [attr.required]="required ? '' : null"
@@ -58,7 +65,10 @@ export interface InputGroupInputProps {
         #valueField
         [value]="this.value()"
         (input)="this.value.set(valueField.value)"
+        [style]="this.style()"
+        [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
         [ufScope]="this.host"
+        #ufElement
       />
     }
   `,
@@ -75,6 +85,10 @@ export default class InputGroupInput {
     transform: (value) => (value === undefined ? false : value),
   });
   readonly name = input<string>();
+  readonly class = input<string>();
+  readonly style = input<Record<string, string | null | undefined>>();
+  readonly ufAttributes = input<Record<string, unknown>>();
+  readonly ufListeners = input<Listeners>();
   readonly value = model<string>("");
   readonly numberValue = model<number>();
   protected readonly textType = computed(
@@ -85,6 +99,7 @@ export default class InputGroupInput {
   );
   protected readonly modelText = modelText;
   protected readonly writeModelText = writeModelText;
+  readonly ufElement = viewChild<ElementRef<HTMLInputElement>>("ufElement");
   protected readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 }
 //# sourceMappingURL=input-group-input.ts.map

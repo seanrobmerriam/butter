@@ -41,7 +41,7 @@ export function otpSlots(root: EventTarget | null): HTMLInputElement[] {
 
 /** The index a slot input carries. */
 export function slotIndex(target: EventTarget | null): number {
-	return target instanceof HTMLElement ? Number(target.dataset.otpIndex ?? "-1") : -1;
+	return target instanceof HTMLElement ? Number(target.dataset["otpIndex"] ?? "-1") : -1;
 }
 
 /** Focuses and selects a slot. */

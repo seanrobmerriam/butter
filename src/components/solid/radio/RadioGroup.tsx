@@ -7,7 +7,6 @@ import {
   createSignal,
   mergeProps,
   splitProps,
-  untrack,
 } from "solid-js";
 
 export interface RadioGroupContext {
@@ -35,7 +34,9 @@ export interface RadioGroupSlots {
 
 export const RadioGroupValueKey = createContext<{ readonly value: string }>();
 
-export const RadioGroupContextKey = createContext<RadioGroupContext>();
+export const RadioGroupContextKey = createContext<{
+  readonly value: RadioGroupContext | undefined;
+}>();
 
 export default function RadioGroup(
   rawProps: RadioGroupProps &
@@ -88,6 +89,10 @@ export default function RadioGroup(
   }
 
   const checked = createMemo(() => value() ?? props.defaultValue);
+  const context = createMemo((): RadioGroupContext | undefined => ({
+    name: props.name,
+    disabled: props.disabled,
+  }));
 
   function onChange(event: Event) {
     const target = event.target;
@@ -104,7 +109,11 @@ export default function RadioGroup(
       }}
     >
       <RadioGroupContextKey.Provider
-        value={untrack(() => ({ name: props.name, disabled: props.disabled }))}
+        value={{
+          get value() {
+            return context();
+          },
+        }}
       >
         <div
           role="radiogroup"

@@ -35,7 +35,7 @@ export interface RadioGroupModels {
 export const RadioGroupValueKey = createContextId<ReadonlySignal<string>>(
   "astroaccess.radio-group.value",
 );
-export const RadioGroupContextKey = createContextId<RadioGroupContext>(
+export const RadioGroupContextKey = createContextId<ReadonlySignal<RadioGroupContext | undefined>>(
   "astroaccess.radio-group.context",
 );
 
@@ -80,7 +80,9 @@ export default component$<
 
     useContextProvider(RadioGroupValueKey, checked);
 
-    useContextProvider(RadioGroupContextKey, { name, disabled });
+    const context = useComputed$((): RadioGroupContext | undefined => ({ name, disabled }));
+
+    useContextProvider(RadioGroupContextKey, context);
 
     const onChange = $(async (event: Event) => {
       const target = event.target;

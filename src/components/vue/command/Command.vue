@@ -44,8 +44,8 @@ provide(CommandIdKey, id);
 function refresh() {
   const items = selectableItems(root.value);
   matches.value = items.length;
-  if (!items.some((item) => item.dataset.value === active.value))
-    active.value = items[0]?.dataset.value ?? "";
+  if (!items.some((item) => item.dataset["value"] === active.value))
+    active.value = items[0]?.dataset["value"] ?? "";
 }
 
 onMounted(() => refresh());
@@ -64,14 +64,14 @@ function onInput(event: Event) {
 
 function onClick(event: MouseEvent) {
   const item = ownTarget(event.target, event.currentTarget, "[data-command-item]", scope);
-  const value = item?.dataset.value;
-  if (value === undefined || item?.dataset.disabled === "true") return;
+  const value = item?.dataset["value"];
+  if (value === undefined || item?.dataset["disabled"] === "true") return;
   active.value = value;
   emit("select", value);
 }
 
 function onPoint(target: EventTarget | null, self: EventTarget | null) {
-  const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset.value;
+  const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset["value"];
   if (value !== undefined) active.value = value;
 }
 

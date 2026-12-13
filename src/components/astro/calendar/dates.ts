@@ -138,5 +138,5 @@ export function focusDay(root: Element | null, iso: string): void {
 export function dayOf(target: EventTarget | null): string | null {
 	if (!(target instanceof Element)) return null;
 	const button = target.closest<HTMLButtonElement>("[data-calendar-day]");
-	return button && !button.disabled ? (button.dataset.calendarDay ?? null) : null;
+	return button && !button.disabled ? (button.dataset["calendarDay"] ?? null) : null;
 }
