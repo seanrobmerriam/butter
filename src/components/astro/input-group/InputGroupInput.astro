@@ -1,5 +1,5 @@
 ---
-import { scopeAttributes } from "../_unframework/scopeAttributes";
+import type { HTMLAttributes } from "astro/types";
 
 export type InputGroupInputType =
   | "text"
@@ -18,9 +18,22 @@ export interface InputGroupInputProps {
   name?: string;
 }
 
-interface Props extends InputGroupInputProps {
+interface Props
+  extends
+    InputGroupInputProps,
+    Omit<
+      HTMLAttributes<"input">,
+      | "type"
+      | "placeholder"
+      | "disabled"
+      | "required"
+      | "name"
+      | "value"
+    > {
   value?: string;
   numberValue?: number;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
 }
 
 const {
@@ -31,6 +44,9 @@ const {
   name,
   value = "",
   numberValue,
+  class: className,
+  style,
+  ...attrs
 } = Astro.props;
 
 function getTextType(): "text" | "email" | "password" | "search" | "tel" | "url" {
@@ -44,25 +60,27 @@ const textType = getTextType();
 {type === "number" ? (
   <input
     type="number"
-    class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+    class:list={["flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50", className]}
     placeholder={placeholder}
     disabled={disabled}
     required={required}
     name={name}
     data-slot="input-group-control"
     value={numberValue}
-    {...scopeAttributes(Astro.props)}
+    style={style}
+    {...attrs}
   />
 ) : (
   <input
     type={textType}
-    class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+    class:list={["flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50", className]}
     placeholder={placeholder}
     disabled={disabled}
     required={required}
     name={name}
     data-slot="input-group-control"
     value={value}
-    {...scopeAttributes(Astro.props)}
+    style={style}
+    {...attrs}
   />
 )}

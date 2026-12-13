@@ -2,7 +2,7 @@
 
 <script lang="ts" module>
   import {
-    type TreeNode,
+    type TreeNodeData,
     firstChildRow,
     focusRow,
     parentRow,
@@ -11,7 +11,7 @@
   } from "./nodes";
 
   export interface TreeProps {
-    nodes: TreeNode[];
+    nodes: TreeNodeData[];
     label?: string;
     /** The branches open at first, when `v-model:expanded` isn't bound. */
     defaultExpanded?: string[];
@@ -41,7 +41,7 @@
   > &
     TreeProps & {
       expanded?: string[];
-      node?: Snippet<[{ node: TreeNode; open: boolean }]>;
+      node?: Snippet<[{ node: TreeNodeData; open: boolean }]>;
       class?: ClassValue;
       style?: string;
       ref?: HTMLElementTagNameMap["div"] | null;

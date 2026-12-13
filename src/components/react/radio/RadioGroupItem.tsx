@@ -1,5 +1,5 @@
 import { cx } from "../_unframework/cx";
-import { RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup";
+import { type RadioGroupContext, RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup";
 import {
   type ComponentPropsWithRef,
   use,
@@ -32,10 +32,11 @@ export default function RadioGroupItem({
 }: RadioGroupItemProps & RadioGroupItemAttributes) {
   const none = useMemo(() => "", []);
   const groupValue = use(RadioGroupValueKey) ?? refObject(none);
-  const group = use(RadioGroupContextKey);
+  const alone = useMemo((): RadioGroupContext | undefined => undefined, []);
+  const group = use(RadioGroupContextKey) ?? refObject(alone);
   const [picked, setPicked] = useState(groupValue.value);
   const pickedRef = useRef(picked);
-  const isDisabled = useMemo(() => disabled || (group?.disabled ?? false), [disabled, group]);
+  const isDisabled = useMemo(() => disabled || (group.value?.disabled ?? false), [disabled, group]);
 
   const previousGroupValue = useRef(groupValue.value);
   const onGroupValueChange = useEffectEvent((next: typeof groupValue.value) => {
@@ -62,7 +63,7 @@ export default function RadioGroupItem({
     >
       <input
         type="radio"
-        name={group?.name ?? name ?? ""}
+        name={group.value?.name ?? name ?? ""}
         value={value}
         disabled={isDisabled}
         className="peer sr-only"

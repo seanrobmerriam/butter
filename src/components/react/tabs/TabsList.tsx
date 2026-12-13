@@ -1,7 +1,7 @@
 import { cx } from "../_unframework/cx";
-import { TabsContextKey } from "./Tabs";
+import { type TabsContext, TabsContextKey } from "./Tabs";
 import { moveTabFocus } from "./keys";
-import { type ComponentPropsWithRef, type ReactNode, use, useState } from "react";
+import { type ComponentPropsWithRef, type ReactNode, use, useMemo } from "react";
 
 export interface TabsListSlots {
   children?: ReactNode;
@@ -16,8 +16,9 @@ export default function TabsList({
   onKeyDown,
   ...attributes
 }: TabsListSlots & TabsListAttributes) {
-  const tabs = use(TabsContextKey);
-  const [vertical] = useState(tabs?.orientation === "vertical");
+  const alone = useMemo((): TabsContext | undefined => undefined, []);
+  const tabs = use(TabsContextKey) ?? refObject(alone);
+  const vertical = useMemo(() => tabs.value?.orientation === "vertical", [tabs]);
 
   return (
     <div
@@ -30,7 +31,7 @@ export default function TabsList({
         className,
       )}
       data-tabs-list="true"
-      data-orientation={tabs?.orientation}
+      data-orientation={tabs.value?.orientation}
       onKeyDown={(event) => {
         if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key))
           event.preventDefault();
@@ -43,5 +44,14 @@ export default function TabsList({
       {children}
     </div>
   );
+}
+
+/** A provided ref as its consumers read it: a `value` getter over the state. */
+function refObject<T>(value: T): { readonly value: T } {
+  return {
+    get value() {
+      return value;
+    },
+  };
 }
 //# sourceMappingURL=TabsList.tsx.map

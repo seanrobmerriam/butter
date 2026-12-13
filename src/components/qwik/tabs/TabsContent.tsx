@@ -1,4 +1,4 @@
-import { TabsContextKey, TabsValueKey } from "./Tabs";
+import { type TabsContext, TabsContextKey, TabsValueKey } from "./Tabs";
 import { tabId } from "./url";
 import {
   type CSSProperties,
@@ -22,14 +22,17 @@ export default component$<
   const selected = useContext(TabsValueKey, (provided?) =>
     provided === undefined ? none : provided,
   );
-  const tabs = useContext(TabsContextKey, (provided?) => provided);
+  const alone = useComputed$((): TabsContext | undefined => undefined);
+  const tabs = useContext(TabsContextKey, (provided?) =>
+    provided === undefined ? alone : provided,
+  );
   const active = useComputed$(() => selected.value === value);
 
   return (
     <div
       role="tabpanel"
-      id={tabs ? tabId(tabs.idBase, "panel", value) : undefined}
-      aria-labelledby={tabs ? tabId(tabs.idBase, "trigger", value) : undefined}
+      id={tabs.value ? tabId(tabs.value.idBase, "panel", value) : undefined}
+      aria-labelledby={tabs.value ? tabId(tabs.value.idBase, "trigger", value) : undefined}
       tabIndex={0}
       data-tabs-content="true"
       data-value={value}

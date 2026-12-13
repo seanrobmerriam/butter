@@ -57,11 +57,13 @@ export function buttonClasses(
 	size: ButtonSize = "default",
 	iconOnly = false,
 	pill = false,
-): string[] {
+): string {
+	// A string rather than an array: Angular's output joins a class list with spaces, which would
+	// put commas inside a nested array.
 	return [
 		baseStyles,
 		variantStyles[variant],
 		iconOnly ? iconOnlySizeStyles[size] : sizeStyles[size],
 		pill ? "rounded-full" : radiusStyles[size],
-	];
+	].join(" ");
 }

@@ -59,7 +59,9 @@ const scope = "[data-file-upload]";
 
 export const FileUploadFilesKey = createContext<{ readonly value: File[] } | undefined>(undefined);
 
-export const FileUploadOptionsKey = createContext<FileUploadOptions | undefined>(undefined);
+export const FileUploadOptionsKey = createContext<
+  { readonly value: FileUploadOptions | undefined } | undefined
+>(undefined);
 
 export default function FileUpload({
   multiple = false,
@@ -103,7 +105,11 @@ export default function FileUpload({
   const errorsRef = useRef(errors);
   const current = useMemo(() => files, [files]);
   const fileUploadFilesValue = refObject(current);
-  const [fileUploadOptionsValue] = useState({ multiple, accept, disabled });
+  const context = useMemo(
+    (): FileUploadOptions | undefined => ({ multiple, accept, disabled }),
+    [multiple, accept, disabled],
+  );
+  const fileUploadOptionsValue = refObject(context);
 
   function input(): HTMLInputElement | null {
     const part = ownPart(root.current, "[data-file-upload-input]", scope);
@@ -135,7 +141,7 @@ export default function FileUpload({
     const self = event.currentTarget;
     const removeButton = ownTarget(event.target, self, "[data-file-upload-remove]", scope);
     if (removeButton) {
-      remove(Number(removeButton.dataset.index ?? "-1"));
+      remove(Number(removeButton.dataset["index"] ?? "-1"));
       return;
     }
     if (disabledRef.current) return;

@@ -1,6 +1,14 @@
 import { modelText } from "../_unframework/modelText";
-import { scopeAttributes } from "../_unframework/scopeAttributes";
-import { $, type QRL, component$, useComputed$, useSignal } from "@qwik.dev/core";
+import {
+  $,
+  type CSSProperties,
+  type ClassList,
+  type PropsOf,
+  type QRL,
+  component$,
+  useComputed$,
+  useSignal,
+} from "@qwik.dev/core";
 
 export type InputType = "text" | "email" | "password" | "search" | "tel" | "url" | "number";
 
@@ -30,7 +38,25 @@ const classes = [
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50",
 ].join(" ");
 
-export default component$<InputProps & InputModels>(
+export default component$<
+  InputProps &
+    InputModels &
+    Omit<
+      PropsOf<"input">,
+      | "type"
+      | "placeholder"
+      | "disabled"
+      | "required"
+      | "name"
+      | "value"
+      | "onValueChange$"
+      | "numberValue"
+      | "onNumberValueChange$"
+      | "ref"
+      | "class"
+      | "style"
+    > & { class?: ClassList; style?: CSSProperties }
+>(
   ({
     type = "text",
     placeholder,
@@ -41,6 +67,9 @@ export default component$<InputProps & InputModels>(
     onValueChange$,
     numberValue: numberValueProp,
     onNumberValueChange$,
+    class: className,
+    style,
+    onInput$,
     ...attributes
   }) => {
     const valueLocal = useSignal<string>("");
@@ -75,27 +104,32 @@ export default component$<InputProps & InputModels>(
         {type === "number" ? (
           <input
             type="number"
-            class={classes}
+            class={[classes, className]}
             placeholder={placeholder}
             disabled={disabled}
             required={required}
             name={name}
             ref={numberValueInput}
             value={modelText.shown(numberValueInput.value, currentNumberValue, { number: true })}
-            onInput$={(_, element) => setNumberValue(modelText.read(element, { number: true }))}
-            {...scopeAttributes(attributes)}
+            onInput$={[
+              $((_, element) => setNumberValue(modelText.read(element, { number: true }))),
+              onInput$,
+            ]}
+            style={style}
+            {...attributes}
           />
         ) : (
           <input
             type={textType.value}
-            class={classes}
+            class={[classes, className]}
             placeholder={placeholder}
             disabled={disabled}
             required={required}
             name={name}
             value={currentValue}
-            onInput$={(_, element) => setValue(element.value)}
-            {...scopeAttributes(attributes)}
+            onInput$={[$((_, element) => setValue(element.value)), onInput$]}
+            style={style}
+            {...attributes}
           />
         )}
       </>

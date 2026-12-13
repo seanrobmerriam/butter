@@ -1,7 +1,15 @@
 import { cx } from "../_unframework/cx";
 import { modelText } from "../_unframework/modelText";
-import { scopeAttributes } from "../_unframework/scopeAttributes";
-import { Show, createMemo, createSignal, mergeProps, untrack } from "solid-js";
+import {
+  type ComponentProps,
+  type JSX,
+  Show,
+  createMemo,
+  createSignal,
+  mergeProps,
+  splitProps,
+  untrack,
+} from "solid-js";
 
 export type InputType = "text" | "email" | "password" | "search" | "tel" | "url" | "number";
 
@@ -31,11 +39,43 @@ const classes = [
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50",
 ].join(" ");
 
-export default function Input(rawProps: InputProps & InputModels) {
+export default function Input(
+  rawProps: InputProps &
+    InputModels &
+    Omit<
+      ComponentProps<"input">,
+      | "type"
+      | "placeholder"
+      | "disabled"
+      | "required"
+      | "name"
+      | "value"
+      | "children"
+      | "style"
+      | "onInput"
+    > & {
+      style?: JSX.CSSProperties;
+      onInput?: Extract<ComponentProps<"input">["onInput"], (event: never) => void>;
+    },
+) {
   const props = mergeProps(
     { type: "text", disabled: false, required: false } satisfies Partial<InputProps>,
     rawProps,
   );
+  const [, others] = splitProps(props, [
+    "type",
+    "placeholder",
+    "disabled",
+    "required",
+    "name",
+    "value",
+    "numberValue",
+    "onValueChange",
+    "onNumberValueChange",
+    "class",
+    "onInput",
+  ]);
+
   const [localValue, setLocalValue] = createSignal<string>("");
   const value = () => (props.value === undefined ? localValue() : props.value);
 
@@ -65,27 +105,31 @@ export default function Input(rawProps: InputProps & InputModels) {
         fallback={
           <input
             type={textType()}
-            class={cx(classes)}
+            class={cx(classes, props.class)}
             placeholder={props.placeholder}
             disabled={props.disabled}
             required={props.required}
             name={props.name}
             value={value()}
-            onInput={(event) => setValue(event.currentTarget.value)}
-            {...scopeAttributes(props)}
+            onInput={(event) => {
+              setValue(event.currentTarget.value);
+              props.onInput?.(event);
+            }}
+            {...others}
           />
         }
       >
         <input
           type="number"
-          class={cx(classes)}
+          class={cx(classes, props.class)}
           placeholder={props.placeholder}
           disabled={props.disabled}
           required={props.required}
           name={props.name}
           value={untrack(numberValue) ?? ""}
           ref={modelText(numberValue, setNumberValue, { number: true })}
-          {...scopeAttributes(props)}
+          onInput={(event) => props.onInput?.(event)}
+          {...others}
         />
       </Show>
     </>

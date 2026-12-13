@@ -3,12 +3,12 @@ import { cx } from "../_unframework/cx";
 import HugeIcon from "../icon/HugeIcon";
 import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
 import { TreeExpandedKey } from "./Tree";
-import type { TreeNode } from "./nodes";
+import type { TreeNodeData } from "./nodes";
 import { type ComponentProps, type JSX, Show, createMemo, splitProps, useContext } from "solid-js";
 import { Dynamic } from "solid-js/web";
 
 export interface TreeBranchProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   /** 1 for the tree's top level. */
   level: number;
   /** The tree's accessible name, at the top level. */
@@ -16,7 +16,7 @@ export interface TreeBranchProps {
 }
 
 export interface TreeBranchSlots {
-  node?: (props: { node: TreeNode; open: boolean }) => JSX.Element;
+  node?: (props: { node: TreeNodeData; open: boolean }) => JSX.Element;
 }
 
 const rowClasses =

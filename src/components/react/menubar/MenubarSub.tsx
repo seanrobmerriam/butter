@@ -64,7 +64,7 @@ export default function MenubarSub({
   }, [open]);
 
   function clearTimer() {
-    if (timerRef.current !== null) clearTimeout(timerRef.current);
+    clearTimeout(timerRef.current ?? undefined);
     timerRef.current = null;
     setTimer(timerRef.current);
   }

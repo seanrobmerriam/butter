@@ -205,7 +205,7 @@ export default function Carousel({
 
   const onUnmount = useEffectEvent(() => {
     window.removeEventListener("resize", onResize);
-    if (timerRef.current !== null) clearInterval(timerRef.current);
+    clearInterval(timerRef.current ?? undefined);
   });
   useEffect(() => () => onUnmount(), []);
 
@@ -216,7 +216,7 @@ export default function Carousel({
     else if (ownTarget(target, self, "[data-carousel-next]", scope)) goTo(indexRef.current + 1);
     else {
       const jump = ownTarget(target, self, "[data-carousel-dot], [data-carousel-thumbnail]", scope)
-        ?.dataset.index;
+        ?.dataset["index"];
       if (jump !== undefined) goTo(Number(jump));
     }
   }

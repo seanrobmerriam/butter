@@ -153,10 +153,10 @@ const navButton =
                       role="gridcell"
                       [attr.data-calendar-day]="day.iso"
                       [attr.aria-label]="day.label"
-                      [attr.aria-selected]="state(day.iso).selected ? 'true' : undefined"
-                      [attr.disabled]="state(day.iso).disabled || (day.outside && count > 1) ? '' : null"
+                      [attr.aria-selected]="dayState(day.iso).selected ? 'true' : undefined"
+                      [attr.disabled]="dayState(day.iso).disabled || (day.outside && count > 1) ? '' : null"
                       [attr.tabindex]="day.iso === focusTarget && !(day.outside && count > 1) ? 0 : -1"
-                      [class]="dayClasses(state(day.iso), day.outside, count > 1)"
+                      [class]="dayClasses(dayState(day.iso), day.outside, count > 1)"
                     >{{ day.day }}</button>
                   }
                 </div>
@@ -260,7 +260,7 @@ export default class Calendar implements OnInit {
     );
   }
 
-  protected state(iso: string): DayState {
+  protected dayState(iso: string): DayState {
     const start = this.mode() === "range" ? this.from() === iso : this.value() === iso;
     const end = this.mode() === "range" && this.to() !== "" && this.to() === iso;
     const inRange =

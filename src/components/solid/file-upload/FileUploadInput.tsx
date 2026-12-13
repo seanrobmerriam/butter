@@ -1,5 +1,5 @@
-import { FileUploadOptionsKey } from "./FileUpload";
-import { type ComponentProps, type JSX, splitProps, useContext } from "solid-js";
+import { type FileUploadOptions, FileUploadOptionsKey } from "./FileUpload";
+import { type ComponentProps, type JSX, createMemo, splitProps, useContext } from "solid-js";
 
 export interface FileUploadInputProps {
   name?: string;
@@ -11,15 +11,20 @@ export default function FileUploadInput(
 ) {
   const [, others] = splitProps(props, ["name", "class"]);
 
-  const options = useContext(FileUploadOptionsKey);
+  const alone = createMemo((): FileUploadOptions | undefined => undefined);
+  const options = useContext(FileUploadOptionsKey) ?? {
+    get value() {
+      return alone();
+    },
+  };
 
   return (
     <input
       type="file"
       name={props.name}
-      multiple={options?.multiple ?? false}
-      accept={options?.accept || undefined}
-      disabled={options?.disabled ?? false}
+      multiple={options.value?.multiple ?? false}
+      accept={options.value?.accept || undefined}
+      disabled={options.value?.disabled ?? false}
       class={props.class ? `sr-only ${props.class}` : "sr-only"}
       tabindex="-1"
       data-file-upload-input="true"

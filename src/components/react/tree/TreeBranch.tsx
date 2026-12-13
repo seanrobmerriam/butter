@@ -2,11 +2,11 @@ import { cx } from "../_unframework/cx";
 import HugeIcon from "../icon/HugeIcon";
 import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
 import { TreeExpandedKey } from "./Tree";
-import type { TreeNode } from "./nodes";
+import type { TreeNodeData } from "./nodes";
 import { type ComponentPropsWithRef, type ReactNode, use, useMemo } from "react";
 
 export interface TreeBranchProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   /** 1 for the tree's top level. */
   level: number;
   /** The tree's accessible name, at the top level. */
@@ -14,7 +14,7 @@ export interface TreeBranchProps {
 }
 
 export interface TreeBranchSlots {
-  renderNode?: (props: { node: TreeNode; open: boolean }) => ReactNode;
+  renderNode?: (props: { node: TreeNodeData; open: boolean }) => ReactNode;
 }
 
 export type TreeBranchAttributes = Omit<

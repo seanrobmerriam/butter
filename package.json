@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "docs:components": "node scripts/component-docs/generate.mjs"
+    "docs:components": "node scripts/component-docs/generate.mjs",
+    "build:components": "pnpm --dir library build"
   },
   "dependencies": {
     "@astrojs/check": "latest",
@@ -22,5 +23,6 @@
     "tailwindcss": "latest",
     "typescript": "^6.0.3",
     "vue": "^3.5.47"
-  }
+  },
+  "license": "MIT"
 }

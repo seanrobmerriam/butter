@@ -48,9 +48,9 @@ const scope = "[data-toggle-group]";
 export const ToggleGroupValueKey = createContextId<ReadonlySignal<string[]>>(
   "astroaccess.toggle-group.value",
 );
-export const ToggleGroupContextKey = createContextId<ToggleGroupContext>(
-  "astroaccess.toggle-group.context",
-);
+export const ToggleGroupContextKey = createContextId<
+  ReadonlySignal<ToggleGroupContext | undefined>
+>("astroaccess.toggle-group.context");
 
 export default component$<
   ToggleGroupProps &
@@ -95,11 +95,17 @@ export default component$<
 
     useContextProvider(ToggleGroupValueKey, pressed);
 
-    useContextProvider(ToggleGroupContextKey, { variant, size, disabled });
+    const context = useComputed$((): ToggleGroupContext | undefined => ({
+      variant,
+      size,
+      disabled,
+    }));
+
+    useContextProvider(ToggleGroupContextKey, context);
 
     const onClick = $(async (event: MouseEvent, element: Element) => {
       const item = ownTarget(event.target, element, "[data-toggle-group-item]", scope);
-      const itemValue = item?.dataset.value;
+      const itemValue = item?.dataset["value"];
       if (itemValue === undefined || item?.hasAttribute("disabled")) return;
       const current = pressed.value;
       if (current.includes(itemValue)) await setValue(current.filter((v) => v !== itemValue));

@@ -1,6 +1,7 @@
 <svelte:options runes={true} preserveWhitespace={false} />
 
 <script lang="ts" module>
+  import type { TabsContext } from "./Tabs.svelte";
   import { tabId } from "./url";
 
   export interface TabsContentProps {
@@ -34,7 +35,10 @@
   const selected = hasContext(TabsValueKey)
     ? getContext<(typeof TabsValueKey)["__value"]>(TabsValueKey)
     : refObject(() => none);
-  const tabs = getContext<(typeof TabsContextKey)["__value"] | undefined>(TabsContextKey);
+  const alone = $derived.by((): TabsContext | undefined => undefined);
+  const tabs = hasContext(TabsContextKey)
+    ? getContext<(typeof TabsContextKey)["__value"]>(TabsContextKey)
+    : refObject(() => alone);
   const active = $derived(selected.value === value);
 
   function refObject<T>(get: () => T): { readonly value: T } {
@@ -48,8 +52,8 @@
 
 <div
   role="tabpanel"
-  id={tabs ? tabId(tabs.idBase, "panel", value) : undefined}
-  aria-labelledby={tabs ? tabId(tabs.idBase, "trigger", value) : undefined}
+  id={tabs.value ? tabId(tabs.value.idBase, "panel", value) : undefined}
+  aria-labelledby={tabs.value ? tabId(tabs.value.idBase, "trigger", value) : undefined}
   tabindex="0"
   data-tabs-content="true"
   data-value={value}

@@ -2,7 +2,7 @@ import { Fallthrough } from "../_unframework/Fallthrough";
 import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
 import { moveTabFocus } from "./keys";
-import { TabsContextKey } from "./tabs";
+import { type TabsContext, TabsContextKey } from "./tabs";
 import {
   Component,
   ElementRef,
@@ -14,6 +14,15 @@ import {
   untracked,
   viewChild,
 } from "@angular/core";
+
+/** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
+function refObject<T>(ref: () => T): { readonly value: T } {
+  return {
+    get value() {
+      return ref();
+    },
+  };
+}
 
 @Component({
   selector: "uf-tabs-list",
@@ -30,7 +39,7 @@ import {
       class="relative flex rounded-lg bg-muted p-1 text-muted-foreground gap-1"
       [class]="[vertical ? 'flex-col h-auto w-full' : 'w-fit h-10 items-center justify-center', this.class()].join(' ')"
       data-tabs-list="true"
-      [attr.data-orientation]="'data-orientation' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-orientation'] : tabs?.orientation"
+      [attr.data-orientation]="'data-orientation' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-orientation'] : tabs.value?.orientation"
       (keydown)="onKeydown($event)"
       [style]="this.style()"
       [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
@@ -48,20 +57,19 @@ export default class TabsList implements OnInit {
   readonly ufListeners = input<Listeners>();
   readonly ufElement = viewChild<ElementRef<HTMLDivElement>>("ufElement");
   private readonly injector = inject(Injector);
+  private readonly alone = computed((): TabsContext | undefined => undefined);
   protected readonly tabs = computed(() =>
     untracked(
       () =>
-        this.injector.get(TabsContextKey, null, { optional: true, skipSelf: true }) ?? undefined,
+        this.injector.get(TabsContextKey, null, { optional: true, skipSelf: true }) ??
+        refObject(this.alone),
     ),
   );
-  protected readonly vertical = computed(() =>
-    untracked(() => this.tabs()?.orientation === "vertical"),
-  );
+  protected readonly vertical = computed(() => this.tabs().value?.orientation === "vertical");
 
   ngOnInit(): void {
     // Read once the inputs are set: these keep the values they start with.
     this.tabs();
-    this.vertical();
   }
 
   protected onKeydown(event: KeyboardEvent) {

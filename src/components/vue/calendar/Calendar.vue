@@ -68,7 +68,7 @@ const canPrev = computed(() => !(min && shiftDate(firstMonth.value, -1) < min));
 const canNext = computed(() => !(max && monthOf(firstMonth.value, count.value) > max));
 const liveLabel = computed(() => grid.value.map((month) => month.label).join(" – "));
 
-function state(iso: string): DayState {
+function dayState(iso: string): DayState {
   const start = mode === "range" ? from.value === iso : value.value === iso;
   const end = mode === "range" && to.value !== "" && to.value === iso;
   const inRange =
@@ -237,10 +237,10 @@ function onKeydown_1(event: KeyboardEvent) {
               role="gridcell"
               :data-calendar-day="day.iso"
               :aria-label="day.label"
-              :aria-selected="state(day.iso).selected ? 'true' : undefined"
-              :disabled="state(day.iso).disabled || (day.outside && count > 1)"
+              :aria-selected="dayState(day.iso).selected ? 'true' : undefined"
+              :disabled="dayState(day.iso).disabled || (day.outside && count > 1)"
               :tabindex="day.iso === focusTarget && !(day.outside && count > 1) ? 0 : -1"
-              :class="dayClasses(state(day.iso), day.outside, count > 1)"
+              :class="dayClasses(dayState(day.iso), day.outside, count > 1)"
             >{{ day.day }}</button>
           </div>
         </div>

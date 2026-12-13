@@ -48,7 +48,9 @@ export type RadioGroupAttributes = Omit<
 
 export const RadioGroupValueKey = createContext<{ readonly value: string } | undefined>(undefined);
 
-export const RadioGroupContextKey = createContext<RadioGroupContext | undefined>(undefined);
+export const RadioGroupContextKey = createContext<
+  { readonly value: RadioGroupContext | undefined } | undefined
+>(undefined);
 
 export default function RadioGroup({
   name,
@@ -79,7 +81,11 @@ export default function RadioGroup({
 
   const checked = useMemo(() => value ?? defaultValue, [value, defaultValue]);
   const radioGroupValueValue = refObject(checked);
-  const [radioGroupContextValue] = useState({ name, disabled });
+  const context = useMemo(
+    (): RadioGroupContext | undefined => ({ name, disabled }),
+    [name, disabled],
+  );
+  const radioGroupContextValue = refObject(context);
 
   function onChange(event: Event) {
     const target = event.target;

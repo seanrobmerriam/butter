@@ -1,6 +1,6 @@
 import { cx } from "../_unframework/cx";
 import { scopeAttributes } from "../_unframework/scopeAttributes";
-import { InputOTPContextKey, InputOTPValueKey } from "./InputOTP";
+import { type InputOTPContext, InputOTPContextKey, InputOTPValueKey } from "./InputOTP";
 import { cleanChar } from "./otp";
 import {
   type ComponentPropsWithoutRef,
@@ -38,7 +38,8 @@ export default function InputOTPSlot({
 }: InputOTPSlotProps & InputOTPSlotAttributes) {
   const empty = useMemo(() => "", []);
   const value = use(InputOTPValueKey) ?? refObject(empty);
-  const otp = use(InputOTPContextKey);
+  const alone = useMemo((): InputOTPContext | undefined => undefined, []);
+  const otp = use(InputOTPContextKey) ?? refObject(alone);
   const [char, setChar] = useState(() => (value.value[index] ?? "").trim());
   const charRef = useRef(char);
 
@@ -56,7 +57,7 @@ export default function InputOTPSlot({
   }, [watchedNext]);
 
   function sanitize() {
-    charRef.current = cleanChar(charRef.current, otp?.pattern ?? "^[0-9]*$");
+    charRef.current = cleanChar(charRef.current, otp.value?.pattern ?? "^[0-9]*$");
     setChar(charRef.current);
   }
 
@@ -71,7 +72,7 @@ export default function InputOTPSlot({
         type="text"
         inputMode="numeric"
         autoComplete="one-time-code"
-        disabled={otp?.disabled ?? false}
+        disabled={otp.value?.disabled ?? false}
         className={cx(
           "relative w-10 h-12 text-center text-lg font-medium",
           "bg-background border border-input rounded-md",

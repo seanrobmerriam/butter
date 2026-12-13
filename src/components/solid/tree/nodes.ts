@@ -1,8 +1,8 @@
-export interface TreeNode {
+export interface TreeNodeData {
 	/** Unique within the tree. */
 	id: string;
 	label: string;
-	children?: TreeNode[];
+	children?: TreeNodeData[];
 	/** Renders a leaf as a link. */
 	href?: string;
 }
@@ -18,7 +18,7 @@ export function visibleRows(tree: Element | null): HTMLElement[] {
 /** The id a row carries. */
 export function rowId(target: EventTarget | null): string | null {
 	if (!(target instanceof Element)) return null;
-	return target.closest<HTMLElement>("[data-tree-row]")?.dataset.id ?? null;
+	return target.closest<HTMLElement>("[data-tree-row]")?.dataset["id"] ?? null;
 }
 
 /** Whether a row has children. */

@@ -2,7 +2,7 @@
 import HugeIcon from "../icon/HugeIcon.vue";
 import { Cancel01Icon } from "../icon/icons";
 import { focusEdge } from "../lib/dom";
-import { SheetIdsKey, SheetOpenKey } from "./Sheet.vue";
+import { SheetDurationKey, SheetIdsKey, SheetOpenKey } from "./Sheet.vue";
 import { computed, inject, useTemplateRef } from "vue";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
@@ -26,6 +26,18 @@ const floatingSideStyles: Record<SheetSide, string> = {
   bottom: "inset-x-2 bottom-2 rounded-lg border",
   left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
 };
+const closedStyles: Record<SheetSide, string> = {
+  top: "hidden -translate-y-full",
+  right: "hidden translate-x-full",
+  bottom: "hidden translate-y-full",
+  left: "hidden -translate-x-full",
+};
+const openStyles: Record<SheetSide, string> = {
+  top: "translate-y-0 starting:-translate-y-full",
+  right: "translate-x-0 starting:translate-x-full",
+  bottom: "translate-y-0 starting:translate-y-full",
+  left: "translate-x-0 starting:-translate-x-full",
+};
 
 const {
   side = "right",
@@ -36,6 +48,8 @@ defineSlots<{ default?(): unknown }>();
 
 const closed = computed(() => false);
 const open = inject(SheetOpenKey, closed);
+const standard = computed(() => 500);
+const duration = inject(SheetDurationKey, standard);
 const ids = inject(SheetIdsKey, undefined);
 const content = useTemplateRef<HTMLDivElement>("content");
 
@@ -56,8 +70,9 @@ function wrapTo(edge: "first" | "last") {
     data-sheet-content="true"
     :data-side="side"
     :data-state="open ? 'open' : 'closed'"
-    class="fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none"
-    :class="[floating ? floatingSideStyles[side] : sideStyles[side], open ? null : 'hidden']"
+    class="fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none transition-[translate,display] transition-discrete ease-in-out motion-reduce:transition-none"
+    :class="[floating ? floatingSideStyles[side] : sideStyles[side], open ? openStyles[side] : closedStyles[side]]"
+    :style="{ 'transition-duration': `${duration}ms` }"
   >
     <span tabindex="0" aria-hidden="true" data-focus-guard="true" @focus="wrapTo('last')"></span>
     <slot />

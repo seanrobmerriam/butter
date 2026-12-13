@@ -30,9 +30,9 @@ export const RadioGroupValueKey = new InjectionToken<{ readonly value: string }>
   "astroaccess.radio-group.value",
 );
 
-export const RadioGroupContextKey = new InjectionToken<RadioGroupContext>(
-  "astroaccess.radio-group.context",
-);
+export const RadioGroupContextKey = new InjectionToken<{
+  readonly value: RadioGroupContext | undefined;
+}>("astroaccess.radio-group.context");
 
 /** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
 function refObject<T>(ref: () => T): { readonly value: T } {
@@ -48,13 +48,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
   imports: [ScopeAttributes, Fallthrough],
   providers: [
     { provide: RadioGroupValueKey, useFactory: () => refObject(inject(RadioGroup).checked) },
-    {
-      provide: RadioGroupContextKey,
-      useFactory: () => {
-        const radioGroup = inject(RadioGroup);
-        return { name: radioGroup.name(), disabled: radioGroup.disabled() };
-      },
-    },
+    { provide: RadioGroupContextKey, useFactory: () => refObject(inject(RadioGroup).context) },
   ],
   host: { "[attr.class]": "null", "[attr.style]": "'display: contents;'" },
   preserveWhitespaces: false,
@@ -102,6 +96,10 @@ export default class RadioGroup {
   readonly value = model<string>();
   readonly ufElement = viewChild<ElementRef<HTMLDivElement>>("ufElement");
   readonly checked = computed(() => this.value() ?? this.defaultValue());
+  readonly context = computed((): RadioGroupContext | undefined => ({
+    name: this.name(),
+    disabled: this.disabled(),
+  }));
 
   protected onChange(event: Event) {
     const target = event.target;

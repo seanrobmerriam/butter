@@ -22,7 +22,7 @@ export interface InputOTPProps {
 export const InputOTPValueKey: InjectionKey<ComputedRef<string>> = Symbol(
   "astroaccess.input-otp.value",
 );
-export const InputOTPContextKey: InjectionKey<InputOTPContext> = Symbol(
+export const InputOTPContextKey: InjectionKey<ComputedRef<InputOTPContext | undefined>> = Symbol(
   "astroaccess.input-otp.context",
 );
 </script>
@@ -56,7 +56,12 @@ const source = computed(() => patternSource(pattern));
 
 provide(InputOTPValueKey, current);
 
-provide(InputOTPContextKey, { pattern: patternSource(pattern), disabled });
+const context = computed((): InputOTPContext | undefined => ({
+  pattern: patternSource(pattern),
+  disabled,
+}));
+
+provide(InputOTPContextKey, context);
 
 function write(next: string) {
   value.value = next;

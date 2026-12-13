@@ -1,5 +1,5 @@
 ---
-import type { SheetOpenKey } from "./Sheet.astro";
+import type { SheetDurationKey, SheetOpenKey } from "./Sheet.astro";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {
@@ -18,13 +18,15 @@ const {
 
 const closed = false as boolean;
 const open = closed as SheetOpenKey;
+const standard = 500 as number;
+const duration = standard as SheetDurationKey;
 ---
 
 <div
-  class:list={["fixed inset-0 z-50 bg-overlay/10 backdrop-blur-sm transition-opacity", open ? null : "hidden", className]}
+  class:list={["fixed inset-0 z-50 bg-overlay/10 backdrop-blur-sm", "transition-[opacity,display] transition-discrete motion-reduce:transition-none", open ? "opacity-100 starting:opacity-0" : "hidden opacity-0", className]}
+  style={{ transitionDuration: `${duration}ms`, ...style }}
   data-sheet-overlay={"data-sheet-overlay" in Astro.props ? dataSheetOverlay : "true"}
   data-state={"data-state" in Astro.props ? dataState : open ? "open" : "closed"}
   aria-hidden={"aria-hidden" in Astro.props ? ariaHidden : "true"}
-  style={style}
   {...attrs}
 ></div>

@@ -34,7 +34,7 @@ function onClick(event: MouseEvent) {
     "[data-accordion-trigger]",
     "[data-accordion]",
   );
-  const item = trigger?.dataset.value;
+  const item = trigger?.dataset["value"];
   if (item === undefined) return;
   const current = open.value;
   if (current.includes(item)) value.value = current.filter((v) => v !== item);

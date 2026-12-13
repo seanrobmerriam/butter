@@ -166,7 +166,7 @@ export default function Calendar({
   );
   const liveLabel = useMemo(() => grid.map((month) => month.label).join(" – "), [grid]);
 
-  function state(iso: string): DayState {
+  function dayState(iso: string): DayState {
     const start = mode === "range" ? from === iso : value === iso;
     const end = mode === "range" && to !== "" && to === iso;
     const inRange = mode === "range" && from !== "" && to !== "" && iso > from && iso < to;
@@ -369,10 +369,10 @@ export default function Calendar({
                       role="gridcell"
                       data-calendar-day={day.iso}
                       aria-label={day.label}
-                      aria-selected={state(day.iso).selected ? "true" : undefined}
-                      disabled={state(day.iso).disabled || (day.outside && count > 1)}
+                      aria-selected={dayState(day.iso).selected ? "true" : undefined}
+                      disabled={dayState(day.iso).disabled || (day.outside && count > 1)}
                       tabIndex={day.iso === focusTarget && !(day.outside && count > 1) ? 0 : -1}
-                      className={cx(dayClasses(state(day.iso), day.outside, count > 1))}
+                      className={cx(dayClasses(dayState(day.iso), day.outside, count > 1))}
                     >
                       {day.day}
                     </button>

@@ -1,6 +1,6 @@
 ---
 import { scopeAttributes } from "../_unframework/scopeAttributes";
-import type { InputOTPContextKey, InputOTPValueKey } from "./InputOTP.astro";
+import type { InputOTPContext, InputOTPContextKey, InputOTPValueKey } from "./InputOTP.astro";
 import type { HTMLAttributes } from "astro/types";
 
 export interface InputOTPSlotProps {
@@ -39,7 +39,8 @@ function withoutScope(rest: object): Record<string, unknown> {
 
 const empty = "" as string;
 const value = empty as InputOTPValueKey;
-const otp = undefined as InputOTPContextKey | undefined;
+const alone = undefined as InputOTPContext | undefined;
+const otp = alone as InputOTPContextKey;
 const char = (value[index] ?? "").trim();
 ---
 

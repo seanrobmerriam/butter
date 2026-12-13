@@ -1,6 +1,7 @@
 <svelte:options runes={true} preserveWhitespace={false} />
 
 <script lang="ts" module>
+  import type { InputOTPContext } from "./InputOTP.svelte";
   import { cleanChar } from "./otp";
 
   export interface InputOTPSlotProps {
@@ -42,7 +43,10 @@
   const value = hasContext(InputOTPValueKey)
     ? getContext<(typeof InputOTPValueKey)["__value"]>(InputOTPValueKey)
     : refObject(() => empty);
-  const otp = getContext<(typeof InputOTPContextKey)["__value"] | undefined>(InputOTPContextKey);
+  const alone = $derived.by((): InputOTPContext | undefined => undefined);
+  const otp = hasContext(InputOTPContextKey)
+    ? getContext<(typeof InputOTPContextKey)["__value"]>(InputOTPContextKey)
+    : refObject(() => alone);
   let char = $state(untrack(() => (value.value[index] ?? "").trim()));
 
   const watchedNext = $derived(value.value[index] ?? "");
@@ -57,7 +61,7 @@
   });
 
   function sanitize() {
-    char = cleanChar(char, otp?.pattern ?? "^[0-9]*$");
+    char = cleanChar(char, otp.value?.pattern ?? "^[0-9]*$");
   }
 
   function refObject<T>(get: () => T): { readonly value: T } {
@@ -81,7 +85,7 @@
     type="text"
     inputmode="numeric"
     autocomplete="one-time-code"
-    disabled={otp?.disabled ?? false}
+    disabled={otp.value?.disabled ?? false}
     class={["relative w-10 h-12 text-center text-lg font-medium", "bg-background border border-input rounded-md", "transition-all duration-150", "focus:z-10 focus:border-primary focus:ring-[3px] focus:ring-primary/10 focus:outline-none", "disabled:cursor-not-allowed disabled:opacity-50", invalid ? "border-destructive focus:border-destructive focus:ring-destructive/10" : null, className]}
     data-otp-slot="true"
     data-otp-index={index}

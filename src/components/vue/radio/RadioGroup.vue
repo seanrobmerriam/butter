@@ -18,9 +18,8 @@ export interface RadioGroupProps {
 export const RadioGroupValueKey: InjectionKey<ComputedRef<string>> = Symbol(
   "astroaccess.radio-group.value",
 );
-export const RadioGroupContextKey: InjectionKey<RadioGroupContext> = Symbol(
-  "astroaccess.radio-group.context",
-);
+export const RadioGroupContextKey: InjectionKey<ComputedRef<RadioGroupContext | undefined>> =
+  Symbol("astroaccess.radio-group.context");
 </script>
 
 <script setup lang="ts">
@@ -40,7 +39,9 @@ const checked = computed(() => value.value ?? defaultValue);
 
 provide(RadioGroupValueKey, checked);
 
-provide(RadioGroupContextKey, { name, disabled });
+const context = computed((): RadioGroupContext | undefined => ({ name, disabled }));
+
+provide(RadioGroupContextKey, context);
 
 function onChange(event: Event) {
   const target = event.target;

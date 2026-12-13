@@ -1,7 +1,7 @@
 import HugeIcon from "../icon/HugeIcon";
 import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
 import { TreeExpandedKey } from "./Tree";
-import type { TreeNode } from "./nodes";
+import type { TreeNodeData } from "./nodes";
 import {
   type CSSProperties,
   type ClassList,
@@ -14,7 +14,7 @@ import {
 } from "@qwik.dev/core";
 
 export interface TreeBranchProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   /** 1 for the tree's top level. */
   level: number;
   /** The tree's accessible name, at the top level. */
@@ -22,7 +22,7 @@ export interface TreeBranchProps {
 }
 
 export interface TreeBranchSlots {
-  node$?: QRL<(props: { node: TreeNode; open: boolean }) => JSXOutput>;
+  node$?: QRL<(props: { node: TreeNodeData; open: boolean }) => JSXOutput>;
 }
 
 const rowClasses =

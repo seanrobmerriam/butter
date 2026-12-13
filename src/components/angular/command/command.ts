@@ -122,8 +122,8 @@ export default class Command implements OnInit {
   private refresh() {
     const items = selectableItems(this.root()?.nativeElement ?? null);
     this.matches.set(items.length);
-    if (!items.some((item) => item.dataset.value === this.active()))
-      this.active.set(items[0]?.dataset.value ?? "");
+    if (!items.some((item) => item.dataset["value"] === this.active()))
+      this.active.set(items[0]?.dataset["value"] ?? "");
   }
 
   protected onInput(event: Event) {
@@ -138,14 +138,14 @@ export default class Command implements OnInit {
 
   protected onClick(event: MouseEvent) {
     const item = ownTarget(event.target, event.currentTarget, "[data-command-item]", scope);
-    const value = item?.dataset.value;
-    if (value === undefined || item?.dataset.disabled === "true") return;
+    const value = item?.dataset["value"];
+    if (value === undefined || item?.dataset["disabled"] === "true") return;
     this.active.set(value);
     this.ufSelect.emit(value);
   }
 
   protected onPoint(target: EventTarget | null, self: EventTarget | null) {
-    const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset.value;
+    const value = ownTarget(target, self, "[data-command-item]", scope)?.dataset["value"];
     if (value !== undefined) this.active.set(value);
   }
 

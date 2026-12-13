@@ -63,7 +63,7 @@
   });
 
   function clearTimer() {
-    if (timer !== null) clearTimeout(timer);
+    clearTimeout(timer ?? undefined);
     timer = null;
   }
 

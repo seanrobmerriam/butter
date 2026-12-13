@@ -1,5 +1,9 @@
 ---
-import type { ToggleGroupContextKey, ToggleGroupValueKey } from "./ToggleGroup.astro";
+import type {
+  ToggleGroupContext,
+  ToggleGroupContextKey,
+  ToggleGroupValueKey,
+} from "./ToggleGroup.astro";
 import {
   type ToggleSize,
   type ToggleVariant,
@@ -43,7 +47,8 @@ const {
 
 const none = [] as string[];
 const pressedValues = none as ToggleGroupValueKey;
-const group = undefined as ToggleGroupContextKey | undefined;
+const alone = undefined as ToggleGroupContext | undefined;
+const group = alone as ToggleGroupContextKey;
 const pressed = pressedValues.includes(value);
 ---
 

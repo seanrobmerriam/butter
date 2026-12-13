@@ -18,7 +18,6 @@ import {
   createSignal,
   mergeProps,
   splitProps,
-  untrack,
 } from "solid-js";
 
 export interface InputOTPContext {
@@ -54,7 +53,7 @@ export interface InputOTPSlots {
 
 export const InputOTPValueKey = createContext<{ readonly value: string }>();
 
-export const InputOTPContextKey = createContext<InputOTPContext>();
+export const InputOTPContextKey = createContext<{ readonly value: InputOTPContext | undefined }>();
 
 export default function InputOTP(
   rawProps: InputOTPProps &
@@ -111,6 +110,10 @@ export default function InputOTP(
 
   const current = createMemo(() => value() ?? props.defaultValue);
   const source = createMemo(() => patternSource(props.pattern));
+  const context = createMemo((): InputOTPContext | undefined => ({
+    pattern: patternSource(props.pattern),
+    disabled: props.disabled,
+  }));
 
   function write(next: string) {
     setValue(next);
@@ -165,7 +168,11 @@ export default function InputOTP(
       }}
     >
       <InputOTPContextKey.Provider
-        value={untrack(() => ({ pattern: patternSource(props.pattern), disabled: props.disabled }))}
+        value={{
+          get value() {
+            return context();
+          },
+        }}
       >
         <div
           role="presentation"

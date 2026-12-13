@@ -185,7 +185,7 @@ export default component$<
           self,
           "[data-carousel-dot], [data-carousel-thumbnail]",
           scope,
-        )?.dataset.index;
+        )?.dataset["index"];
         if (jump !== undefined) await goTo(Number(jump));
       }
     });
@@ -194,7 +194,7 @@ export default component$<
       ({ cleanup }) => {
         cleanup(() => {
           window.removeEventListener("resize", onResize);
-          if (timer.value !== null) clearInterval(timer.value);
+          clearInterval(timer.value ?? undefined);
         });
       },
       { strategy: "document-ready" },

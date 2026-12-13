@@ -21,7 +21,7 @@ const scope = "[data-navigation-menu]";
 const CLOSE_DELAY = 150;
 
 function itemOf(target: EventTarget | null, self: EventTarget | null): string | null {
-  return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset.itemId ?? null;
+  return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset["itemId"] ?? null;
 }
 
 export default function NavigationMenu(
@@ -36,7 +36,7 @@ export default function NavigationMenu(
   const current = createMemo(() => active());
 
   function cancelClose() {
-    if (timer() !== null) clearTimeout(timer());
+    clearTimeout(timer() ?? undefined);
     setTimer(null);
   }
 
@@ -68,7 +68,8 @@ export default function NavigationMenu(
     if (!ownTarget(event.target, self, "[data-navigation-menu-trigger]", scope)) return;
     const item = itemOf(event.target, self);
     cancelClose();
-    setActive(active() === item ? null : item);
+    // Hovering or tapping opens the panel before its click arrives, so only a keyboard click (detail 0) closes it.
+    setActive(event.detail === 0 && active() === item ? null : item);
   }
 
   function onOver(target: EventTarget | null, self: EventTarget | null) {

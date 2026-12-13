@@ -1,7 +1,7 @@
 import { Fallthrough } from "../_unframework/Fallthrough";
 import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
-import { TabsContextKey, TabsValueKey } from "./tabs";
+import { type TabsContext, TabsContextKey, TabsValueKey } from "./tabs";
 import { tabId } from "./url";
 import {
   Component,
@@ -42,17 +42,17 @@ function refObject<T>(ref: () => T): { readonly value: T } {
     <button
       type="button"
       role="tab"
-      [attr.id]="'id' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['id'] : tabs ? tabId(tabs.idBase, 'trigger', value) : undefined"
-      [attr.aria-controls]="'aria-controls' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-controls'] : tabs ? tabId(tabs.idBase, 'panel', value) : undefined"
+      [attr.id]="'id' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['id'] : tabs.value ? tabId(tabs.value.idBase, 'trigger', value) : undefined"
+      [attr.aria-controls]="'aria-controls' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-controls'] : tabs.value ? tabId(tabs.value.idBase, 'panel', value) : undefined"
       [attr.aria-selected]="'aria-selected' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-selected'] : active ? 'true' : 'false'"
       [attr.tabindex]="'tabindex' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['tabindex'] : active ? 0 : -1"
       [attr.disabled]="'disabled' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['disabled'] : disabled ? '' : null"
       data-tabs-trigger="true"
       [attr.data-value]="'data-value' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-value'] : value"
       [attr.data-state]="'data-state' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-state'] : active ? 'active' : 'inactive'"
-      [attr.data-orientation]="'data-orientation' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-orientation'] : tabs?.orientation"
+      [attr.data-orientation]="'data-orientation' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-orientation'] : tabs.value?.orientation"
       class="relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground ring-offset-background transition-all hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
-      [class]="[tabs?.orientation === 'vertical' ? 'w-full justify-start' : null, this.class()].join(' ')"
+      [class]="[tabs.value?.orientation === 'vertical' ? 'w-full justify-start' : null, this.class()].join(' ')"
       [style]="this.style()"
       [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
       [ufScope]="this.host"
@@ -81,10 +81,12 @@ export default class TabsTrigger implements OnInit {
         refObject(this.none),
     ),
   );
+  private readonly alone = computed((): TabsContext | undefined => undefined);
   protected readonly tabs = computed(() =>
     untracked(
       () =>
-        this.injector.get(TabsContextKey, null, { optional: true, skipSelf: true }) ?? undefined,
+        this.injector.get(TabsContextKey, null, { optional: true, skipSelf: true }) ??
+        refObject(this.alone),
     ),
   );
   protected readonly active = computed(() => this.selected().value === this.value());

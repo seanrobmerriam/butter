@@ -99,7 +99,7 @@ export default function Stepper(
   function onClick(event: MouseEvent) {
     const trigger = ownTarget(event.target, event.currentTarget, "[data-stepper-trigger]", scope);
     const item = trigger?.closest<HTMLElement>("[data-stepper-item]");
-    const next = Number(item?.dataset.step ?? "-1");
+    const next = Number(item?.dataset["step"] ?? "-1");
     if (next < 0 || (props.linear && next > reached())) return;
     setStep(next);
   }

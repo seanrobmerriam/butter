@@ -7,8 +7,16 @@ export interface SheetIds {
   description: string;
 }
 
+export interface SheetProps {
+  /** Milliseconds the panel takes to slide in and out. */
+  duration?: number;
+}
+
 export const SheetOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.sheet.open");
 export const SheetIdsKey: InjectionKey<SheetIds> = Symbol("astroaccess.sheet.ids");
+export const SheetDurationKey: InjectionKey<ComputedRef<number>> = Symbol(
+  "astroaccess.sheet.duration",
+);
 </script>
 
 <script setup lang="ts">
@@ -25,6 +33,7 @@ import { computed, onUnmounted, provide, shallowRef, useId, useTemplateRef, watc
 
 const scope = "[data-sheet]";
 
+const { duration = 500 } = defineProps<SheetProps>();
 defineSlots<{ default?(): unknown }>();
 const open = defineModel<boolean>("open", { default: false });
 
@@ -32,8 +41,11 @@ const root = useTemplateRef<HTMLDivElement>("root");
 const returnFocus = shallowRef<HTMLElement | null>(null);
 const id = `uf-id-${useId()}`;
 const isOpen = computed(() => open.value);
+const slideDuration = computed(() => duration);
 
 provide(SheetOpenKey, isOpen);
+
+provide(SheetDurationKey, slideDuration);
 
 provide(SheetIdsKey, {
   content: `${id}-content`,

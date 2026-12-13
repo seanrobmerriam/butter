@@ -38,7 +38,7 @@ watch(
 );
 
 function clearTimer() {
-  if (timer.value !== null) clearTimeout(timer.value);
+  clearTimeout(timer.value ?? undefined);
   timer.value = null;
 }
 

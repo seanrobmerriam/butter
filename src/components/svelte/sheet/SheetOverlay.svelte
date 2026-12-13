@@ -1,7 +1,8 @@
 <svelte:options runes={true} preserveWhitespace={false} />
 
 <script lang="ts">
-  import { SheetOpenKey } from "./Sheet.svelte";
+  import { mergeStyle } from "../_unframework/mergeStyle";
+  import { SheetDurationKey, SheetOpenKey } from "./Sheet.svelte";
   import { getContext, hasContext } from "svelte";
   import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
@@ -17,6 +18,10 @@
   const open = hasContext(SheetOpenKey)
     ? getContext<(typeof SheetOpenKey)["__value"]>(SheetOpenKey)
     : refObject(() => closed);
+  const standard = $derived(500);
+  const duration = hasContext(SheetDurationKey)
+    ? getContext<(typeof SheetDurationKey)["__value"]>(SheetDurationKey)
+    : refObject(() => standard);
 
   function refObject<T>(get: () => T): { readonly value: T } {
     return {
@@ -28,11 +33,11 @@
 </script>
 
 <div
-  class={["fixed inset-0 z-50 bg-overlay/10 backdrop-blur-sm transition-opacity", open.value ? null : "hidden", className]}
+  class={["fixed inset-0 z-50 bg-overlay/10 backdrop-blur-sm", "transition-[opacity,display] transition-discrete motion-reduce:transition-none", open.value ? "opacity-100 starting:opacity-0" : "hidden opacity-0", className]}
   data-sheet-overlay="true"
   data-state={open.value ? "open" : "closed"}
   aria-hidden="true"
-  {style}
+  style={mergeStyle({ "transition-duration": `${duration.value}ms` }, style)}
   bind:this={ref}
   {...attributes}
 ></div>

@@ -1,4 +1,4 @@
-import { RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup";
+import { type RadioGroupContext, RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup";
 import {
   type CSSProperties,
   type ClassList,
@@ -28,9 +28,12 @@ export default component$<
   const groupValue = useContext(RadioGroupValueKey, (provided?) =>
     provided === undefined ? none : provided,
   );
-  const group = useContext(RadioGroupContextKey, (provided?) => provided);
+  const alone = useComputed$((): RadioGroupContext | undefined => undefined);
+  const group = useContext(RadioGroupContextKey, (provided?) =>
+    provided === undefined ? alone : provided,
+  );
   const picked = useSignal(groupValue.value);
-  const isDisabled = useComputed$(() => disabled || (group?.disabled ?? false));
+  const isDisabled = useComputed$(() => disabled || (group.value?.disabled ?? false));
 
   const nextSource = useComputed$(() => groupValue.value);
   const previousNext = useSignal(() => nextSource.value);
@@ -59,7 +62,7 @@ export default component$<
     >
       <input
         type="radio"
-        name={group?.name ?? name ?? ""}
+        name={group.value?.name ?? name ?? ""}
         value={value}
         disabled={isDisabled.value}
         class="peer sr-only"

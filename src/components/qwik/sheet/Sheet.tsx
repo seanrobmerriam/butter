@@ -31,6 +31,11 @@ export interface SheetIds {
   description: string;
 }
 
+export interface SheetProps {
+  /** Milliseconds the panel takes to slide in and out. */
+  duration?: number;
+}
+
 export interface SheetModels {
   open?: boolean;
   onOpenChange$?: QRL<(open: boolean) => void>;
@@ -40,16 +45,21 @@ const scope = "[data-sheet]";
 
 export const SheetOpenKey = createContextId<ReadonlySignal<boolean>>("astroaccess.sheet.open");
 export const SheetIdsKey = createContextId<SheetIds>("astroaccess.sheet.ids");
+export const SheetDurationKey = createContextId<ReadonlySignal<number>>(
+  "astroaccess.sheet.duration",
+);
 
 export default component$<
-  SheetModels &
-    Omit<PropsOf<"div">, "open" | "onOpenChange$" | "class" | "style" | "ref"> & {
+  SheetProps &
+    SheetModels &
+    Omit<PropsOf<"div">, "duration" | "open" | "onOpenChange$" | "class" | "style" | "ref"> & {
       class?: ClassList;
       style?: CSSProperties;
       ref?: Signal<Element | undefined>;
     }
 >(
   ({
+    duration = 500,
     open: openProp,
     onOpenChange$,
     class: className,
@@ -71,8 +81,11 @@ export default component$<
     const returnFocus = useSignal<HTMLElement | null>(null);
     const id = "uf-id-" + useId();
     const isOpen = useComputed$(() => open.value);
+    const slideDuration = useComputed$(() => duration);
 
     useContextProvider(SheetOpenKey, isOpen);
+
+    useContextProvider(SheetDurationKey, slideDuration);
 
     useContextProvider(SheetIdsKey, {
       content: `${id}-content`,

@@ -24,7 +24,7 @@ const current = computed(() => active.value);
 provide(NavigationMenuActiveKey, current);
 
 function cancelClose() {
-  if (timer.value !== null) clearTimeout(timer.value);
+  clearTimeout(timer.value ?? undefined);
   timer.value = null;
 }
 
@@ -36,7 +36,7 @@ function scheduleClose() {
 }
 
 function itemOf(target: EventTarget | null, self: EventTarget | null): string | null {
-  return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset.itemId ?? null;
+  return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset["itemId"] ?? null;
 }
 
 function onDocumentClick(event: MouseEvent) {
@@ -57,7 +57,8 @@ function onClick(event: MouseEvent) {
   if (!ownTarget(event.target, self, "[data-navigation-menu-trigger]", scope)) return;
   const item = itemOf(event.target, self);
   cancelClose();
-  active.value = active.value === item ? null : item;
+  // Hovering or tapping opens the panel before its click arrives, so only a keyboard click (detail 0) closes it.
+  active.value = event.detail === 0 && active.value === item ? null : item;
 }
 
 function onOver(target: EventTarget | null, self: EventTarget | null) {

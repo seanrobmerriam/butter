@@ -68,7 +68,9 @@ export type InputOTPAttributes = Omit<
 
 export const InputOTPValueKey = createContext<{ readonly value: string } | undefined>(undefined);
 
-export const InputOTPContextKey = createContext<InputOTPContext | undefined>(undefined);
+export const InputOTPContextKey = createContext<
+  { readonly value: InputOTPContext | undefined } | undefined
+>(undefined);
 
 export default function InputOTP({
   maxLength,
@@ -106,7 +108,11 @@ export default function InputOTP({
   }
 
   const inputOTPValueValue = refObject(current);
-  const [inputOTPContextValue] = useState(() => ({ pattern: patternSource(pattern), disabled }));
+  const context = useMemo(
+    (): InputOTPContext | undefined => ({ pattern: patternSource(pattern), disabled }),
+    [pattern, disabled],
+  );
+  const inputOTPContextValue = refObject(context);
 
   function write(next: string) {
     valueRef.current = next;

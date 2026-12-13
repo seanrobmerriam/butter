@@ -1,7 +1,7 @@
 import { Fallthrough } from "../_unframework/Fallthrough";
 import type { Listeners } from "../_unframework/Listeners";
 import { ScopeAttributes } from "../_unframework/ScopeAttributes";
-import { TabsContextKey, TabsValueKey } from "./tabs";
+import { type TabsContext, TabsContextKey, TabsValueKey } from "./tabs";
 import { tabId } from "./url";
 import {
   Component,
@@ -39,8 +39,8 @@ function refObject<T>(ref: () => T): { readonly value: T } {
     @let active = this.active();
     <div
       role="tabpanel"
-      [attr.id]="'id' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['id'] : tabs ? tabId(tabs.idBase, 'panel', value) : undefined"
-      [attr.aria-labelledby]="'aria-labelledby' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-labelledby'] : tabs ? tabId(tabs.idBase, 'trigger', value) : undefined"
+      [attr.id]="'id' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['id'] : tabs.value ? tabId(tabs.value.idBase, 'panel', value) : undefined"
+      [attr.aria-labelledby]="'aria-labelledby' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['aria-labelledby'] : tabs.value ? tabId(tabs.value.idBase, 'trigger', value) : undefined"
       tabindex="0"
       data-tabs-content="true"
       [attr.data-value]="'data-value' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-value'] : value"
@@ -72,10 +72,12 @@ export default class TabsContent implements OnInit {
         refObject(this.none),
     ),
   );
+  private readonly alone = computed((): TabsContext | undefined => undefined);
   protected readonly tabs = computed(() =>
     untracked(
       () =>
-        this.injector.get(TabsContextKey, null, { optional: true, skipSelf: true }) ?? undefined,
+        this.injector.get(TabsContextKey, null, { optional: true, skipSelf: true }) ??
+        refObject(this.alone),
     ),
   );
   protected readonly active = computed(() => this.selected().value === this.value());

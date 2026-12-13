@@ -53,7 +53,9 @@ export interface InputOTPModels {
 export const InputOTPValueKey = createContextId<ReadonlySignal<string>>(
   "astroaccess.input-otp.value",
 );
-export const InputOTPContextKey = createContextId<InputOTPContext>("astroaccess.input-otp.context");
+export const InputOTPContextKey = createContextId<ReadonlySignal<InputOTPContext | undefined>>(
+  "astroaccess.input-otp.context",
+);
 
 export default component$<
   InputOTPProps &
@@ -102,7 +104,12 @@ export default component$<
 
     useContextProvider(InputOTPValueKey, current);
 
-    useContextProvider(InputOTPContextKey, { pattern: patternSource(pattern), disabled });
+    const context = useComputed$((): InputOTPContext | undefined => ({
+      pattern: patternSource(pattern),
+      disabled,
+    }));
+
+    useContextProvider(InputOTPContextKey, context);
 
     const write = $(async (next: string) => {
       await setValue(next);

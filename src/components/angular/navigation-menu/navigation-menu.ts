@@ -106,7 +106,7 @@ export default class NavigationMenu implements OnDestroy {
   }
 
   protected cancelClose() {
-    if (this.timer() !== null) clearTimeout(this.timer());
+    clearTimeout(this.timer() ?? undefined);
     this.timer.set(null);
   }
 
@@ -120,7 +120,7 @@ export default class NavigationMenu implements OnDestroy {
   }
 
   private itemOf(target: EventTarget | null, self: EventTarget | null): string | null {
-    return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset.itemId ?? null;
+    return ownTarget(target, self, "[data-navigation-menu-item]", scope)?.dataset["itemId"] ?? null;
   }
 
   protected onClick(event: MouseEvent) {
@@ -128,7 +128,8 @@ export default class NavigationMenu implements OnDestroy {
     if (!ownTarget(event.target, self, "[data-navigation-menu-trigger]", scope)) return;
     const item = this.itemOf(event.target, self);
     this.cancelClose();
-    this.active.set(this.active() === item ? null : item);
+    // Hovering or tapping opens the panel before its click arrives, so only a keyboard click (detail 0) closes it.
+    this.active.set(event.detail === 0 && this.active() === item ? null : item);
   }
 
   protected onOver(target: EventTarget | null, self: EventTarget | null) {

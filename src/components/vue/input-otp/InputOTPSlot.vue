@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputOTPContextKey, InputOTPValueKey } from "./InputOTP.vue";
+import { type InputOTPContext, InputOTPContextKey, InputOTPValueKey } from "./InputOTP.vue";
 import { cleanChar } from "./otp";
 import { type IntrinsicElementAttributes, computed, inject, ref, watch } from "vue";
 
@@ -22,7 +22,8 @@ defineOptions({ inheritAttrs: false });
 
 const empty = computed(() => "");
 const value = inject(InputOTPValueKey, empty);
-const otp = inject(InputOTPContextKey, undefined);
+const alone = computed((): InputOTPContext | undefined => undefined);
+const otp = inject(InputOTPContextKey, alone);
 const char = ref((value.value[index] ?? "").trim());
 
 watch(
@@ -33,7 +34,7 @@ watch(
 );
 
 function sanitize() {
-  char.value = cleanChar(char.value, otp?.pattern ?? "^[0-9]*$");
+  char.value = cleanChar(char.value, otp.value?.pattern ?? "^[0-9]*$");
 }
 
 /** The scope attributes of the styled parents that render this component, for its root. */

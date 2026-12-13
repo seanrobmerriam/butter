@@ -130,11 +130,7 @@ export default function Banner(
         "flex w-full flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 text-sm",
         variantClasses[props.variant],
         props.floating
-          ? [
-              "fixed z-50 rounded-lg shadow-lg",
-              edge() === "top" ? "top-4" : "bottom-4",
-              floatingAlign[props.align],
-            ]
+          ? `fixed z-50 rounded-lg shadow-lg ${edge() === "top" ? "top-4" : "bottom-4"} ${floatingAlign[props.align]}`
           : edge() === "top"
             ? "fixed inset-x-0 top-0 z-50"
             : edge() === "bottom"

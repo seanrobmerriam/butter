@@ -1,5 +1,5 @@
 import { cx } from "../_unframework/cx";
-import { TabsContextKey, TabsValueKey } from "./Tabs";
+import { type TabsContext, TabsContextKey, TabsValueKey } from "./Tabs";
 import { tabId } from "./url";
 import { type ComponentPropsWithRef, type ReactNode, use, useMemo } from "react";
 
@@ -27,22 +27,23 @@ export default function TabsTrigger({
 }: TabsTriggerProps & TabsTriggerSlots & TabsTriggerAttributes) {
   const none = useMemo(() => "", []);
   const selected = use(TabsValueKey) ?? refObject(none);
-  const tabs = use(TabsContextKey);
+  const alone = useMemo((): TabsContext | undefined => undefined, []);
+  const tabs = use(TabsContextKey) ?? refObject(alone);
   const active = useMemo(() => selected.value === value, [selected, value]);
 
   return (
     <button
       type="button"
       role="tab"
-      id={tabs ? tabId(tabs.idBase, "trigger", value) : undefined}
-      aria-controls={tabs ? tabId(tabs.idBase, "panel", value) : undefined}
+      id={tabs.value ? tabId(tabs.value.idBase, "trigger", value) : undefined}
+      aria-controls={tabs.value ? tabId(tabs.value.idBase, "panel", value) : undefined}
       aria-selected={active ? "true" : "false"}
       tabIndex={active ? 0 : -1}
       disabled={disabled}
       data-tabs-trigger="true"
       data-value={value}
       data-state={active ? "active" : "inactive"}
-      data-orientation={tabs?.orientation}
+      data-orientation={tabs.value?.orientation}
       className={cx(
         "relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5",
         "text-sm font-medium text-muted-foreground ring-offset-background transition-all",
@@ -50,7 +51,7 @@ export default function TabsTrigger({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
         "data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
-        tabs?.orientation === "vertical" ? "w-full justify-start" : null,
+        tabs.value?.orientation === "vertical" ? "w-full justify-start" : null,
         className,
       )}
       style={style}

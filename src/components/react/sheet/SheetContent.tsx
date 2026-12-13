@@ -3,7 +3,7 @@ import { mergeRefs } from "../_unframework/mergeRefs";
 import HugeIcon from "../icon/HugeIcon";
 import { Cancel01Icon } from "../icon/icons";
 import { focusEdge } from "../lib/dom";
-import { SheetIdsKey, SheetOpenKey } from "./Sheet";
+import { SheetDurationKey, SheetIdsKey, SheetOpenKey } from "./Sheet";
 import { type ComponentPropsWithRef, type ReactNode, use, useMemo, useRef } from "react";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
@@ -36,6 +36,18 @@ const floatingSideStyles: Record<SheetSide, string> = {
   bottom: "inset-x-2 bottom-2 rounded-lg border",
   left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
 };
+const closedStyles: Record<SheetSide, string> = {
+  top: "hidden -translate-y-full",
+  right: "hidden translate-x-full",
+  bottom: "hidden translate-y-full",
+  left: "hidden -translate-x-full",
+};
+const openStyles: Record<SheetSide, string> = {
+  top: "translate-y-0 starting:-translate-y-full",
+  right: "translate-x-0 starting:translate-x-full",
+  bottom: "translate-y-0 starting:translate-y-full",
+  left: "translate-x-0 starting:-translate-x-full",
+};
 
 export default function SheetContent({
   side = "right",
@@ -49,6 +61,8 @@ export default function SheetContent({
 }: SheetContentProps & SheetContentSlots & SheetContentAttributes) {
   const closed = useMemo(() => false, []);
   const open = use(SheetOpenKey) ?? refObject(closed);
+  const standard = useMemo(() => 500, []);
+  const duration = use(SheetDurationKey) ?? refObject(standard);
   const ids = use(SheetIdsKey);
   const content = useRef<HTMLDivElement>(null);
 
@@ -72,11 +86,12 @@ export default function SheetContent({
       data-state={open.value ? "open" : "closed"}
       className={cx(
         "fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none",
+        "transition-[translate,display] transition-discrete ease-in-out motion-reduce:transition-none",
         floating ? floatingSideStyles[side] : sideStyles[side],
-        open.value ? null : "hidden",
+        open.value ? openStyles[side] : closedStyles[side],
         className,
       )}
-      style={style}
+      style={{ transitionDuration: `${duration.value}ms`, ...style }}
       {...attributes}
     >
       <span

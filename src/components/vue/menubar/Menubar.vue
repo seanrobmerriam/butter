@@ -42,13 +42,13 @@ onUnmounted(() => document.removeEventListener("click", onDocumentClick));
 
 function onClick(event: MouseEvent) {
   const trigger = ownTarget(event.target, event.currentTarget, "[data-menubar-trigger]", scope);
-  const menu = trigger?.dataset.menuId;
+  const menu = trigger?.dataset["menuId"];
   if (menu !== undefined) active.value = active.value === menu ? null : menu;
   else if (closesMenu(event.target, root.value)) active.value = null;
 }
 
 function follow(target: EventTarget | null, self: EventTarget | null) {
-  const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset.menuId;
+  const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset["menuId"];
   if (active.value !== null && menu !== undefined && menu !== active.value) active.value = menu;
 }
 
@@ -69,7 +69,7 @@ function onKeydown(event: KeyboardEvent) {
   if (inSubmenu(target, root.value) || within(target, "[data-menu-sub-trigger]")) return;
   const trigger = ownTarget(target, event.currentTarget, "[data-menubar-trigger]", scope);
   if (event.key === "ArrowDown") {
-    const menu = trigger?.dataset.menuId;
+    const menu = trigger?.dataset["menuId"];
     if (menu !== undefined) active.value = menu;
     return;
   }
@@ -77,7 +77,7 @@ function onKeydown(event: KeyboardEvent) {
     stepMegaItem(target, event.key === "ArrowRight" ? 1 : -1);
     return;
   }
-  const from = trigger?.dataset.menuId ?? active.value;
+  const from = trigger?.dataset["menuId"] ?? active.value;
   if (from === null || from === undefined) return;
   const next = adjacentMenu(root.value, from, event.key === "ArrowRight" ? 1 : -1);
   if (next === null) return;

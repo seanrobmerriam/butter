@@ -22,9 +22,8 @@ export interface ToggleGroupProps {
 export const ToggleGroupValueKey: InjectionKey<ComputedRef<string[]>> = Symbol(
   "astroaccess.toggle-group.value",
 );
-export const ToggleGroupContextKey: InjectionKey<ToggleGroupContext> = Symbol(
-  "astroaccess.toggle-group.context",
-);
+export const ToggleGroupContextKey: InjectionKey<ComputedRef<ToggleGroupContext | undefined>> =
+  Symbol("astroaccess.toggle-group.context");
 </script>
 
 <script setup lang="ts">
@@ -54,11 +53,13 @@ const pressed = computed(() => value.value ?? defaultValue);
 
 provide(ToggleGroupValueKey, pressed);
 
-provide(ToggleGroupContextKey, { variant, size, disabled });
+const context = computed((): ToggleGroupContext | undefined => ({ variant, size, disabled }));
+
+provide(ToggleGroupContextKey, context);
 
 function onClick(event: MouseEvent) {
   const item = ownTarget(event.target, event.currentTarget, "[data-toggle-group-item]", scope);
-  const itemValue = item?.dataset.value;
+  const itemValue = item?.dataset["value"];
   if (itemValue === undefined || item?.hasAttribute("disabled")) return;
   const current = pressed.value;
   if (current.includes(itemValue)) value.value = current.filter((v) => v !== itemValue);

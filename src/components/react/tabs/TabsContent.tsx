@@ -1,5 +1,5 @@
 import { cx } from "../_unframework/cx";
-import { TabsContextKey, TabsValueKey } from "./Tabs";
+import { type TabsContext, TabsContextKey, TabsValueKey } from "./Tabs";
 import { tabId } from "./url";
 import { type ComponentPropsWithRef, type ReactNode, use, useMemo } from "react";
 
@@ -22,14 +22,15 @@ export default function TabsContent({
 }: TabsContentProps & TabsContentSlots & TabsContentAttributes) {
   const none = useMemo(() => "", []);
   const selected = use(TabsValueKey) ?? refObject(none);
-  const tabs = use(TabsContextKey);
+  const alone = useMemo((): TabsContext | undefined => undefined, []);
+  const tabs = use(TabsContextKey) ?? refObject(alone);
   const active = useMemo(() => selected.value === value, [selected, value]);
 
   return (
     <div
       role="tabpanel"
-      id={tabs ? tabId(tabs.idBase, "panel", value) : undefined}
-      aria-labelledby={tabs ? tabId(tabs.idBase, "trigger", value) : undefined}
+      id={tabs.value ? tabId(tabs.value.idBase, "panel", value) : undefined}
+      aria-labelledby={tabs.value ? tabId(tabs.value.idBase, "trigger", value) : undefined}
       tabIndex={0}
       data-tabs-content="true"
       data-value={value}

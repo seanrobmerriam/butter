@@ -59,7 +59,7 @@
       "[data-accordion-trigger]",
       "[data-accordion]",
     );
-    const item = trigger?.dataset.value;
+    const item = trigger?.dataset["value"];
     if (item === undefined) return;
     const current = open;
     if (current.includes(item)) value = current.filter((v) => v !== item);

@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { TabsContextKey } from "./Tabs.vue";
+import { type TabsContext, TabsContextKey } from "./Tabs.vue";
 import { moveTabFocus } from "./keys";
-import { inject } from "vue";
+import { computed, inject } from "vue";
 
 defineSlots<{ default?(): unknown }>();
 
-const tabs = inject(TabsContextKey, undefined);
-const vertical = tabs?.orientation === "vertical";
+const alone = computed((): TabsContext | undefined => undefined);
+const tabs = inject(TabsContextKey, alone);
+const vertical = computed(() => tabs.value?.orientation === "vertical");
 
 function onKeydown(event: KeyboardEvent) {
   if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key))

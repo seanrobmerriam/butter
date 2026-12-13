@@ -2,7 +2,7 @@ import { cx } from "../_unframework/cx";
 import HugeIcon from "../icon/HugeIcon";
 import { Cancel01Icon } from "../icon/icons";
 import { focusEdge } from "../lib/dom";
-import { SheetIdsKey, SheetOpenKey } from "./Sheet";
+import { SheetDurationKey, SheetIdsKey, SheetOpenKey } from "./Sheet";
 import {
   type ComponentProps,
   type JSX,
@@ -39,6 +39,18 @@ const floatingSideStyles: Record<SheetSide, string> = {
   bottom: "inset-x-2 bottom-2 rounded-lg border",
   left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
 };
+const closedStyles: Record<SheetSide, string> = {
+  top: "hidden -translate-y-full",
+  right: "hidden translate-x-full",
+  bottom: "hidden translate-y-full",
+  left: "hidden -translate-x-full",
+};
+const openStyles: Record<SheetSide, string> = {
+  top: "translate-y-0 starting:-translate-y-full",
+  right: "translate-x-0 starting:translate-x-full",
+  bottom: "translate-y-0 starting:translate-y-full",
+  left: "translate-x-0 starting:-translate-x-full",
+};
 
 export default function SheetContent(
   rawProps: SheetContentProps &
@@ -57,12 +69,19 @@ export default function SheetContent(
     "showCloseButton",
     "children",
     "class",
+    "style",
   ]);
 
   const closed = createMemo(() => false);
   const open = useContext(SheetOpenKey) ?? {
     get value() {
       return closed();
+    },
+  };
+  const standard = createMemo(() => 500);
+  const duration = useContext(SheetDurationKey) ?? {
+    get value() {
+      return standard();
     },
   };
   const ids = useContext(SheetIdsKey);
@@ -91,10 +110,12 @@ export default function SheetContent(
       data-state={open.value ? "open" : "closed"}
       class={cx(
         "fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none",
+        "transition-[translate,display] transition-discrete ease-in-out motion-reduce:transition-none",
         props.floating ? floatingSideStyles[props.side] : sideStyles[props.side],
-        open.value ? null : "hidden",
+        open.value ? openStyles[props.side] : closedStyles[props.side],
         props.class,
       )}
+      style={{ ...{ "transition-duration": `${duration.value}ms` }, ...props.style }}
       {...others}
     >
       <span

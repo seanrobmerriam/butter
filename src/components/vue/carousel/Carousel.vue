@@ -102,7 +102,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener("resize", onResize);
-  if (timer.value !== null) clearInterval(timer.value);
+  clearInterval(timer.value ?? undefined);
 });
 
 function onClick(event: MouseEvent) {
@@ -112,7 +112,7 @@ function onClick(event: MouseEvent) {
   else if (ownTarget(target, self, "[data-carousel-next]", scope)) goTo(index.value + 1);
   else {
     const jump = ownTarget(target, self, "[data-carousel-dot], [data-carousel-thumbnail]", scope)
-      ?.dataset.index;
+      ?.dataset["index"];
     if (jump !== undefined) goTo(Number(jump));
   }
 }

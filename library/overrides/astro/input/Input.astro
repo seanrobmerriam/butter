@@ -1,0 +1,88 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type InputType = "text" | "email" | "password" | "search" | "tel" | "url" | "number";
+
+export interface InputProps {
+  type?: InputType;
+  placeholder?: string;
+  disabled?: boolean;
+  required?: boolean;
+  name?: string;
+}
+
+interface Props
+  extends
+    InputProps,
+    Omit<
+      HTMLAttributes<"input">,
+      | "type"
+      | "placeholder"
+      | "disabled"
+      | "required"
+      | "name"
+      | "value"
+    > {
+  value?: string;
+  numberValue?: number;
+  class?: string;
+  style?: Record<string, string | number | undefined>;
+}
+
+const classes = [
+  "block w-full h-9 px-4 py-2 text-sm leading-tight align-middle",
+  "bg-transparent border border-input rounded-md",
+  "placeholder:text-muted-foreground",
+  "transition duration-300 ease-in-out",
+  "focus:z-10 focus:border-primary focus:ring-[3px] focus:ring-primary/5 focus:outline-none",
+  "aria-invalid:border-destructive focus:aria-invalid:border-destructive focus:aria-invalid:ring-destructive/10",
+  "file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
+  "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50",
+].join(" ");
+
+const {
+  type = "text",
+  placeholder,
+  disabled = false,
+  required = false,
+  name,
+  value = "",
+  numberValue,
+  class: className,
+  style,
+  ...attrs
+} = Astro.props;
+
+function getTextType(): "text" | "email" | "password" | "search" | "tel" | "url" {
+  const current = type;
+  return current === "number" ? "text" : current;
+}
+
+const textType = getTextType();
+---
+
+{type === "number" ? (
+  <input
+    type="number"
+    class:list={[classes, className]}
+    placeholder={placeholder}
+    disabled={disabled}
+    required={required}
+    name={name}
+    value={numberValue}
+    style={style}
+    {...attrs}
+  />
+) : (
+  <input
+    type={textType}
+    class:list={[classes, className]}
+    placeholder={placeholder}
+    disabled={disabled}
+    required={required}
+    name={name}
+    value={value}
+    style={style}
+    {...attrs}
+  />
+)}

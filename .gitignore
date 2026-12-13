@@ -3,5 +3,7 @@ dist/
 .vercel/
 node_modules/
 
+.uf-tmp/
+
 .DS_Store
 *.log

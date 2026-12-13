@@ -1,7 +1,14 @@
 import { cx } from "../_unframework/cx";
 import { mergeRefs } from "../_unframework/mergeRefs";
 import TreeBranch from "./TreeBranch";
-import { type TreeNode, firstChildRow, focusRow, parentRow, rowHasChildren, rowId } from "./nodes";
+import {
+  type TreeNodeData,
+  firstChildRow,
+  focusRow,
+  parentRow,
+  rowHasChildren,
+  rowId,
+} from "./nodes";
 import {
   type ComponentPropsWithRef,
   type KeyboardEvent,
@@ -15,7 +22,7 @@ import {
 } from "react";
 
 export interface TreeProps {
-  nodes: TreeNode[];
+  nodes: TreeNodeData[];
   label?: string;
   /** The branches open at first, when `v-model:expanded` isn't bound. */
   defaultExpanded?: string[];
@@ -27,7 +34,7 @@ export interface TreeModels {
 }
 
 export interface TreeSlots {
-  renderNode?: (props: { node: TreeNode; open: boolean }) => ReactNode;
+  renderNode?: (props: { node: TreeNodeData; open: boolean }) => ReactNode;
 }
 
 export type TreeAttributes = Omit<

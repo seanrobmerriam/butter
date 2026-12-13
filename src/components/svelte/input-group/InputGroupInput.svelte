@@ -21,10 +21,28 @@
 
 <script lang="ts">
   import { modelText } from "../_unframework/modelText.svelte";
-  import { scopeAttributes } from "../_unframework/scopeAttributes";
   import { untrack } from "svelte";
+  import type { ClassValue, HTMLInputAttributes } from "svelte/elements";
 
-  type Props = InputGroupInputProps & { value?: string; numberValue?: number };
+  type Props = Omit<
+    HTMLInputAttributes,
+    | "type"
+    | "placeholder"
+    | "disabled"
+    | "required"
+    | "name"
+    | "value"
+    | "children"
+    | "class"
+    | "style"
+  > &
+    InputGroupInputProps & {
+      value?: string;
+      numberValue?: number;
+      class?: ClassValue;
+      style?: string;
+      ref?: HTMLInputElement | null;
+    };
 
   let {
     type = "text",
@@ -34,6 +52,9 @@
     name,
     value = $bindable(""),
     numberValue = $bindable(),
+    class: className,
+    style,
+    ref = $bindable(null),
     ...attributes
   }: Props = $props();
 
@@ -48,25 +69,29 @@
 {#if type === "number"}
   <input
     type="number"
-    class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+    class={["flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50", className]}
     {placeholder}
     {disabled}
     {required}
     {name}
     data-slot="input-group-control"
     {...numberValueField} {@attach modelText(() => numberValue, (value) => (numberValue = value), { number: true })}
-    {...scopeAttributes(attributes)}
+    {style}
+    bind:this={ref}
+    {...attributes}
   />
 {:else}
   <input
     type={textType}
-    class="flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+    class={["flex-1 min-w-0 h-9 px-3 py-2 text-sm bg-transparent placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50", className]}
     {placeholder}
     {disabled}
     {required}
     {name}
     data-slot="input-group-control"
     bind:value
-    {...scopeAttributes(attributes)}
+    {style}
+    bind:this={ref}
+    {...attributes}
   />
 {/if}

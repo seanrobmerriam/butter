@@ -4,7 +4,7 @@ import { ScopeAttributes } from "../_unframework/ScopeAttributes";
 import HugeIcon from "../icon/huge-icon";
 import { Cancel01Icon } from "../icon/icons";
 import { focusEdge } from "../lib/dom";
-import { SheetIdsKey, SheetOpenKey } from "./sheet";
+import { SheetDurationKey, SheetIdsKey, SheetOpenKey } from "./sheet";
 import {
   Component,
   ElementRef,
@@ -38,6 +38,18 @@ const floatingSideStyles: Record<SheetSide, string> = {
   bottom: "inset-x-2 bottom-2 rounded-lg border",
   left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
 };
+const closedStyles: Record<SheetSide, string> = {
+  top: "hidden -translate-y-full",
+  right: "hidden translate-x-full",
+  bottom: "hidden translate-y-full",
+  left: "hidden -translate-x-full",
+};
+const openStyles: Record<SheetSide, string> = {
+  top: "translate-y-0 starting:-translate-y-full",
+  right: "translate-x-0 starting:translate-x-full",
+  bottom: "translate-y-0 starting:translate-y-full",
+  left: "translate-x-0 starting:-translate-x-full",
+};
 
 /** A ref as a descendant injects it (ADR-0054): its value through a getter, read as it changes. */
 function refObject<T>(ref: () => T): { readonly value: T } {
@@ -58,6 +70,7 @@ function refObject<T>(ref: () => T): { readonly value: T } {
     @let floating = this.floating();
     @let showCloseButton = this.showCloseButton();
     @let open = this.open();
+    @let duration = this.duration();
     @let ids = this.ids();
     <div
       #content
@@ -70,9 +83,9 @@ function refObject<T>(ref: () => T): { readonly value: T } {
       data-sheet-content="true"
       [attr.data-side]="'data-side' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-side'] : side"
       [attr.data-state]="'data-state' in (this.ufAttributes() ?? {}) ? this.ufAttributes()?.['data-state'] : open.value ? 'open' : 'closed'"
-      class="fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none"
-      [class]="[floating ? floatingSideStyles[side] : sideStyles[side], open.value ? null : 'hidden', this.class()].join(' ')"
-      [style]="this.style()"
+      class="fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none transition-[translate,display] transition-discrete ease-in-out motion-reduce:transition-none"
+      [class]="[floating ? floatingSideStyles[side] : sideStyles[side], open.value ? openStyles[side] : closedStyles[side], this.class()].join(' ')"
+      [style]="{ 'transition-duration': duration.value + 'ms', ...this.style() }"
       [ufFallthrough]="{ attributes: this.ufAttributes(), listeners: this.ufListeners() }"
       [ufScope]="this.host"
       #ufElement
@@ -123,18 +136,29 @@ export default class SheetContent implements OnInit {
         refObject(this.closed),
     ),
   );
+  private readonly standard = computed(() => 500);
+  protected readonly duration = computed(() =>
+    untracked(
+      () =>
+        this.injector.get(SheetDurationKey, null, { optional: true, skipSelf: true }) ??
+        refObject(this.standard),
+    ),
+  );
   protected readonly ids = computed(() =>
     untracked(
       () => this.injector.get(SheetIdsKey, null, { optional: true, skipSelf: true }) ?? undefined,
     ),
   );
   protected readonly Cancel01Icon = Cancel01Icon;
+  protected readonly closedStyles = closedStyles;
   protected readonly floatingSideStyles = floatingSideStyles;
+  protected readonly openStyles = openStyles;
   protected readonly sideStyles = sideStyles;
 
   ngOnInit(): void {
     // Read once the inputs are set: these keep the values they start with.
     this.open();
+    this.duration();
     this.ids();
   }
 

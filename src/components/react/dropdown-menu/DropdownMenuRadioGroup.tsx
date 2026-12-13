@@ -65,7 +65,7 @@ export default function DropdownMenuRadioGroup({
       "[data-menu-radio-item]",
       "[data-menu-radio-group]",
     );
-    const next = item?.dataset.value;
+    const next = item?.dataset["value"];
     if (next !== undefined && !item?.hasAttribute("data-disabled")) {
       valueRef.current = next;
       setLocalValue({ value: valueRef.current });

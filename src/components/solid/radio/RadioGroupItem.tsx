@@ -1,4 +1,4 @@
-import { RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup";
+import { type RadioGroupContext, RadioGroupContextKey, RadioGroupValueKey } from "./RadioGroup";
 import {
   type ComponentProps,
   type JSX,
@@ -34,9 +34,14 @@ export default function RadioGroupItem(
       return none();
     },
   };
-  const group = useContext(RadioGroupContextKey);
+  const alone = createMemo((): RadioGroupContext | undefined => undefined);
+  const group = useContext(RadioGroupContextKey) ?? {
+    get value() {
+      return alone();
+    },
+  };
   const [picked, setPicked] = createSignal(groupValue.value);
-  const isDisabled = createMemo(() => props.disabled || (group?.disabled ?? false));
+  const isDisabled = createMemo(() => props.disabled || (group.value?.disabled ?? false));
 
   createWatcher(
     () => groupValue.value,
@@ -58,7 +63,7 @@ export default function RadioGroupItem(
     >
       <input
         type="radio"
-        name={group?.name ?? props.name ?? ""}
+        name={group.value?.name ?? props.name ?? ""}
         value={props.value}
         disabled={isDisabled()}
         class="peer sr-only"

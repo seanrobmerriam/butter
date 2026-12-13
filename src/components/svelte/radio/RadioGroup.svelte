@@ -19,12 +19,12 @@
     readonly __value: { readonly value: string };
   };
   export const RadioGroupContextKey = Symbol("astroaccess.radio-group.context") as symbol & {
-    readonly __value: RadioGroupContext;
+    readonly __value: { readonly value: RadioGroupContext | undefined };
   };
 </script>
 
 <script lang="ts">
-  import { type Snippet, setContext, untrack } from "svelte";
+  import { type Snippet, setContext } from "svelte";
   import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
   type Props = Omit<
@@ -70,9 +70,11 @@
     refObject(() => checked),
   );
 
+  const context = $derived.by((): RadioGroupContext | undefined => ({ name, disabled }));
+
   setContext(
     RadioGroupContextKey,
-    untrack(() => ({ name, disabled })),
+    refObject(() => context),
   );
 
   function onChange(event: Event) {

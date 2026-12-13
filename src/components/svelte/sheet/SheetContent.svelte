@@ -25,11 +25,24 @@
     bottom: "inset-x-2 bottom-2 rounded-lg border",
     left: "inset-y-2 left-2 w-3/4 rounded-lg border sm:max-w-sm",
   };
+  const closedStyles: Record<SheetSide, string> = {
+    top: "hidden -translate-y-full",
+    right: "hidden translate-x-full",
+    bottom: "hidden translate-y-full",
+    left: "hidden -translate-x-full",
+  };
+  const openStyles: Record<SheetSide, string> = {
+    top: "translate-y-0 starting:-translate-y-full",
+    right: "translate-x-0 starting:translate-x-full",
+    bottom: "translate-y-0 starting:translate-y-full",
+    left: "translate-x-0 starting:-translate-x-full",
+  };
 </script>
 
 <script lang="ts">
+  import { mergeStyle } from "../_unframework/mergeStyle";
   import HugeIcon from "../icon/HugeIcon.svelte";
-  import { SheetIdsKey, SheetOpenKey } from "./Sheet.svelte";
+  import { SheetDurationKey, SheetIdsKey, SheetOpenKey } from "./Sheet.svelte";
   import { type Snippet, getContext, hasContext } from "svelte";
   import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
@@ -59,6 +72,10 @@
   const open = hasContext(SheetOpenKey)
     ? getContext<(typeof SheetOpenKey)["__value"]>(SheetOpenKey)
     : refObject(() => closed);
+  const standard = $derived(500);
+  const duration = hasContext(SheetDurationKey)
+    ? getContext<(typeof SheetDurationKey)["__value"]>(SheetDurationKey)
+    : refObject(() => standard);
   const ids = getContext<(typeof SheetIdsKey)["__value"] | undefined>(SheetIdsKey);
   let content: HTMLDivElement | null = null;
 
@@ -89,8 +106,8 @@
   data-sheet-content="true"
   data-side={side}
   data-state={open.value ? "open" : "closed"}
-  class={["fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none", floating ? floatingSideStyles[side] : sideStyles[side], open.value ? null : "hidden", className]}
-  {style}
+  class={["fixed z-50 gap-4 bg-background p-6 shadow-lg focus:outline-none", "transition-[translate,display] transition-discrete ease-in-out motion-reduce:transition-none", floating ? floatingSideStyles[side] : sideStyles[side], open.value ? openStyles[side] : closedStyles[side], className]}
+  style={mergeStyle({ "transition-duration": `${duration.value}ms` }, style)}
   {...attributes}
 >
   <span

@@ -29,6 +29,11 @@ export interface SheetIds {
   description: string;
 }
 
+export interface SheetProps {
+  /** Milliseconds the panel takes to slide in and out. */
+  duration?: number;
+}
+
 export interface SheetModels {
   open?: boolean;
   onOpenChange?: (value: boolean) => void;
@@ -40,7 +45,7 @@ export interface SheetSlots {
 
 export type SheetAttributes = Omit<
   ComponentPropsWithRef<"div">,
-  "open" | "onOpenChange" | "children"
+  "duration" | "open" | "onOpenChange" | "children"
 >;
 
 const scope = "[data-sheet]";
@@ -49,7 +54,10 @@ export const SheetOpenKey = createContext<{ readonly value: boolean } | undefine
 
 export const SheetIdsKey = createContext<SheetIds | undefined>(undefined);
 
+export const SheetDurationKey = createContext<{ readonly value: number } | undefined>(undefined);
+
 export default function Sheet({
+  duration = 500,
   open: openProp,
   onOpenChange,
   children,
@@ -59,7 +67,7 @@ export default function Sheet({
   onKeyDown,
   ref,
   ...attributes
-}: SheetModels & SheetSlots & SheetAttributes) {
+}: SheetProps & SheetModels & SheetSlots & SheetAttributes) {
   const [localOpen, setLocalOpen] = useState<{ value: boolean }>({ value: false });
   const open = openProp === undefined ? localOpen.value : openProp;
   const openRef = useRef(open);
@@ -73,7 +81,9 @@ export default function Sheet({
   const returnFocusRef = useRef(returnFocus);
   const id = `uf-id-${useId()}`;
   const isOpen = useMemo(() => open, [open]);
+  const slideDuration = useMemo(() => duration, [duration]);
   const sheetOpenValue = refObject(isOpen);
+  const sheetDurationValue = refObject(slideDuration);
   const [sheetIdsValue] = useState({
     content: `${id}-content`,
     title: `${id}-title`,
@@ -139,27 +149,29 @@ export default function Sheet({
 
   return (
     <SheetOpenKey value={sheetOpenValue}>
-      <SheetIdsKey value={sheetIdsValue}>
-        <div
-          ref={rootRef}
-          role="presentation"
-          data-sheet="true"
-          data-state={isOpen ? "open" : "closed"}
-          onClick={(event) => {
-            onClick(event);
-            onClick_1?.(event);
-          }}
-          onKeyDown={(event) => {
-            onKeydown(event);
-            onKeyDown?.(event);
-          }}
-          className={className}
-          style={style}
-          {...attributes}
-        >
-          {children}
-        </div>
-      </SheetIdsKey>
+      <SheetDurationKey value={sheetDurationValue}>
+        <SheetIdsKey value={sheetIdsValue}>
+          <div
+            ref={rootRef}
+            role="presentation"
+            data-sheet="true"
+            data-state={isOpen ? "open" : "closed"}
+            onClick={(event) => {
+              onClick(event);
+              onClick_1?.(event);
+            }}
+            onKeyDown={(event) => {
+              onKeydown(event);
+              onKeyDown?.(event);
+            }}
+            className={className}
+            style={style}
+            {...attributes}
+          >
+            {children}
+          </div>
+        </SheetIdsKey>
+      </SheetDurationKey>
     </SheetOpenKey>
   );
 }

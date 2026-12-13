@@ -25,10 +25,28 @@
 
 <script lang="ts">
   import { modelText } from "../_unframework/modelText.svelte";
-  import { scopeAttributes } from "../_unframework/scopeAttributes";
   import { untrack } from "svelte";
+  import type { ClassValue, HTMLInputAttributes } from "svelte/elements";
 
-  type Props = InputProps & { value?: string; numberValue?: number };
+  type Props = Omit<
+    HTMLInputAttributes,
+    | "type"
+    | "placeholder"
+    | "disabled"
+    | "required"
+    | "name"
+    | "value"
+    | "children"
+    | "class"
+    | "style"
+  > &
+    InputProps & {
+      value?: string;
+      numberValue?: number;
+      class?: ClassValue;
+      style?: string;
+      ref?: HTMLInputElement | null;
+    };
 
   let {
     type = "text",
@@ -38,6 +56,9 @@
     name,
     value = $bindable(""),
     numberValue = $bindable(),
+    class: className,
+    style,
+    ref = $bindable(null),
     ...attributes
   }: Props = $props();
 
@@ -52,23 +73,27 @@
 {#if type === "number"}
   <input
     type="number"
-    class={classes}
+    class={[classes, className]}
     {placeholder}
     {disabled}
     {required}
     {name}
     {...numberValueField} {@attach modelText(() => numberValue, (value) => (numberValue = value), { number: true })}
-    {...scopeAttributes(attributes)}
+    {style}
+    bind:this={ref}
+    {...attributes}
   />
 {:else}
   <input
     type={textType}
-    class={classes}
+    class={[classes, className]}
     {placeholder}
     {disabled}
     {required}
     {name}
     bind:value
-    {...scopeAttributes(attributes)}
+    {style}
+    bind:this={ref}
+    {...attributes}
   />
 {/if}

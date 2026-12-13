@@ -116,13 +116,13 @@ export default class Menubar implements OnInit, OnDestroy {
 
   protected onClick(event: MouseEvent) {
     const trigger = ownTarget(event.target, event.currentTarget, "[data-menubar-trigger]", scope);
-    const menu = trigger?.dataset.menuId;
+    const menu = trigger?.dataset["menuId"];
     if (menu !== undefined) this.active.set(this.active() === menu ? null : menu);
     else if (closesMenu(event.target, this.root()?.nativeElement ?? null)) this.active.set(null);
   }
 
   protected follow(target: EventTarget | null, self: EventTarget | null) {
-    const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset.menuId;
+    const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset["menuId"];
     if (this.active() !== null && menu !== undefined && menu !== this.active())
       this.active.set(menu);
   }
@@ -153,7 +153,7 @@ export default class Menubar implements OnInit, OnDestroy {
       return;
     const trigger = ownTarget(target, event.currentTarget, "[data-menubar-trigger]", scope);
     if (event.key === "ArrowDown") {
-      const menu = trigger?.dataset.menuId;
+      const menu = trigger?.dataset["menuId"];
       if (menu !== undefined) this.active.set(menu);
       return;
     }
@@ -161,7 +161,7 @@ export default class Menubar implements OnInit, OnDestroy {
       stepMegaItem(target, event.key === "ArrowRight" ? 1 : -1);
       return;
     }
-    const from = trigger?.dataset.menuId ?? this.active();
+    const from = trigger?.dataset["menuId"] ?? this.active();
     if (from === null || from === undefined) return;
     const next = adjacentMenu(
       this.root()?.nativeElement ?? null,

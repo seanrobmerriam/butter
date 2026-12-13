@@ -11,7 +11,6 @@ import {
   mergeProps,
   onCleanup,
   splitProps,
-  untrack,
 } from "solid-js";
 
 export interface FileUploadOptions {
@@ -44,7 +43,9 @@ export interface FileUploadSlots {
 
 export const FileUploadFilesKey = createContext<{ readonly value: File[] }>();
 
-export const FileUploadOptionsKey = createContext<FileUploadOptions>();
+export const FileUploadOptionsKey = createContext<{
+  readonly value: FileUploadOptions | undefined;
+}>();
 
 const scope = "[data-file-upload]";
 
@@ -102,6 +103,11 @@ export default function FileUpload(
   let root: HTMLDivElement | null = null;
   const [errors, setErrors] = createSignal<string[]>([]);
   const current = createMemo(() => files());
+  const context = createMemo((): FileUploadOptions | undefined => ({
+    multiple: props.multiple,
+    accept: props.accept,
+    disabled: props.disabled,
+  }));
 
   function input(): HTMLInputElement | null {
     const part = ownPart(root, "[data-file-upload-input]", scope);
@@ -128,7 +134,7 @@ export default function FileUpload(
     const self = event.currentTarget;
     const removeButton = ownTarget(event.target, self, "[data-file-upload-remove]", scope);
     if (removeButton) {
-      remove(Number(removeButton.dataset.index ?? "-1"));
+      remove(Number(removeButton.dataset["index"] ?? "-1"));
       return;
     }
     if (props.disabled) return;
@@ -163,11 +169,11 @@ export default function FileUpload(
       }}
     >
       <FileUploadOptionsKey.Provider
-        value={untrack(() => ({
-          multiple: props.multiple,
-          accept: props.accept,
-          disabled: props.disabled,
-        }))}
+        value={{
+          get value() {
+            return context();
+          },
+        }}
       >
         <div
           ref={(element) => {

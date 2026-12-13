@@ -72,7 +72,7 @@ export default function Accordion({
       "[data-accordion-trigger]",
       "[data-accordion]",
     );
-    const item = trigger?.dataset.value;
+    const item = trigger?.dataset["value"];
     if (item === undefined) return;
     const current = currentOpen();
     if (current.includes(item)) {

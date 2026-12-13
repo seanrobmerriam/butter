@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { FileUploadOptionsKey } from "./FileUpload.vue";
-import { inject } from "vue";
+import { type FileUploadOptions, FileUploadOptionsKey } from "./FileUpload.vue";
+import { computed, inject } from "vue";
 
 defineSlots<{ default?(): unknown }>();
 
-const options = inject(FileUploadOptionsKey, undefined);
+const alone = computed((): FileUploadOptions | undefined => undefined);
+const options = inject(FileUploadOptionsKey, alone);
 </script>
 
 <template>

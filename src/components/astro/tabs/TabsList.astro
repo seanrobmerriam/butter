@@ -1,5 +1,5 @@
 ---
-import type { TabsContextKey } from "./Tabs.astro";
+import type { TabsContext, TabsContextKey } from "./Tabs.astro";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {
@@ -18,7 +18,8 @@ const {
   ...attrs
 } = Astro.props;
 
-const tabs = undefined as TabsContextKey | undefined;
+const alone = undefined as TabsContext | undefined;
+const tabs = alone as TabsContextKey;
 const vertical = tabs?.orientation === "vertical";
 ---
 

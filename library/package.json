@@ -1,0 +1,51 @@
+{
+  "name": "butterui-library",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@types/react": "^19.3.3",
+    "@unframework.dev/unplugin": "^0.4.5",
+    "@uxfront/unframework": "latest",
+    "typescript": "~6.0.3"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^3.0.1",
+    "@angular/build": "22.3.0",
+    "@angular/common": "22.3.0",
+    "@angular/compiler": "22.3.0",
+    "@angular/compiler-cli": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@angular/platform-server": "22.3.0",
+    "@babel/core": "^8.1.5",
+    "@qwik.dev/core": "2.0.0-rc.6",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@unframework.dev/testing": "^0.3.8",
+    "@unframework.dev/type-oracle-tsgo": "^0.3.0",
+    "@unframework.dev/visual": "^0.7.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/browser-playwright": "^5.1.2",
+    "astro": "^7.4.14",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "playwright": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "solid-js": "1.9.20",
+    "svelte": "^5.60.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "unframework check",
+    "typecheck": "tsc --noEmit -p tsconfig.uf.json",
+    "preview": "unframework preview --port 5199"
+  }
+}
