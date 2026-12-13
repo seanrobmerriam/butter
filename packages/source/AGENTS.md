@@ -9,3 +9,8 @@ code, so read https://unframework.dev/docs before you change one.
 - `tsc --noEmit -p tsconfig.uf.json` type-checks the sources, once the project has `typescript`.
 - `unframework build` writes each target to `dist/<target>`. It cleans that directory first, so
   change the source and build again instead of editing an output.
+
+In this repo, build with `pnpm build` (`node build.mjs`), not `unframework build`: the script also
+applies `overrides/`, packages every framework and copies the results to the site and to
+`packages/<framework>/dist`. It uses internal modules of `@unframework.dev/cli`, which is why
+`@uxfront/unframework` is pinned to an exact version.
