@@ -92,8 +92,10 @@ export const CONTENT = {
     examples: [
       {
         description: "`ratio` is width divided by height; it defaults to 16 / 9.",
-        tree: h("AspectRatio", { ratio: e("4 / 3") },
-          h("img", { src: "/examples/mountain-lake.svg", alt: "A mountain lake at dawn", class: "size-full rounded-lg object-cover" }),
+        tree: h("div", { class: "w-full max-w-xs" },
+          h("AspectRatio", { ratio: e("4 / 3") },
+            h("img", { src: "/examples/mountain-lake.svg", alt: "A mountain lake at dawn", class: "size-full rounded-lg object-cover" }),
+          ),
         ),
       },
     ],
@@ -260,7 +262,7 @@ export const CONTENT = {
     summary: "A swipeable, scroll-snapping set of slides with previous/next controls, dots and thumbnails.",
     examples: [
       {
-        tree: h("Carousel", { loop: true },
+        tree: h("Carousel", { loop: true, class: "w-full max-w-sm" },
           h("CarouselContent", {},
             h("CarouselItem", {}, h("img", { src: "/examples/slide-1.svg", alt: "Slide 1" })),
             h("CarouselItem", {}, h("img", { src: "/examples/slide-2.svg", alt: "Slide 2" })),
@@ -280,7 +282,7 @@ export const CONTENT = {
   { query: "(min-width: 1024px)", options: { slidesPerView: 3, spacing: 24 } },
 ]`,
         },
-        tree: h("Carousel", { breakpoints: v("breakpoints"), class: "px-12" },
+        tree: h("Carousel", { breakpoints: v("breakpoints"), class: "w-full min-w-0 px-12" },
           h("CarouselContent", {},
             h("CarouselItem", {}, h("Card", {}, h("CardContent", {}, "One"))),
             h("CarouselItem", {}, h("Card", {}, h("CardContent", {}, "Two"))),

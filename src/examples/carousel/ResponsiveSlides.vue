@@ -8,7 +8,7 @@ const breakpoints = [
 </script>
 
 <template>
-  <Carousel :breakpoints="breakpoints" class="px-12">
+  <Carousel :breakpoints="breakpoints" class="w-full min-w-0 px-12">
     <CarouselContent>
       <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
       <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>

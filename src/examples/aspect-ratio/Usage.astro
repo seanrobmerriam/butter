@@ -2,10 +2,12 @@
 import { AspectRatio } from "@/components/astro";
 ---
 
-<AspectRatio ratio={4 / 3}>
-  <img
-    src="/examples/mountain-lake.svg"
-    alt="A mountain lake at dawn"
-    class="size-full rounded-lg object-cover"
-  />
-</AspectRatio>
+<div class="w-full max-w-xs">
+  <AspectRatio ratio={4 / 3}>
+    <img
+      src="/examples/mountain-lake.svg"
+      alt="A mountain lake at dawn"
+      class="size-full rounded-lg object-cover"
+    />
+  </AspectRatio>
+</div>

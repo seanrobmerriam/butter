@@ -88,7 +88,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export function Example() {
   return (
-    <Carousel loop>
+    <Carousel loop className="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -111,7 +111,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 </script>
 
 <template>
-  <Carousel loop>
+  <Carousel loop class="w-full max-w-sm">
     <CarouselContent>
       <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
       <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -132,7 +132,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
   import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/svelte";
 </script>
 
-<Carousel loop>
+<Carousel loop class="w-full max-w-sm">
   <CarouselContent>
     <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
     <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -152,7 +152,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export function Example() {
   return (
-    <Carousel loop>
+    <Carousel loop class="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -175,7 +175,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export const Example = component$(() => {
   return (
-    <Carousel loop>
+    <Carousel loop class="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -200,7 +200,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
   selector: "app-example",
   imports: [Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious],
   template: `
-    <uf-carousel [loop]="true">
+    <uf-carousel [loop]="true" class="w-full max-w-sm">
       <uf-carousel-content>
         <uf-carousel-item><img src="/examples/slide-1.svg" alt="Slide 1" /></uf-carousel-item>
         <uf-carousel-item><img src="/examples/slide-2.svg" alt="Slide 2" /></uf-carousel-item>
@@ -223,7 +223,7 @@ export class Example {}
 import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/astro";
 ---
 
-<Carousel loop>
+<Carousel loop class="w-full max-w-sm">
   <CarouselContent>
     <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
     <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -253,7 +253,7 @@ const breakpoints = [
 
 export function Example() {
   return (
-    <Carousel breakpoints={breakpoints} className="px-12">
+    <Carousel breakpoints={breakpoints} className="w-full min-w-0 px-12">
       <CarouselContent>
         <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
         <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -281,7 +281,7 @@ const breakpoints = [
 </script>
 
 <template>
-  <Carousel :breakpoints="breakpoints" class="px-12">
+  <Carousel :breakpoints="breakpoints" class="w-full min-w-0 px-12">
     <CarouselContent>
       <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
       <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -307,7 +307,7 @@ const breakpoints = [
   ];
 </script>
 
-<Carousel breakpoints={breakpoints} class="px-12">
+<Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
   <CarouselContent>
     <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
     <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -332,7 +332,7 @@ const breakpoints = [
 
 export function Example() {
   return (
-    <Carousel breakpoints={breakpoints} class="px-12">
+    <Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
       <CarouselContent>
         <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
         <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -360,7 +360,7 @@ const breakpoints = [
 
 export const Example = component$(() => {
   return (
-    <Carousel breakpoints={breakpoints} class="px-12">
+    <Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
       <CarouselContent>
         <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
         <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
@@ -385,7 +385,7 @@ import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNex
   selector: "app-example",
   imports: [Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious],
   template: `
-    <uf-carousel [breakpoints]="breakpoints" class="px-12">
+    <uf-carousel [breakpoints]="breakpoints" class="w-full min-w-0 px-12">
       <uf-carousel-content>
         <uf-carousel-item>
           <uf-card><uf-card-content>One</uf-card-content></uf-card>
@@ -426,7 +426,7 @@ const breakpoints = [
 ];
 ---
 
-<Carousel breakpoints={breakpoints} class="px-12">
+<Carousel breakpoints={breakpoints} class="w-full min-w-0 px-12">
   <CarouselContent>
     <CarouselItem><Card><CardContent>One</CardContent></Card></CarouselItem>
     <CarouselItem><Card><CardContent>Two</CardContent></Card></CarouselItem>
