@@ -1,0 +1,48 @@
+{
+  "name": "@butterui/solid",
+  "version": "0.1.0",
+  "description": "Butter UI components for Solid",
+  "keywords": [
+    "butterui",
+    "components",
+    "ui",
+    "tailwind",
+    "solid"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seanrobmerriam/butter.git",
+    "directory": "packages/solid"
+  },
+  "bugs": "https://github.com/seanrobmerriam/butter/issues",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "styles.css",
+    "theme.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "solid": "./dist/index.jsx",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

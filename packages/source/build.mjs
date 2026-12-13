@@ -1,17 +1,27 @@
-// Compiles src/ to every framework, applies overrides/, and writes the result to apps/site/src/components.
+// Compiles src/ to every framework, applies overrides/, packages each framework, and writes:
+//   - dist/<framework>/            the framework's source tree, also copied to apps/site/src/components
+//   - packages/<framework>/dist/   the packaged build that @butterui/<framework> publishes
 // Run: pnpm build
 //
 // overrides/ holds hand-written outputs for the two components whose attributes (id, class, aria-*)
 // Unframework can't forward: their root is a conditional, which takes no fallthrough (UF3045). If one's
 // source changes, the build stops until its overrides are updated and its hash below is too.
-import { execFileSync } from "node:child_process";
+//
+// `unframework build --package` packages straight from the compiler, so it would ship the compiled
+// versions instead. This script runs the same steps as that command (compile, write the trees, run
+// each framework's packager) through the CLI's own modules, and puts the overrides into the compiled
+// files in between. Those modules aren't a public API, so @uxfront/unframework is pinned to an exact
+// version in package.json: check this script still runs before upgrading it.
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const root = import.meta.dirname;
 const dist = path.join(root, "dist");
-const out = path.resolve(root, "../../apps/site/src/components");
+const site = path.resolve(root, "../../apps/site/src/components");
+const packages = path.resolve(root, "..");
 const OVERRIDDEN = {
   "input/Input.uf.tsx": "d747e224a2d4fa4c",
   "input-group/InputGroupInput.uf.tsx": "6aa7e2d46722e035",
@@ -22,13 +32,95 @@ for (const [file, expected] of Object.entries(OVERRIDDEN)) {
   if (hash !== expected) throw new Error(`${file} changed (${hash}). Update its files in overrides/, then its hash in build.mjs.`);
 }
 
-execFileSync(path.join(root, "node_modules/.bin/unframework"), ["build"], { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
+// The CLI that `unframework build` runs, resolved through the umbrella package that depends on it.
+const require = createRequire(import.meta.url);
+const umbrella = path.dirname(require.resolve("@uxfront/unframework/package.json"));
+const cli = path.dirname(createRequire(path.join(umbrella, "package.json")).resolve("@unframework.dev/cli/package.json"));
+const load = (file) => import(pathToFileURL(path.join(cli, "dist", file)).href);
+const { compileSources, printable } = await load("compilation.js");
+const { PACKAGE_DIRECTORY, planPackage } = await load("package/index.js");
+const { formatDiagnostics } = await import(
+  pathToFileURL(createRequire(path.join(cli, "package.json")).resolve("@unframework.dev/diagnostics")).href
+);
 
+const io = {
+  cwd: root,
+  stdout: (text) => void process.stdout.write(text),
+  stderr: (text) => void process.stderr.write(text),
+};
+
+// 1. Compile, as `unframework build --package` does. Warnings print; errors stop the build.
+const compiled = await compileSources(io, undefined, [PACKAGE_DIRECTORY]);
+const { status, diagnostics, sources, config, trees, helpers, authored, configFile } = compiled;
+io.stderr(printable(formatDiagnostics(diagnostics, sources)));
+if (status !== 0 || !config) process.exit(status || 1);
+
+// 2. Put each override in place of the compiled file at the same path in its framework's tree.
 for (const framework of fs.readdirSync(path.join(root, "overrides"))) {
-  fs.cpSync(path.join(root, "overrides", framework), path.join(dist, framework), { recursive: true });
+  const files = trees.get(framework);
+  if (!files) throw new Error(`overrides/${framework} has no compiled tree. Is ${framework} in unframework.config.ts?`);
+  const directory = path.join(root, "overrides", framework);
+  for (const relative of fs.readdirSync(directory, { recursive: true })) {
+    const from = path.join(directory, relative);
+    if (!fs.statSync(from).isFile()) continue;
+    const filePath = relative.split(path.sep).join("/");
+    const file = files.find((each) => each.path === filePath);
+    if (!file) throw new Error(`overrides/${framework}/${filePath} replaces no compiled file. Check its path.`);
+    file.contents = fs.readFileSync(from, "utf8");
+    delete file.map;
+  }
 }
-for (const framework of fs.readdirSync(dist)) {
-  fs.rmSync(path.join(out, framework), { recursive: true, force: true });
-  fs.cpSync(path.join(dist, framework), path.join(out, framework), { recursive: true });
+
+// 3. Check every packager is installed, write the trees, then package them.
+const plan = await planPackage({ root, config, trees, authored, configFile });
+if (plan.diagnostics.length > 0) {
+  io.stderr(printable(formatDiagnostics(plan.diagnostics, sources)));
+  process.exit(1);
 }
-console.log(`Wrote ${fs.readdirSync(dist).join(", ")} to ${path.relative(process.cwd(), out)}`);
+for (const [target, files] of trees) {
+  const directory = path.join(config.outDir, target);
+  fs.rmSync(directory, { recursive: true, force: true });
+  const shared = helpers.get(target) ?? new Set();
+  for (const file of files) writeOutput(directory, file, config.srcDir, shared.has(file.path));
+}
+const failed = await plan.run();
+if (failed.length > 0) {
+  io.stderr(printable(formatDiagnostics(failed, sources)));
+  process.exit(1);
+}
+
+// 4. The site renders the source trees.
+for (const framework of trees.keys()) {
+  fs.rmSync(path.join(site, framework), { recursive: true, force: true });
+  fs.cpSync(path.join(dist, framework), path.join(site, framework), { recursive: true });
+}
+
+// 5. Each @butterui/<framework> package publishes its framework's packaged build as dist/.
+const packaged = path.join(dist, PACKAGE_DIRECTORY);
+for (const framework of trees.keys()) {
+  const target = path.join(packages, framework, "dist");
+  fs.rmSync(target, { recursive: true, force: true });
+  fs.cpSync(path.join(packaged, framework), target, { recursive: true });
+  // ng-packagr writes a manifest of its own; @butterui/angular's package.json replaces it.
+  fs.rmSync(path.join(target, "package.json"), { force: true });
+  fs.copyFileSync(path.join(root, "theme.css"), path.join(packages, framework, "theme.css"));
+}
+console.log(`Wrote ${[...trees.keys()].join(", ")} to ${path.relative(process.cwd(), site)} and packages/*/dist`);
+
+/** Writes one compiled file, with its source map beside it, as `unframework build` does. */
+function writeOutput(directory, file, srcDir, helper) {
+  const target = path.join(directory, file.path);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  if (!file.map || !/\.[cm]?[jt]sx?$/.test(file.path)) {
+    fs.writeFileSync(target, file.contents);
+    return;
+  }
+  const end = file.contents.endsWith("\n") ? "" : "\n";
+  fs.writeFileSync(target, `${file.contents}${end}//# sourceMappingURL=${path.basename(target)}.map\n`);
+  const mapSources = helper
+    ? file.map.sources
+    : file.map.sources.map((source) =>
+        path.relative(path.dirname(target), path.join(srcDir, path.dirname(file.path), source)).split(path.sep).join("/"),
+      );
+  fs.writeFileSync(`${target}.map`, JSON.stringify({ ...file.map, sources: mapSources }));
+}

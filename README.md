@@ -1,13 +1,14 @@
 # Butter UI
 
-Butter UI is a component library for Astro, React, Vue, Svelte, Solid, Qwik and Angular. Every component is written once and compiled to each framework with [Unframework](https://unframework.dev).
+Butter UI is a component library for Astro, React, Vue, Svelte, Solid, Qwik and Angular. Every component is written once and compiled to each framework with [Unframework](https://unframework.dev), then published as `@butterui/<framework>`.
 
 ## Repository layout
 
 ```text
 apps/site/          the website and docs (Astro)
 packages/source/    component sources (.uf.tsx) and the Unframework build
-tools/              the component docs generator
+packages/<name>/    the published packages: @butterui/astro, react, vue, svelte, solid, qwik, angular
+tools/              the component docs generator and per-framework test apps
 docs/               design notes
 ```
 
@@ -20,5 +21,7 @@ Run these from the repository root after `pnpm install`.
 | `pnpm dev` | Start the site's dev server. |
 | `pnpm build` | Build the site. |
 | `pnpm check` | Run Astro type and content checks. |
-| `pnpm build:components` | Compile the components into `apps/site/src/components/`. |
+| `pnpm build:packages` | Compile the components into `apps/site/src/components/` and every `packages/<name>/dist/`. |
+| `pnpm lint:packages` | Check each package's manifest and types with publint and attw. |
+| `pnpm test:packages` | Build a small app per framework against the packages. |
 | `pnpm docs:components` | Regenerate the component docs pages and examples. |
