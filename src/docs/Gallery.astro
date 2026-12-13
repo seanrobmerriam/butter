@@ -1,4 +1,5 @@
 ---
+import { previews } from "./previews";
 import { getCollection } from "astro:content";
 import { docsNav } from "../../theme.config.json";
 const pages = new Map((await getCollection("docs"))
@@ -6,14 +7,30 @@ const pages = new Map((await getCollection("docs"))
   .map(entry => [entry.id, entry.data.title]));
 const groups = docsNav.find(section => section.label === "Components")!.items
   .filter(group => typeof group !== "string");
+const thumbnail = (id: string) => previews[id.slice("components/".length)];
+const listed = new Set<string>();
+for (const id of groups.flatMap(group => group.items)) {
+  if (listed.has(id)) throw new Error(`Repeated component: ${id}`);
+  if (!pages.has(id) || !thumbnail(id)) {
+    throw new Error(`Missing component page or thumbnail: ${id}`);
+  }
+  listed.add(id);
+}
+for (const id of pages.keys()) {
+  if (!listed.has(id)) throw new Error(`Missing component category: ${id}`);
+}
 ---
 <div class="not-prose component-gallery">
   {groups.map(group => group.items.length > 0 && (
     <section class="mb-12">
       <h2 class="mb-5 text-xl font-semibold tracking-tight text-foreground">{group.label}</h2>
-      <ul class="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3 2xl:grid-cols-4">
+      <ul class="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3 xl:grid-cols-4">
         {group.items.map(id => (
           <li><a class="group block text-sm font-medium text-foreground" href={`/docs/${id}/`}>
+            <svg viewBox="0 0 320 168" aria-hidden="true"
+              class="mb-3 w-full rounded-xl bg-[#dce0e8] group-hover:ring-2 group-hover:ring-[#fcd748]">
+              <g style="filter: drop-shadow(0 7px 7px #2730441c)" set:html={thumbnail(id)} />
+            </svg>
             {pages.get(id)}
           </a></li>
         ))}
