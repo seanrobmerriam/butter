@@ -1,0 +1,204 @@
+---
+title: Icon
+description: "Renders a Hugeicons stroke icon from its icon data."
+---
+
+`size` takes a named size (`xs` to `xl`) or a pixel number; without one the icon fills its container. It uses `currentColor` unless you set `color`.
+
+::example{name="icon/usage"}
+
+Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package installs. Import any icon from it by its official Hugeicons name.
+
+Renders a Hugeicons stroke icon from `@hugeicons/core-free-icons` data.
+
+## Import
+
+:::frameworks
+
+**React**
+
+```ts
+import { HugeIcon } from "@butterui/react";
+```
+
+**Vue**
+
+```ts
+import { HugeIcon } from "@butterui/vue";
+```
+
+**Svelte**
+
+```ts
+import { HugeIcon } from "@butterui/svelte";
+```
+
+**Solid**
+
+```ts
+import { HugeIcon } from "@butterui/solid";
+```
+
+**Qwik**
+
+```ts
+import { HugeIcon } from "@butterui/qwik";
+```
+
+**Angular**
+
+```ts
+import { HugeIcon } from "@butterui/angular";
+```
+
+**Astro**
+
+```ts
+import { HugeIcon } from "@butterui/astro";
+```
+
+:::
+
+## Code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { HugeIcon } from "@butterui/react";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
+
+export function Example() {
+  return (
+    <>
+      <div className="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
+      <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+      <HugeIcon icon={Rocket01Icon} size={40} />
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { HugeIcon } from "@butterui/vue";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
+</script>
+
+<template>
+  <div class="w-1/2"><HugeIcon :icon="Rocket01Icon" /></div>
+  <HugeIcon :icon="Rocket01Icon" size="lg" color="tomato" />
+  <HugeIcon :icon="Rocket01Icon" :size="40" />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { HugeIcon } from "@butterui/svelte";
+  import { Rocket01Icon } from "@hugeicons/core-free-icons";
+</script>
+
+<div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
+<HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+<HugeIcon icon={Rocket01Icon} size={40} />
+```
+
+**Solid**
+
+```tsx
+import { HugeIcon } from "@butterui/solid";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
+
+export function Example() {
+  return (
+    <>
+      <div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
+      <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+      <HugeIcon icon={Rocket01Icon} size={40} />
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { HugeIcon } from "@butterui/qwik";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
+      <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+      <HugeIcon icon={Rocket01Icon} size={40} />
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { HugeIcon } from "@butterui/angular";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
+
+@Component({
+  selector: "app-example",
+  imports: [HugeIcon],
+  template: `
+    <div class="w-1/2"><uf-huge-icon [icon]="Rocket01Icon" /></div>
+    <uf-huge-icon [icon]="Rocket01Icon" size="lg" color="tomato" />
+    <uf-huge-icon [icon]="Rocket01Icon" [size]="40" />
+  `,
+})
+export class Example {
+  protected readonly Rocket01Icon = Rocket01Icon;
+}
+```
+
+**Astro**
+
+```astro
+---
+import { HugeIcon } from "@butterui/astro";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
+---
+
+<div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
+<HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
+<HugeIcon icon={Rocket01Icon} size={40} />
+```
+
+:::
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` * | `HugeIconData` | — | The icon data to draw, such as an export of `@hugeicons/core-free-icons`. |
+| `size` | `HugeIconSize \| number` | — | Named Tailwind size tokens, or a number (pixels) for width/height |
+| `color` | `string` | — | Forwarded to the root SVG (e.g. currentColor context) |
+
+\* Required.
+
+Takes no children.
+
+Angular selector: `<uf-huge-icon>`
+
+### Types
+
+```ts
+export type HugeIconSize = "xs" | "sm" | "base" | "md" | "lg" | "xl";
+
+export type HugeIconData = readonly (readonly (string | HugeIconAttributes)[])[];
+```

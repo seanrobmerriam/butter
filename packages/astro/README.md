@@ -30,7 +30,7 @@ import { Button } from "@butterui/astro";
 <Button variant="outline">Hello</Button>
 ```
 
-Every component is a named export. Show toasts with `toast()` from `@butterui/astro/toast`, and import icon data for `HugeIcon` from `@hugeicons/core-free-icons`. See the [documentation](https://github.com/seanrobmerriam/butter) for each component's props, models, events and slots.
+Every component is a named export. Show toasts with `toast()` from `@butterui/astro/toast`, and import icon data for `HugeIcon` from `@hugeicons/core-free-icons`. See the [documentation](https://github.com/seanrobmerriam/butter/tree/main/docs) for each component's props, models, events and slots.
 
 ## License
 

@@ -5,11 +5,11 @@ Butter UI is a component library for Astro, React, Vue, Svelte, Solid, Qwik and 
 ## Repository layout
 
 ```text
-apps/site/          the website and docs (Astro)
+apps/site/          the website (Astro), which renders docs/
 packages/source/    component sources (.uf.tsx) and the Unframework build
 packages/<name>/    the published packages: @butterui/astro, react, vue, svelte, solid, qwik, angular
 tools/              the component docs generator and per-framework test apps
-docs/               design notes
+docs/               the documentation as Markdown; docs/internal/ holds design notes
 ```
 
 ## Commands

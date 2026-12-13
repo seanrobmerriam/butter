@@ -1,5 +1,8 @@
-// Generates apps/site/src/content/docs/components/<component>.mdx for every component.
-// Run: node scripts/component-docs/generate.mjs
+// Generates docs/components/<component>.md for every component.
+// Run: node tools/component-docs/generate.mjs
+//
+// The pages are plain Markdown with a few directives that the site turns into live previews and
+// framework tabs (see apps/site/integrations/markdown-docs.mjs).
 //
 // The API reference comes from the component sources (see extract.mjs); the summaries and
 // examples come from content.mjs. Re-run after changing either.
@@ -13,22 +16,22 @@ import { FRAMEWORKS, importBase, renderExample } from "./render.mjs";
 import { CONTENT } from "./content.mjs";
 import { describe } from "./descriptions.mjs";
 
-const outDir = path.resolve(import.meta.dirname, "../../apps/site/src/content/docs/components");
+const outDir = path.resolve(import.meta.dirname, "../../docs/components");
 const examplesDir = path.resolve(import.meta.dirname, "../../apps/site/src/examples");
 const api = extract();
 
 // ---------- text helpers ----------
 
-/** Plain prose from the sources, made safe for MDX and written framework-neutrally. */
+/** Plain prose from the sources, written framework-neutrally. */
 function prose(text) {
   const neutral = text
     .replace(/`v-model:(\w+)`/g, "the `$1` model")
     .replace(/emits `(\w+)`/g, "emits the `$1` event")
     .replace(/\s*\(from \.\/toast\)/, "");
-  // Only text outside code spans needs escaping for MDX.
+  // Outside code spans, a tag name like <Tabs> is put in code so Markdown doesn't read it as HTML.
   return neutral
     .split(/(`[^`]*`)/)
-    .map((piece, i) => (i % 2 ? piece : piece.replace(/<(\w+)>/g, "`<$1>`").replace(/([{}])/g, "\\$1")))
+    .map((piece, i) => (i % 2 ? piece : piece.replace(/<(\w+)>/g, "`<$1>`")))
     .join("");
 }
 
@@ -109,17 +112,17 @@ function importTabs(component) {
   const names = component.parts.map((p) => p.name).join(", ");
   const items = FRAMEWORKS.map(({ id, label, lang }) => {
     const ext = lang === "tsx" || lang === "ts" ? "ts" : "ts";
-    return `<TabItem label="${label}">\n\n\`\`\`${ext}\nimport { ${names} } from "${importBase(id)}";\n\`\`\`\n\n</TabItem>`;
+    return `**${label}**\n\n\`\`\`${ext}\nimport { ${names} } from "${importBase(id)}";\n\`\`\``;
   });
-  return `<Tabs syncKey="framework">\n${items.join("\n")}\n</Tabs>`;
+  return `:::frameworks\n\n${items.join("\n\n")}\n\n:::`;
 }
 
 function exampleTabs(example, apiLookup) {
   const items = FRAMEWORKS.map(({ id, label, lang }) => {
     const snippet = renderExample(id, example, apiLookup);
-    return `<TabItem label="${label}">\n\n\`\`\`${lang}\n${snippet}\n\`\`\`\n\n</TabItem>`;
+    return `**${label}**\n\n\`\`\`${lang}\n${snippet}\n\`\`\``;
   });
-  return `<Tabs syncKey="framework">\n${items.join("\n")}\n</Tabs>`;
+  return `:::frameworks\n\n${items.join("\n\n")}\n\n:::`;
 }
 
 /** The live examples' Astro file names for one component, e.g. `Usage`, `Variants`. */
@@ -170,24 +173,18 @@ function page(dir, component, content) {
 
   const out = [];
   out.push(`---\ntitle: ${content.title}\ndescription: ${JSON.stringify(content.summary)}\n---`);
-  out.push(
-    [
-      `import { Callout, TabItem, Tabs } from "@prosefly/astro-components";`,
-      `import ComponentPreview from "@/docs/ComponentPreview.astro";`,
-      ...previews.map((name, i) => {
-        if (!name) return null;
-        const folder = content.examples[i].previewComponent ? "docs" : `examples/${dir}`;
-        return `import ${name}Example from "@/${folder}/${name}.${framework}";`;
-      }).filter(Boolean),
-    ].join("\n"),
-  );
+  /** The directive for a live preview: `button/variants-and-sizes` for examples/button/VariantsAndSizes.vue. */
+  const preview = (name, i) =>
+    content.examples[i].previewComponent
+      ? `::example{component="${name}"}`
+      : `::example{name="${dir}/${name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}"}`;
   const examples = content.examples ?? [];
   const title = (example, i) => example.title ?? (i === 0 ? "Usage" : "Example");
   for (const [i, example] of examples.entries()) {
     if (!previews[i]) continue;
     if (examples.length > 1) out.push(`## ${title(example, i)}`);
     if (example.description) out.push(example.description);
-    out.push(`<ComponentPreview>\n  <${previews[i]}Example${framework === "vue" ? " client:load" : ""} />\n</ComponentPreview>`);
+    out.push(preview(previews[i], i));
   }
 
   if (content.intro) out.push(content.intro);
@@ -206,7 +203,7 @@ function page(dir, component, content) {
 
   if (interactive) {
     out.push(
-      `<Callout type="note">\nThe Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).\n</Callout>`,
+      `:::note\nThe Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).\n:::`,
     );
   }
 
@@ -227,6 +224,6 @@ fs.mkdirSync(outDir, { recursive: true });
 const missing = Object.keys(api).filter((dir) => !CONTENT[dir]);
 if (missing.length) throw new Error(`No content for: ${missing.join(", ")}`);
 for (const [dir, component] of Object.entries(api)) {
-  fs.writeFileSync(path.join(outDir, `${dir}.mdx`), page(dir, component, CONTENT[dir]));
+  fs.writeFileSync(path.join(outDir, `${dir}.md`), page(dir, component, CONTENT[dir]));
 }
 console.log(`Wrote ${Object.keys(api).length} pages to ${path.relative(process.cwd(), outDir)}`);

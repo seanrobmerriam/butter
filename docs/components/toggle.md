@@ -1,0 +1,405 @@
+---
+title: Toggle
+description: "A button that switches between pressed and unpressed, alone or in a group."
+---
+
+## Usage
+
+::example{name="toggle/usage"}
+
+## Group
+
+A `ToggleGroup` of `type="single"` allows one pressed item; `"multiple"` allows any. Its `value` model is an array of pressed values.
+
+::example{name="toggle/group"}
+
+A two-state button (the `pressed` model).
+
+## Import
+
+:::frameworks
+
+**React**
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@butterui/react";
+```
+
+**Vue**
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@butterui/vue";
+```
+
+**Svelte**
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@butterui/svelte";
+```
+
+**Solid**
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@butterui/solid";
+```
+
+**Qwik**
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@butterui/qwik";
+```
+
+**Angular**
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@butterui/angular";
+```
+
+**Astro**
+
+```ts
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@butterui/astro";
+```
+
+:::
+
+## Usage code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { HugeIcon, Toggle } from "@butterui/react";
+import { TextBoldIcon } from "@hugeicons/core-free-icons";
+
+export function Example() {
+  return (
+    <Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { HugeIcon, Toggle } from "@butterui/vue";
+import { TextBoldIcon } from "@hugeicons/core-free-icons";
+</script>
+
+<template>
+  <Toggle aria-label="Bold"><HugeIcon :icon="TextBoldIcon" size="sm" /></Toggle>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { HugeIcon, Toggle } from "@butterui/svelte";
+  import { TextBoldIcon } from "@hugeicons/core-free-icons";
+</script>
+
+<Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+```
+
+**Solid**
+
+```tsx
+import { HugeIcon, Toggle } from "@butterui/solid";
+import { TextBoldIcon } from "@hugeicons/core-free-icons";
+
+export function Example() {
+  return (
+    <Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { HugeIcon, Toggle } from "@butterui/qwik";
+import { TextBoldIcon } from "@hugeicons/core-free-icons";
+
+export const Example = component$(() => {
+  return (
+    <Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { HugeIcon, Toggle } from "@butterui/angular";
+import { TextBoldIcon } from "@hugeicons/core-free-icons";
+
+@Component({
+  selector: "app-example",
+  imports: [HugeIcon, Toggle],
+  template: `
+    <uf-toggle [ufAttributes]="{ 'aria-label': 'Bold' }">
+      <uf-huge-icon [icon]="TextBoldIcon" size="sm" />
+    </uf-toggle>
+  `,
+})
+export class Example {
+  protected readonly TextBoldIcon = TextBoldIcon;
+}
+```
+
+**Astro**
+
+```astro
+---
+import { HugeIcon, Toggle } from "@butterui/astro";
+import { TextBoldIcon } from "@hugeicons/core-free-icons";
+---
+
+<Toggle aria-label="Bold"><HugeIcon icon={TextBoldIcon} size="sm" /></Toggle>
+```
+
+:::
+
+## Group code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@butterui/react";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
+
+export function Example() {
+  return (
+    <ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+      <ToggleGroupItem value="bold" aria-label="Bold">
+        <HugeIcon icon={TextBoldIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic">
+        <HugeIcon icon={TextItalicIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline">
+        <HugeIcon icon={TextUnderlineIcon} size="sm" />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@butterui/vue";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
+</script>
+
+<template>
+  <ToggleGroup type="multiple" variant="outline" :defaultValue="['bold']">
+    <ToggleGroupItem value="bold" aria-label="Bold">
+      <HugeIcon :icon="TextBoldIcon" size="sm" />
+    </ToggleGroupItem>
+    <ToggleGroupItem value="italic" aria-label="Italic">
+      <HugeIcon :icon="TextItalicIcon" size="sm" />
+    </ToggleGroupItem>
+    <ToggleGroupItem value="underline" aria-label="Underline">
+      <HugeIcon :icon="TextUnderlineIcon" size="sm" />
+    </ToggleGroupItem>
+  </ToggleGroup>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@butterui/svelte";
+  import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
+</script>
+
+<ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+  <ToggleGroupItem value="bold" aria-label="Bold">
+    <HugeIcon icon={TextBoldIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic">
+    <HugeIcon icon={TextItalicIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="underline" aria-label="Underline">
+    <HugeIcon icon={TextUnderlineIcon} size="sm" />
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+**Solid**
+
+```tsx
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@butterui/solid";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
+
+export function Example() {
+  return (
+    <ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+      <ToggleGroupItem value="bold" aria-label="Bold">
+        <HugeIcon icon={TextBoldIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic">
+        <HugeIcon icon={TextItalicIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline">
+        <HugeIcon icon={TextUnderlineIcon} size="sm" />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@butterui/qwik";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
+
+export const Example = component$(() => {
+  return (
+    <ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+      <ToggleGroupItem value="bold" aria-label="Bold">
+        <HugeIcon icon={TextBoldIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic">
+        <HugeIcon icon={TextItalicIcon} size="sm" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline">
+        <HugeIcon icon={TextUnderlineIcon} size="sm" />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@butterui/angular";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
+
+@Component({
+  selector: "app-example",
+  imports: [HugeIcon, ToggleGroup, ToggleGroupItem],
+  template: `
+    <uf-toggle-group type="multiple" variant="outline" [defaultValue]="["bold"]">
+      <uf-toggle-group-item value="bold" [ufAttributes]="{ 'aria-label': 'Bold' }">
+        <uf-huge-icon [icon]="TextBoldIcon" size="sm" />
+      </uf-toggle-group-item>
+      <uf-toggle-group-item value="italic" [ufAttributes]="{ 'aria-label': 'Italic' }">
+        <uf-huge-icon [icon]="TextItalicIcon" size="sm" />
+      </uf-toggle-group-item>
+      <uf-toggle-group-item
+        value="underline"
+        [ufAttributes]="{ 'aria-label': 'Underline' }"
+      >
+        <uf-huge-icon [icon]="TextUnderlineIcon" size="sm" />
+      </uf-toggle-group-item>
+    </uf-toggle-group>
+  `,
+})
+export class Example {
+  protected readonly TextBoldIcon = TextBoldIcon;
+  protected readonly TextItalicIcon = TextItalicIcon;
+  protected readonly TextUnderlineIcon = TextUnderlineIcon;
+}
+```
+
+**Astro**
+
+```astro
+---
+import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@butterui/astro";
+import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
+---
+
+<ToggleGroup type="multiple" variant="outline" defaultValue={["bold"]}>
+  <ToggleGroupItem value="bold" aria-label="Bold">
+    <HugeIcon icon={TextBoldIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic">
+    <HugeIcon icon={TextItalicIcon} size="sm" />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="underline" aria-label="Underline">
+    <HugeIcon icon={TextUnderlineIcon} size="sm" />
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+:::
+
+:::note
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+:::
+
+## API reference
+
+### Toggle
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `pressed` | `boolean` | `onPressedChange` | Whether it's pressed. |
+
+Angular selector: `<uf-toggle>`
+
+### ToggleGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"single" \| "multiple"` | `"single"` | `single` presses at most one item; `multiple` any number. |
+| `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `defaultValue` | `string[]` | `[]` | The items pressed at first, when the `value` model isn't bound. |
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string[]` | `onValueChange` | The `value` of each pressed item. |
+
+Angular selector: `<uf-toggle-group>`
+
+### ToggleGroupItem
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `string` | — | Identifies this item in its group's value. |
+| `variant` | `"default" \| "outline"` | — | Defaults to the group's. |
+| `size` | `"default" \| "sm" \| "lg"` | — | Defaults to the group's. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+\* Required.
+
+Angular selector: `<uf-toggle-group-item>`

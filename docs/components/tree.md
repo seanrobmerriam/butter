@@ -1,0 +1,304 @@
+---
+title: Tree
+description: "A keyboard-navigable tree view of nested items, such as a file browser."
+---
+
+Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique.
+
+::example{name="tree/usage"}
+
+A tree view of `nodes` (the `expanded` model holds the open branches' ids). Its items are data rather than child components, since a tree item must be the tree's or group's own child. Clicking a branch toggles it; Up and Down move between visible rows, Right opens a branch or enters it, Left closes it or goes to its parent, Home and End go to the ends. Customize a row's content with the `node` slot.
+
+One level of a Tree: the tree itself at level 1, a group of a branch's children below.
+
+## Import
+
+:::frameworks
+
+**React**
+
+```ts
+import { Tree, TreeBranch } from "@butterui/react";
+```
+
+**Vue**
+
+```ts
+import { Tree, TreeBranch } from "@butterui/vue";
+```
+
+**Svelte**
+
+```ts
+import { Tree, TreeBranch } from "@butterui/svelte";
+```
+
+**Solid**
+
+```ts
+import { Tree, TreeBranch } from "@butterui/solid";
+```
+
+**Qwik**
+
+```ts
+import { Tree, TreeBranch } from "@butterui/qwik";
+```
+
+**Angular**
+
+```ts
+import { Tree, TreeBranch } from "@butterui/angular";
+```
+
+**Astro**
+
+```ts
+import { Tree, TreeBranch } from "@butterui/astro";
+```
+
+:::
+
+## Code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Tree } from "@butterui/react";
+
+const nodes = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+      { id: "main", label: "main.ts" },
+    ],
+  },
+  { id: "readme", label: "README.md", href: "/readme" },
+];
+
+export function Example() {
+  return (
+    <Tree nodes={nodes} label="Files" defaultExpanded={["src"]} />
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Tree } from "@butterui/vue";
+
+const nodes = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+      { id: "main", label: "main.ts" },
+    ],
+  },
+  { id: "readme", label: "README.md", href: "/readme" },
+];
+</script>
+
+<template>
+  <Tree :nodes="nodes" label="Files" :defaultExpanded="['src']" />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Tree } from "@butterui/svelte";
+
+  const nodes = [
+    {
+      id: "src",
+      label: "src",
+      children: [
+        { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+        { id: "main", label: "main.ts" },
+      ],
+    },
+    { id: "readme", label: "README.md", href: "/readme" },
+  ];
+</script>
+
+<Tree nodes={nodes} label="Files" defaultExpanded={["src"]} />
+```
+
+**Solid**
+
+```tsx
+import { Tree } from "@butterui/solid";
+
+const nodes = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+      { id: "main", label: "main.ts" },
+    ],
+  },
+  { id: "readme", label: "README.md", href: "/readme" },
+];
+
+export function Example() {
+  return (
+    <Tree nodes={nodes} label="Files" defaultExpanded={["src"]} />
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Tree } from "@butterui/qwik";
+
+const nodes = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+      { id: "main", label: "main.ts" },
+    ],
+  },
+  { id: "readme", label: "README.md", href: "/readme" },
+];
+
+export const Example = component$(() => {
+  return (
+    <Tree nodes={nodes} label="Files" defaultExpanded={["src"]} />
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Tree } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Tree],
+  template: `
+    <uf-tree [nodes]="nodes" label="Files" [defaultExpanded]="["src"]" />
+  `,
+})
+export class Example {
+  protected readonly nodes = [
+    {
+      id: "src",
+      label: "src",
+      children: [
+        { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+        { id: "main", label: "main.ts" },
+      ],
+    },
+    { id: "readme", label: "README.md", href: "/readme" },
+  ];
+}
+```
+
+**Astro**
+
+```astro
+---
+import { Tree } from "@butterui/astro";
+
+const nodes = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }] },
+      { id: "main", label: "main.ts" },
+    ],
+  },
+  { id: "readme", label: "README.md", href: "/readme" },
+];
+---
+
+<Tree nodes={nodes} label="Files" defaultExpanded={["src"]} />
+```
+
+:::
+
+Customize a row with the `node` slot, which receives `{ node, open }` (the `renderNode` prop in React and Solid). `TreeBranch` is the level the Tree renders for each set of children; you don't use it directly.
+
+:::note
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+:::
+
+## API reference
+
+### Tree
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `nodes` * | `TreeNodeData[]` | — | The tree's top-level nodes. |
+| `label` | `string` | `"Tree navigation"` | The tree's accessible name. |
+| `defaultExpanded` | `string[]` | `[]` | The branches open at first, when the `expanded` model isn't bound. |
+
+\* Required.
+
+#### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `expanded` | `string[]` | `onExpandedChange` | The ids of the open branches. |
+
+#### Slots
+
+| Slot | React / Solid prop | Slot props | Description |
+| --- | --- | --- | --- |
+| `node` | `renderNode` | `{ node: TreeNodeData; open: boolean }` | Replaces a node's row content. |
+
+Angular selector: `<uf-tree>`
+
+### TreeBranch
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `nodes` * | `TreeNodeData[]` | — | The nodes to show at this level. |
+| `level` * | `number` | — | 1 for the tree's top level. |
+| `label` | `string` | — | The tree's accessible name, at the top level. |
+
+\* Required.
+
+#### Slots
+
+| Slot | React / Solid prop | Slot props | Description |
+| --- | --- | --- | --- |
+| `node` | `renderNode` | `{ node: TreeNodeData; open: boolean }` | Replaces a node's row content. |
+
+Angular selector: `<uf-tree-branch>`
+
+### Types
+
+```ts
+export interface TreeNodeData {
+  /** Unique within the tree. */
+  id: string;
+  label: string;
+  children?: TreeNodeData[];
+  /** Renders a leaf as a link. */
+  href?: string;
+}
+```
