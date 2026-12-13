@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@/components/vue";
+import { Button, Field, FieldLabel, Input, Popover, PopoverContent, PopoverTrigger } from "@butterui/vue";
 </script>
 
 <template>

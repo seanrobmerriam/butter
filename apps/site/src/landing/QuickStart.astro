@@ -1,7 +1,7 @@
 ---
 import { Code } from "astro:components";
-import button from "@/components/vue/button/Button.vue?raw";
-import styles from "@/components/vue/button/styles.ts?raw";
+import button from "../../../../packages/source/dist/vue/button/Button.vue?raw";
+import styles from "../../../../packages/source/dist/vue/button/styles.ts?raw";
 const download = (source: string) => "data:text/plain;charset=utf-8," + encodeURIComponent(source);
 interface Props { guide: string }
 const { guide } = Astro.props;

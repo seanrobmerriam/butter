@@ -18,10 +18,10 @@ Run these from the repository root after `pnpm install`.
 
 | Command | Description |
 | --- | --- |
-| `pnpm dev` | Start the site's dev server. |
-| `pnpm build` | Build the site. |
+| `pnpm dev` | Build the packages, then start the site's dev server. |
+| `pnpm build` | Build the packages, then the site. |
 | `pnpm check` | Run Astro type and content checks. |
-| `pnpm build:packages` | Compile the components into `apps/site/src/components/` and every `packages/<name>/dist/`. |
+| `pnpm build:packages` | Compile the components into every `packages/<name>/dist/`. |
 | `pnpm lint:packages` | Check each package's manifest and types with publint and attw. |
 | `pnpm test:packages` | Build a small app per framework against the packages. |
 | `pnpm docs:components` | Regenerate the component docs pages and examples. |

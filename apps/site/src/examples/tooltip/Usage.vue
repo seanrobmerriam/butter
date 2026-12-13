@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@/components/vue";
-import { PlusSignIcon } from "@/components/vue/icon/icons";
+import { Button, HugeIcon, Tooltip, TooltipContent, TooltipTrigger } from "@butterui/vue";
+import { PlusSignIcon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ImageCompare } from "@/components/vue";
+import { ImageCompare } from "@butterui/vue";
 </script>
 
 <template>

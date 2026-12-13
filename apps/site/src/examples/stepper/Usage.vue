@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/vue";
+import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from "@butterui/vue";
 </script>
 
 <template>

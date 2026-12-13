@@ -1,5 +1,5 @@
 // Compiles src/ to every framework, applies overrides/, packages each framework, and writes:
-//   - dist/<framework>/            the framework's source tree, also copied to apps/site/src/components
+//   - dist/<framework>/            the framework's source tree, which the docs generator reads
 //   - packages/<framework>/dist/   the packaged build that @butterui/<framework> publishes
 // Run: pnpm build
 //
@@ -20,7 +20,6 @@ import { pathToFileURL } from "node:url";
 
 const root = import.meta.dirname;
 const dist = path.join(root, "dist");
-const site = path.resolve(root, "../../apps/site/src/components");
 const packages = path.resolve(root, "..");
 const OVERRIDDEN = {
   "input/Input.uf.tsx": "d747e224a2d4fa4c",
@@ -89,11 +88,20 @@ if (failed.length > 0) {
   process.exit(1);
 }
 
-// 4. The site renders the source trees.
-for (const framework of trees.keys()) {
-  fs.rmSync(path.join(site, framework), { recursive: true, force: true });
-  fs.cpSync(path.join(dist, framework), path.join(site, framework), { recursive: true });
-}
+// 4. `toast()` is plain TypeScript that each framework's Toaster listens to through a window event,
+// so every package ships the same build of it as `@butterui/<framework>/toast`.
+const { build: tsdown } = await import("tsdown");
+const shared = path.join(dist, "shared");
+await tsdown({
+  entry: { toast: path.join(root, "src/toast/toast.ts") },
+  outDir: shared,
+  format: "esm",
+  platform: "neutral",
+  dts: true,
+  clean: true,
+  logLevel: "warn",
+  config: false,
+});
 
 // 5. Each @butterui/<framework> package publishes its framework's packaged build as dist/.
 const packaged = path.join(dist, PACKAGE_DIRECTORY);
@@ -103,9 +111,10 @@ for (const framework of trees.keys()) {
   fs.cpSync(path.join(packaged, framework), target, { recursive: true });
   // ng-packagr writes a manifest of its own; @butterui/angular's package.json replaces it.
   fs.rmSync(path.join(target, "package.json"), { force: true });
+  fs.cpSync(shared, path.join(target, "shared"), { recursive: true });
   fs.copyFileSync(path.join(root, "theme.css"), path.join(packages, framework, "theme.css"));
 }
-console.log(`Wrote ${[...trees.keys()].join(", ")} to ${path.relative(process.cwd(), site)} and packages/*/dist`);
+console.log(`Wrote ${[...trees.keys()].join(", ")} to packages/*/dist`);
 
 /** Writes one compiled file, with its source map beside it, as `unframework build` does. */
 function writeOutput(directory, file, srcDir, helper) {

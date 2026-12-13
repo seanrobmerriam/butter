@@ -19,49 +19,49 @@ import UsageExample from "@/examples/marquee/Usage.astro";
 <TabItem label="React">
 
 ```ts
-import { Marquee } from "@/components/react";
+import { Marquee } from "@butterui/react";
 ```
 
 </TabItem>
 <TabItem label="Vue">
 
 ```ts
-import { Marquee } from "@/components/vue";
+import { Marquee } from "@butterui/vue";
 ```
 
 </TabItem>
 <TabItem label="Svelte">
 
 ```ts
-import { Marquee } from "@/components/svelte";
+import { Marquee } from "@butterui/svelte";
 ```
 
 </TabItem>
 <TabItem label="Solid">
 
 ```ts
-import { Marquee } from "@/components/solid";
+import { Marquee } from "@butterui/solid";
 ```
 
 </TabItem>
 <TabItem label="Qwik">
 
 ```ts
-import { Marquee } from "@/components/qwik";
+import { Marquee } from "@butterui/qwik";
 ```
 
 </TabItem>
 <TabItem label="Angular">
 
 ```ts
-import { Marquee } from "@/components/angular";
+import { Marquee } from "@butterui/angular";
 ```
 
 </TabItem>
 <TabItem label="Astro">
 
 ```ts
-import { Marquee } from "@/components/astro";
+import { Marquee } from "@butterui/astro";
 ```
 
 </TabItem>
@@ -73,7 +73,7 @@ import { Marquee } from "@/components/astro";
 <TabItem label="React">
 
 ```tsx
-import { Marquee } from "@/components/react";
+import { Marquee } from "@butterui/react";
 
 export function Example() {
   return (
@@ -95,7 +95,7 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { Marquee } from "@/components/vue";
+import { Marquee } from "@butterui/vue";
 </script>
 
 <template>
@@ -116,7 +116,7 @@ import { Marquee } from "@/components/vue";
 
 ```svelte
 <script lang="ts">
-  import { Marquee } from "@/components/svelte";
+  import { Marquee } from "@butterui/svelte";
 </script>
 
 <Marquee duration={20} gap={48}>
@@ -134,7 +134,7 @@ import { Marquee } from "@/components/vue";
 <TabItem label="Solid">
 
 ```tsx
-import { Marquee } from "@/components/solid";
+import { Marquee } from "@butterui/solid";
 
 export function Example() {
   return (
@@ -156,7 +156,7 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { Marquee } from "@/components/qwik";
+import { Marquee } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
@@ -178,8 +178,7 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { Marquee } from "@/components/angular";
-import { MarqueeDefault } from "@/components/angular/marquee/marquee";
+import { Marquee, MarqueeDefault } from "@butterui/angular";
 
 @Component({
   selector: "app-example",
@@ -206,7 +205,7 @@ export class Example {}
 
 ```astro
 ---
-import { Marquee } from "@/components/astro";
+import { Marquee } from "@butterui/astro";
 ---
 
 <Marquee duration={20} gap={48}>

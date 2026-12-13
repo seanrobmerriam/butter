@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pagination } from "@/components/vue";
+import { Pagination } from "@butterui/vue";
 </script>
 
 <template>

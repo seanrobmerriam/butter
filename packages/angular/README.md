@@ -34,7 +34,7 @@ import { Button } from "@butterui/angular";
 export class App {}
 ```
 
-Every component is a named export. See the [documentation](https://github.com/seanrobmerriam/butter) for each component's props, models, events and slots.
+Every component is a named export. Show toasts with `toast()` from `@butterui/angular/toast`, and import icon data for `HugeIcon` from `@hugeicons/core-free-icons`. See the [documentation](https://github.com/seanrobmerriam/butter) for each component's props, models, events and slots.
 
 ## License
 

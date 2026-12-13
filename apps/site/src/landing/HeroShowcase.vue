@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef } from "vue";
-import { Button, Calendar, Card, HugeIcon, Rating } from "@/components/vue";
+import { Button, Calendar, Card, HugeIcon, Rating } from "@butterui/vue";
 import FavouriteIcon from "@hugeicons/core-free-icons/FavouriteIcon";
 import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
 import PackingList from "./PackingList.vue";

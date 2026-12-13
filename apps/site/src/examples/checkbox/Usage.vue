@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Checkbox, Label } from "@/components/vue";
+import { Checkbox, Label } from "@butterui/vue";
 </script>
 
 <template>

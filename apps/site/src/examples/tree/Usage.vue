@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tree } from "@/components/vue";
+import { Tree } from "@butterui/vue";
 
 const nodes = [
   {

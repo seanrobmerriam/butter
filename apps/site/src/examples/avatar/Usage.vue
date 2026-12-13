@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/vue";
+import { Avatar, AvatarFallback, AvatarImage } from "@butterui/vue";
 </script>
 
 <template>

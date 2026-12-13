@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Label, RadioGroup, RadioGroupItem } from "@/components/vue";
+import { Label, RadioGroup, RadioGroupItem } from "@butterui/vue";
 </script>
 
 <template>

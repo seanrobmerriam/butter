@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { HugeIcon, Toggle } from "@/components/vue";
-import { TextBoldIcon } from "@/components/vue/icon/icons";
+import { HugeIcon, Toggle } from "@butterui/vue";
+import { TextBoldIcon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>

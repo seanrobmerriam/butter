@@ -25,49 +25,49 @@ Shows the toasts `toast()` sends. A toast dismisses itself after its duration, p
 <TabItem label="React">
 
 ```ts
-import { Toaster } from "@/components/react";
+import { Toaster } from "@butterui/react";
 ```
 
 </TabItem>
 <TabItem label="Vue">
 
 ```ts
-import { Toaster } from "@/components/vue";
+import { Toaster } from "@butterui/vue";
 ```
 
 </TabItem>
 <TabItem label="Svelte">
 
 ```ts
-import { Toaster } from "@/components/svelte";
+import { Toaster } from "@butterui/svelte";
 ```
 
 </TabItem>
 <TabItem label="Solid">
 
 ```ts
-import { Toaster } from "@/components/solid";
+import { Toaster } from "@butterui/solid";
 ```
 
 </TabItem>
 <TabItem label="Qwik">
 
 ```ts
-import { Toaster } from "@/components/qwik";
+import { Toaster } from "@butterui/qwik";
 ```
 
 </TabItem>
 <TabItem label="Angular">
 
 ```ts
-import { Toaster } from "@/components/angular";
+import { Toaster } from "@butterui/angular";
 ```
 
 </TabItem>
 <TabItem label="Astro">
 
 ```ts
-import { Toaster } from "@/components/astro";
+import { Toaster } from "@butterui/astro";
 ```
 
 </TabItem>
@@ -79,7 +79,7 @@ import { Toaster } from "@/components/astro";
 <TabItem label="React">
 
 ```tsx
-import { Toaster } from "@/components/react";
+import { Toaster } from "@butterui/react";
 
 export function Example() {
   return (
@@ -93,7 +93,7 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { Toaster } from "@/components/vue";
+import { Toaster } from "@butterui/vue";
 </script>
 
 <template>
@@ -106,7 +106,7 @@ import { Toaster } from "@/components/vue";
 
 ```svelte
 <script lang="ts">
-  import { Toaster } from "@/components/svelte";
+  import { Toaster } from "@butterui/svelte";
 </script>
 
 <Toaster position="bottom-right" max={5} />
@@ -116,7 +116,7 @@ import { Toaster } from "@/components/vue";
 <TabItem label="Solid">
 
 ```tsx
-import { Toaster } from "@/components/solid";
+import { Toaster } from "@butterui/solid";
 
 export function Example() {
   return (
@@ -130,7 +130,7 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { Toaster } from "@/components/qwik";
+import { Toaster } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
@@ -144,7 +144,7 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { Toaster } from "@/components/angular";
+import { Toaster } from "@butterui/angular";
 
 @Component({
   selector: "app-example",
@@ -161,7 +161,7 @@ export class Example {}
 
 ```astro
 ---
-import { Toaster } from "@/components/astro";
+import { Toaster } from "@butterui/astro";
 ---
 
 <Toaster position="bottom-right" max={5} />
@@ -172,10 +172,10 @@ import { Toaster } from "@/components/astro";
 
 ## Show a toast
 
-`toast` lives in the `toast/toast` module of each framework's components:
+Import `toast` from your framework's package, at `@butterui/<framework>/toast`. It works from any code, since it signals the page's Toaster through a window event:
 
 ```ts
-import { toast } from "@/components/react/toast/toast";
+import { toast } from "@butterui/react/toast";
 
 toast("Event created");
 toast({ title: "Saved", description: "Your changes are live.", duration: 6000 });

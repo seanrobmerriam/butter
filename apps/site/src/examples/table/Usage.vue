@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table } from "@/components/vue";
+import { Table } from "@butterui/vue";
 
 const columns = [
   { key: "invoice", label: "Invoice" },

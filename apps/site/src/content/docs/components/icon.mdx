@@ -13,7 +13,7 @@ import UsageExample from "@/examples/icon/Usage.astro";
   <UsageExample />
 </ComponentPreview>
 
-Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which you need installed. Each framework's `icon/icons` module re-exports the icons the components use, under their official Hugeicons names; you can also import any icon from the package directly.
+Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package installs. Import any icon from it by its official Hugeicons name.
 
 Renders a Hugeicons stroke icon from `@hugeicons/core-free-icons` data.
 
@@ -23,49 +23,49 @@ Renders a Hugeicons stroke icon from `@hugeicons/core-free-icons` data.
 <TabItem label="React">
 
 ```ts
-import { HugeIcon } from "@/components/react";
+import { HugeIcon } from "@butterui/react";
 ```
 
 </TabItem>
 <TabItem label="Vue">
 
 ```ts
-import { HugeIcon } from "@/components/vue";
+import { HugeIcon } from "@butterui/vue";
 ```
 
 </TabItem>
 <TabItem label="Svelte">
 
 ```ts
-import { HugeIcon } from "@/components/svelte";
+import { HugeIcon } from "@butterui/svelte";
 ```
 
 </TabItem>
 <TabItem label="Solid">
 
 ```ts
-import { HugeIcon } from "@/components/solid";
+import { HugeIcon } from "@butterui/solid";
 ```
 
 </TabItem>
 <TabItem label="Qwik">
 
 ```ts
-import { HugeIcon } from "@/components/qwik";
+import { HugeIcon } from "@butterui/qwik";
 ```
 
 </TabItem>
 <TabItem label="Angular">
 
 ```ts
-import { HugeIcon } from "@/components/angular";
+import { HugeIcon } from "@butterui/angular";
 ```
 
 </TabItem>
 <TabItem label="Astro">
 
 ```ts
-import { HugeIcon } from "@/components/astro";
+import { HugeIcon } from "@butterui/astro";
 ```
 
 </TabItem>
@@ -77,8 +77,8 @@ import { HugeIcon } from "@/components/astro";
 <TabItem label="React">
 
 ```tsx
-import { HugeIcon } from "@/components/react";
-import { Rocket01Icon } from "@/components/react/icon/icons";
+import { HugeIcon } from "@butterui/react";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
 
 export function Example() {
   return (
@@ -96,8 +96,8 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { HugeIcon } from "@/components/vue";
-import { Rocket01Icon } from "@/components/vue/icon/icons";
+import { HugeIcon } from "@butterui/vue";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>
@@ -112,8 +112,8 @@ import { Rocket01Icon } from "@/components/vue/icon/icons";
 
 ```svelte
 <script lang="ts">
-  import { HugeIcon } from "@/components/svelte";
-  import { Rocket01Icon } from "@/components/svelte/icon/icons";
+  import { HugeIcon } from "@butterui/svelte";
+  import { Rocket01Icon } from "@hugeicons/core-free-icons";
 </script>
 
 <div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
@@ -125,8 +125,8 @@ import { Rocket01Icon } from "@/components/vue/icon/icons";
 <TabItem label="Solid">
 
 ```tsx
-import { HugeIcon } from "@/components/solid";
-import { Rocket01Icon } from "@/components/solid/icon/icons";
+import { HugeIcon } from "@butterui/solid";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
 
 export function Example() {
   return (
@@ -144,8 +144,8 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { HugeIcon } from "@/components/qwik";
-import { Rocket01Icon } from "@/components/qwik/icon/icons";
+import { HugeIcon } from "@butterui/qwik";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
 
 export const Example = component$(() => {
   return (
@@ -163,8 +163,8 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { HugeIcon } from "@/components/angular";
-import { Rocket01Icon } from "@/components/angular/icon/icons";
+import { HugeIcon } from "@butterui/angular";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
 
 @Component({
   selector: "app-example",
@@ -185,8 +185,8 @@ export class Example {
 
 ```astro
 ---
-import { HugeIcon } from "@/components/astro";
-import { Rocket01Icon } from "@/components/astro/icon/icons";
+import { HugeIcon } from "@butterui/astro";
+import { Rocket01Icon } from "@hugeicons/core-free-icons";
 ---
 
 <div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>

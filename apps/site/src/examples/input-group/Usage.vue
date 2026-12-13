@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/vue";
-import { Search01Icon } from "@/components/vue/icon/icons";
+import { HugeIcon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@butterui/vue";
+import { Search01Icon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>

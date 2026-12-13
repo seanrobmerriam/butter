@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { HugeIcon, Menubar, MenubarContent, MenubarGroup, MenubarMegaItem, MenubarMenu, MenubarTrigger } from "@/components/vue";
-import { ZapIcon } from "@/components/vue/icon/icons";
+import { HugeIcon, Menubar, MenubarContent, MenubarGroup, MenubarMegaItem, MenubarMenu, MenubarTrigger } from "@butterui/vue";
+import { ZapIcon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>

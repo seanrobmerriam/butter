@@ -31,6 +31,10 @@
       "solid": "./dist/index.jsx",
       "default": "./dist/index.js"
     },
+    "./toast": {
+      "types": "./dist/shared/toast.d.ts",
+      "default": "./dist/shared/toast.js"
+    },
     "./styles.css": "./styles.css",
     "./theme.css": "./theme.css",
     "./package.json": "./package.json"

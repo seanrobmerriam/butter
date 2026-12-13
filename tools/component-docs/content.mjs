@@ -560,7 +560,7 @@ export const CONTENT = {
   icon: {
     title: "Icon",
     summary: "Renders a Hugeicons stroke icon from its icon data.",
-    intro: "Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which you need installed. Each framework's `icon/icons` module re-exports the icons the components use, under their official Hugeicons names; you can also import any icon from the package directly.",
+    intro: "Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package installs. Import any icon from it by its official Hugeicons name.",
     examples: [
       {
         description: "`size` takes a named size (`xs` to `xl`) or a pixel number; without one the icon fills its container. It uses `currentColor` unless you set `color`.",
@@ -1179,10 +1179,10 @@ export const CONTENT = {
     ],
     extra: `## Show a toast
 
-\`toast\` lives in the \`toast/toast\` module of each framework's components:
+Import \`toast\` from your framework's package, at \`@butterui/<framework>/toast\`. It works from any code, since it signals the page's Toaster through a window event:
 
 \`\`\`ts
-import { toast } from "@/components/react/toast/toast";
+import { toast } from "@butterui/react/toast";
 
 toast("Event created");
 toast({ title: "Saved", description: "Your changes are live.", duration: 6000 });

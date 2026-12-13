@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from "@/components/vue";
+import { Select } from "@butterui/vue";
 
 const groups = [
   {

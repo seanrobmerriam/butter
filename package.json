@@ -5,15 +5,14 @@
   "license": "MIT",
   "packageManager": "pnpm@10.28.0",
   "scripts": {
-    "dev": "pnpm --filter site dev",
-    "build": "pnpm --filter site build",
+    "dev": "pnpm build:packages && pnpm --filter site dev",
+    "build": "pnpm build:packages && pnpm --filter site build",
     "preview": "pnpm --filter site preview",
     "check": "pnpm --filter site check",
-    "build:components": "pnpm --filter @butterui/source build",
     "build:packages": "pnpm --filter @butterui/source build",
     "lint:packages": "pnpm --filter \"./packages/*\" --filter \"!@butterui/source\" exec publint --strict && pnpm --filter \"./packages/*\" --filter \"!@butterui/source\" exec attw --pack . --profile esm-only --exclude-entrypoints styles.css theme.css --ignore-rules internal-resolution-error",
     "test:packages": "pnpm --filter fixtures build",
-    "docs:components": "node tools/component-docs/generate.mjs"
+    "docs:components": "pnpm build:packages && node tools/component-docs/generate.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
