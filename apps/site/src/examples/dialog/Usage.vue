@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogTitle, DialogTrigger, Field, FieldLabel, Input } from "@/components/vue";
+import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogTitle, DialogTrigger, Field, FieldLabel, Input } from "@butterui/vue";
 </script>
 
 <template>

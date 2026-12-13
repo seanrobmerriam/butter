@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldLabel, NumberInput } from "@/components/vue";
+import { Field, FieldLabel, NumberInput } from "@butterui/vue";
 </script>
 
 <template>

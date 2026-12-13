@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button, Toaster } from "@/components/vue";
-import { toast } from "@/components/vue/toast/toast";
+import { Button, Toaster } from "@butterui/vue";
+import { toast } from "@butterui/vue/toast";
 </script>
 
 <template>

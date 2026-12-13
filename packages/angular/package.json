@@ -30,6 +30,10 @@
       "types": "./dist/types/unframework-angular.d.ts",
       "default": "./dist/fesm2022/unframework-angular.mjs"
     },
+    "./toast": {
+      "types": "./dist/shared/toast.d.ts",
+      "default": "./dist/shared/toast.js"
+    },
     "./styles.css": "./styles.css",
     "./theme.css": "./theme.css",
     "./package.json": "./package.json"

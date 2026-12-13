@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/vue";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/vue";
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/vue";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@butterui/vue";
 </script>
 
 <template>

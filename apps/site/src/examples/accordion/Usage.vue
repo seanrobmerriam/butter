@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/vue";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/vue";
 </script>
 
 <template>

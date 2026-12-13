@@ -21,49 +21,49 @@ A notice strip. A dismissed banner hides and emits the `dismiss` event; with a `
 <TabItem label="React">
 
 ```ts
-import { Banner } from "@/components/react";
+import { Banner } from "@butterui/react";
 ```
 
 </TabItem>
 <TabItem label="Vue">
 
 ```ts
-import { Banner } from "@/components/vue";
+import { Banner } from "@butterui/vue";
 ```
 
 </TabItem>
 <TabItem label="Svelte">
 
 ```ts
-import { Banner } from "@/components/svelte";
+import { Banner } from "@butterui/svelte";
 ```
 
 </TabItem>
 <TabItem label="Solid">
 
 ```ts
-import { Banner } from "@/components/solid";
+import { Banner } from "@butterui/solid";
 ```
 
 </TabItem>
 <TabItem label="Qwik">
 
 ```ts
-import { Banner } from "@/components/qwik";
+import { Banner } from "@butterui/qwik";
 ```
 
 </TabItem>
 <TabItem label="Angular">
 
 ```ts
-import { Banner } from "@/components/angular";
+import { Banner } from "@butterui/angular";
 ```
 
 </TabItem>
 <TabItem label="Astro">
 
 ```ts
-import { Banner } from "@/components/astro";
+import { Banner } from "@butterui/astro";
 ```
 
 </TabItem>
@@ -75,7 +75,7 @@ import { Banner } from "@/components/astro";
 <TabItem label="React">
 
 ```tsx
-import { Banner, Button } from "@/components/react";
+import { Banner, Button } from "@butterui/react";
 
 export function Example() {
   return (
@@ -96,7 +96,7 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { Banner, Button } from "@/components/vue";
+import { Banner, Button } from "@butterui/vue";
 </script>
 
 <template>
@@ -114,7 +114,7 @@ import { Banner, Button } from "@/components/vue";
 
 ```svelte
 <script lang="ts">
-  import { Banner, Button } from "@/components/svelte";
+  import { Banner, Button } from "@butterui/svelte";
 </script>
 
 <Banner dismissible storageKey="launch-2026" variant="muted">
@@ -129,7 +129,7 @@ import { Banner, Button } from "@/components/vue";
 <TabItem label="Solid">
 
 ```tsx
-import { Banner, Button } from "@/components/solid";
+import { Banner, Button } from "@butterui/solid";
 
 export function Example() {
   return (
@@ -150,7 +150,7 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { Banner, Button } from "@/components/qwik";
+import { Banner, Button } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
@@ -171,8 +171,7 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { Banner, Button } from "@/components/angular";
-import { BannerActions } from "@/components/angular/banner/banner";
+import { Banner, BannerActions, Button } from "@butterui/angular";
 
 @Component({
   selector: "app-example",
@@ -194,7 +193,7 @@ export class Example {}
 
 ```astro
 ---
-import { Banner, Button } from "@/components/astro";
+import { Banner, Button } from "@butterui/astro";
 ---
 
 <Banner dismissible storageKey="launch-2026" variant="muted">

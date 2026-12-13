@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/vue";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@butterui/vue";
 </script>
 
 <template>

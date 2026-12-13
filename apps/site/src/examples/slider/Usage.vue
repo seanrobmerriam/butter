@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from "@/components/vue";
+import { Slider } from "@butterui/vue";
 </script>
 
 <template>

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
-const root = path.resolve(import.meta.dirname, "../../apps/site/src/components");
+const root = path.resolve(import.meta.dirname, "../../packages/source/dist");
 const KINDS = ["Props", "Models", "Events", "Slots"];
 
 function readIndex(framework) {

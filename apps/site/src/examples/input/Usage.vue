@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input } from "@/components/vue";
+import { Input } from "@butterui/vue";
 </script>
 
 <template>

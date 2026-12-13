@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Combobox } from "@/components/vue";
+import { Combobox } from "@butterui/vue";
 
 const groups = [
   {

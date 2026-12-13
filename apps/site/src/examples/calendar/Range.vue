@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Calendar } from "@/components/vue";
+import { Calendar } from "@butterui/vue";
 </script>
 
 <template>

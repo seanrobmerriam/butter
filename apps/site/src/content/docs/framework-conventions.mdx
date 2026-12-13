@@ -14,17 +14,16 @@ API is spelled in your framework.
 
 ## Importing
 
-Each framework's components live in their own folder with an `index.ts` that
-exports every component by name:
+Each framework has its own package, which exports every component by name:
 
 ```text
-src/components/
-  astro/  react/  vue/  svelte/  solid/  qwik/  angular/
+@butterui/astro  @butterui/react  @butterui/vue  @butterui/svelte
+@butterui/solid  @butterui/qwik   @butterui/angular
 ```
 
-The examples in these docs import from `@/components/<framework>`. Point that
-at wherever the folder lives in your project, either with a path alias or a
-relative import.
+The examples in these docs import from `@butterui/<framework>`. `toast()` has
+its own entry, `@butterui/<framework>/toast`, and icon data comes from
+`@hugeicons/core-free-icons`.
 
 ## Props
 
@@ -230,8 +229,7 @@ A named slot is a function prop named after the slot with a `$` suffix.
 
 A named slot is an `ng-template` with the directive `uf` + the component's
 name + the slot's name. Import the directive class (`ButtonLeftIcon`,
-`TableCell`) from the component's file, such as
-`@/components/angular/button/button`.
+`TableCell`) from `@butterui/angular`, beside the components.
 
 </TabItem>
 <TabItem label="Astro">
@@ -269,7 +267,7 @@ Put the whole component, parts and all, in one island: parts share state
 through their parent, and children passed in from Astro arrive as static HTML.
 
 ```tsx title="src/components/ProfileDialog.tsx"
-import { Button, Dialog, DialogContent, DialogOverlay, DialogTitle, DialogTrigger } from "@/components/react";
+import { Button, Dialog, DialogContent, DialogOverlay, DialogTitle, DialogTrigger } from "@butterui/react";
 
 export default function ProfileDialog() {
   return (

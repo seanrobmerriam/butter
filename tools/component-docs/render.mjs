@@ -22,7 +22,7 @@ export const FRAMEWORKS = [
   { id: "astro", label: "Astro", lang: "astro" },
 ];
 
-export const importBase = (fw) => `@/components/${fw}`;
+export const importBase = (fw) => `@butterui/${fw}`;
 
 const isComponent = (tag) => /^[A-Z]/.test(tag);
 const indent = (text, n) => text.split("\n").map((l) => (l ? " ".repeat(n) + l : l)).join("\n");
@@ -180,7 +180,7 @@ function dataLines(example, { keyword = "const", sep = ";" } = {}) {
 
 function iconImport(fw, example, quoteSemi = ";") {
   const icons = example.icons ?? [];
-  return icons.length ? [`import { ${icons.join(", ")} } from "${importBase(fw)}/icon/icons"${quoteSemi}`] : [];
+  return icons.length ? [`import { ${icons.join(", ")} } from "@hugeicons/core-free-icons"${quoteSemi}`] : [];
 }
 
 export function renderExample(fw, example, api) {
@@ -238,11 +238,12 @@ export function renderExample(fw, example, api) {
       walk(root);
     }
     const directiveNames = [...slotImports.values()].flatMap((s) => [...s]);
+    // The package's entry exports the slot directives beside the components.
     const head = [
       `import { Component } from "@angular/core";`,
       ...extra,
-      ...imports,
-      ...[...slotImports].map(([file, set]) => `import { ${[...set].join(", ")} } from "${importBase("angular")}/${file}";`),
+      `import { ${[...names, ...directiveNames].sort().join(", ")} } from "${importBase("angular")}";`,
+      ...iconImport(fw, example),
     ];
     const fields = [
       ...(example.icons ?? []).map((i) => `protected readonly ${i} = ${i};`),

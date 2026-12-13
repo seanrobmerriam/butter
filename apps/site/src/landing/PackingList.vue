@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Card, Checkbox, Progress } from "@/components/vue";
+import { Card, Checkbox, Progress } from "@butterui/vue";
 
 const items = ref([
   { name: "Hiking boots", packed: true },

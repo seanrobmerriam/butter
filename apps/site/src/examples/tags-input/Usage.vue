@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TagsInput } from "@/components/vue";
+import { TagsInput } from "@butterui/vue";
 </script>
 
 <template>

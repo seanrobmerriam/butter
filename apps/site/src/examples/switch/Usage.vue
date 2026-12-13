@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Label, Switch } from "@/components/vue";
+import { Label, Switch } from "@butterui/vue";
 </script>
 
 <template>

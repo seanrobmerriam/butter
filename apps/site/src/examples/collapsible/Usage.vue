@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/vue";
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/vue";
 </script>
 
 <template>

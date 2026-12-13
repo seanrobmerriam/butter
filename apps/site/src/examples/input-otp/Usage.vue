@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/vue";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@butterui/vue";
 </script>
 
 <template>

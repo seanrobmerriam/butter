@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/vue";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/vue";
 </script>
 
 <template>

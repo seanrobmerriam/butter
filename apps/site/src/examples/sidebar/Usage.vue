@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { HugeIcon, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarSeparator, SidebarTrigger } from "@/components/vue";
-import { Home01Icon, Settings01Icon } from "@/components/vue/icon/icons";
+import { HugeIcon, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarSeparator, SidebarTrigger } from "@butterui/vue";
+import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>

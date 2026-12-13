@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Banner, Button } from "@/components/vue";
+import { Banner, Button } from "@butterui/vue";
 </script>
 
 <template>

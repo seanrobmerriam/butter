@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/vue";
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@butterui/vue";
 </script>
 
 <template>

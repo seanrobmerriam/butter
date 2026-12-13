@@ -5,6 +5,11 @@
  *
  * Loaded by the `head` entry in theme.config.json; Lotus appends it to its Tailwind entry file.
  */
+
+/* The components' classes, from the packages the live examples render. */
+@source "../../node_modules/@butterui/astro/dist";
+@source "../../node_modules/@butterui/vue/dist";
+
 @theme inline {
   --color-background: var(--lotus-background);
   --color-foreground: var(--lotus-text-strong);

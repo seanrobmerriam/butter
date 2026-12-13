@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/vue";
+import { Card, CardContent, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@butterui/vue";
 
 const breakpoints = [
   { query: "(min-width: 640px)", options: { slidesPerView: 2 } },
