@@ -1,57 +1,36 @@
 ---
 title: Installation
-description: Install dependencies and start the local docs site.
-sidebar:
-  order: 2
+description: Add a Butter UI button to an existing Vue 3 and Tailwind CSS project.
 ---
 
-Install dependencies:
+## Add the source files
 
-```sh
-npm install
+From the [button example](/#start), download both files. Put them together so the component can import its styles.
+
+```text
+src/
+  App.vue
+  button/
+    Button.vue
+    styles.ts
 ```
 
-Start the development server:
+## Render a button
 
-```sh
-npm run dev
+Import the component into your page. In this example, the button links to an existing page in your app.
+
+```vue
+<script setup lang="ts">
+import Button from "./button/Button.vue";
+</script>
+
+<template>
+  <Button variant="outline" href="/trips">View trips</Button>
+</template>
 ```
 
-Build the site:
+## Connect your theme
 
-```sh
-npm run build
-```
+Make sure Tailwind scans the folder containing both files. The outline variant uses the background, input and accent colors from your theme. [Define those colors](/docs/styling/) and try hovering over the button.
 
-Preview the production build:
-
-```sh
-npm run preview
-```
-
-## How Lotus Is Wired
-
-Lotus automatically reads `theme.config.json` from the project root:
-
-```ts title="astro.config.ts"
-import { defineConfig } from 'astro/config';
-import lotus from '@prosefly/astro-theme-lotus';
-
-export default defineConfig({
-  integrations: [lotus()],
-});
-```
-
-The docs collection is registered in `src/content.config.ts`:
-
-```ts title="src/content.config.ts"
-import { defineCollection } from 'astro:content';
-import { docsLoader, docsSchema } from '@prosefly/astro-theme-lotus/content';
-
-const docs = defineCollection({
-  loader: docsLoader(),
-  schema: docsSchema(),
-});
-
-export const collections = { docs };
-```
+For other frameworks, see [imports and bindings](/docs/framework-conventions/).

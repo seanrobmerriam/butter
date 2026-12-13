@@ -1,7 +1,7 @@
 {
   "$schema": "https://prosefly.dev/schema/lotus.json",
   "name": "Butter UI",
-  "description": "Clean, accessible, ownable, infinitely customizable components for (almost) every framework.",
+  "description": "Butter UI components for Astro, React, Vue, Svelte, Solid, Qwik and Angular.",
   "logo": "/logo.svg",
   "favicon": "/logo.svg",
   "docsBase": "docs/",
@@ -11,20 +11,23 @@
       "href": "/docs/overview/"
     },
     {
-      "label": "Theme",
-      "href": "https://astro-theme-lotus.prosefly.dev",
-      "external": true,
-      "trailingIcon": "lucide:arrow-up-right"
-    }
-  ],
-  "socials": [
+      "label": "Components",
+      "href": "/docs/components/"
+    },
     {
-      "label": "GitHub",
-      "href": "https://github.com/seanrobmerriam/butter",
-      "external": true,
-      "icon": "github"
+      "label": "Blocks",
+      "href": "/blocks/"
+    },
+    {
+      "label": "Templates",
+      "href": "/templates/"
+    },
+    {
+      "label": "MCP",
+      "href": "/mcp/"
     }
   ],
+  "socials": [],
   "search": {
     "provider": "local"
   },
@@ -32,98 +35,137 @@
     "github": "seanrobmerriam/butter",
     "branch": "main"
   },
-  "editLink": true,
+  "editLink": false,
   "docsNav": [
     {
-      "label": "Start Here",
-      "icon": "lucide:rocket",
+      "label": "Docs",
       "items": [
         "overview",
         "installation",
+        "framework-conventions",
+        "mcp-server",
+        "agent-skills",
         "customization",
-        "framework-conventions"
+        "styling"
       ]
     },
     {
       "label": "Components",
-      "icon": "lucide:blocks",
       "items": [
+        "components",
         {
-          "autogenerate": {
-            "directory": "components"
-          }
-        }
-      ]
-    },
-    {
-      "label": "Guides",
-      "icon": "lucide:book-open",
-      "items": [
+          "label": "Actions",
+          "items": [
+            "components/button",
+            "components/button-group",
+            "components/dropdown-menu",
+            "components/toggle"
+          ]
+        },
         {
-          "autogenerate": {
-            "directory": "guides"
-          }
+          "label": "Data Display",
+          "items": [
+            "components/avatar",
+            "components/badge",
+            "components/calendar",
+            "components/card",
+            "components/carousel",
+            "components/hover-card",
+            "components/icon",
+            "components/image-compare",
+            "components/kbd",
+            "components/marquee",
+            "components/table",
+            "components/timeline",
+            "components/tooltip",
+            "components/tree"
+          ]
+        },
+        {
+          "label": "Navigation",
+          "items": [
+            "components/breadcrumb",
+            "components/command",
+            "components/context-menu",
+            "components/menubar",
+            "components/navigation-menu",
+            "components/pagination",
+            "components/sidebar",
+            "components/stepper",
+            "components/tabs"
+          ]
+        },
+        {
+          "label": "Feedback",
+          "items": [
+            "components/alert",
+            "components/alert-dialog",
+            "components/banner",
+            "components/dialog",
+            "components/empty",
+            "components/popover",
+            "components/progress",
+            "components/sheet",
+            "components/skeleton",
+            "components/spinner",
+            "components/toast"
+          ]
+        },
+        {
+          "label": "Data Input",
+          "items": [
+            "components/checkbox",
+            "components/combobox",
+            "components/field",
+            "components/file-upload",
+            "components/input",
+            "components/input-group",
+            "components/input-otp",
+            "components/label",
+            "components/number-input",
+            "components/radio",
+            "components/rating",
+            "components/select",
+            "components/slider",
+            "components/switch",
+            "components/tags-input",
+            "components/textarea"
+          ]
+        },
+        {
+          "label": "Layout",
+          "items": [
+            "components/accordion",
+            "components/aspect-ratio",
+            "components/collapsible",
+            "components/scroll-area",
+            "components/separator"
+          ]
+        },
+        {
+          "label": "Mockup",
+          "items": []
         }
       ]
     }
   ],
   "footer": {
-    "copyright": "Copyright © 2026 Prosefly.",
+    "copyright": "Copyright \u00a9 2026 Sean Merriam",
     "sections": [
       {
-        "title": "Project",
+        "title": "Butter UI",
         "links": [
           {
             "label": "Documentation",
-            "href": "https://astro-theme-lotus.prosefly.dev/docs/overview/"
+            "href": "/docs/overview/"
           },
           {
-            "label": "Theme Source",
-            "href": "https://github.com/prosefly/astro-theme-lotus",
-            "external": true
+            "label": "Components",
+            "href": "/docs/components/"
           },
           {
-            "label": "Template Source",
-            "href": "https://github.com/prosefly/astro-template-lotus-starter",
-            "external": true
-          }
-        ]
-      },
-      {
-        "title": "Prosefly Projects",
-        "links": [
-          {
-            "label": "Prosefly",
-            "href": "https://prosefly.com/"
-          },
-          {
-            "label": "Astro Theme Lotus",
-            "href": "https://prosefly.dev/themes/lotus/"
-          },
-          {
-            "label": "Astro Theme Dahlia",
-            "href": "https://prosefly.dev/themes/dahlia/"
-          },
-          {
-            "label": "Astro Components",
-            "href": "https://astro-components.prosefly.dev/"
-          }
-        ]
-      },
-      {
-        "title": "Community",
-        "links": [
-          {
-            "label": "GitHub",
-            "href": "https://github.com/prosefly"
-          },
-          {
-            "label": "X (Twitter)",
-            "href": "https://x.com/prosefly"
-          },
-          {
-            "label": "Sponsors",
-            "href": "https://prosefly.dev/sponsors/"
+            "label": "MIT License",
+            "href": "/license.txt"
           }
         ]
       }
@@ -133,6 +175,14 @@
     {
       "tag": "style",
       "src": "src/styles/components.css"
+    },
+    {
+      "tag": "style",
+      "src": "src/styles/docs.css"
     }
-  ]
+  ],
+  "components": {
+    "HeaderNavbar": "src/docs/Sections.astro"
+  },
+  "credits": false
 }
