@@ -136,7 +136,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Calendar } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -233,7 +233,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Calendar } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -287,7 +287,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `mode` | `"single" \| "range"` | `"single"` | "single" selects one date (the `value` model), "range" a pair (the `from` model, the `to` model). |
 | `months` | `number` | `1` | Number of months shown side by side (stacked on small screens) |
 | `min` | `string` | — | Earliest/latest selectable date, ISO format YYYY-MM-DD |
-| `max` | `string` | — |  |
+| `max` | `string` | — | Latest selectable date, ISO format YYYY-MM-DD |
 | `weekStartsOn` | `0 \| 1` | `1` | First day of the week: 0 = Sunday, 1 = Monday |
 | `locale` | `string` | `"en-US"` | Locale for month and day names. |
 | `name` | `string` | — | Form field name. Single mode renders one hidden input; range mode renders `<name>-from` and `<name>-to`. |
@@ -298,9 +298,9 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
-| `from` | `string` | `onFromChange` |  |
-| `to` | `string` | `onToChange` |  |
+| `value` | `string` | `onValueChange` | The picked date in `single` mode, as `YYYY-MM-DD`; empty when unset. |
+| `from` | `string` | `onFromChange` | The first day of the range, as `YYYY-MM-DD`; empty when unset. |
+| `to` | `string` | `onToChange` | The last day of the range, as `YYYY-MM-DD`; empty when unset. |
 
 Takes no children.
 

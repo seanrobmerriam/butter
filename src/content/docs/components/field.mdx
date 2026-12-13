@@ -79,12 +79,12 @@ export function Example() {
   return (
     <FieldGroup>
       <Field>
-        <FieldLabel for="email" required>Email</FieldLabel>
+        <FieldLabel htmlFor="email" required>Email</FieldLabel>
         <Input id="email" type="email" name="email" />
         <FieldDescription>We never share your email.</FieldDescription>
       </Field>
       <Field invalid>
-        <FieldLabel for="username">Username</FieldLabel>
+        <FieldLabel htmlFor="username">Username</FieldLabel>
         <Input id="username" name="username" />
         <FieldError>That username is taken.</FieldError>
       </Field>
@@ -167,7 +167,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@/components/qwik";
 
 export const Example = component$(() => {

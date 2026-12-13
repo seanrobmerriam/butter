@@ -144,7 +144,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -270,7 +270,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -334,7 +334,7 @@ import { Avatar, AvatarFallback, AvatarGroup } from "@/components/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
 
 Angular selector: `<uf-avatar>`
 
@@ -349,7 +349,7 @@ Angular selector: `<uf-avatar-fallback>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `max` | `number` | — | Shows at most this many avatars (1 to 12), then a "+N" for the rest. |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
 
 Angular selector: `<uf-avatar-group>`
 
@@ -359,8 +359,8 @@ Angular selector: `<uf-avatar-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `src` * | `string` | — |  |
-| `alt` * | `string` | — |  |
+| `src` * | `string` | — | The image's URL. |
+| `alt` * | `string` | — | Alternative text for the image. |
 
 \* Required.
 

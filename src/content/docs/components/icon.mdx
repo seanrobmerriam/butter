@@ -7,7 +7,7 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/icon/Usage.astro";
 
-`size` takes a named size (`xs` to `xl`) or a pixel number. The icon uses `currentColor` unless you set `color`.
+`size` takes a named size (`xs` to `xl`) or a pixel number; without one the icon fills its container. It uses `currentColor` unless you set `color`.
 
 <ComponentPreview>
   <UsageExample />
@@ -83,7 +83,7 @@ import { Rocket01Icon } from "@/components/react/icon/icons";
 export function Example() {
   return (
     <>
-      <HugeIcon icon={Rocket01Icon} />
+      <div className="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
       <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
       <HugeIcon icon={Rocket01Icon} size={40} />
     </>
@@ -101,7 +101,7 @@ import { Rocket01Icon } from "@/components/vue/icon/icons";
 </script>
 
 <template>
-  <HugeIcon :icon="Rocket01Icon" />
+  <div class="w-1/2"><HugeIcon :icon="Rocket01Icon" /></div>
   <HugeIcon :icon="Rocket01Icon" size="lg" color="tomato" />
   <HugeIcon :icon="Rocket01Icon" :size="40" />
 </template>
@@ -116,7 +116,7 @@ import { Rocket01Icon } from "@/components/vue/icon/icons";
   import { Rocket01Icon } from "@/components/svelte/icon/icons";
 </script>
 
-<HugeIcon icon={Rocket01Icon} />
+<div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
 <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
 <HugeIcon icon={Rocket01Icon} size={40} />
 ```
@@ -131,7 +131,7 @@ import { Rocket01Icon } from "@/components/solid/icon/icons";
 export function Example() {
   return (
     <>
-      <HugeIcon icon={Rocket01Icon} />
+      <div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
       <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
       <HugeIcon icon={Rocket01Icon} size={40} />
     </>
@@ -143,14 +143,14 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { HugeIcon } from "@/components/qwik";
 import { Rocket01Icon } from "@/components/qwik/icon/icons";
 
 export const Example = component$(() => {
   return (
     <>
-      <HugeIcon icon={Rocket01Icon} />
+      <div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
       <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
       <HugeIcon icon={Rocket01Icon} size={40} />
     </>
@@ -170,7 +170,7 @@ import { Rocket01Icon } from "@/components/angular/icon/icons";
   selector: "app-example",
   imports: [HugeIcon],
   template: `
-    <uf-huge-icon [icon]="Rocket01Icon" />
+    <div class="w-1/2"><uf-huge-icon [icon]="Rocket01Icon" /></div>
     <uf-huge-icon [icon]="Rocket01Icon" size="lg" color="tomato" />
     <uf-huge-icon [icon]="Rocket01Icon" [size]="40" />
   `,
@@ -189,7 +189,7 @@ import { HugeIcon } from "@/components/astro";
 import { Rocket01Icon } from "@/components/astro/icon/icons";
 ---
 
-<HugeIcon icon={Rocket01Icon} />
+<div class="w-1/2"><HugeIcon icon={Rocket01Icon} /></div>
 <HugeIcon icon={Rocket01Icon} size="lg" color="tomato" />
 <HugeIcon icon={Rocket01Icon} size={40} />
 ```
@@ -203,7 +203,7 @@ import { Rocket01Icon } from "@/components/astro/icon/icons";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon` * | `HugeIconData` | — |  |
+| `icon` * | `HugeIconData` | — | The icon data to draw, such as an export of `@hugeicons/core-free-icons`. |
 | `size` | `HugeIconSize \| number` | — | Named Tailwind size tokens, or a number (pixels) for width/height |
 | `color` | `string` | — | Forwarded to the root SVG (e.g. currentColor context) |
 

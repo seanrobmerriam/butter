@@ -175,7 +175,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Tree } from "@/components/qwik";
 
 const nodes = [
@@ -266,8 +266,8 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `nodes` * | `TreeNode[]` | — |  |
-| `label` | `string` | `"Tree navigation"` |  |
+| `nodes` * | `TreeNodeData[]` | — | The tree's top-level nodes. |
+| `label` | `string` | `"Tree navigation"` | The tree's accessible name. |
 | `defaultExpanded` | `string[]` | `[]` | The branches open at first, when the `expanded` model isn't bound. |
 
 \* Required.
@@ -278,13 +278,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `expanded` | `string[]` | `onExpandedChange` |  |
+| `expanded` | `string[]` | `onExpandedChange` | The ids of the open branches. |
 
 #### Slots
 
 | Slot | React / Solid prop | Slot props | Description |
 | --- | --- | --- | --- |
-| `node` | `renderNode` | `{ node: TreeNode; open: boolean }` |  |
+| `node` | `renderNode` | `{ node: TreeNodeData; open: boolean }` | Replaces a node's row content. |
 
 Angular selector: `<uf-tree>`
 
@@ -294,7 +294,7 @@ Angular selector: `<uf-tree>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `nodes` * | `TreeNode[]` | — |  |
+| `nodes` * | `TreeNodeData[]` | — | The nodes to show at this level. |
 | `level` * | `number` | — | 1 for the tree's top level. |
 | `label` | `string` | — | The tree's accessible name, at the top level. |
 
@@ -304,18 +304,18 @@ Angular selector: `<uf-tree>`
 
 | Slot | React / Solid prop | Slot props | Description |
 | --- | --- | --- | --- |
-| `node` | `renderNode` | `{ node: TreeNode; open: boolean }` |  |
+| `node` | `renderNode` | `{ node: TreeNodeData; open: boolean }` | Replaces a node's row content. |
 
 Angular selector: `<uf-tree-branch>`
 
 ### Types
 
 ```ts
-export interface TreeNode {
+export interface TreeNodeData {
   /** Unique within the tree. */
   id: string;
   label: string;
-  children?: TreeNode[];
+  children?: TreeNodeData[];
   /** Renders a leaf as a link. */
   href?: string;
 }

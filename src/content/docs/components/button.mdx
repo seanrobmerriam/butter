@@ -139,7 +139,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -252,7 +252,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -390,7 +390,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button, HugeIcon } from "@/components/qwik";
 import { MailSend01Icon, Settings01Icon } from "@/components/qwik/icon/icons";
 
@@ -467,19 +467,19 @@ import { MailSend01Icon, Settings01Icon } from "@/components/astro/icon/icons";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"default"` |  |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` |  |
-| `iconOnly` | `boolean` | `false` |  |
-| `pill` | `boolean` | `false` |  |
-| `href` | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"default"` | The visual style. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `iconOnly` | `boolean` | `false` | Makes the button square, for a single icon. Give it an `aria-label`. |
+| `pill` | `boolean` | `false` | Rounds the button's ends fully. |
+| `href` | `string` | — | Renders the button as a link to this URL. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the button. Has no effect on a link. |
 
 ### Slots
 
 | Slot | React / Solid prop | Description |
 | --- | --- | --- |
 | `default` | `children` | The component's content. |
-| `leftIcon` | `leftIcon` |  |
-| `rightIcon` | `rightIcon` |  |
+| `leftIcon` | `leftIcon` | An icon shown before the content. |
+| `rightIcon` | `rightIcon` | An icon shown after the content. |
 
 Angular selector: `<uf-button>`

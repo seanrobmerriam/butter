@@ -64,3 +64,14 @@
 .component-preview > * {
   max-width: 100%;
 }
+
+/* Panels that open in place hang below the frame; scrolling would clip them. */
+.component-preview:has(
+    [data-navigation-menu],
+    [data-menubar],
+    [data-dropdown],
+    [data-popover],
+    [data-hover-card]
+  ) {
+  overflow: visible;
+}

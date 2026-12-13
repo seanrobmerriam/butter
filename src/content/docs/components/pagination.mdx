@@ -125,7 +125,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Pagination } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -192,7 +192,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `page` | `number` | `onPageChange` |  |
+| `page` | `number` | `onPageChange` | The current page, counted from 1. |
 
 Takes no children.
 
@@ -211,8 +211,8 @@ Angular selector: `<uf-pagination-ellipsis>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
-| `isActive` | `boolean` | `false` |  |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `isActive` | `boolean` | `false` | Marks the current page. |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
 | `iconOnly` | `boolean` | `true` | Square link sized for a single icon or page number (matches Button's iconOnly). |
 
 Angular selector: `<uf-pagination-link>`

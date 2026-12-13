@@ -202,7 +202,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -424,7 +424,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -531,7 +531,9 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Event | React / Solid prop | Payload | Description |
 | --- | --- | --- | --- |
-| `select` | `onSelect` | `string` |  |
+| `select` | `onSelect` | `string` | Fires with the `value` of the item chosen by click or Enter. |
+
+In Angular, `select` is named `ufSelect`, so it doesn't clash with the native event: `(ufSelect)="…"`.
 
 Angular selector: `<uf-command>`
 
@@ -549,7 +551,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `open` | `boolean` | `onOpenChange` |  |
+| `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
 Angular selector: `<uf-command-dialog>`
 
@@ -577,7 +579,7 @@ Angular selector: `<uf-command-empty>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `heading` | `string` | — |  |
+| `heading` | `string` | — | A heading shown above the group's items. |
 
 Angular selector: `<uf-command-group>`
 
@@ -587,7 +589,7 @@ Angular selector: `<uf-command-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placeholder` | `string` | `"Search..."` |  |
+| `placeholder` | `string` | `"Search..."` | Text shown while the field is empty. |
 
 Takes no children.
 
@@ -601,7 +603,7 @@ Angular selector: `<uf-command-input>`
 | --- | --- | --- | --- |
 | `value` * | `string` | — | What the Command's `select` reports, and what the query matches. |
 | `keywords` | `string[]` | `[]` | More words the query matches. |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
 

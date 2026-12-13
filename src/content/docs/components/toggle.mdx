@@ -138,7 +138,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { HugeIcon, Toggle } from "@/components/qwik";
 import { TextBoldIcon } from "@/components/qwik/icon/icons";
 
@@ -286,7 +286,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { HugeIcon, ToggleGroup, ToggleGroupItem } from "@/components/qwik";
 import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@/components/qwik/icon/icons";
 
@@ -379,9 +379,9 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "outline"` | `"default"` |  |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
-| `disabled` | `boolean` | `false` |  |
+| `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
 
@@ -389,7 +389,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `pressed` | `boolean` | `onPressedChange` |  |
+| `pressed` | `boolean` | `onPressedChange` | Whether it's pressed. |
 
 Angular selector: `<uf-toggle>`
 
@@ -400,10 +400,10 @@ Angular selector: `<uf-toggle>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `type` | `"single" \| "multiple"` | `"single"` | `single` presses at most one item; `multiple` any number. |
-| `variant` | `"default" \| "outline"` | `"default"` |  |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |  |
-| `disabled` | `boolean` | `false` |  |
+| `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `defaultValue` | `string[]` | `[]` | The items pressed at first, when the `value` model isn't bound. |
 
 #### Models
@@ -412,7 +412,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string[]` | `onValueChange` |  |
+| `value` | `string[]` | `onValueChange` | The `value` of each pressed item. |
 
 Angular selector: `<uf-toggle-group>`
 
@@ -422,10 +422,10 @@ Angular selector: `<uf-toggle-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
+| `value` * | `string` | — | Identifies this item in its group's value. |
 | `variant` | `"default" \| "outline"` | — | Defaults to the group's. |
 | `size` | `"default" \| "sm" \| "lg"` | — | Defaults to the group's. |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
 

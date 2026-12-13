@@ -191,7 +191,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -297,7 +297,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `open` | `boolean` | `onOpenChange` |  |
+| `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
 Angular selector: `<uf-alert-dialog>`
 
@@ -307,8 +307,8 @@ Angular selector: `<uf-alert-dialog>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive"` | `"default"` |  |
-| `disabled` | `boolean` | `false` |  |
+| `variant` | `"default" \| "destructive"` | `"default"` | The visual style. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 Angular selector: `<uf-alert-dialog-action>`
 
@@ -318,7 +318,7 @@ Angular selector: `<uf-alert-dialog-action>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 Angular selector: `<uf-alert-dialog-cancel>`
 

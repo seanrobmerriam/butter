@@ -7,7 +7,7 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/number-input/Usage.vue";
 
-The `value` model is a number, or `undefined` while the field is empty.
+The `value` model is a number, or `undefined` while the field is empty. Wrap it in a `Field` with a `FieldLabel` to label it.
 
 <ComponentPreview>
   <UsageExample client:load />
@@ -75,11 +75,14 @@ import { NumberInput } from "@/components/astro";
 <TabItem label="React">
 
 ```tsx
-import { NumberInput } from "@/components/react";
+import { Field, FieldLabel, NumberInput } from "@/components/react";
 
 export function Example() {
   return (
-    <NumberInput name="quantity" min={1} max={10} step={1} />
+    <Field>
+      <FieldLabel>Quantity</FieldLabel>
+      <NumberInput name="quantity" min={1} max={10} step={1} />
+    </Field>
   );
 }
 ```
@@ -89,11 +92,14 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { NumberInput } from "@/components/vue";
+import { Field, FieldLabel, NumberInput } from "@/components/vue";
 </script>
 
 <template>
-  <NumberInput name="quantity" :min="1" :max="10" :step="1" />
+  <Field>
+    <FieldLabel>Quantity</FieldLabel>
+    <NumberInput name="quantity" :min="1" :max="10" :step="1" />
+  </Field>
 </template>
 ```
 
@@ -102,21 +108,27 @@ import { NumberInput } from "@/components/vue";
 
 ```svelte
 <script lang="ts">
-  import { NumberInput } from "@/components/svelte";
+  import { Field, FieldLabel, NumberInput } from "@/components/svelte";
 </script>
 
-<NumberInput name="quantity" min={1} max={10} step={1} />
+<Field>
+  <FieldLabel>Quantity</FieldLabel>
+  <NumberInput name="quantity" min={1} max={10} step={1} />
+</Field>
 ```
 
 </TabItem>
 <TabItem label="Solid">
 
 ```tsx
-import { NumberInput } from "@/components/solid";
+import { Field, FieldLabel, NumberInput } from "@/components/solid";
 
 export function Example() {
   return (
-    <NumberInput name="quantity" min={1} max={10} step={1} />
+    <Field>
+      <FieldLabel>Quantity</FieldLabel>
+      <NumberInput name="quantity" min={1} max={10} step={1} />
+    </Field>
   );
 }
 ```
@@ -125,12 +137,15 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
-import { NumberInput } from "@/components/qwik";
+import { component$ } from "@qwik.dev/core";
+import { Field, FieldLabel, NumberInput } from "@/components/qwik";
 
 export const Example = component$(() => {
   return (
-    <NumberInput name="quantity" min={1} max={10} step={1} />
+    <Field>
+      <FieldLabel>Quantity</FieldLabel>
+      <NumberInput name="quantity" min={1} max={10} step={1} />
+    </Field>
   );
 });
 ```
@@ -140,13 +155,16 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { NumberInput } from "@/components/angular";
+import { Field, FieldLabel, NumberInput } from "@/components/angular";
 
 @Component({
   selector: "app-example",
-  imports: [NumberInput],
+  imports: [Field, FieldLabel, NumberInput],
   template: `
-    <uf-number-input name="quantity" [min]="1" [max]="10" [step]="1" />
+    <uf-field>
+      <uf-field-label>Quantity</uf-field-label>
+      <uf-number-input name="quantity" [min]="1" [max]="10" [step]="1" />
+    </uf-field>
   `,
 })
 export class Example {}
@@ -157,10 +175,13 @@ export class Example {}
 
 ```astro
 ---
-import { NumberInput } from "@/components/astro";
+import { Field, FieldLabel, NumberInput } from "@/components/astro";
 ---
 
-<NumberInput name="quantity" min={1} max={10} step={1} />
+<Field>
+  <FieldLabel>Quantity</FieldLabel>
+  <NumberInput name="quantity" min={1} max={10} step={1} />
+</Field>
 ```
 
 </TabItem>
@@ -176,11 +197,11 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | — |  |
-| `min` | `number` | — |  |
-| `max` | `number` | — |  |
-| `step` | `number` | `1` |  |
-| `disabled` | `boolean` | `false` |  |
+| `name` | `string` | — | The form field name the value is submitted under. |
+| `min` | `number` | — | The lowest value allowed. |
+| `max` | `number` | — | The highest value allowed. |
+| `step` | `number` | `1` | The amount each step changes the value by. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 ### Models
 
@@ -188,7 +209,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `number` | `onValueChange` |  |
+| `value` | `number` | `onValueChange` | The number entered; `undefined` while empty. |
 
 Takes no children.
 

@@ -129,7 +129,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Toaster } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -220,7 +220,7 @@ toast.dismiss(id);
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` |  |
+| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` | Where on the screen the toasts appear. |
 | `max` | `number` | `5` | Maximum number of toasts shown at once; the oldest is dismissed when exceeded. |
 
 Takes no children.

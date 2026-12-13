@@ -13,7 +13,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuLink href="/docs/components/" variant="trigger" active>
+        <NavigationMenuLink href="/docs/components/accordion/" variant="trigger" active>
           Components
         </NavigationMenuLink>
       </NavigationMenuItem>

@@ -7,6 +7,8 @@ import { Callout, TabItem, Tabs } from "@prosefly/astro-components";
 import ComponentPreview from "@/docs/ComponentPreview.astro";
 import UsageExample from "@/examples/sheet/Usage.vue";
 
+Set `duration` to change how long the slide takes, in milliseconds. It's skipped for users who prefer reduced motion.
+
 <ComponentPreview>
   <UsageExample client:load />
 </ComponentPreview>
@@ -175,7 +177,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -263,13 +265,19 @@ The Astro version renders this component's initial state as static markup and sh
 
 ### Sheet
 
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `duration` | `number` | `500` | Milliseconds the panel takes to slide in and out. |
+
 #### Models
 
 Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `open` | `boolean` | `onOpenChange` |  |
+| `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
 Angular selector: `<uf-sheet>`
 
@@ -283,9 +291,9 @@ Angular selector: `<uf-sheet-close>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` |  |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | The edge of the screen the panel slides in from. |
 | `floating` | `boolean` | `false` | Detach the panel from the screen edges with margins and rounded corners |
-| `showCloseButton` | `boolean` | `true` |  |
+| `showCloseButton` | `boolean` | `true` | Shows a close button in the panel's corner. |
 
 Angular selector: `<uf-sheet-content>`
 

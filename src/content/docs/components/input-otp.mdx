@@ -173,7 +173,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -264,7 +264,7 @@ The Astro version renders this component's initial state as static markup and sh
 | --- | --- | --- | --- |
 | `maxLength` * | `number` | — | Maximum length of the OTP (number of slots) |
 | `pattern` | `string` | `"digits"` | "digits", "alphanumeric", or a regex of your own (default: digits) |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `defaultValue` | `string` | `""` | Initial value, when the `value` model isn't bound. |
 | `name` | `string` | — | Name attribute for form submission |
 
@@ -276,13 +276,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The characters entered. |
 
 #### Events
 
 | Event | React / Solid prop | Payload | Description |
 | --- | --- | --- | --- |
-| `complete` | `onComplete` | `string` |  |
+| `complete` | `onComplete` | `string` | Fires with the full code once every slot is filled. |
 
 Angular selector: `<uf-input-otp>`
 

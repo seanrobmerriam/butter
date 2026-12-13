@@ -87,7 +87,7 @@ export function Example() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink href="/docs/components/" variant="trigger" active>
+          <NavigationMenuLink href="/docs/components/accordion/" variant="trigger" active>
             Components
           </NavigationMenuLink>
         </NavigationMenuItem>
@@ -116,7 +116,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuLink href="/docs/components/" variant="trigger" active>
+        <NavigationMenuLink href="/docs/components/accordion/" variant="trigger" active>
           Components
         </NavigationMenuLink>
       </NavigationMenuItem>
@@ -143,7 +143,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuLink href="/docs/components/" variant="trigger" active>
+      <NavigationMenuLink href="/docs/components/accordion/" variant="trigger" active>
         Components
       </NavigationMenuLink>
     </NavigationMenuItem>
@@ -169,7 +169,7 @@ export function Example() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink href="/docs/components/" variant="trigger" active>
+          <NavigationMenuLink href="/docs/components/accordion/" variant="trigger" active>
             Components
           </NavigationMenuLink>
         </NavigationMenuItem>
@@ -183,7 +183,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -198,7 +198,7 @@ export const Example = component$(() => {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink href="/docs/components/" variant="trigger" active>
+          <NavigationMenuLink href="/docs/components/accordion/" variant="trigger" active>
             Components
           </NavigationMenuLink>
         </NavigationMenuItem>
@@ -230,7 +230,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
         </uf-navigation-menu-item>
         <uf-navigation-menu-item>
           <uf-navigation-menu-link
-            href="/docs/components/"
+            href="/docs/components/accordion/"
             variant="trigger"
             [active]="true"
           >
@@ -262,7 +262,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuLink href="/docs/components/" variant="trigger" active>
+      <NavigationMenuLink href="/docs/components/accordion/" variant="trigger" active>
         Components
       </NavigationMenuLink>
     </NavigationMenuItem>
@@ -285,7 +285,7 @@ Angular selector: `<uf-navigation-menu>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `align` | `"start" \| "center" \| "end"` | `"start"` |  |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | How the panel lines up with its trigger. |
 
 Angular selector: `<uf-navigation-menu-content>`
 
@@ -299,9 +299,9 @@ Angular selector: `<uf-navigation-menu-item>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `href` * | `string` | — |  |
+| `href` * | `string` | — | The URL the link points to. |
 | `variant` | `"default" \| "trigger"` | `"default"` | Top-level style matching NavigationMenuTrigger, for items without a panel |
-| `active` | `boolean` | `false` |  |
+| `active` | `boolean` | `false` | Marks the link to the current page. |
 
 \* Required.
 

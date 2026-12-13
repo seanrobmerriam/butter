@@ -153,7 +153,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -227,10 +227,10 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `multiple` | `boolean` | `false` |  |
+| `multiple` | `boolean` | `false` | Allows more than one file. |
 | `accept` | `string` | `""` | Accepted types: extensions (`.png`), wildcards (`image/*`) or exact types, comma-separated. |
 | `maxSize` | `number` | `0` | Maximum file size in bytes. |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
 
@@ -238,13 +238,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `files` | `File[]` | `onFilesChange` |  |
+| `files` | `File[]` | `onFilesChange` | The accepted files. |
 
 #### Events
 
 | Event | React / Solid prop | Payload | Description |
 | --- | --- | --- | --- |
-| `reject` | `onReject` | `string[]` |  |
+| `reject` | `onReject` | `string[]` | Fires with a message for each file that failed `accept` or `maxSize`. |
 
 Angular selector: `<uf-file-upload>`
 
@@ -258,7 +258,7 @@ Angular selector: `<uf-file-upload-dropzone>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | — |  |
+| `name` | `string` | — | The form field name the value is submitted under. |
 
 Takes no children.
 

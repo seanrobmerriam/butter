@@ -176,7 +176,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -368,7 +368,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -475,7 +475,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string[]` | `onValueChange` |  |
+| `value` | `string[]` | `onValueChange` | The `value` of each open item. |
 
 Angular selector: `<uf-accordion>`
 
@@ -493,7 +493,7 @@ Angular selector: `<uf-accordion-description>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
+| `value` * | `string` | — | Identifies this item in the Accordion's value. |
 
 \* Required.
 

@@ -129,7 +129,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Spinner } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -181,9 +181,9 @@ import { Spinner } from "@/components/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
 | `label` | `string` | `"Loading"` | Accessible loading announcement for screen readers |
-| `color` | `string` | — |  |
+| `color` | `string` | — | The icon's color, as any CSS color. |
 
 Takes no children.
 

@@ -241,7 +241,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -385,7 +385,7 @@ Angular selector: `<uf-context-menu>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
 
@@ -393,7 +393,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `checked` | `boolean` | `onCheckedChange` |  |
+| `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
 Angular selector: `<uf-context-menu-checkbox-item>`
 
@@ -408,8 +408,8 @@ Angular selector: `<uf-context-menu-content>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders the item as a link. |
-| `disabled` | `boolean` | `false` |  |
-| `destructive` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `destructive` | `boolean` | `false` | Styles the item as a dangerous action. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
 Angular selector: `<uf-context-menu-item>`
@@ -438,7 +438,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The checked item's `value`. |
 
 Angular selector: `<uf-context-menu-radio-group>`
 
@@ -448,8 +448,8 @@ Angular selector: `<uf-context-menu-radio-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` * | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
+| `value` * | `string` | — | Identifies this item in its group's value. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
 
@@ -479,7 +479,7 @@ Angular selector: `<uf-context-menu-sub-content>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
 Angular selector: `<uf-context-menu-sub-trigger>`

@@ -181,7 +181,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { Select } from "@/components/qwik";
 
 const groups = [
@@ -276,9 +276,9 @@ The Astro version renders this component's initial state as static markup and sh
 | --- | --- | --- | --- |
 | `options` | `SelectOptionData[]` | `[]` | Options outside any group. They come before the groups. |
 | `groups` | `SelectGroupData[]` | `[]` | Options in an `<optgroup>` each. |
-| `name` | `string` | — |  |
-| `disabled` | `boolean` | `false` |  |
-| `required` | `boolean` | `false` |  |
+| `name` | `string` | — | The form field name the value is submitted under. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
 | `placeholder` | `string` | — | Shown, disabled, while no option is chosen. |
 
 ### Models
@@ -287,7 +287,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | `onValueChange` |  |
+| `value` | `string` | `onValueChange` | The chosen option's `value`; empty when none is chosen. |
 
 Takes no children.
 

@@ -5,7 +5,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 <template>
   <InputGroup layout="block">
     <InputGroupTextarea placeholder="Write a comment…" :rows="3" />
-    <InputGroupAddon align="block-end">
+    <InputGroupAddon align="block-end" class="gap-3">
       <InputGroupText>Markdown supported</InputGroupText>
       <InputGroupButton variant="default" size="sm">Post</InputGroupButton>
     </InputGroupAddon>

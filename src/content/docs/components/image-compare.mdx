@@ -147,7 +147,7 @@ export function Example() {
 <TabItem label="Qwik">
 
 ```tsx
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { ImageCompare } from "@/components/qwik";
 
 export const Example = component$(() => {
@@ -214,8 +214,8 @@ import { ImageCompare } from "@/components/astro";
 | --- | --- | --- | --- |
 | `before` * | `string` | — | Image shown on the left of the handle |
 | `after` * | `string` | — | Image shown on the right of the handle |
-| `beforeAlt` | `string` | `"Before"` |  |
-| `afterAlt` | `string` | `"After"` |  |
+| `beforeAlt` | `string` | `"Before"` | Alternative text for the `before` image. |
+| `afterAlt` | `string` | `"After"` | Alternative text for the `after` image. |
 | `defaultPosition` | `number` | `50` | Initial handle position, 0–100 |
 
 \* Required.

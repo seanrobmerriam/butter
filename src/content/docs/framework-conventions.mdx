@@ -130,6 +130,9 @@ Events are listed by name on each component page, such as Table's `sort`.
 | Angular | `(sort)="handleSort($event)"` |
 | Astro | Not available; see [Astro](#astro). |
 
+In Angular, Command's `select` is `(ufSelect)`, because `select` is also a native
+DOM event.
+
 ## Slots
 
 The default slot is the component's children. Some components have named
@@ -240,7 +243,15 @@ name + the slot's name. Import the directive class (`ButtonLeftIcon`,
 </Button>
 ```
 
-Slots that receive data aren't available in Astro.
+A slot that receives data is a function prop named after the slot:
+
+```astro
+<Table
+  columns={columns}
+  rows={rows}
+  cell={({ value }) => <strong>{String(value)}</strong>}
+/>
+```
 
 </TabItem>
 </Tabs>
@@ -250,7 +261,7 @@ Slots that receive data aren't available in Astro.
 The Astro components render on the server and ship no client-side script.
 Static components (Badge, Card, Alert and so on) work as they are. Interactive
 ones (Dialog, Tabs, Dropdown Menu and so on) render their initial state only,
-and Astro has no events or data-receiving slots.
+and Astro has no events.
 
 For an interactive component in an Astro page, build it in another framework
 and render that as an [island](https://docs.astro.build/en/concepts/islands/).
