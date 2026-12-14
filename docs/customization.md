@@ -26,4 +26,12 @@ See [Models](/docs/framework-conventions/#models) for the equivalent syntax in y
 
 ## Change a default
 
-In the [Vue button example](/docs/installation/), edit the variant classes in `button/styles.ts` to update every button that uses the variant. For colors shared across components, use [theme tokens](/docs/styling/).
+Every component takes a `class` prop (`className` in React) whose classes are added to the ones it already has. Use it for spacing, width and other one-off changes.
+
+```vue
+<Button class="w-full">Save changes</Button>
+```
+
+Butter UI doesn't merge conflicting Tailwind classes, so to replace a class the component sets, such as its background, mark yours important with Tailwind's `!` suffix: `class="bg-sky-600!"`. For colors shared across components, change the [theme tokens](/docs/styling/) instead.
+
+To change a component's built-in styles everywhere, you can own its source: the [home page](/#start) offers Button's Vue files to download. Copied files don't get updates from new releases.

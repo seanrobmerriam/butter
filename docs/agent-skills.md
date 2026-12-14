@@ -5,17 +5,24 @@ description: Give a coding assistant project-specific instructions for working w
 
 ## Write a project skill
 
-Include your framework, import path and styling conventions. Link the relevant component reference so the assistant can check the supported props before editing.
+Include your framework, the Butter UI package you import from and your styling conventions. Link the relevant component reference so the assistant can check the supported props before editing.
 
-For a Vue project with the folder structure from [Installation](/docs/installation/), start with these instructions.
+For a Vue project set up as in [Installation](/docs/installation/), start with these instructions.
 
 ```text
 Use Vue 3 with TypeScript and script setup.
-Import Button from ./button/Button.vue in src/App.vue.
+Import Butter UI components by name from @butterui/vue, for example:
+  import { Button } from "@butterui/vue";
+Import icons from @hugeicons/core-free-icons and render them with HugeIcon.
+Check a component's props, models, events and slots on its page at
+https://butterui.cc/docs/components/<name>/ before using it.
 Use the outline variant for secondary actions.
 Use href for links and a click handler for actions.
+Style with the theme tokens (bg-primary, text-muted-foreground) rather than raw colors.
 Test keyboard focus and both color themes.
 ```
+
+For another framework, swap the package name and see [Use](/docs/framework-conventions/) for how props, models and slots are spelled there.
 
 ## Check the result
 
