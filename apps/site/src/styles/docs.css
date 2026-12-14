@@ -1,4 +1,5 @@
 @import "@fontsource/chewy/latin-400.css";
+@import "@fontsource-variable/urbanist/index.css";
 
 /* Lotus resolves the active accent from these tokens for light and dark modes. */
 html[data-accent] {
@@ -65,4 +66,12 @@ main article h1 {
 header a[aria-label="Butter UI"] > span:last-child {
   font-size: inherit;
   font-weight: 700;
+}
+
+/* Page headings use Urbanist; body text, navigation and the footer stay on the system font stack. */
+html .prose {
+  --lotus-prose-font-heading: "Urbanist Variable", ui-sans-serif, system-ui, sans-serif;
+}
+main :is(h1, h2, h3, h4, h5, h6):not([data-sidebar-scroll-area] *) {
+  font-family: "Urbanist Variable", ui-sans-serif, system-ui, sans-serif;
 }
