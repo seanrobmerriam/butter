@@ -15,16 +15,8 @@
       "href": "/docs/components/"
     },
     {
-      "label": "Blocks",
-      "href": "/blocks/"
-    },
-    {
-      "label": "Templates",
-      "href": "/templates/"
-    },
-    {
       "label": "MCP",
-      "href": "/mcp/"
+      "href": "/docs/mcp-server/"
     }
   ],
   "socials": [],

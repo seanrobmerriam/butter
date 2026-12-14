@@ -22,7 +22,7 @@ const guide = "/docs/framework-conventions/";
 ---
 <BaseLayout
   title="Customizable UI components for seven frameworks"
-  description={`Explore ${components.length} Butter UI components for React, Vue, Astro, Svelte, Solid, Qwik and Angular. Copy the source and style it with Tailwind CSS.`}
+  description={`Explore ${components.length} Butter UI components for React, Vue, Astro, Svelte, Solid, Qwik and Angular. Install the package for your framework and style it with Tailwind CSS.`}
 >
   <SiteHeader surface={false} />
   <main class="text-foreground">
@@ -33,7 +33,7 @@ const guide = "/docs/framework-conventions/";
         </svg></span>
       </h1>
       <p class="mx-auto mt-7 max-w-[680px] px-5 text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
-        Butter UI is a collection of {components.length} MIT-licensed components for seven frameworks. Copy the code and style it with Tailwind CSS.
+        Butter UI is a collection of {components.length} MIT-licensed components for seven frameworks. Install the package for your framework and style it with Tailwind CSS.
       </p>
       <div role="group" aria-label="Explore Butter UI" class="mt-8 flex flex-wrap justify-center gap-3 px-2">
         <Button class="primary" href="#start">Get started <HugeIcon icon={ArrowRight02Icon} /></Button>
@@ -57,7 +57,7 @@ const guide = "/docs/framework-conventions/";
       {[
         ["What changes between frameworks?", "The same component names and props carry over. Bind state with the syntax you already use, like v-model in Vue or bind:checked in Svelte. The framework guide covers events, slots and two-way bindings."],
         ["How does interactivity work in Astro?", "Astro components render on the server without client JavaScript. For stateful controls, use a framework island. The trip planner above uses Vue to keep the calendar and trip dates in sync."],
-        ["How do I match my brand?", "Set shared colors in your Tailwind theme, then edit individual styles in the component files. For example, the calendar selection and packing progress above use Butter UI’s yellow."],
+        ["How do I match my brand?", "Set shared colors in your Tailwind theme, and add classes to a single component with its class prop. For example, the calendar selection and packing progress above use Butter UI’s yellow."],
         ["Can I use Butter UI in a commercial project?", "Yes. Butter UI uses the MIT license. Keep the copyright and license notices with any copies or substantial portions you distribute."],
       ].map(([question, answer]) => (
         <details class="border-t border-border py-5">

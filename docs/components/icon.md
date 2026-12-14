@@ -7,7 +7,7 @@ description: "Renders a Hugeicons stroke icon from its icon data."
 
 ::example{name="icon/usage"}
 
-Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package installs. Import any icon from it by its official Hugeicons name.
+Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package depends on. Add it to your own app too (`pnpm add @hugeicons/core-free-icons`), then import any icon from it by its official Hugeicons name.
 
 Renders a Hugeicons stroke icon from `@hugeicons/core-free-icons` data.
 

@@ -3,7 +3,17 @@ title: Installation
 description: Install the Butter UI package for your framework and connect it to Tailwind CSS.
 ---
 
-Butter UI is published as one package per framework: `@butterui/astro`, `@butterui/react`, `@butterui/vue`, `@butterui/svelte`, `@butterui/solid`, `@butterui/qwik` and `@butterui/angular`. Each one needs Tailwind CSS 4 in your app.
+Butter UI is published as one package per framework: `@butterui/astro`, `@butterui/react`, `@butterui/vue`, `@butterui/svelte`, `@butterui/solid`, `@butterui/qwik` and `@butterui/angular`. Each one needs Tailwind CSS 4 in your app, and works with these framework versions:
+
+| Package | Needs |
+| --- | --- |
+| `@butterui/react` | React 19 (19.2 or later) |
+| `@butterui/vue` | Vue 3 (3.5 or later) |
+| `@butterui/svelte` | Svelte 5 (5.29 or later) |
+| `@butterui/solid` | Solid 1 (1.9 or later) |
+| `@butterui/qwik` | Qwik 2 (`@qwik.dev/core`) |
+| `@butterui/angular` | Angular 22 |
+| `@butterui/astro` | Astro 7 |
 
 ## Install the package
 
@@ -204,7 +214,7 @@ import { Button } from "@butterui/astro";
 
 :::
 
-Hover over the button to see the accent background, and press Tab to see the focus ring. To show toasts, import `toast()` from `@butterui/<framework>/toast`. Icon data for `HugeIcon` comes from `@hugeicons/core-free-icons`, which the package installs for you.
+Hover over the button to see the accent background, and press Tab to see the focus ring. To show toasts, import `toast()` from `@butterui/<framework>/toast`. Icon data for `HugeIcon` comes from `@hugeicons/core-free-icons`. The package depends on it, but to import icons in your own code, add it to your app as well (`pnpm add @hugeicons/core-free-icons`); pnpm won't let your code import a package you haven't listed.
 
 For how props, two-way bindings, events and slots are spelled in each framework, see [Use](/docs/framework-conventions/).
 
