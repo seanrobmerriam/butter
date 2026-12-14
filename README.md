@@ -1,20 +1,80 @@
 # Butter UI
 
-Butter UI is a component library for Astro, React, Vue, Svelte, Solid, Qwik and Angular. Every component is written once and compiled to each framework with [Unframework](https://unframework.dev), then published as `@butterui/<framework>`.
+Tailwind-styled UI components for **React, Vue, Svelte, Solid, Qwik, Angular and Astro**. Every component is written once and compiled to each framework with [Unframework](https://unframework.dev), so the names, props and behavior match wherever you use them.
 
-## Repository layout
+**[Documentation](https://butterui.cc)** · **[Components](https://butterui.cc/docs/components/)** · **[Installation](https://butterui.cc/docs/installation/)**
 
-```text
-apps/site/          the website (Astro), which renders docs/
-packages/source/    component sources (.uf.tsx) and the Unframework build
-packages/<name>/    the published packages: @butterui/astro, react, vue, svelte, solid, qwik, angular
-tools/              the component docs generator and per-framework test apps
-docs/               the documentation as Markdown; docs/internal/ holds design notes
+## Packages
+
+| Framework | Package | |
+| --- | --- | --- |
+| React | [`@butterui/react`](https://www.npmjs.com/package/@butterui/react) | ![npm](https://img.shields.io/npm/v/@butterui/react) |
+| Vue | [`@butterui/vue`](https://www.npmjs.com/package/@butterui/vue) | ![npm](https://img.shields.io/npm/v/@butterui/vue) |
+| Svelte | [`@butterui/svelte`](https://www.npmjs.com/package/@butterui/svelte) | ![npm](https://img.shields.io/npm/v/@butterui/svelte) |
+| Solid | [`@butterui/solid`](https://www.npmjs.com/package/@butterui/solid) | ![npm](https://img.shields.io/npm/v/@butterui/solid) |
+| Qwik | [`@butterui/qwik`](https://www.npmjs.com/package/@butterui/qwik) | ![npm](https://img.shields.io/npm/v/@butterui/qwik) |
+| Angular | [`@butterui/angular`](https://www.npmjs.com/package/@butterui/angular) | ![npm](https://img.shields.io/npm/v/@butterui/angular) |
+| Astro | [`@butterui/astro`](https://www.npmjs.com/package/@butterui/astro) | ![npm](https://img.shields.io/npm/v/@butterui/astro) |
+
+All seven are released together and always share a version.
+
+## Quick start
+
+Butter UI needs Tailwind CSS 4 in your app. Install the package for your framework:
+
+```sh
+pnpm add @butterui/react
 ```
 
-## Commands
+Then import its styles after Tailwind, in the stylesheet that loads Tailwind. `styles.css` lets Tailwind find the classes the components use; `theme.css` is optional and adds the default colors, light and dark.
 
-Run these from the repository root after `pnpm install`.
+```css
+@import "tailwindcss";
+@import "@butterui/react/styles.css";
+@import "@butterui/react/theme.css";
+```
+
+Use a component:
+
+```tsx
+import { Button } from "@butterui/react";
+
+export function App() {
+  return <Button variant="outline">Hello</Button>;
+}
+```
+
+Swap `react` for your framework in both places. The [installation guide](https://butterui.cc/docs/installation/) shows the same steps for every framework, and [Use](https://butterui.cc/docs/framework-conventions/) shows how props, two-way bindings, events and slots are written in each one.
+
+## What's included
+
+59 components, each with live examples and an API reference on the [docs site](https://butterui.cc/docs/components/):
+
+- **Actions:** Button, Button Group, Dropdown Menu, Toggle
+- **Data input:** Checkbox, Combobox, Field, File Upload, Input, Input Group, Input OTP, Label, Number Input, Radio, Rating, Select, Slider, Switch, Tags Input, Textarea
+- **Data display:** Avatar, Badge, Calendar, Card, Carousel, Hover Card, Icon, Image Compare, Kbd, Marquee, Table, Timeline, Tooltip, Tree
+- **Navigation:** Breadcrumb, Command, Context Menu, Menubar, Navigation Menu, Pagination, Sidebar, Stepper, Tabs
+- **Feedback:** Alert, Alert Dialog, Banner, Dialog, Empty, Popover, Progress, Sheet, Skeleton, Spinner, Toast
+- **Layout:** Accordion, Aspect Ratio, Collapsible, Scroll Area, Separator
+
+Colors come from theme tokens (`bg-primary`, `border-input`, …), so you can [restyle everything from your Tailwind theme](https://butterui.cc/docs/styling/) or [change one component](https://butterui.cc/docs/customization/). Astro components render static HTML; for interactive parts in an Astro page, use another framework's component as an island.
+
+## Contributing
+
+The repository is a pnpm workspace. You need Node.js 24 and pnpm 10.
+
+```sh
+pnpm install
+pnpm dev        # builds the packages, then starts the docs site
+```
+
+```text
+packages/source/    component sources (.uf.tsx), compiled by Unframework into every package
+packages/<name>/    the published packages: @butterui/react, vue, svelte, solid, qwik, angular, astro
+apps/site/          the docs website (Astro), deployed to butterui.cc
+docs/               the documentation as Markdown, rendered by the site
+tools/              the component docs generator and one test app per framework
+```
 
 | Command | Description |
 | --- | --- |
@@ -25,4 +85,12 @@ Run these from the repository root after `pnpm install`.
 | `pnpm lint:packages` | Check each package's manifest and types with publint and attw. |
 | `pnpm test:packages` | Build a small app per framework against the packages. |
 | `pnpm docs:components` | Regenerate the component docs pages and examples. |
-| `pnpm changeset` | Record a change for the next release of the packages. |
+| `pnpm changeset` | Record a change for the next release. |
+
+- **Components:** edit `packages/source/src/`, then run `pnpm build:packages` and `pnpm test:packages`.
+- **Docs:** write plain Markdown in `docs/`. The component pages in `docs/components/` are generated from `tools/component-docs/`; see [AGENTS.md](AGENTS.md) for the directives the site understands.
+- **Releases:** a pull request that changes what the packages ship needs a changeset (`pnpm changeset`). Merging the "Version Packages" pull request publishes to npm. See [docs/internal/releasing.md](docs/internal/releasing.md).
+
+## License
+
+[MIT](LICENSE) © Sean Merriam. The components are derived from [Bearnie](https://github.com/michael-andreuzza/bearnie) by Michael Andreuzza, also MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
