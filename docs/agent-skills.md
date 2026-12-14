@@ -22,7 +22,7 @@ Style with the theme tokens (bg-primary, text-muted-foreground) rather than raw 
 Test keyboard focus and both color themes.
 ```
 
-For another framework, swap the package name and see [Use](/docs/framework-conventions/) for how props, models and slots are spelled there.
+For another framework, replace the first line with your framework and setup, swap the package name, and see [Use](/docs/framework-conventions/) for how props, models and slots are spelled there.
 
 ## Check the result
 

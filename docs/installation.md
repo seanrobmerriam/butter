@@ -7,10 +7,10 @@ Butter UI is published as one package per framework: `@butterui/astro`, `@butter
 
 | Package | Needs |
 | --- | --- |
-| `@butterui/react` | React 19.2 or later |
-| `@butterui/vue` | Vue 3.5 or later |
-| `@butterui/svelte` | Svelte 5.29 or later |
-| `@butterui/solid` | Solid 1.9 or later |
+| `@butterui/react` | React 19 (19.2 or later) |
+| `@butterui/vue` | Vue 3 (3.5 or later) |
+| `@butterui/svelte` | Svelte 5 (5.29 or later) |
+| `@butterui/solid` | Solid 1 (1.9 or later) |
 | `@butterui/qwik` | Qwik 2 (`@qwik.dev/core`) |
 | `@butterui/angular` | Angular 22 |
 | `@butterui/astro` | Astro 7 |

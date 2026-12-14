@@ -4,9 +4,10 @@ import { siteNav } from "../../theme.config.json";
 interface Props { mobile?: boolean }
 const { mobile } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, "/");
-const active = path.startsWith("/docs/components/") ? "Components"
+const active = siteNav.find(tab => tab.href === path)?.label
+  ?? (path.startsWith("/docs/components/") ? "Components"
   : path.startsWith("/docs/") ? "Docs"
-  : siteNav.find(tab => tab.href === path)?.label;
+  : undefined);
 ---
 <nav aria-label="Sections" class:list={["flex text-sm font-medium", mobile ? "flex-col gap-1" : "absolute left-1/2 -translate-x-1/2 gap-1"]}>
   {siteNav.map(({ label, href }) => (
