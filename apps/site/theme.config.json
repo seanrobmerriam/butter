@@ -67,6 +67,7 @@
             "components/image-compare",
             "components/kbd",
             "components/marquee",
+            "components/mockup",
             "components/table",
             "components/timeline",
             "components/tooltip",
