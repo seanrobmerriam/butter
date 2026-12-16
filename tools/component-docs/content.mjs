@@ -129,15 +129,54 @@ export const CONTENT = {
     summary: "A small label for a status, count or category.",
     examples: [
       {
-        description: "Pick a `variant`; pass `href` to render the badge as a link.",
+        description: "Pass `href` to render the badge as a link; only a link changes colour on hover.",
         tree: [
           h("Badge", {}, "New"),
           h("Badge", { variant: "success" }, "Paid"),
           h("Badge", { variant: "outline", href: "/changelog" }, "v2.0"),
         ],
       },
+      {
+        title: "Variants",
+        description: "`destructive`, `success`, `warning` and `info` are soft tints; add `-solid` for a filled version, as on Button.",
+        tree: [
+          h("Badge", {}, "Default"),
+          h("Badge", { variant: "secondary" }, "Secondary"),
+          h("Badge", { variant: "outline" }, "Outline"),
+          h("Badge", { variant: "destructive" }, "Destructive"),
+          h("Badge", { variant: "success" }, "Success"),
+          h("Badge", { variant: "warning" }, "Warning"),
+          h("Badge", { variant: "info" }, "Info"),
+          h("Badge", { variant: "destructive-solid" }, "Destructive solid"),
+          h("Badge", { variant: "success-solid" }, "Success solid"),
+          h("Badge", { variant: "warning-solid" }, "Warning solid"),
+          h("Badge", { variant: "info-solid" }, "Info solid"),
+        ],
+      },
+      {
+        title: "Sizes",
+        description: "`size` takes the same names as Button. Set `pill` to round the ends fully.",
+        tree: [
+          h("Badge", { size: "xs" }, "Extra small"),
+          h("Badge", { size: "sm" }, "Small"),
+          h("Badge", {}, "Default"),
+          h("Badge", { size: "lg" }, "Large"),
+          h("Badge", { size: "xl" }, "Extra large"),
+          h("Badge", { variant: "secondary", pill: true }, "Pill"),
+        ],
+      },
+      {
+        title: "With an icon",
+        description: "The badge sizes icons to match. An icon goes where you put it; give it `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` to pin it to either end.",
+        icons: ["CheckmarkCircle01Icon", "ArrowRight01Icon"],
+        tree: [
+          h("Badge", { variant: "success" }, h("HugeIcon", { icon: v("CheckmarkCircle01Icon") }), "Verified"),
+          h("Badge", { variant: "outline", href: "/changelog" }, "Changelog", h("HugeIcon", { icon: v("ArrowRight01Icon"), "data-icon": "inline-end" })),
+        ],
+      },
     ],
   },
+
 
   banner: {
     title: "Banner",

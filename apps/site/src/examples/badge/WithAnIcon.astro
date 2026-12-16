@@ -1,0 +1,13 @@
+---
+import { Badge, HugeIcon } from "@butterui/astro";
+import { CheckmarkCircle01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+---
+
+<Badge variant="success">
+  <HugeIcon icon={CheckmarkCircle01Icon} />
+  Verified
+</Badge>
+<Badge variant="outline" href="/changelog">
+  Changelog
+  <HugeIcon icon={ArrowRight01Icon} data-icon="inline-end" />
+</Badge>

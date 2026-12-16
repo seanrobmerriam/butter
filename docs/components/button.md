@@ -754,7 +754,7 @@ import { Button } from "@butterui/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "ghost" \| "link" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid"` | `"default"` | The visual style. |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "ghost" \| "link"` | `"default"` | The visual style. |
 | `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 | `iconOnly` | `boolean` | `false` | Makes the button square, for a single icon. Give it an `aria-label`. |
 | `pill` | `boolean` | `false` | Rounds the button's ends fully. |
