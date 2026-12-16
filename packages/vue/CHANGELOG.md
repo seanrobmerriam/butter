@@ -1,5 +1,11 @@
 # @butterui/vue
 
+## 0.5.1
+
+### Patch Changes
+
+- [#32](https://github.com/seanrobmerriam/butter/pull/32) [`7cf575e`](https://github.com/seanrobmerriam/butter/commit/7cf575ef437a3bdba31b299c5d905869352acbff) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Label: the `required` star now uses the theme's strong red (`destructive-foreground`) instead of the pale `destructive` tint, and is hidden from screen readers. The label now dims when the control it labels is disabled, whether that control comes right after it or sits inside it.
+
 ## 0.5.0
 
 ### Minor Changes
