@@ -1,5 +1,13 @@
 # @butterui/svelte
 
+## 0.4.0
+
+### Minor Changes
+
+- [#29](https://github.com/seanrobmerriam/butter/pull/29) [`53cae64`](https://github.com/seanrobmerriam/butter/commit/53cae643caa949ab49026c97f1a541c0d55d4219) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Mockup components for every framework: `BrowserMockup`, `PhoneMockup`, `IPadMockup`, `ComputerMockup` and `CreditCardMockup` now ship in Vue, Svelte, Solid, Angular and Qwik as well as React and Astro. They are now written once as Unframework sources, like every other component.
+
+- [#28](https://github.com/seanrobmerriam/butter/pull/28) [`4ff05f2`](https://github.com/seanrobmerriam/butter/commit/4ff05f257ab740741a88020d416ecf42860717b7) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Spinner: **breaking** `size` takes Icon's names (`xs` to `2xl`) or a number of pixels. The old `sm`, `default` and `lg` are now `sm`, `lg` (the default, still 24 px) and `2xl`. The spinner now uses the text colour instead of a muted grey, and its `role="status"` wrapper is a real inline box, so browsers that drop `display: contents` elements from the accessibility tree still announce it.
+
 ## 0.3.0
 
 ### Minor Changes
