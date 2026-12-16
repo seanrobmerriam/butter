@@ -1140,16 +1140,35 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "A pulsing placeholder shown while content loads.",
     examples: [
       {
-        description: "Size and shape it with classes.",
-        tree: h("div", { class: "flex items-center gap-4" },
-          h("Skeleton", { class: "size-12 rounded-full" }),
-          h("div", { class: "space-y-2" },
-            h("Skeleton", { class: "h-4 w-48" }),
-            h("Skeleton", { class: "h-4 w-32" }),
+        description: "Skeleton is an inline-block `<span>`, so it fits inside a paragraph or a button. Stack lines in a flex column. `shape` is `rect` (the default), `circle` or `text`. A `circle` is 40 px wide unless a class sizes it, and a `text` line is one line high and as wide as its container. A `rect` has no size of its own.",
+        tree: h("div", { class: "flex w-full max-w-xs items-center gap-4" },
+          h("Skeleton", { shape: "circle" }),
+          h("div", { class: "flex flex-1 flex-col gap-2" },
+            h("Skeleton", { shape: "text" }),
+            h("Skeleton", { shape: "text", class: "w-2/3" }),
+          ),
+        ),
+      },
+      {
+        title: "Card placeholder",
+        description: "Classes you pass win over the shape's own size and rounding.",
+        tree: h("div", { class: "flex w-full max-w-xs flex-col gap-3 rounded-lg border border-border p-4" },
+          h("Skeleton", { class: "h-32 w-full" }),
+          h("div", { class: "flex items-center gap-3" },
+            h("Skeleton", { shape: "circle", class: "size-8" }),
+            h("div", { class: "flex flex-1 flex-col gap-2" },
+              h("Skeleton", { shape: "text", class: "w-1/2" }),
+              h("Skeleton", { shape: "text", class: "w-1/3" }),
+            ),
           ),
         ),
       },
     ],
+    extra: `## Accessibility
+
+Skeletons are hidden from screen readers. Put \`aria-busy="true"\` on the region that is loading, and remove it once the content arrives, so assistive technology knows to wait for it.
+
+The pulse stops for users who turn on reduced motion.`,
   },
 
   slider: {
