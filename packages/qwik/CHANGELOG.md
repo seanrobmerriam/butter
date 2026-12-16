@@ -1,5 +1,11 @@
 # @butterui/qwik
 
+## 0.5.0
+
+### Minor Changes
+
+- [#31](https://github.com/seanrobmerriam/butter/pull/31) [`e061671`](https://github.com/seanrobmerriam/butter/commit/e061671aa7849f8904c6a0b87a36f83fa97c97c8) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Kbd: add a `size` prop (`xs`, `sm`, `default`, `lg`, `xl`, as on Button). KbdGroup now renders an outer `<kbd>`, which marks its keys as one combination, and takes a `separator` (such as `"+"`) shown between the keys.
+
 ## 0.4.0
 
 ### Minor Changes
