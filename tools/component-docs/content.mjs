@@ -593,13 +593,29 @@ export const CONTENT = {
     title: "Icon",
     summary: "Renders a Hugeicons stroke icon from its icon data.",
     intro: "Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package depends on. Add it to your own app too (`pnpm add @hugeicons/core-free-icons`), then import any icon from it by its official Hugeicons name.",
+    extra: `## Sizes
+
+\`size\` takes a name or a number of pixels. A size class you pass (such as \`class="size-10"\`) or the size a Button gives its icons also works.
+
+| Size | Pixels |
+| --- | --- |
+| \`xs\` | 12 |
+| \`sm\` | 16 |
+| \`md\` | 20 |
+| \`lg\` | 24 |
+| \`xl\` | 28 |
+| \`2xl\` | 32 |
+
+## Accessibility
+
+An icon is decorative by default: it's hidden from screen readers. Give an icon that stands on its own, with no text beside it, a \`label\`. An icon inside a labelled control, such as an \`iconOnly\` Button with an \`aria-label\`, doesn't need one.`,
     examples: [
       {
-        description: "`size` takes a named size (`xs` to `xl`) or a pixel number; without one the icon fills its container. It uses `currentColor` unless you set `color`.",
+        description: "Without a `size`, an icon is 1em, the size of the text around it, and uses the text colour. Set `color` to any CSS colour.",
         icons: ["Rocket01Icon"],
         tree: [
-          h("div", { class: "w-1/2" }, h("HugeIcon", { icon: v("Rocket01Icon") })),
-          h("HugeIcon", { icon: v("Rocket01Icon"), size: "lg", color: "tomato" }),
+          h("p", { class: "inline-flex items-center gap-2 text-2xl" }, h("HugeIcon", { icon: v("Rocket01Icon") }), "Launch"),
+          h("HugeIcon", { icon: v("Rocket01Icon"), size: "xl", color: "tomato" }),
           h("HugeIcon", { icon: v("Rocket01Icon"), size: 40 }),
         ],
       },

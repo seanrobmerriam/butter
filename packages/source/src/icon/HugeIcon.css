@@ -1,0 +1,7 @@
+/* Sizes an icon without a size to the text around it. In the base layer, so any size utility wins. */
+@layer base {
+	:global(:where(svg.icon)) {
+		width: 1em;
+		height: 1em;
+	}
+}
