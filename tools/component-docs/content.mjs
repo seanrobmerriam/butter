@@ -736,8 +736,18 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "An accessible label for a form control.",
     examples: [
       {
-        description: "Set `required` to mark the field as required.",
-        tree: [h("Label", { for: "company", required: true }, "Company"), h("Input", { id: "company", name: "company" })],
+        description: "Set `for` to the control's `id`, so clicking the label focuses the control and screen readers announce the label with it.",
+        tree: [h("Label", { for: "company" }, "Company"), h("Input", { id: "company", name: "company" })],
+      },
+      {
+        title: "Required",
+        description: "`required` adds a red star after the text, hidden from screen readers. It doesn't make the field required: set `required` on the control too, which screen readers announce.",
+        tree: [h("Label", { for: "email", required: true }, "Email"), h("Input", { id: "email", name: "email", type: "email", required: true })],
+      },
+      {
+        title: "Disabled",
+        description: "The label dims when the control it labels is disabled, whether that control comes right after the label or sits inside it.",
+        tree: [h("Label", { for: "username" }, "Username"), h("Input", { id: "username", name: "username", disabled: true })],
       },
     ],
   },

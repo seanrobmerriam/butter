@@ -3,9 +3,23 @@ title: Label
 description: "An accessible label for a form control."
 ---
 
-Set `required` to mark the field as required.
+## Usage
+
+Set `for` to the control's `id`, so clicking the label focuses the control and screen readers announce the label with it.
 
 ::example{name="label/usage"}
+
+## Required
+
+`required` adds a red star after the text, hidden from screen readers. It doesn't make the field required: set `required` on the control too, which screen readers announce.
+
+::example{name="label/required"}
+
+## Disabled
+
+The label dims when the control it labels is disabled, whether that control comes right after the label or sits inside it.
+
+::example{name="label/disabled"}
 
 ## Import
 
@@ -55,7 +69,7 @@ import { Label } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -67,7 +81,7 @@ import { Input, Label } from "@butterui/react";
 export function Example() {
   return (
     <>
-      <Label htmlFor="company" required>Company</Label>
+      <Label htmlFor="company">Company</Label>
       <Input id="company" name="company" />
     </>
   );
@@ -82,7 +96,7 @@ import { Input, Label } from "@butterui/vue";
 </script>
 
 <template>
-  <Label for="company" required>Company</Label>
+  <Label for="company">Company</Label>
   <Input id="company" name="company" />
 </template>
 ```
@@ -94,7 +108,7 @@ import { Input, Label } from "@butterui/vue";
   import { Input, Label } from "@butterui/svelte";
 </script>
 
-<Label for="company" required>Company</Label>
+<Label for="company">Company</Label>
 <Input id="company" name="company" />
 ```
 
@@ -106,7 +120,7 @@ import { Input, Label } from "@butterui/solid";
 export function Example() {
   return (
     <>
-      <Label for="company" required>Company</Label>
+      <Label for="company">Company</Label>
       <Input id="company" name="company" />
     </>
   );
@@ -122,7 +136,7 @@ import { Input, Label } from "@butterui/qwik";
 export const Example = component$(() => {
   return (
     <>
-      <Label for="company" required>Company</Label>
+      <Label for="company">Company</Label>
       <Input id="company" name="company" />
     </>
   );
@@ -139,7 +153,7 @@ import { Input, Label } from "@butterui/angular";
   selector: "app-example",
   imports: [Input, Label],
   template: `
-    <uf-label [required]="true" [ufAttributes]="{ 'for': 'company' }">Company</uf-label>
+    <uf-label [ufAttributes]="{ 'for': 'company' }">Company</uf-label>
     <uf-input name="company" [ufAttributes]="{ 'id': 'company' }" />
   `,
 })
@@ -153,8 +167,225 @@ export class Example {}
 import { Input, Label } from "@butterui/astro";
 ---
 
-<Label for="company" required>Company</Label>
+<Label for="company">Company</Label>
 <Input id="company" name="company" />
+```
+
+:::
+
+## Required code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Input, Label } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <Label htmlFor="email" required>Email</Label>
+      <Input id="email" name="email" type="email" required />
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Input, Label } from "@butterui/vue";
+</script>
+
+<template>
+  <Label for="email" required>Email</Label>
+  <Input id="email" name="email" type="email" required />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Input, Label } from "@butterui/svelte";
+</script>
+
+<Label for="email" required>Email</Label>
+<Input id="email" name="email" type="email" required />
+```
+
+**Solid**
+
+```tsx
+import { Input, Label } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <Label for="email" required>Email</Label>
+      <Input id="email" name="email" type="email" required />
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Input, Label } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Label for="email" required>Email</Label>
+      <Input id="email" name="email" type="email" required />
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Input, Label } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Input, Label],
+  template: `
+    <uf-label [required]="true" [ufAttributes]="{ 'for': 'email' }">Email</uf-label>
+    <uf-input
+      name="email"
+      type="email"
+      [required]="true"
+      [ufAttributes]="{ 'id': 'email' }"
+    />
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Input, Label } from "@butterui/astro";
+---
+
+<Label for="email" required>Email</Label>
+<Input id="email" name="email" type="email" required />
+```
+
+:::
+
+## Disabled code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Input, Label } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <Label htmlFor="username">Username</Label>
+      <Input id="username" name="username" disabled />
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Input, Label } from "@butterui/vue";
+</script>
+
+<template>
+  <Label for="username">Username</Label>
+  <Input id="username" name="username" disabled />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Input, Label } from "@butterui/svelte";
+</script>
+
+<Label for="username">Username</Label>
+<Input id="username" name="username" disabled />
+```
+
+**Solid**
+
+```tsx
+import { Input, Label } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <Label for="username">Username</Label>
+      <Input id="username" name="username" disabled />
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Input, Label } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Label for="username">Username</Label>
+      <Input id="username" name="username" disabled />
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Input, Label } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Input, Label],
+  template: `
+    <uf-label [ufAttributes]="{ 'for': 'username' }">Username</uf-label>
+    <uf-input
+      name="username"
+      [disabled]="true"
+      [ufAttributes]="{ 'id': 'username' }"
+    />
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Input, Label } from "@butterui/astro";
+---
+
+<Label for="username">Username</Label>
+<Input id="username" name="username" disabled />
 ```
 
 :::
@@ -165,6 +396,6 @@ import { Input, Label } from "@butterui/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `required` | `boolean` | `false` | Shows a required marker after the text. |
+| `required` | `boolean` | `false` | Shows a required marker after the text. Mark the control itself `required` too. |
 
 Angular selector: `<uf-label>`
