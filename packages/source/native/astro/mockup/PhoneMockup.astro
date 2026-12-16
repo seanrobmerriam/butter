@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type PhoneMockupProps = HTMLAttributes<"div">;
+
+type Props = PhoneMockupProps;
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<div
+  data-slot="phone-mockup"
+  class:list={["@container relative w-full max-w-xs", className]}
+  {...attrs}
+>
+  <div class="rounded-[15cqw] bg-zinc-950 p-[3cqw] ring-2 ring-zinc-500 shadow-lg">
+    <div data-slot="phone-screen" class="relative aspect-[9/19.5] overflow-hidden rounded-[12cqw] bg-background">
+      <slot />
+    </div>
+  </div>
+  <div aria-hidden="true" class="absolute top-[5cqw] left-1/2 h-[7cqw] w-[28cqw] -translate-x-1/2 rounded-full bg-black"></div>
+</div>

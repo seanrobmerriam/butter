@@ -70,6 +70,20 @@ for (const framework of fs.readdirSync(path.join(root, "overrides"))) {
   }
 }
 
+// Add framework-specific components before packaging so React also gets declarations.
+for (const framework of ["astro", "react"]) {
+  const files = trees.get(framework);
+  const index = files.find((file) => file.path === "index.ts");
+  const directory = path.join(root, "native", framework, "mockup");
+  for (const filename of fs.readdirSync(directory).sort()) {
+    const name = path.parse(filename).name;
+    const contents = fs.readFileSync(path.join(directory, filename), "utf8");
+    files.push({ path: `mockup/${filename}`, contents });
+    const entry = framework === "astro" ? filename : name;
+    index.contents += `export { default as ${name} } from "./mockup/${entry}";\n`;
+  }
+}
+
 // 3. Check every packager is installed, write the trees, then package them.
 const plan = await planPackage({ root, config, trees, authored, configFile });
 if (plan.diagnostics.length > 0) {

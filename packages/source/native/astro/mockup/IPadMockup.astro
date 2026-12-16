@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type IPadMockupProps = HTMLAttributes<"div">;
+
+type Props = IPadMockupProps;
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<div
+  data-slot="ipad-mockup"
+  class:list={["@container w-full max-w-3xl", className]}
+  {...attrs}
+>
+  <div class="relative rounded-[5cqw] bg-zinc-950 p-[4cqw] ring-2 ring-zinc-500 shadow-lg">
+    <div aria-hidden="true" class="absolute top-[1.5cqw] left-1/2 size-[1cqw] -translate-x-1/2 rounded-full bg-zinc-700"></div>
+    <div data-slot="ipad-screen" class="relative aspect-4/3 overflow-hidden rounded-[2cqw] bg-background">
+      <slot />
+    </div>
+  </div>
+</div>
