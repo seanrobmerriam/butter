@@ -1011,21 +1011,34 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
   separator: {
     title: "Separator",
     summary: "A thin line that separates content, horizontally or vertically.",
+    intro: "Separators are `decorative` by default, so screen readers skip them. Set `decorative` to `false` when the division carries meaning, and it's announced as a separator, with its `label` as its name.",
     examples: [
       {
-        description: "Separators are `decorative` by default; set it to `false` when the division carries meaning, so assistive tech announces it.",
-        tree: h("div", {},
-          h("p", {}, "Butter UI"),
+        tree: h("div", { class: "w-full max-w-xs" },
+          h("p", { class: "text-sm" }, "Butter UI"),
           h("Separator", { class: "my-4" }),
-          h("div", { class: "flex h-5 items-center gap-4" },
-            h("span", {}, "Docs"),
-            h("Separator", { orientation: "vertical" }),
-            h("span", {}, "Blog"),
-          ),
+          h("p", { class: "text-sm text-muted-foreground" }, "Components for seven frameworks."),
         ),
+      },
+      {
+        title: "Vertical",
+        description: "A vertical separator stretches to the height of the flex row it sits in.",
+        tree: h("div", { class: "flex items-center gap-4 text-sm" },
+          h("span", {}, "Docs"),
+          h("Separator", { orientation: "vertical" }),
+          h("span", {}, "Blog"),
+          h("Separator", { orientation: "vertical" }),
+          h("span", {}, "Source"),
+        ),
+      },
+      {
+        title: "Labelled",
+        description: "`label` puts text, such as \"or\", in the middle of the line.",
+        tree: h("div", { class: "w-full max-w-xs" }, h("Separator", { label: "or" })),
       },
     ],
   },
+
 
   sheet: {
     title: "Sheet",
