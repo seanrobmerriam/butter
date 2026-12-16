@@ -1,4 +1,6 @@
 import { defineSlots, type Element } from "@uxfront/unframework";
+import HugeIcon from "../icon/HugeIcon.uf.tsx";
+import { Loading03Icon } from "../icon/icons";
 
 // The variant and size types live in ./styles, with the class tables.
 import { buttonClasses, type ButtonSize, type ButtonVariant } from "./styles";
@@ -11,6 +13,7 @@ export interface ButtonProps {
 	pill?: boolean;
 	href?: string;
 	disabled?: boolean;
+	loading?: boolean;
 }
 
 export default function Button({
@@ -20,6 +23,7 @@ export default function Button({
 	pill = false,
 	href,
 	disabled = false,
+	loading = false,
 }: ButtonProps) {
 	const slots = defineSlots<{
 		default?(): Element;
@@ -28,17 +32,26 @@ export default function Button({
 	}>();
 
 	// One root element, so attributes the caller passes (class, aria-*, onClick, …)
-	// fall through to it in every framework.
+	// fall through to it in every framework. A loading button is inactive too. A link
+	// can't be disabled natively, so an inactive link loses its href, leaves the tab
+	// order and is marked aria-disabled.
 	return (
 		<component
 			is={href ? "a" : "button"}
-			href={href}
+			href={href && !(disabled || loading) ? href : undefined}
 			type={href ? undefined : "button"}
-			disabled={href ? undefined : disabled}
+			disabled={href ? undefined : disabled || loading}
+			aria-disabled={href && (disabled || loading) ? "true" : undefined}
+			tabindex={href && (disabled || loading) ? -1 : undefined}
+			aria-busy={loading ? "true" : undefined}
 			class={buttonClasses(variant, size, iconOnly, pill)}
 		>
-			{slots.leftIcon?.()}
-			{slots.default?.()}
+			{loading ? (
+				<HugeIcon icon={Loading03Icon} class="animate-spin" />
+			) : (
+				slots.leftIcon?.()
+			)}
+			{loading && iconOnly ? null : <>{slots.default?.()}</>}
 			{slots.rightIcon?.()}
 		</component>
 	);
