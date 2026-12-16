@@ -1,0 +1,19 @@
+/*
+ * The separator between keys, drawn in the gap before each key after the first. The second
+ * selector of each rule covers Angular, where every Kbd sits inside its `display: contents` host.
+ */
+:global([data-kbd-separator] > kbd + kbd),
+:global([data-kbd-separator] > * + * > kbd) {
+	position: relative;
+	margin-inline-start: 1em;
+}
+:global([data-kbd-separator] > kbd + kbd::before),
+:global([data-kbd-separator] > * + * > kbd::before) {
+	content: var(--kbd-separator);
+	position: absolute;
+	right: 100%;
+	width: 1.5em;
+	text-align: center;
+	font-family: var(--font-sans, inherit);
+	color: var(--color-muted-foreground, currentColor);
+}

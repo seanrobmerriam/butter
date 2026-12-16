@@ -3,7 +3,23 @@ title: Kbd
 description: "Displays a keyboard key or shortcut."
 ---
 
+## Usage
+
+Wrap the keys of one shortcut in a `KbdGroup`: it renders an outer `<kbd>`, which marks them as one combination. Set `separator` to show text, such as `+`, between the keys.
+
 ::example{name="kbd/usage"}
+
+## Sizes
+
+`size` takes the same names as Button: `xs`, `sm`, `default`, `lg` and `xl`.
+
+::example{name="kbd/sizes"}
+
+## In text
+
+A single key needs no group.
+
+::example{name="kbd/in-text"}
 
 ## Import
 
@@ -53,7 +69,7 @@ import { Kbd, KbdGroup } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -64,11 +80,17 @@ import { Kbd, KbdGroup } from "@butterui/react";
 
 export function Example() {
   return (
-    <KbdGroup>
-      <Kbd>⌘</Kbd>
-      <Kbd>Shift</Kbd>
-      <Kbd>P</Kbd>
-    </KbdGroup>
+    <>
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>Shift</Kbd>
+        <Kbd>P</Kbd>
+      </KbdGroup>
+      <KbdGroup separator="+">
+        <Kbd>Ctrl</Kbd>
+        <Kbd>C</Kbd>
+      </KbdGroup>
+    </>
   );
 }
 ```
@@ -86,6 +108,10 @@ import { Kbd, KbdGroup } from "@butterui/vue";
     <Kbd>Shift</Kbd>
     <Kbd>P</Kbd>
   </KbdGroup>
+  <KbdGroup separator="+">
+    <Kbd>Ctrl</Kbd>
+    <Kbd>C</Kbd>
+  </KbdGroup>
 </template>
 ```
 
@@ -101,6 +127,10 @@ import { Kbd, KbdGroup } from "@butterui/vue";
   <Kbd>Shift</Kbd>
   <Kbd>P</Kbd>
 </KbdGroup>
+<KbdGroup separator="+">
+  <Kbd>Ctrl</Kbd>
+  <Kbd>C</Kbd>
+</KbdGroup>
 ```
 
 **Solid**
@@ -110,11 +140,17 @@ import { Kbd, KbdGroup } from "@butterui/solid";
 
 export function Example() {
   return (
-    <KbdGroup>
-      <Kbd>⌘</Kbd>
-      <Kbd>Shift</Kbd>
-      <Kbd>P</Kbd>
-    </KbdGroup>
+    <>
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>Shift</Kbd>
+        <Kbd>P</Kbd>
+      </KbdGroup>
+      <KbdGroup separator="+">
+        <Kbd>Ctrl</Kbd>
+        <Kbd>C</Kbd>
+      </KbdGroup>
+    </>
   );
 }
 ```
@@ -127,11 +163,17 @@ import { Kbd, KbdGroup } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
-    <KbdGroup>
-      <Kbd>⌘</Kbd>
-      <Kbd>Shift</Kbd>
-      <Kbd>P</Kbd>
-    </KbdGroup>
+    <>
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>Shift</Kbd>
+        <Kbd>P</Kbd>
+      </KbdGroup>
+      <KbdGroup separator="+">
+        <Kbd>Ctrl</Kbd>
+        <Kbd>C</Kbd>
+      </KbdGroup>
+    </>
   );
 });
 ```
@@ -151,6 +193,10 @@ import { Kbd, KbdGroup } from "@butterui/angular";
       <uf-kbd>Shift</uf-kbd>
       <uf-kbd>P</uf-kbd>
     </uf-kbd-group>
+    <uf-kbd-group separator="+">
+      <uf-kbd>Ctrl</uf-kbd>
+      <uf-kbd>C</uf-kbd>
+    </uf-kbd-group>
   `,
 })
 export class Example {}
@@ -168,6 +214,254 @@ import { Kbd, KbdGroup } from "@butterui/astro";
   <Kbd>Shift</Kbd>
   <Kbd>P</Kbd>
 </KbdGroup>
+<KbdGroup separator="+">
+  <Kbd>Ctrl</Kbd>
+  <Kbd>C</Kbd>
+</KbdGroup>
+```
+
+:::
+
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Kbd } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <Kbd size="xs">Esc</Kbd>
+      <Kbd size="sm">Esc</Kbd>
+      <Kbd>Esc</Kbd>
+      <Kbd size="lg">Esc</Kbd>
+      <Kbd size="xl">Esc</Kbd>
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Kbd } from "@butterui/vue";
+</script>
+
+<template>
+  <Kbd size="xs">Esc</Kbd>
+  <Kbd size="sm">Esc</Kbd>
+  <Kbd>Esc</Kbd>
+  <Kbd size="lg">Esc</Kbd>
+  <Kbd size="xl">Esc</Kbd>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Kbd } from "@butterui/svelte";
+</script>
+
+<Kbd size="xs">Esc</Kbd>
+<Kbd size="sm">Esc</Kbd>
+<Kbd>Esc</Kbd>
+<Kbd size="lg">Esc</Kbd>
+<Kbd size="xl">Esc</Kbd>
+```
+
+**Solid**
+
+```tsx
+import { Kbd } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <Kbd size="xs">Esc</Kbd>
+      <Kbd size="sm">Esc</Kbd>
+      <Kbd>Esc</Kbd>
+      <Kbd size="lg">Esc</Kbd>
+      <Kbd size="xl">Esc</Kbd>
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Kbd } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Kbd size="xs">Esc</Kbd>
+      <Kbd size="sm">Esc</Kbd>
+      <Kbd>Esc</Kbd>
+      <Kbd size="lg">Esc</Kbd>
+      <Kbd size="xl">Esc</Kbd>
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Kbd } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Kbd],
+  template: `
+    <uf-kbd size="xs">Esc</uf-kbd>
+    <uf-kbd size="sm">Esc</uf-kbd>
+    <uf-kbd>Esc</uf-kbd>
+    <uf-kbd size="lg">Esc</uf-kbd>
+    <uf-kbd size="xl">Esc</uf-kbd>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Kbd } from "@butterui/astro";
+---
+
+<Kbd size="xs">Esc</Kbd>
+<Kbd size="sm">Esc</Kbd>
+<Kbd>Esc</Kbd>
+<Kbd size="lg">Esc</Kbd>
+<Kbd size="xl">Esc</Kbd>
+```
+
+:::
+
+## In text code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Kbd } from "@butterui/react";
+
+export function Example() {
+  return (
+    <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+      Press
+      <Kbd>Esc</Kbd>
+      to close the dialog.
+    </p>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Kbd } from "@butterui/vue";
+</script>
+
+<template>
+  <p class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+    Press
+    <Kbd>Esc</Kbd>
+    to close the dialog.
+  </p>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Kbd } from "@butterui/svelte";
+</script>
+
+<p class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+  Press
+  <Kbd>Esc</Kbd>
+  to close the dialog.
+</p>
+```
+
+**Solid**
+
+```tsx
+import { Kbd } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <p class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+      Press
+      <Kbd>Esc</Kbd>
+      to close the dialog.
+    </p>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Kbd } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <p class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+      Press
+      <Kbd>Esc</Kbd>
+      to close the dialog.
+    </p>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Kbd } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Kbd],
+  template: `
+    <p class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+      Press
+      <uf-kbd>Esc</uf-kbd>
+      to close the dialog.
+    </p>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Kbd } from "@butterui/astro";
+---
+
+<p class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+  Press
+  <Kbd>Esc</Kbd>
+  to close the dialog.
+</p>
 ```
 
 :::
@@ -176,8 +470,20 @@ import { Kbd, KbdGroup } from "@butterui/astro";
 
 ### Kbd
 
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+
 Angular selector: `<uf-kbd>`
 
 ### KbdGroup
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `separator` | `string` | — | Text shown between the keys, such as "+". |
 
 Angular selector: `<uf-kbd-group>`
