@@ -3,6 +3,8 @@ title: Spinner
 description: "An animated indicator for work in progress."
 ---
 
+`size` takes the same names as Icon (`xs` to `2xl`) or a number of pixels, and defaults to `lg` (24 px). The spinner uses the text colour unless you set `color`. `label` is read out to screen readers but not shown, and `class` and `style` go to the spinning icon.
+
 ::example{name="spinner/usage"}
 
 ## Import
@@ -66,7 +68,7 @@ export function Example() {
   return (
     <>
       <Spinner />
-      <Spinner size="lg" label="Saving" />
+      <Spinner size="2xl" label="Saving" color="tomato" />
     </>
   );
 }
@@ -81,7 +83,7 @@ import { Spinner } from "@butterui/vue";
 
 <template>
   <Spinner />
-  <Spinner size="lg" label="Saving" />
+  <Spinner size="2xl" label="Saving" color="tomato" />
 </template>
 ```
 
@@ -93,7 +95,7 @@ import { Spinner } from "@butterui/vue";
 </script>
 
 <Spinner />
-<Spinner size="lg" label="Saving" />
+<Spinner size="2xl" label="Saving" color="tomato" />
 ```
 
 **Solid**
@@ -105,7 +107,7 @@ export function Example() {
   return (
     <>
       <Spinner />
-      <Spinner size="lg" label="Saving" />
+      <Spinner size="2xl" label="Saving" color="tomato" />
     </>
   );
 }
@@ -121,7 +123,7 @@ export const Example = component$(() => {
   return (
     <>
       <Spinner />
-      <Spinner size="lg" label="Saving" />
+      <Spinner size="2xl" label="Saving" color="tomato" />
     </>
   );
 });
@@ -138,7 +140,7 @@ import { Spinner } from "@butterui/angular";
   imports: [Spinner],
   template: `
     <uf-spinner />
-    <uf-spinner size="lg" label="Saving" />
+    <uf-spinner size="2xl" label="Saving" color="tomato" />
   `,
 })
 export class Example {}
@@ -152,7 +154,7 @@ import { Spinner } from "@butterui/astro";
 ---
 
 <Spinner />
-<Spinner size="lg" label="Saving" />
+<Spinner size="2xl" label="Saving" color="tomato" />
 ```
 
 :::
@@ -163,9 +165,9 @@ import { Spinner } from "@butterui/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
-| `label` | `string` | `"Loading"` | Accessible loading announcement for screen readers |
-| `color` | `string` | — | The icon's color, as any CSS color. |
+| `size` | `HugeIconSize \| number` | `"lg"` | A named size, as on Icon, or a number of pixels. |
+| `label` | `string` | `"Loading"` | Read out to screen readers, not shown. |
+| `color` | `string` | — | A CSS colour for the spinner. Without one, it uses the text colour. |
 
 Takes no children.
 
