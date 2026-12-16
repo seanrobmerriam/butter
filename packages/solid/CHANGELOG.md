@@ -1,5 +1,11 @@
 # @butterui/solid
 
+## 0.3.0
+
+### Minor Changes
+
+- [#26](https://github.com/seanrobmerriam/butter/pull/26) [`079d88b`](https://github.com/seanrobmerriam/butter/commit/079d88b641331a9d6757923aa15e89b3788da0dd) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - HugeIcon: **breaking** size names are now `xs`, `sm`, `md`, `lg`, `xl`, `2xl` (12 to 32 px, in order). The old `base`, `md`, `lg` and `xl` become `md`, `lg`, `xl` and `2xl`; `xs` and `sm` are unchanged. An icon without a size is now 1em instead of filling its container, `color` is set as a style so colour classes no longer override it (which also fixes Spinner's `color`), and a new `label` prop names a standalone icon for screen readers.
+
 ## 0.2.0
 
 ### Minor Changes
