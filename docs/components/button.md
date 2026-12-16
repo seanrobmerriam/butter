@@ -7,15 +7,33 @@ description: "Triggers an action, or navigates when given an `href`."
 
 ::example{name="button/usage"}
 
-## Variants and sizes
+## Variants
 
-::example{name="button/variants-and-sizes"}
+`destructive`, `success`, `warning` and `info` are soft tints; add `-solid` for a filled version. `link` has no height or padding, so it sits inline with text.
+
+::example{name="button/variants"}
+
+## Sizes
+
+Set `pill` to round the ends fully.
+
+::example{name="button/sizes"}
 
 ## With an icon
 
-Use the `leftIcon` and `rightIcon` slots, or set `iconOnly` for a square button (give it an `aria-label`).
+Use the `leftIcon` and `rightIcon` slots, or set `iconOnly` for a square button (give it an `aria-label`). The button sizes its icons to match its own size.
 
 ::example{name="button/with-an-icon"}
+
+## Loading and disabled
+
+`loading` shows a spinner in place of the left icon, sets `aria-busy` and disables the button. A disabled or loading link loses its `href`, leaves the tab order and is marked `aria-disabled`.
+
+::example{name="button/loading-and-disabled"}
+
+:::note
+A Button without `href` defaults to `type="button"`, so it doesn't submit a form. Pass `type="submit"` for a form's submit button.
+:::
 
 ## Import
 
@@ -156,7 +174,7 @@ import { Button } from "@butterui/astro";
 
 :::
 
-## Variants and sizes code
+## Variants code
 
 :::frameworks
 
@@ -168,10 +186,19 @@ import { Button } from "@butterui/react";
 export function Example() {
   return (
     <>
-      <Button variant="outline" size="sm">Cancel</Button>
-      <Button variant="destructive">Delete</Button>
-      <Button variant="ghost" pill>Ghost</Button>
-      <Button variant="link" href="/pricing">See pricing</Button>
+      <Button>Default</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="link" href="/pricing">Link</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button variant="success">Success</Button>
+      <Button variant="warning">Warning</Button>
+      <Button variant="info">Info</Button>
+      <Button variant="destructive-solid">Destructive solid</Button>
+      <Button variant="success-solid">Success solid</Button>
+      <Button variant="warning-solid">Warning solid</Button>
+      <Button variant="info-solid">Info solid</Button>
     </>
   );
 }
@@ -185,10 +212,19 @@ import { Button } from "@butterui/vue";
 </script>
 
 <template>
-  <Button variant="outline" size="sm">Cancel</Button>
-  <Button variant="destructive">Delete</Button>
-  <Button variant="ghost" pill>Ghost</Button>
-  <Button variant="link" href="/pricing">See pricing</Button>
+  <Button>Default</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="link" href="/pricing">Link</Button>
+  <Button variant="destructive">Destructive</Button>
+  <Button variant="success">Success</Button>
+  <Button variant="warning">Warning</Button>
+  <Button variant="info">Info</Button>
+  <Button variant="destructive-solid">Destructive solid</Button>
+  <Button variant="success-solid">Success solid</Button>
+  <Button variant="warning-solid">Warning solid</Button>
+  <Button variant="info-solid">Info solid</Button>
 </template>
 ```
 
@@ -199,10 +235,19 @@ import { Button } from "@butterui/vue";
   import { Button } from "@butterui/svelte";
 </script>
 
-<Button variant="outline" size="sm">Cancel</Button>
-<Button variant="destructive">Delete</Button>
-<Button variant="ghost" pill>Ghost</Button>
-<Button variant="link" href="/pricing">See pricing</Button>
+<Button>Default</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="link" href="/pricing">Link</Button>
+<Button variant="destructive">Destructive</Button>
+<Button variant="success">Success</Button>
+<Button variant="warning">Warning</Button>
+<Button variant="info">Info</Button>
+<Button variant="destructive-solid">Destructive solid</Button>
+<Button variant="success-solid">Success solid</Button>
+<Button variant="warning-solid">Warning solid</Button>
+<Button variant="info-solid">Info solid</Button>
 ```
 
 **Solid**
@@ -213,10 +258,19 @@ import { Button } from "@butterui/solid";
 export function Example() {
   return (
     <>
-      <Button variant="outline" size="sm">Cancel</Button>
-      <Button variant="destructive">Delete</Button>
-      <Button variant="ghost" pill>Ghost</Button>
-      <Button variant="link" href="/pricing">See pricing</Button>
+      <Button>Default</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="link" href="/pricing">Link</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button variant="success">Success</Button>
+      <Button variant="warning">Warning</Button>
+      <Button variant="info">Info</Button>
+      <Button variant="destructive-solid">Destructive solid</Button>
+      <Button variant="success-solid">Success solid</Button>
+      <Button variant="warning-solid">Warning solid</Button>
+      <Button variant="info-solid">Info solid</Button>
     </>
   );
 }
@@ -231,10 +285,19 @@ import { Button } from "@butterui/qwik";
 export const Example = component$(() => {
   return (
     <>
-      <Button variant="outline" size="sm">Cancel</Button>
-      <Button variant="destructive">Delete</Button>
-      <Button variant="ghost" pill>Ghost</Button>
-      <Button variant="link" href="/pricing">See pricing</Button>
+      <Button>Default</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="link" href="/pricing">Link</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button variant="success">Success</Button>
+      <Button variant="warning">Warning</Button>
+      <Button variant="info">Info</Button>
+      <Button variant="destructive-solid">Destructive solid</Button>
+      <Button variant="success-solid">Success solid</Button>
+      <Button variant="warning-solid">Warning solid</Button>
+      <Button variant="info-solid">Info solid</Button>
     </>
   );
 });
@@ -250,10 +313,19 @@ import { Button } from "@butterui/angular";
   selector: "app-example",
   imports: [Button],
   template: `
-    <uf-button variant="outline" size="sm">Cancel</uf-button>
-    <uf-button variant="destructive">Delete</uf-button>
-    <uf-button variant="ghost" [pill]="true">Ghost</uf-button>
-    <uf-button variant="link" href="/pricing">See pricing</uf-button>
+    <uf-button>Default</uf-button>
+    <uf-button variant="secondary">Secondary</uf-button>
+    <uf-button variant="outline">Outline</uf-button>
+    <uf-button variant="ghost">Ghost</uf-button>
+    <uf-button variant="link" href="/pricing">Link</uf-button>
+    <uf-button variant="destructive">Destructive</uf-button>
+    <uf-button variant="success">Success</uf-button>
+    <uf-button variant="warning">Warning</uf-button>
+    <uf-button variant="info">Info</uf-button>
+    <uf-button variant="destructive-solid">Destructive solid</uf-button>
+    <uf-button variant="success-solid">Success solid</uf-button>
+    <uf-button variant="warning-solid">Warning solid</uf-button>
+    <uf-button variant="info-solid">Info solid</uf-button>
   `,
 })
 export class Example {}
@@ -266,10 +338,151 @@ export class Example {}
 import { Button } from "@butterui/astro";
 ---
 
-<Button variant="outline" size="sm">Cancel</Button>
-<Button variant="destructive">Delete</Button>
-<Button variant="ghost" pill>Ghost</Button>
-<Button variant="link" href="/pricing">See pricing</Button>
+<Button>Default</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="link" href="/pricing">Link</Button>
+<Button variant="destructive">Destructive</Button>
+<Button variant="success">Success</Button>
+<Button variant="warning">Warning</Button>
+<Button variant="info">Info</Button>
+<Button variant="destructive-solid">Destructive solid</Button>
+<Button variant="success-solid">Success solid</Button>
+<Button variant="warning-solid">Warning solid</Button>
+<Button variant="info-solid">Info solid</Button>
+```
+
+:::
+
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Button } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <Button size="xs">Extra small</Button>
+      <Button size="sm">Small</Button>
+      <Button>Default</Button>
+      <Button size="lg">Large</Button>
+      <Button size="xl">Extra large</Button>
+      <Button variant="outline" pill>Pill</Button>
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Button } from "@butterui/vue";
+</script>
+
+<template>
+  <Button size="xs">Extra small</Button>
+  <Button size="sm">Small</Button>
+  <Button>Default</Button>
+  <Button size="lg">Large</Button>
+  <Button size="xl">Extra large</Button>
+  <Button variant="outline" pill>Pill</Button>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Button } from "@butterui/svelte";
+</script>
+
+<Button size="xs">Extra small</Button>
+<Button size="sm">Small</Button>
+<Button>Default</Button>
+<Button size="lg">Large</Button>
+<Button size="xl">Extra large</Button>
+<Button variant="outline" pill>Pill</Button>
+```
+
+**Solid**
+
+```tsx
+import { Button } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <Button size="xs">Extra small</Button>
+      <Button size="sm">Small</Button>
+      <Button>Default</Button>
+      <Button size="lg">Large</Button>
+      <Button size="xl">Extra large</Button>
+      <Button variant="outline" pill>Pill</Button>
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Button } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Button size="xs">Extra small</Button>
+      <Button size="sm">Small</Button>
+      <Button>Default</Button>
+      <Button size="lg">Large</Button>
+      <Button size="xl">Extra large</Button>
+      <Button variant="outline" pill>Pill</Button>
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Button } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button],
+  template: `
+    <uf-button size="xs">Extra small</uf-button>
+    <uf-button size="sm">Small</uf-button>
+    <uf-button>Default</uf-button>
+    <uf-button size="lg">Large</uf-button>
+    <uf-button size="xl">Extra large</uf-button>
+    <uf-button variant="outline" [pill]="true">Pill</uf-button>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Button } from "@butterui/astro";
+---
+
+<Button size="xs">Extra small</Button>
+<Button size="sm">Small</Button>
+<Button>Default</Button>
+<Button size="lg">Large</Button>
+<Button size="xl">Extra large</Button>
+<Button variant="outline" pill>Pill</Button>
 ```
 
 :::
@@ -287,9 +500,9 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 export function Example() {
   return (
     <>
-      <Button leftIcon={<HugeIcon icon={MailSend01Icon} size="sm" />}>Send</Button>
+      <Button leftIcon={<HugeIcon icon={MailSend01Icon} />}>Send</Button>
       <Button variant="outline" iconOnly aria-label="Settings">
-        <HugeIcon icon={Settings01Icon} size="sm" />
+        <HugeIcon icon={Settings01Icon} />
       </Button>
     </>
   );
@@ -308,11 +521,11 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
   <Button>
     Send
     <template #leftIcon>
-      <HugeIcon :icon="MailSend01Icon" size="sm" />
+      <HugeIcon :icon="MailSend01Icon" />
     </template>
   </Button>
   <Button variant="outline" iconOnly aria-label="Settings">
-    <HugeIcon :icon="Settings01Icon" size="sm" />
+    <HugeIcon :icon="Settings01Icon" />
   </Button>
 </template>
 ```
@@ -328,11 +541,11 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 <Button>
   Send
   {#snippet leftIcon()}
-    <HugeIcon icon={MailSend01Icon} size="sm" />
+    <HugeIcon icon={MailSend01Icon} />
   {/snippet}
 </Button>
 <Button variant="outline" iconOnly aria-label="Settings">
-  <HugeIcon icon={Settings01Icon} size="sm" />
+  <HugeIcon icon={Settings01Icon} />
 </Button>
 ```
 
@@ -345,9 +558,9 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 export function Example() {
   return (
     <>
-      <Button leftIcon={<HugeIcon icon={MailSend01Icon} size="sm" />}>Send</Button>
+      <Button leftIcon={<HugeIcon icon={MailSend01Icon} />}>Send</Button>
       <Button variant="outline" iconOnly aria-label="Settings">
-        <HugeIcon icon={Settings01Icon} size="sm" />
+        <HugeIcon icon={Settings01Icon} />
       </Button>
     </>
   );
@@ -364,9 +577,9 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 export const Example = component$(() => {
   return (
     <>
-      <Button leftIcon$={() => <HugeIcon icon={MailSend01Icon} size="sm" />}>Send</Button>
+      <Button leftIcon$={() => <HugeIcon icon={MailSend01Icon} />}>Send</Button>
       <Button variant="outline" iconOnly aria-label="Settings">
-        <HugeIcon icon={Settings01Icon} size="sm" />
+        <HugeIcon icon={Settings01Icon} />
       </Button>
     </>
   );
@@ -387,7 +600,7 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
     <uf-button>
       Send
       <ng-template ufButtonLeftIcon>
-        <uf-huge-icon [icon]="MailSend01Icon" size="sm" />
+        <uf-huge-icon [icon]="MailSend01Icon" />
       </ng-template>
     </uf-button>
     <uf-button
@@ -395,7 +608,7 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
       [iconOnly]="true"
       [ufAttributes]="{ 'aria-label': 'Settings' }"
     >
-      <uf-huge-icon [icon]="Settings01Icon" size="sm" />
+      <uf-huge-icon [icon]="Settings01Icon" />
     </uf-button>
   `,
 })
@@ -415,11 +628,122 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 
 <Button>
   Send
-  <HugeIcon slot="leftIcon" icon={MailSend01Icon} size="sm" />
+  <HugeIcon slot="leftIcon" icon={MailSend01Icon} />
 </Button>
 <Button variant="outline" iconOnly aria-label="Settings">
-  <HugeIcon icon={Settings01Icon} size="sm" />
+  <HugeIcon icon={Settings01Icon} />
 </Button>
+```
+
+:::
+
+## Loading and disabled code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Button } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <Button loading>Saving</Button>
+      <Button disabled>Disabled</Button>
+      <Button variant="link" href="/pricing" disabled>Disabled link</Button>
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Button } from "@butterui/vue";
+</script>
+
+<template>
+  <Button loading>Saving</Button>
+  <Button disabled>Disabled</Button>
+  <Button variant="link" href="/pricing" disabled>Disabled link</Button>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Button } from "@butterui/svelte";
+</script>
+
+<Button loading>Saving</Button>
+<Button disabled>Disabled</Button>
+<Button variant="link" href="/pricing" disabled>Disabled link</Button>
+```
+
+**Solid**
+
+```tsx
+import { Button } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <Button loading>Saving</Button>
+      <Button disabled>Disabled</Button>
+      <Button variant="link" href="/pricing" disabled>Disabled link</Button>
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Button } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Button loading>Saving</Button>
+      <Button disabled>Disabled</Button>
+      <Button variant="link" href="/pricing" disabled>Disabled link</Button>
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Button } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button],
+  template: `
+    <uf-button [loading]="true">Saving</uf-button>
+    <uf-button [disabled]="true">Disabled</uf-button>
+    <uf-button variant="link" href="/pricing" [disabled]="true">Disabled link</uf-button>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Button } from "@butterui/astro";
+---
+
+<Button loading>Saving</Button>
+<Button disabled>Disabled</Button>
+<Button variant="link" href="/pricing" disabled>Disabled link</Button>
 ```
 
 :::
@@ -430,12 +754,13 @@ import { MailSend01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"default"` | The visual style. |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "ghost" \| "link" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid"` | `"default"` | The visual style. |
 | `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 | `iconOnly` | `boolean` | `false` | Makes the button square, for a single icon. Give it an `aria-label`. |
 | `pill` | `boolean` | `false` | Rounds the button's ends fully. |
 | `href` | `string` | — | Renders the button as a link to this URL. |
-| `disabled` | `boolean` | `false` | Prevents interaction and dims the button. Has no effect on a link. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the button. On a link, removes the `href` and sets `aria-disabled`. |
+| `loading` | `boolean` | `false` | Shows a spinner, sets `aria-busy` and disables the button. |
 
 ### Slots
 
