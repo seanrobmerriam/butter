@@ -1,29 +1,23 @@
 import { defineOptions } from "@uxfront/unframework";
-import HugeIcon from "../icon/HugeIcon.uf.tsx";
+import HugeIcon, { type HugeIconSize } from "../icon/HugeIcon.uf.tsx";
 import { Loading03Icon } from "../icon/icons";
 
-export type SpinnerSize = "sm" | "default" | "lg";
-
 export interface SpinnerProps {
-	size?: SpinnerSize;
-	/** Accessible loading announcement for screen readers */
+	/** A named size, as on Icon, or a number of pixels. */
+	size?: HugeIconSize | number;
+	/** Read out to screen readers, not shown. */
 	label?: string;
+	/** A CSS colour for the spinner. Without one, it uses the text colour. */
 	color?: string;
 }
 
-const sizeStyles: Record<SpinnerSize, string> = { sm: "size-4", default: "size-6", lg: "size-8" };
-
-export default function Spinner({ size = "default", label = "Loading", color, ...rest }: SpinnerProps) {
-	// Attributes (class, style) style the icon, not the status wrapper.
+export default function Spinner({ size = "lg", label = "Loading", color, ...rest }: SpinnerProps) {
+	// Attributes (class, style) style the icon, not the status wrapper. The wrapper is a real
+	// inline box: `display: contents` would drop its status role in some browsers.
 	defineOptions({ inheritAttrs: false });
 	return (
-		<span role="status" class="contents">
-			<HugeIcon
-				icon={Loading03Icon}
-				color={color}
-				class={["animate-spin text-muted-foreground", sizeStyles[size]]}
-				{...rest}
-			/>
+		<span role="status" class="inline-flex">
+			<HugeIcon icon={Loading03Icon} size={size} color={color} class="animate-spin" {...rest} />
 			<span class="sr-only">{label}</span>
 		</span>
 	);

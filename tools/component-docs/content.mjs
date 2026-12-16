@@ -1049,7 +1049,8 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "An animated indicator for work in progress.",
     examples: [
       {
-        tree: [h("Spinner", {}), h("Spinner", { size: "lg", label: "Saving" })],
+        description: "`size` takes the same names as Icon (`xs` to `2xl`) or a number of pixels, and defaults to `lg` (24 px). The spinner uses the text colour unless you set `color`. `label` is read out to screen readers but not shown, and `class` and `style` go to the spinning icon.",
+        tree: [h("Spinner", {}), h("Spinner", { size: "2xl", label: "Saving", color: "tomato" })],
       },
     ],
   },
