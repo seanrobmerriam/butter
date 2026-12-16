@@ -1,15 +1,17 @@
 import { defineSlots, type Element } from "@uxfront/unframework";
 
 export interface AspectRatioProps {
-	/** Width divided by height (default 16 / 9). */
-	ratio?: number;
+	/** Width divided by height: a number such as `4 / 3`, or a CSS ratio string such as `"4 / 3"`. */
+	ratio?: number | string;
 }
 
-export default function AspectRatio({ ratio = 1.7777777777777777 }: AspectRatioProps) {
+export default function AspectRatio({ ratio = "16 / 9" }: AspectRatioProps) {
 	const slots = defineSlots<{ default?(): Element }>();
+	// `overflow-hidden` clips the content to the box, so a rounded class on the AspectRatio rounds
+	// the content too. It also stops tall content from stretching the box past its ratio.
 	return (
-		<div class="relative w-full" style={{ paddingBottom: `${100 / ratio}%` }}>
-			<div class="absolute inset-0">{slots.default?.()}</div>
+		<div class="relative w-full overflow-hidden" style={{ aspectRatio: `${ratio}` }}>
+			{slots.default?.()}
 		</div>
 	);
 }

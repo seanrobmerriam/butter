@@ -91,10 +91,19 @@ export const CONTENT = {
     summary: "Keeps its content at a fixed width-to-height ratio as it resizes.",
     examples: [
       {
-        description: "`ratio` is width divided by height; it defaults to 16 / 9.",
+        description: "`ratio` is width divided by height, as a number such as `4 / 3` or a CSS ratio string such as `\"4 / 3\"`. It defaults to `\"16 / 9\"`. Fill it with a child that has `size-full`, plus `object-cover` for an image. Content is clipped to the box, so a rounded class on the AspectRatio rounds the image too.",
         tree: h("div", { class: "w-full max-w-xs" },
-          h("AspectRatio", { ratio: e("4 / 3") },
-            h("img", { src: "/examples/mountain-lake.svg", alt: "A mountain lake at dawn", class: "size-full rounded-lg object-cover" }),
+          h("AspectRatio", { ratio: e("4 / 3"), class: "rounded-lg" },
+            h("img", { src: "/examples/mountain-lake.svg", alt: "A mountain lake at dawn", class: "size-full object-cover" }),
+          ),
+        ),
+      },
+      {
+        title: "Square",
+        description: "A `ratio` of `1` makes a square, such as for a thumbnail or a cover.",
+        tree: h("div", { class: "w-full max-w-40" },
+          h("AspectRatio", { ratio: 1, class: "rounded-lg" },
+            h("img", { src: "/examples/mountain-lake.svg", alt: "A mountain lake at dawn", class: "size-full object-cover" }),
           ),
         ),
       },
