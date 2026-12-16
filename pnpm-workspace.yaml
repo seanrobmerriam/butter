@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/fixtures
+
+# Leave dependencies' install scripts (esbuild, lmdb, …) unrun without failing the install.
+strictDepBuilds: false
+
+# Analog's Angular plugin requires `typescript` without declaring it, so pnpm would hand it the
+# hoisted TypeScript 7 beta (which has no JavaScript API). As a peer it gets the project's 6.0.
+packageExtensions:
+  "@analogjs/vite-plugin-angular":
+    peerDependencies:
+      typescript: "*"

@@ -1,0 +1,50 @@
+{
+  "name": "@butterui/vue",
+  "version": "0.1.0",
+  "description": "Butter UI components for Vue",
+  "keywords": [
+    "butterui",
+    "components",
+    "ui",
+    "tailwind",
+    "vue"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seanrobmerriam/butter.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/seanrobmerriam/butter/issues",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "styles.css",
+    "theme.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./toast": {
+      "types": "./dist/shared/toast.d.ts",
+      "default": "./dist/shared/toast.js"
+    },
+    "./styles.css": "./styles.css",
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

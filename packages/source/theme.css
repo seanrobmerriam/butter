@@ -1,0 +1,88 @@
+/*
+ * Butter UI's default theme: the colour tokens behind the components' Tailwind classes
+ * (bg-primary, border-input, text-muted-foreground, …). Import it after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@butterui/<framework>/styles.css";
+ *   @import "@butterui/<framework>/theme.css";
+ *
+ * Leave it out to define the tokens yourself. Dark mode applies under [data-theme="dark"].
+ * Written once in packages/source/theme.css and copied into every package by its build.
+ */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #191916;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #191916;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #191916;
+
+  --color-primary: #fcd748;
+  --color-primary-foreground: #191916;
+  --color-secondary: #f4f4f2;
+  --color-secondary-foreground: #191916;
+  --color-muted: #f4f4f2;
+  --color-muted-foreground: #6b6b63;
+  --color-accent: #fff4bf;
+  --color-accent-foreground: #191916;
+
+  --color-destructive: #fee2e2;
+  --color-destructive-foreground: #b91c1c;
+  --color-success: #dcfce7;
+  --color-success-foreground: #15803d;
+  --color-warning: #fef3c7;
+  --color-warning-foreground: #b45309;
+  --color-info: #dbeafe;
+  --color-info-foreground: #1d4ed8;
+
+  --color-border: #e5e5e2;
+  --color-input: #d4d4d4;
+  --color-ring: #775300;
+
+  --color-sidebar: #fafaf9;
+  --color-sidebar-foreground: #191916;
+  --color-sidebar-border: #e5e5e2;
+  --color-sidebar-accent: #fff4bf;
+  --color-sidebar-accent-foreground: #191916;
+  --color-sidebar-ring: #775300;
+}
+
+[data-theme="dark"] {
+  --color-background: #171717;
+  --color-foreground: #fafaf9;
+
+  --color-card: #171717;
+  --color-card-foreground: #fafaf9;
+  --color-popover: #1f1f1e;
+  --color-popover-foreground: #fafaf9;
+
+  --color-primary: #fcd748;
+  --color-primary-foreground: #191916;
+  --color-secondary: #262625;
+  --color-secondary-foreground: #fafaf9;
+  --color-muted: #262625;
+  --color-muted-foreground: #a3a39b;
+  --color-accent: #423819;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #450a0a;
+  --color-destructive-foreground: #fca5a5;
+  --color-success: #052e16;
+  --color-success-foreground: #86efac;
+  --color-warning: #451a03;
+  --color-warning-foreground: #fcd34d;
+  --color-info: #172554;
+  --color-info-foreground: #93c5fd;
+
+  --color-border: #333331;
+  --color-input: #525252;
+  --color-ring: #fcd748;
+
+  --color-sidebar: #1c1c1b;
+  --color-sidebar-foreground: #fafaf9;
+  --color-sidebar-border: #333331;
+  --color-sidebar-accent: #423819;
+  --color-sidebar-accent-foreground: #ffffff;
+  --color-sidebar-ring: #fcd748;
+}

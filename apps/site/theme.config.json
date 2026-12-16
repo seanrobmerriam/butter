@@ -1,0 +1,180 @@
+{
+  "$schema": "https://prosefly.dev/schema/lotus.json",
+  "name": "Butter UI",
+  "description": "Butter UI components for Astro, React, Vue, Svelte, Solid, Qwik and Angular.",
+  "logo": "/logo.svg",
+  "favicon": "/logo.svg",
+  "docsBase": "docs/",
+  "siteNav": [
+    {
+      "label": "Docs",
+      "href": "/docs/overview/"
+    },
+    {
+      "label": "Components",
+      "href": "/docs/components/"
+    },
+    {
+      "label": "MCP",
+      "href": "/docs/mcp-server/"
+    }
+  ],
+  "socials": [],
+  "search": {
+    "provider": "local"
+  },
+  "source": {
+    "github": "seanrobmerriam/butter",
+    "branch": "main"
+  },
+  "editLink": false,
+  "docsNav": [
+    {
+      "label": "Docs",
+      "items": [
+        "overview",
+        "installation",
+        "framework-conventions",
+        "mcp-server",
+        "agent-skills",
+        "customization",
+        "styling"
+      ]
+    },
+    {
+      "label": "Components",
+      "items": [
+        "components",
+        {
+          "label": "Actions",
+          "items": [
+            "components/button",
+            "components/button-group",
+            "components/dropdown-menu",
+            "components/toggle"
+          ]
+        },
+        {
+          "label": "Data Display",
+          "items": [
+            "components/avatar",
+            "components/badge",
+            "components/calendar",
+            "components/card",
+            "components/carousel",
+            "components/hover-card",
+            "components/icon",
+            "components/image-compare",
+            "components/kbd",
+            "components/marquee",
+            "components/table",
+            "components/timeline",
+            "components/tooltip",
+            "components/tree"
+          ]
+        },
+        {
+          "label": "Navigation",
+          "items": [
+            "components/breadcrumb",
+            "components/command",
+            "components/context-menu",
+            "components/menubar",
+            "components/navigation-menu",
+            "components/pagination",
+            "components/sidebar",
+            "components/stepper",
+            "components/tabs"
+          ]
+        },
+        {
+          "label": "Feedback",
+          "items": [
+            "components/alert",
+            "components/alert-dialog",
+            "components/banner",
+            "components/dialog",
+            "components/empty",
+            "components/popover",
+            "components/progress",
+            "components/sheet",
+            "components/skeleton",
+            "components/spinner",
+            "components/toast"
+          ]
+        },
+        {
+          "label": "Data Input",
+          "items": [
+            "components/checkbox",
+            "components/combobox",
+            "components/field",
+            "components/file-upload",
+            "components/input",
+            "components/input-group",
+            "components/input-otp",
+            "components/label",
+            "components/number-input",
+            "components/radio",
+            "components/rating",
+            "components/select",
+            "components/slider",
+            "components/switch",
+            "components/tags-input",
+            "components/textarea"
+          ]
+        },
+        {
+          "label": "Layout",
+          "items": [
+            "components/accordion",
+            "components/aspect-ratio",
+            "components/collapsible",
+            "components/scroll-area",
+            "components/separator"
+          ]
+        },
+        {
+          "label": "Mockup",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "copyright": "Copyright \u00a9 2026 Sean Merriam",
+    "sections": [
+      {
+        "title": "Butter UI",
+        "links": [
+          {
+            "label": "Documentation",
+            "href": "/docs/overview/"
+          },
+          {
+            "label": "Components",
+            "href": "/docs/components/"
+          },
+          {
+            "label": "MIT License",
+            "href": "/license.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "head": [
+    {
+      "tag": "style",
+      "src": "src/styles/components.css"
+    },
+    {
+      "tag": "style",
+      "src": "src/styles/docs.css"
+    }
+  ],
+  "components": {
+    "HeaderNavbar": "src/docs/Sections.astro"
+  },
+  "credits": false
+}

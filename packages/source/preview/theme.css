@@ -1,0 +1,112 @@
+/*
+ * Preview-only stylesheet: Tailwind plus stand-in design tokens, so `unframework preview` renders
+ * the components styled. Your app's own theme replaces this. Tokens hold OKLCH components (as
+ * InputGroup.css reads them: `oklch(var(--primary) / 0.1)`).
+ */
+@import "tailwindcss";
+@source "../src";
+
+:root {
+	--background: 1 0 0;
+	--foreground: 0.145 0 0;
+	--card: 1 0 0;
+	--card-foreground: 0.145 0 0;
+	--popover: 1 0 0;
+	--popover-foreground: 0.145 0 0;
+	--primary: 0.205 0 0;
+	--primary-foreground: 0.985 0 0;
+	--secondary: 0.97 0 0;
+	--secondary-foreground: 0.205 0 0;
+	--muted: 0.97 0 0;
+	--muted-foreground: 0.556 0 0;
+	--accent: 0.97 0 0;
+	--accent-foreground: 0.205 0 0;
+	--destructive: 0.577 0.245 27.3;
+	--destructive-foreground: 0.577 0.245 27.3;
+	--success: 0.627 0.17 149.2;
+	--success-foreground: 0.527 0.15 149.2;
+	--warning: 0.769 0.165 70.1;
+	--warning-foreground: 0.555 0.145 49;
+	--info: 0.623 0.188 259.8;
+	--info-foreground: 0.546 0.215 262.9;
+	--border: 0.922 0 0;
+	--input: 0.922 0 0;
+	--ring: 0.708 0 0;
+	--overlay: 0 0 0;
+	--sidebar: 0.985 0 0;
+	--sidebar-foreground: 0.145 0 0;
+	--sidebar-accent: 0.97 0 0;
+	--sidebar-accent-foreground: 0.205 0 0;
+	--sidebar-border: 0.922 0 0;
+	--sidebar-ring: 0.708 0 0;
+}
+
+[data-theme="dark"] {
+	--background: 0.145 0 0;
+	--foreground: 0.985 0 0;
+	--card: 0.205 0 0;
+	--card-foreground: 0.985 0 0;
+	--popover: 0.205 0 0;
+	--popover-foreground: 0.985 0 0;
+	--primary: 0.922 0 0;
+	--primary-foreground: 0.205 0 0;
+	--secondary: 0.269 0 0;
+	--secondary-foreground: 0.985 0 0;
+	--muted: 0.269 0 0;
+	--muted-foreground: 0.708 0 0;
+	--accent: 0.269 0 0;
+	--accent-foreground: 0.985 0 0;
+	--border: 0.3 0 0;
+	--input: 0.35 0 0;
+	--ring: 0.556 0 0;
+	--sidebar: 0.205 0 0;
+	--sidebar-foreground: 0.985 0 0;
+	--sidebar-accent: 0.269 0 0;
+	--sidebar-accent-foreground: 0.985 0 0;
+	--sidebar-border: 0.3 0 0;
+}
+
+@theme inline {
+	--color-background: oklch(var(--background));
+	--color-foreground: oklch(var(--foreground));
+	--color-card: oklch(var(--card));
+	--color-card-foreground: oklch(var(--card-foreground));
+	--color-popover: oklch(var(--popover));
+	--color-popover-foreground: oklch(var(--popover-foreground));
+	--color-primary: oklch(var(--primary));
+	--color-primary-foreground: oklch(var(--primary-foreground));
+	--color-secondary: oklch(var(--secondary));
+	--color-secondary-foreground: oklch(var(--secondary-foreground));
+	--color-muted: oklch(var(--muted));
+	--color-muted-foreground: oklch(var(--muted-foreground));
+	--color-accent: oklch(var(--accent));
+	--color-accent-foreground: oklch(var(--accent-foreground));
+	--color-destructive: oklch(var(--destructive));
+	--color-destructive-foreground: oklch(var(--destructive-foreground));
+	--color-success: oklch(var(--success));
+	--color-success-foreground: oklch(var(--success-foreground));
+	--color-warning: oklch(var(--warning));
+	--color-warning-foreground: oklch(var(--warning-foreground));
+	--color-info: oklch(var(--info));
+	--color-info-foreground: oklch(var(--info-foreground));
+	--color-border: oklch(var(--border));
+	--color-input: oklch(var(--input));
+	--color-ring: oklch(var(--ring));
+	--color-overlay: oklch(var(--overlay));
+	--color-sidebar: oklch(var(--sidebar));
+	--color-sidebar-foreground: oklch(var(--sidebar-foreground));
+	--color-sidebar-accent: oklch(var(--sidebar-accent));
+	--color-sidebar-accent-foreground: oklch(var(--sidebar-accent-foreground));
+	--color-sidebar-border: oklch(var(--sidebar-border));
+	--color-sidebar-ring: oklch(var(--sidebar-ring));
+}
+
+@layer base {
+	* {
+		border-color: var(--color-border);
+	}
+	body {
+		background: var(--color-background);
+		color: var(--color-foreground);
+	}
+}

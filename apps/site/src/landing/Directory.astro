@@ -1,0 +1,36 @@
+---
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import { HugeIcon } from "@butterui/astro";
+interface Props { components: { title: string; href: string }[] }
+const { components } = Astro.props;
+---
+<section id="components" class="mx-auto max-w-5xl px-6 py-16">
+  <header class="mb-9 flex flex-wrap items-center justify-between gap-6">
+    <h2 class="text-4xl font-semibold tracking-tight">All {components.length} components</h2>
+    <label class="flex items-center gap-3 rounded-lg border border-border px-4 py-3 text-sm focus-within:ring-2">
+      <HugeIcon icon={Search01Icon} size="sm" />
+      <input id="filter" type="search" aria-label="Filter components" placeholder="Find a component…" class="w-48 outline-none" />
+    </label>
+  </header>
+  <ul class="grid grid-cols-2 gap-x-6 text-sm sm:grid-cols-3 md:grid-cols-5">
+    {components.map(({ title, href }) => <li>
+      <a href={href} class="block border-t border-border py-3 hover:underline">{title}</a>
+    </li>)}
+  </ul>
+  <p role="status"></p>
+</section>
+<script>
+  const input = document.querySelector<HTMLInputElement>("#components input")!;
+  const items = document.querySelectorAll<HTMLLIElement>("#components li");
+  const status = document.querySelector("#components [role=status]")!;
+  const normalize = (text: string) => text.toLowerCase().replace(/[\s-]/g, "");
+  input.addEventListener("input", () => {
+    let found = 0;
+    for (const item of items) {
+      item.hidden = !normalize(item.textContent ?? "").includes(normalize(input.value));
+      if (!item.hidden) found++;
+    }
+    status.classList.toggle("sr-only", found > 0);
+    status.textContent = found ? `${found} results` : "No matches. Try a shorter name or clear your search.";
+  });
+</script>

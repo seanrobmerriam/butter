@@ -1,26 +1,25 @@
 {
-  "name": "astro-template-lotus-starter",
-  "version": "0.1.0",
+  "name": "butterui",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "docs:components": "node scripts/component-docs/generate.mjs"
+    "dev": "pnpm build:packages && pnpm --filter site dev",
+    "build": "pnpm build:packages && pnpm --filter site build",
+    "preview": "pnpm --filter site preview",
+    "check": "pnpm --filter site check",
+    "build:packages": "pnpm --filter @butterui/source build",
+    "lint:packages": "pnpm --filter \"./packages/*\" --filter \"!@butterui/source\" exec publint --strict && pnpm --filter \"./packages/*\" --filter \"!@butterui/source\" exec attw --pack . --profile esm-only --exclude-entrypoints styles.css theme.css --ignore-rules internal-resolution-error",
+    "test:packages": "pnpm --filter fixtures build",
+    "docs:components": "pnpm build:packages && node tools/component-docs/generate.mjs",
+    "changeset": "changeset"
   },
-  "dependencies": {
-    "@astrojs/check": "latest",
-    "@astrojs/mdx": "latest",
-    "@astrojs/vue": "^7.1.6",
-    "@hugeicons/core-free-icons": "^4.4.0",
-    "@prosefly/astro-components": "^0.8.2",
-    "@prosefly/astro-theme-lotus": "^0.9.1",
-    "@tailwindcss/vite": "latest",
-    "astro": "^7.3.8",
-    "tailwindcss": "latest",
-    "typescript": "^6.0.3",
-    "vue": "^3.5.47"
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3"
   }
 }

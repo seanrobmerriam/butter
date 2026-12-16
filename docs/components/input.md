@@ -1,0 +1,194 @@
+---
+title: Input
+description: "A styled single-line text field."
+---
+
+Bind the `value` model for its text. For `type="number"`, bind `numberValue` to get a number (or `undefined` while empty).
+
+::example{name="input/usage"}
+
+## Import
+
+:::frameworks
+
+**React**
+
+```ts
+import { Input } from "@butterui/react";
+```
+
+**Vue**
+
+```ts
+import { Input } from "@butterui/vue";
+```
+
+**Svelte**
+
+```ts
+import { Input } from "@butterui/svelte";
+```
+
+**Solid**
+
+```ts
+import { Input } from "@butterui/solid";
+```
+
+**Qwik**
+
+```ts
+import { Input } from "@butterui/qwik";
+```
+
+**Angular**
+
+```ts
+import { Input } from "@butterui/angular";
+```
+
+**Astro**
+
+```ts
+import { Input } from "@butterui/astro";
+```
+
+:::
+
+## Code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Input } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <Input type="email" name="email" placeholder="you@example.com" required />
+      <Input type="search" placeholder="Search…" disabled />
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Input } from "@butterui/vue";
+</script>
+
+<template>
+  <Input type="email" name="email" placeholder="you@example.com" required />
+  <Input type="search" placeholder="Search…" disabled />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Input } from "@butterui/svelte";
+</script>
+
+<Input type="email" name="email" placeholder="you@example.com" required />
+<Input type="search" placeholder="Search…" disabled />
+```
+
+**Solid**
+
+```tsx
+import { Input } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <Input type="email" name="email" placeholder="you@example.com" required />
+      <Input type="search" placeholder="Search…" disabled />
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Input } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Input type="email" name="email" placeholder="you@example.com" required />
+      <Input type="search" placeholder="Search…" disabled />
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Input } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Input],
+  template: `
+    <uf-input
+      type="email"
+      name="email"
+      placeholder="you@example.com"
+      [required]="true"
+    />
+    <uf-input type="search" placeholder="Search…" [disabled]="true" />
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Input } from "@butterui/astro";
+---
+
+<Input type="email" name="email" placeholder="you@example.com" required />
+<Input type="search" placeholder="Search…" disabled />
+```
+
+:::
+
+:::note
+The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+:::
+
+## API reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"number" \| "text" \| "email" \| "password" \| "search" \| "tel" \| "url"` | `"text"` | The kind of text the field takes. `number` uses the `numberValue` model. |
+| `placeholder` | `string` | — | Text shown while the field is empty. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
+| `name` | `string` | — | The form field name the value is submitted under. |
+
+### Models
+
+Two-way bound values. Leave one unbound and the component keeps its own state. See [binding models](/docs/framework-conventions/#models).
+
+| Model | Type | React / Solid callback | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `onValueChange` | The text entered. |
+| `numberValue` | `number` | `onNumberValueChange` | The number entered when `type` is `number`; `undefined` while empty. |
+
+Takes no children.
+
+Angular selector: `<uf-input>`

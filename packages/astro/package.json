@@ -1,0 +1,47 @@
+{
+  "name": "@butterui/astro",
+  "version": "0.1.0",
+  "description": "Butter UI components for Astro",
+  "keywords": [
+    "butterui",
+    "components",
+    "ui",
+    "tailwind",
+    "astro"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seanrobmerriam/butter.git",
+    "directory": "packages/astro"
+  },
+  "bugs": "https://github.com/seanrobmerriam/butter/issues",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "styles.css",
+    "theme.css"
+  ],
+  "exports": {
+    ".": "./dist/index.ts",
+    "./toast": {
+      "types": "./dist/shared/toast.d.ts",
+      "default": "./dist/shared/toast.js"
+    },
+    "./styles.css": "./styles.css",
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

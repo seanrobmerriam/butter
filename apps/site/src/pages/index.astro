@@ -1,0 +1,96 @@
+---
+import { getCollection } from "astro:content";
+import { BaseLayout, SiteHeader } from "@prosefly/astro-theme-lotus/layouts";
+import { icons } from "@iconify-json/logos";
+import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
+import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
+import { Button, HugeIcon } from "@butterui/astro";
+import HeroShowcase from "@/landing/HeroShowcase.vue";
+import QuickStart from "@/landing/QuickStart.astro";
+import Directory from "@/landing/Directory.astro";
+
+const components = (await getCollection("docs"))
+  .filter(entry => entry.id.startsWith("components/"))
+  .map(entry => ({ title: entry.data.title, href: `/docs/${entry.id}/` }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+const frameworks = {
+  React: "react", Vue: "vue", Astro: "astro-icon", Svelte: "svelte-icon",
+  Solid: "solidjs-icon", Qwik: "qwik-icon", Angular: "angular-icon",
+};
+const guide = "/docs/framework-conventions/";
+---
+<BaseLayout
+  title="Customizable UI components for seven frameworks"
+  description={`Explore ${components.length} Butter UI components for React, Vue, Astro, Svelte, Solid, Qwik and Angular. Install the package for your framework and style it with Tailwind CSS.`}
+>
+  <SiteHeader surface={false} />
+  <main class="text-foreground">
+    <section class="hero pt-12 pb-16 text-center sm:pt-15 sm:pb-20">
+      <h1 class="mx-auto max-w-6xl px-3 text-[clamp(min(12vw,3.2rem),6.1vw,5.4rem)] leading-[1.04] font-bold tracking-[-0.035em] text-balance">
+        UI components you <span class="relative inline-block">own.<svg aria-hidden="true" class="absolute top-[92%] -left-[3%] w-[106%]" viewBox="0 0 200 16">
+          <path fill="#fcd748" d="M2 11Q82 -7 192 5Q202 7 196 11Q95 8 5 16Q0 16 2 11"/>
+        </svg></span>
+      </h1>
+      <p class="mx-auto mt-7 max-w-[680px] px-5 text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+        Butter UI is a collection of {components.length} MIT-licensed components for seven frameworks. Install the package for your framework and style it with Tailwind CSS.
+      </p>
+      <div role="group" aria-label="Explore Butter UI" class="mt-8 flex flex-wrap justify-center gap-3 px-2">
+        <Button class="primary" href="#start">Get started <HugeIcon icon={ArrowRight02Icon} /></Button>
+        <Button href="#components" variant="outline"><HugeIcon icon={GridViewIcon} />Browse components</Button>
+      </div>
+      <ul aria-label="Supported frameworks" class="mx-auto mt-8 mb-12 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 px-6 text-sm font-medium text-muted-foreground">
+        {Object.entries(frameworks).map(([name, key]) => {
+          const icon = icons.icons[key];
+          return <li class="flex items-center gap-2">
+            <svg aria-hidden="true" width="20" height="20" viewBox={`${icon.left ?? 0} ${icon.top ?? 0} ${icon.width ?? icons.width} ${icon.height ?? icons.height}`} set:html={icon.body} />
+            {name}
+          </li>;
+        })}
+      </ul>
+      <div id="examples" class="text-left"><HeroShowcase client:load /></div>
+    </section>
+    <QuickStart />
+    <Directory components={components} />
+    <section class="mx-auto max-w-5xl px-6 pb-16">
+      <h2 class="mb-6 text-3xl font-semibold tracking-tight">Common questions</h2>
+      {[
+        ["What changes between frameworks?", "The same component names and props carry over. Bind state with the syntax you already use, like v-model in Vue or bind:checked in Svelte. The framework guide covers events, slots and two-way bindings."],
+        ["How does interactivity work in Astro?", "Astro components render on the server without client JavaScript. For stateful controls, use a framework island. The trip planner above uses Vue to keep the calendar and trip dates in sync."],
+        ["How do I match my brand?", "Set shared colors in your Tailwind theme, and add classes to a single component with its class prop. For example, the calendar selection and packing progress above use Butter UI’s yellow."],
+        ["Can I use Butter UI in a commercial project?", "Yes. Butter UI uses the MIT license. Keep the copyright and license notices with any copies or substantial portions you distribute."],
+      ].map(([question, answer]) => (
+        <details class="border-t border-border py-5">
+          <summary class="cursor-pointer font-medium">{question}</summary>
+          <p class="mt-3 max-w-2xl leading-7 text-muted-foreground">{answer}</p>
+        </details>
+      ))}
+    </section>
+  </main>
+  <footer class="mx-auto flex max-w-5xl flex-wrap items-center gap-5 border-t border-border px-6 py-9 text-sm">
+    <a href="/" class="mr-auto flex items-center gap-2 font-semibold"><img src="/logo.svg" width="36" height="22" alt="" /> Butter UI</a>
+    <a href={guide}>Framework guide</a>
+    <a href="/license.txt">MIT License</a>
+  </footer>
+</BaseLayout>
+
+<style>
+  h1 { word-spacing: .045em; }
+  .hero { position: relative; isolation: isolate; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 27% 0 0;
+    z-index: -1;
+    background: radial-gradient(circle, #b29a634a 1px, transparent 1.3px) center/18px 18px,
+      linear-gradient(transparent, #fcd74821);
+    mask-image: linear-gradient(transparent, black 54%, black 88%, transparent);
+  }
+  .hero :global(a) { height: 46px; border-radius: 10px; font-size: 15px; font-weight: 600; }
+  .hero :global(.primary) { background: #fcd748; color: #191916; padding-inline: 22px; }
+  .hero :global(.primary:hover) { background: #fac52b; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media(max-width: 410px) {
+    .hero :global(a) { padding-inline: 10px; font-size: 13px; }
+  }
+</style>

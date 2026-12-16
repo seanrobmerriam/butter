@@ -1,0 +1,15 @@
+---
+import { BaseLayout, SiteHeader } from "@prosefly/astro-theme-lotus/layouts";
+import { siteNav } from "../../theme.config.json";
+
+export function getStaticPaths() {
+  return siteNav.filter(tab => !tab.href.startsWith("/docs/")).map(tab => ({
+    params: { section: tab.href.split("/")[1] },
+    props: { title: tab.label },
+  }));
+}
+---
+<BaseLayout title={Astro.props.title}>
+  <SiteHeader />
+  <main aria-label={Astro.props.title}></main>
+</BaseLayout>

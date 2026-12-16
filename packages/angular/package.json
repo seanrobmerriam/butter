@@ -1,0 +1,56 @@
+{
+  "name": "@butterui/angular",
+  "version": "0.1.0",
+  "description": "Butter UI components for Angular",
+  "keywords": [
+    "butterui",
+    "components",
+    "ui",
+    "tailwind",
+    "angular"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seanrobmerriam/butter.git",
+    "directory": "packages/angular"
+  },
+  "bugs": "https://github.com/seanrobmerriam/butter/issues",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "styles.css",
+    "theme.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/unframework-angular.d.ts",
+      "default": "./dist/fesm2022/unframework-angular.mjs"
+    },
+    "./toast": {
+      "types": "./dist/shared/toast.d.ts",
+      "default": "./dist/shared/toast.js"
+    },
+    "./styles.css": "./styles.css",
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.0.0",
+    "@angular/common": "^22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+---
+import { Code } from "astro:components";
+import button from "../../../../packages/source/dist/vue/button/Button.vue?raw";
+import styles from "../../../../packages/source/dist/vue/button/styles.ts?raw";
+const download = (source: string) => "data:text/plain;charset=utf-8," + encodeURIComponent(source);
+const install = "pnpm add @butterui/vue";
+const example = `<script setup lang="ts">
+import { Button } from "@butterui/vue";
+</script>
+
+<template>
+  <Button variant="outline" href="/trips">
+    View trips
+  </Button>
+</template>`;
+---
+<section id="start" class="mx-auto grid max-w-5xl items-center gap-10 border-b border-border px-6 py-16 md:grid-cols-2">
+  <article>
+    <h2 class="text-4xl font-semibold tracking-tight">Start with a button</h2>
+    <p class="mt-5 leading-7 text-muted-foreground">
+      In a Vue 3 project with Tailwind CSS, run <code>{install}</code>. Import <code>@butterui/vue/styles.css</code> and <code>@butterui/vue/theme.css</code> after Tailwind in your stylesheet, then copy the example into your page.
+    </p>
+    <p class="mt-4 leading-7 text-muted-foreground">
+      The same button ships for Astro, React, Svelte, Solid, Qwik and Angular. Rather own the code? Download <a href={download(button)} download="Button.vue">Button.vue</a> and <a href={download(styles)} download="styles.ts">styles.ts</a> into a <code>button</code> folder instead.
+    </p>
+    <p class="mt-5"><a href="/docs/installation/">Install it for your framework</a></p>
+  </article>
+  <figure class="min-w-0 overflow-hidden rounded-2xl bg-[#24292e] text-sm text-white">
+    <figcaption class="flex items-center justify-between border-b border-white/15 px-5 py-3">
+      Trips.vue <button class="cursor-pointer rounded-md px-2 py-1 hover:bg-white/10" aria-live="polite">Copy code</button>
+    </figcaption>
+    <Code code={example} lang="vue" theme="github-dark" class="p-5 leading-6" />
+  </figure>
+</section>
+<style>
+  a { color: var(--lotus-text-strong); text-decoration: underline; text-underline-offset: 4px; }
+</style>
+<script>
+  const copy = document.querySelector("#start button")!;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector("#start pre")!.textContent ?? "");
+      copy.textContent = "Copied";
+    } catch {
+      copy.textContent = "Select code to copy";
+    }
+    setTimeout(() => copy.textContent = "Copy code", 2500);
+  });
+</script>

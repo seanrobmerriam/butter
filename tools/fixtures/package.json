@@ -1,0 +1,41 @@
+{
+  "name": "fixtures",
+  "private": true,
+  "type": "module",
+  "description": "One small app per framework, built against the packed @butterui packages to check they install, build and style.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^3.0.1",
+    "@angular/build": "22.3.0",
+    "@angular/common": "22.3.0",
+    "@angular/compiler": "22.3.0",
+    "@angular/compiler-cli": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@butterui/angular": "workspace:*",
+    "@butterui/astro": "workspace:*",
+    "@butterui/qwik": "workspace:*",
+    "@butterui/react": "workspace:*",
+    "@butterui/solid": "workspace:*",
+    "@butterui/svelte": "workspace:*",
+    "@butterui/vue": "workspace:*",
+    "@qwik.dev/core": "2.0.0-rc.6",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "solid-js": "1.9.20",
+    "svelte": "^5.60.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.2",
+    "vite-plugin-solid": "^2.11.17",
+    "vue": "^3.5.47"
+  }
+}
