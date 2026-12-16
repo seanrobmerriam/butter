@@ -706,7 +706,27 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "Displays a keyboard key or shortcut.",
     examples: [
       {
-        tree: h("KbdGroup", {}, h("Kbd", {}, "⌘"), h("Kbd", {}, "Shift"), h("Kbd", {}, "P")),
+        description: "Wrap the keys of one shortcut in a `KbdGroup`: it renders an outer `<kbd>`, which marks them as one combination. Set `separator` to show text, such as `+`, between the keys.",
+        tree: [
+          h("KbdGroup", {}, h("Kbd", {}, "⌘"), h("Kbd", {}, "Shift"), h("Kbd", {}, "P")),
+          h("KbdGroup", { separator: "+" }, h("Kbd", {}, "Ctrl"), h("Kbd", {}, "C")),
+        ],
+      },
+      {
+        title: "Sizes",
+        description: "`size` takes the same names as Button: `xs`, `sm`, `default`, `lg` and `xl`.",
+        tree: [
+          h("Kbd", { size: "xs" }, "Esc"),
+          h("Kbd", { size: "sm" }, "Esc"),
+          h("Kbd", {}, "Esc"),
+          h("Kbd", { size: "lg" }, "Esc"),
+          h("Kbd", { size: "xl" }, "Esc"),
+        ],
+      },
+      {
+        title: "In text",
+        description: "A single key needs no group.",
+        tree: h("p", { class: "inline-flex items-center gap-1.5 text-sm text-muted-foreground" }, "Press", h("Kbd", {}, "Esc"), "to close the dialog."),
       },
     ],
   },
