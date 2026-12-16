@@ -86,6 +86,15 @@ export const previews: Record<string, string> = {
     repeat(2, (i) => box(103 + i * 62, 63, 52, 49, 9, ink) + box(103 + i * 62, 58, 52, 48, 9)) +
     path("M123 91V74m-7 7 7-7 7 7m70-6v12h-18m6-6-6 6 6 6", ink, 3),
   marquee: repeat(5, (i) => box(16 + i * 59, 64, 52, 40, 8) + dot(42 + i * 59, 84, 10, i % 2 ? ink : gray)),
+  mockup:
+    box(62, 34, 150, 100, 8) +
+    box(62, 34, 150, 18, 8, frost) +
+    repeat(3, (i) => dot(72 + i * 9, 43, 3, ink)) +
+    bar(108, 41, 70, 5) +
+    picture(74, 62, 126, 60) +
+    box(214, 40, 48, 92, 10, ink) +
+    box(218, 44, 40, 84, 7) +
+    bar(230, 48, 16, 4, ink),
   table:
     box(66, 32, 188, 104) +
     box(70, 36, 180, 23, 4, frost) +

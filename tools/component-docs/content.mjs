@@ -797,6 +797,46 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     ],
   },
 
+  mockup: {
+    title: "Mockup",
+    summary: "Frames for showing a screenshot or demo inside a browser window, a phone, a tablet or a monitor, and a placeholder payment card.",
+    examples: [
+      {
+        title: "Browser",
+        description: "`BrowserMockup` draws a window with a toolbar; `url` sets the address it shows. Put the page inside it.",
+        tree: h("BrowserMockup", { url: "butterui.cc", class: "max-w-lg" },
+          h("div", { class: "grid h-40 place-items-center bg-muted/50 text-sm text-muted-foreground" }, "Your page here"),
+        ),
+      },
+      {
+        title: "Phone",
+        description: "`PhoneMockup` has a tall screen with rounded corners and a camera notch. It grows to fill its container up to `max-w-xs`; set a width with `class`.",
+        tree: h("PhoneMockup", { class: "w-48" },
+          h("div", { class: "grid size-full place-items-center bg-muted/50 text-sm text-muted-foreground" }, "App screen"),
+        ),
+      },
+      {
+        title: "Tablet",
+        description: "`IPadMockup` frames a tablet screen in a 4 by 3 ratio.",
+        tree: h("IPadMockup", { class: "max-w-md" },
+          h("div", { class: "grid size-full place-items-center bg-muted/50 text-sm text-muted-foreground" }, "Tablet screen"),
+        ),
+      },
+      {
+        title: "Computer",
+        description: "`ComputerMockup` frames a widescreen monitor (16 by 9) on a stand.",
+        tree: h("ComputerMockup", { class: "max-w-md" },
+          h("div", { class: "grid size-full place-items-center bg-muted/50 text-sm text-muted-foreground" }, "Desktop screen"),
+        ),
+      },
+      {
+        title: "Payment card",
+        description: "`CreditCardMockup` shows a placeholder card. `variant` picks credit or debit, and `lastFour`, `cardholder` and `expiry` set its details. Content you pass in replaces the default face.",
+        tree: h("CreditCardMockup", { variant: "debit", lastFour: "1234", cardholder: "Ada Lovelace", expiry: "08/29" }),
+      },
+    ],
+  },
+
   "navigation-menu": {
     title: "Navigation Menu",
     summary: "Site navigation whose items open panels of links.",
