@@ -324,9 +324,10 @@ export const CONTENT = {
     summary: "A container that groups related content and actions.",
     examples: [
       {
-        tree: h("Card", { class: "max-w-sm" },
+        description: "Put `CardTitle`, `CardDescription` and an optional `CardAction` in a `CardHeader`, then a `CardContent` and a `CardFooter`. Every part is optional. Give `CardTitle` a `level` to make it a heading for screen readers.",
+        tree: h("Card", { class: "w-full max-w-sm" },
           h("CardHeader", {},
-            h("CardTitle", {}, "Team plan"),
+            h("CardTitle", { level: 3 }, "Team plan"),
             h("CardDescription", {}, "For growing teams that need more seats."),
             h("CardAction", {}, h("Badge", {}, "Popular")),
           ),
@@ -334,7 +335,43 @@ export const CONTENT = {
           h("CardFooter", {}, h("Button", { class: "w-full" }, "Upgrade")),
         ),
       },
+      {
+        title: "Sizes",
+        description: "`size` sets the padding and the gap between parts: `xs`, `sm`, `default`, `lg` or `xl`.",
+        tree: h("div", { class: "flex flex-wrap items-start gap-4" },
+          h("Card", { size: "sm", class: "w-56" },
+            h("CardHeader", {}, h("CardTitle", {}, "Small"), h("CardDescription", {}, "Compact padding.")),
+            h("CardContent", {}, h("p", { class: "text-sm" }, "For dense lists and sidebars.")),
+          ),
+          h("Card", { size: "lg", class: "w-64" },
+            h("CardHeader", {}, h("CardTitle", {}, "Large"), h("CardDescription", {}, "Roomier padding.")),
+            h("CardContent", {}, h("p", { class: "text-sm" }, "For a feature or a hero card.")),
+          ),
+        ),
+      },
+      {
+        title: "Content only",
+        description: "The card spaces whatever parts it holds, so content alone gets the same padding on every side.",
+        tree: h("Card", { class: "w-full max-w-sm" },
+          h("CardContent", {}, h("p", { class: "text-sm" }, "Your trial ends in 3 days. Add a payment method to keep your projects.")),
+          h("CardFooter", { class: "gap-2" },
+            h("Button", { size: "sm" }, "Add payment"),
+            h("Button", { size: "sm", variant: "ghost" }, "Later"),
+          ),
+        ),
+      },
     ],
+    extra: `## Parts
+
+| Part | What it is |
+| --- | --- |
+| \`Card\` | The bordered container. Spaces its parts evenly. |
+| \`CardHeader\` | Holds the title, description and action, at the top. |
+| \`CardTitle\` | The card's title. Give it a \`level\` to make it a heading. |
+| \`CardDescription\` | Muted supporting text below the title. |
+| \`CardAction\` | A button, badge or menu at the top right of the header. |
+| \`CardContent\` | The card's main content. |
+| \`CardFooter\` | A row of actions at the bottom. Add \`border-t\` to divide it from the content. |`,
   },
 
   carousel: {
