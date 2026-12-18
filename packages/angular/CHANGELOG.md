@@ -1,5 +1,17 @@
 # @butterui/angular
 
+## 0.6.0
+
+### Minor Changes
+
+- [#39](https://github.com/seanrobmerriam/butter/pull/39) [`0beeb7e`](https://github.com/seanrobmerriam/butter/commit/0beeb7e2dfb126b9a6410ffd656b3a39a5b8860e) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - AspectRatio: uses the CSS `aspect-ratio` property instead of the padding trick, with a single wrapper element. It clips its content, so a rounded class rounds the content too. `ratio` also takes a CSS ratio string, and defaults to `"16 / 9"`.
+
+- [#37](https://github.com/seanrobmerriam/butter/pull/37) [`cf4a662`](https://github.com/seanrobmerriam/butter/commit/cf4a662699a4cd2514850c8f951b65258df7a73a) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Badge: add `size` (`xs`, `sm`, `default`, `lg`, `xl`), `pill`, and solid `destructive-solid`, `success-solid`, `warning-solid` and `info-solid` variants, matching Button. A badge is now a `<span>` instead of a `<div>`, so it can sit inside a paragraph. It changes colour on hover only when it's a link, and it shows its focus ring only for keyboard focus.
+
+- [#35](https://github.com/seanrobmerriam/butter/pull/35) [`4ff8a42`](https://github.com/seanrobmerriam/butter/commit/4ff8a4265a0fea8e855e1ae2689e261ee71b90df) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Separator: add a `label` prop that puts text, such as "or", in the middle of the line. A vertical separator now stretches to the height of its flex row instead of needing a parent with a fixed height, and the stray `not-prose` class is gone.
+
+- [#38](https://github.com/seanrobmerriam/butter/pull/38) [`87498f1`](https://github.com/seanrobmerriam/butter/commit/87498f1f58bb3a6708f29a774fc504ae1e714b8b) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Skeleton: new `shape` prop (`rect`, `circle`, `text`). It renders an inline-block `<span>`, so it is valid inside text and buttons, and its pulse stops for users who prefer reduced motion.
+
 ## 0.5.1
 
 ### Patch Changes
