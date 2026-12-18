@@ -1,0 +1,20 @@
+---
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@butterui/astro";
+---
+
+<div class="flex flex-wrap items-start gap-4">
+  <Card size="sm" class="w-56">
+    <CardHeader>
+      <CardTitle>Small</CardTitle>
+      <CardDescription>Compact padding.</CardDescription>
+    </CardHeader>
+    <CardContent><p class="text-sm">For dense lists and sidebars.</p></CardContent>
+  </Card>
+  <Card size="lg" class="w-64">
+    <CardHeader>
+      <CardTitle>Large</CardTitle>
+      <CardDescription>Roomier padding.</CardDescription>
+    </CardHeader>
+    <CardContent><p class="text-sm">For a feature or a hero card.</p></CardContent>
+  </Card>
+</div>
