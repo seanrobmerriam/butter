@@ -3,11 +3,19 @@ title: Table
 description: "A data table rendered from column and row data, with optional sorting."
 ---
 
-Mark a column `sortable` to let users sort by it. Numeric values (currency and percent signs stripped) sort as numbers.
+## Usage
+
+Mark a column `sortable` to let users sort by it. Each click cycles ascending, descending and back to the original order. Numeric values (currency and percent signs stripped) sort as numbers.
 
 ::example{name="table/usage"}
 
-A data table. Its rows and cells are rendered from `columns` and `rows`, since a table's sections can't hold slotted content (the HTML parser moves it). Customize a cell with the `cell` slot, a head with `head`, and add a footer row with `footer`. Sortable columns sort the rows here, numerically when both values are plain numbers (currency and percent signs stripped), alphabetically otherwise, and emit `sort`.
+## Sizes
+
+`size` sets the cell padding and text size: `xs`, `sm`, `default`, `lg` or `xl`.
+
+::example{name="table/sizes"}
+
+A data table. Its rows and cells are rendered from `columns` and `rows`, since a table's sections can't hold slotted content (the HTML parser moves it). Customize a cell with the `cell` slot, a head with `head`, and add a footer row with `footer`. Sortable columns sort the rows here, numerically when both values are plain numbers (currency and percent signs stripped), alphabetically otherwise, and emit `sort`. The sort icon follows the head's `aria-sort`.
 
 ## Import
 
@@ -57,7 +65,7 @@ import { Table } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -239,10 +247,196 @@ const rows = [
 
 :::
 
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Table } from "@butterui/react";
+
+const columns = [
+  { key: "name", label: "Name" },
+  { key: "role", label: "Role" },
+];
+
+const rows = [
+  { name: "Ada", role: "Engineer" },
+  { name: "Grace", role: "Admiral" },
+];
+
+export function Example() {
+  return (
+    <div className="flex w-full flex-col gap-6">
+      <Table columns={columns} rows={rows} size="xs" />
+      <Table columns={columns} rows={rows} size="default" />
+      <Table columns={columns} rows={rows} size="xl" />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Table } from "@butterui/vue";
+
+const columns = [
+  { key: "name", label: "Name" },
+  { key: "role", label: "Role" },
+];
+const rows = [
+  { name: "Ada", role: "Engineer" },
+  { name: "Grace", role: "Admiral" },
+];
+</script>
+
+<template>
+  <div class="flex w-full flex-col gap-6">
+    <Table :columns="columns" :rows="rows" size="xs" />
+    <Table :columns="columns" :rows="rows" size="default" />
+    <Table :columns="columns" :rows="rows" size="xl" />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Table } from "@butterui/svelte";
+
+  const columns = [
+    { key: "name", label: "Name" },
+    { key: "role", label: "Role" },
+  ];
+  const rows = [
+    { name: "Ada", role: "Engineer" },
+    { name: "Grace", role: "Admiral" },
+  ];
+</script>
+
+<div class="flex w-full flex-col gap-6">
+  <Table columns={columns} rows={rows} size="xs" />
+  <Table columns={columns} rows={rows} size="default" />
+  <Table columns={columns} rows={rows} size="xl" />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Table } from "@butterui/solid";
+
+const columns = [
+  { key: "name", label: "Name" },
+  { key: "role", label: "Role" },
+];
+
+const rows = [
+  { name: "Ada", role: "Engineer" },
+  { name: "Grace", role: "Admiral" },
+];
+
+export function Example() {
+  return (
+    <div class="flex w-full flex-col gap-6">
+      <Table columns={columns} rows={rows} size="xs" />
+      <Table columns={columns} rows={rows} size="default" />
+      <Table columns={columns} rows={rows} size="xl" />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Table } from "@butterui/qwik";
+
+const columns = [
+  { key: "name", label: "Name" },
+  { key: "role", label: "Role" },
+];
+
+const rows = [
+  { name: "Ada", role: "Engineer" },
+  { name: "Grace", role: "Admiral" },
+];
+
+export const Example = component$(() => {
+  return (
+    <div class="flex w-full flex-col gap-6">
+      <Table columns={columns} rows={rows} size="xs" />
+      <Table columns={columns} rows={rows} size="default" />
+      <Table columns={columns} rows={rows} size="xl" />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Table } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Table],
+  template: `
+    <div class="flex w-full flex-col gap-6">
+      <uf-table [columns]="columns" [rows]="rows" size="xs" />
+      <uf-table [columns]="columns" [rows]="rows" size="default" />
+      <uf-table [columns]="columns" [rows]="rows" size="xl" />
+    </div>
+  `,
+})
+export class Example {
+  protected readonly columns = [
+    { key: "name", label: "Name" },
+    { key: "role", label: "Role" },
+  ];
+  protected readonly rows = [
+    { name: "Ada", role: "Engineer" },
+    { name: "Grace", role: "Admiral" },
+  ];
+}
+```
+
+**Astro**
+
+```astro
+---
+import { Table } from "@butterui/astro";
+
+const columns = [
+  { key: "name", label: "Name" },
+  { key: "role", label: "Role" },
+];
+
+const rows = [
+  { name: "Ada", role: "Engineer" },
+  { name: "Grace", role: "Admiral" },
+];
+---
+
+<div class="flex w-full flex-col gap-6">
+  <Table columns={columns} rows={rows} size="xs" />
+  <Table columns={columns} rows={rows} size="default" />
+  <Table columns={columns} rows={rows} size="xl" />
+</div>
+```
+
+:::
+
 Customize cells with the `cell` slot (`{ row, column, value }`), heads with `head` (`{ column }`), and add a footer row with `footer` (`{ columns }`). In React and Solid these are the `renderCell`, `renderHead` and `renderFooter` props. See [slots](/docs/framework-conventions/#slots).
 
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -255,6 +449,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `rows` * | `T[]` | — | The data, one object per row. |
 | `rowKey` | `string` | — | The row field that identifies a row, for keyed updates. Defaults to the row's index. |
 | `caption` | `string` | — | A caption shown below the table. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Cell padding and text size. |
 
 \* Required.
 
@@ -262,7 +457,7 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Event | React / Solid prop | Payload | Description |
 | --- | --- | --- | --- |
-| `sort` | `onSort` | `TableSort` | Fires with the sorted column and direction after a sort button is clicked. |
+| `sort` | `onSort` | `TableSort \| null` | Fires after a sort button is clicked, with the sorted column and direction, or `null` when the rows go back to their original order. |
 
 ### Slots
 
@@ -281,7 +476,7 @@ export interface TableColumn {
   /** The row field this column shows. */
   key: string;
   label: string;
-  /** Renders a sort button in the head; clicking cycles ascending/descending. */
+  /** Renders a sort button in the head. Clicking it cycles ascending, descending and back to the original order. */
   sortable?: boolean;
   /** Classes for the column's head and cells. */
   class?: string;
