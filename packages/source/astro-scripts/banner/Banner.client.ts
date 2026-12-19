@@ -1,7 +1,8 @@
 // Browser behaviour for the Astro Banner, which renders on the server only. Shows each banner that
-// waits on its storageKey check, unless it was dismissed before, and wires up the close button.
-// Runs on every page load, including Astro's client-side navigations.
-import { isDismissed, rememberDismissed } from "./dismissal";
+// waits on its storageKey check, unless it was dismissed before, and wires up its close button.
+// The build inlines this after every Banner, so it runs as soon as the banner is parsed, before the
+// page paints. It sets up each banner once, and again after Astro's client-side navigations.
+import { isDismissed, rememberDismissed } from "../../src/banner/dismissal";
 
 function setUp() {
 	for (const banner of document.querySelectorAll<HTMLElement>("[data-banner]:not([data-banner-ready])")) {
@@ -17,4 +18,8 @@ function setUp() {
 }
 
 setUp();
-document.addEventListener("astro:page-load", setUp);
+const flag = "__butteruiBanner";
+if (!(flag in window)) {
+	Object.assign(window, { [flag]: true });
+	document.addEventListener("astro:page-load", setUp);
+}

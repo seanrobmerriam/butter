@@ -71,8 +71,11 @@ for (const framework of fs.readdirSync(path.join(root, "overrides"))) {
 }
 
 // 2b. Astro components render on the server only, so a component's browser behaviour lives in
-// astro-scripts/<dir>/<Name>.client.ts. Each one ships beside <Name>.astro, which loads it in a
-// <script> that Astro bundles once per page.
+// astro-scripts/<dir>/<Name>.client.ts. Each one is bundled into a small script and inlined right
+// after the component's markup (Astro doesn't bundle a <script> in a component that comes from a
+// package). It runs as soon as the browser parses it, before the page paints, so it must set each
+// element up once however many copies of the component, and so of the script, a page holds.
+const { build: tsdownAstro } = await import("tsdown");
 const astroScripts = path.join(root, "astro-scripts");
 const astroFiles = trees.get("astro");
 for (const relative of fs.existsSync(astroScripts) ? fs.readdirSync(astroScripts, { recursive: true }) : []) {
@@ -80,8 +83,21 @@ for (const relative of fs.existsSync(astroScripts) ? fs.readdirSync(astroScripts
   if (!match) continue;
   const component = astroFiles?.find((each) => each.path === `${match[1]}.astro`);
   if (!component) throw new Error(`astro-scripts/${match[0]} has no ${match[1]}.astro to load it. Check its path.`);
-  astroFiles.push({ path: match[0], contents: fs.readFileSync(path.join(astroScripts, relative), "utf8") });
-  component.contents += `\n<script>\n  import "./${path.basename(match[0])}";\n</script>\n`;
+  const outDir = fs.mkdtempSync(path.join(root, "node_modules", ".astro-script-"));
+  await tsdownAstro({
+    entry: { script: path.join(astroScripts, relative) },
+    outDir,
+    format: "iife",
+    platform: "browser",
+    minify: true,
+    dts: false,
+    logLevel: "warn",
+    config: false,
+  });
+  const script = fs.readdirSync(outDir).find((name) => name.endsWith(".js"));
+  const code = fs.readFileSync(path.join(outDir, script), "utf8").trim();
+  fs.rmSync(outDir, { recursive: true, force: true });
+  component.contents += `\n<script is:inline set:html={${JSON.stringify(code)}} />\n`;
 }
 
 // 3. Check every packager is installed, write the trees, then package them.
