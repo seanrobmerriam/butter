@@ -94,3 +94,13 @@
 .component-preview:has([data-dropdown]) {
   min-height: 27.5rem;
 }
+
+/* As in the packages' theme.css: a bare `border` class gets the theme's border colour, not the
+   text colour. Scoped to the live examples so the docs theme's own borders are untouched. */
+@layer base {
+  .component-preview *,
+  .component-preview ::after,
+  .component-preview ::before {
+    border-color: var(--color-border);
+  }
+}

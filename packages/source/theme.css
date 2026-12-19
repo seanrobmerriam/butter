@@ -48,6 +48,19 @@
   --color-sidebar-ring: #775300;
 }
 
+/* Tailwind 4 draws a bare `border` class in the text colour. Give every border the theme's border
+   colour instead, as Tailwind 3 did, so a component's `border` (or one you add, such as
+   `border-t` on a CardFooter) matches the rest of the theme. A border colour class still wins. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
 [data-theme="dark"] {
   --color-background: #171717;
   --color-foreground: #fafaf9;

@@ -79,6 +79,7 @@ export const DESCRIPTIONS = {
   "events.onSort": "Fires with the sorted column and direction after a sort button is clicked.",
 
   // Slots
+  "Alert.icon": "An icon shown beside the title and description, in the variant's colour.",
   "slots.actions": "Buttons or links shown after the banner's content.",
   "slots.leftIcon": "An icon shown before the content.",
   "slots.renderCell": "Replaces a body cell's content.",

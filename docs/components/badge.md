@@ -650,7 +650,7 @@ import { CheckmarkCircle01Icon, ArrowRight01Icon } from "@hugeicons/core-free-ic
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "secondary" \| "outline" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid"` | `"default"` | The visual style. |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "secondary" \| "outline"` | `"default"` | The visual style. |
 | `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 | `pill` | `boolean` | `false` | Rounds the badge's ends fully. |
 | `href` | `string` | — | Renders the badge as a link. |
