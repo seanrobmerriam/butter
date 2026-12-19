@@ -2,7 +2,7 @@ import { defineSlots, inject, type Element } from "@uxfront/unframework";
 import { FieldIdsKey } from "./Field.uf.tsx";
 
 export interface FieldLabelProps {
-	/** Shows a required marker after the text. */
+	/** Shows a required marker after the text. It is hidden from screen readers: mark the control itself `required`. */
 	required?: boolean;
 }
 
@@ -13,11 +13,15 @@ export default function FieldLabel({ required = false }: FieldLabelProps) {
 	return (
 		<label
 			for={ids?.control}
-			class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-			data-field-label
+			class="text-sm font-medium leading-none in-data-[invalid=true]:text-destructive-foreground in-[[data-slot=field]:has(:disabled)]:cursor-not-allowed in-[[data-slot=field]:has(:disabled)]:opacity-70"
+			data-slot="field-label"
 		>
 			{slots.default?.()}
-			{required ? <span class="text-destructive ml-1">*</span> : null}
+			{required ? (
+				<span class="ml-1 text-destructive-foreground" aria-hidden="true">
+					*
+				</span>
+			) : null}
 		</label>
 	);
 }

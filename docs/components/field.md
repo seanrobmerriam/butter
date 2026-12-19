@@ -3,7 +3,7 @@ title: Field
 description: "Lays out a form control with its label, description and error message."
 ---
 
-Set `invalid` on a Field to show its `FieldError` and mark the control invalid.
+A Field links its control to its label, description and error, so there are no ids to write. Set `invalid` on it to show its `FieldError`, colour the label, and mark the control `aria-invalid`.
 
 ::example{name="field/usage"}
 
@@ -66,15 +66,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 
 export function Example() {
   return (
-    <FieldGroup>
+    <FieldGroup className="w-full max-w-sm">
       <Field>
-        <FieldLabel htmlFor="email" required>Email</FieldLabel>
-        <Input id="email" type="email" name="email" />
+        <FieldLabel required>Email</FieldLabel>
+        <Input type="email" name="email" required />
         <FieldDescription>We never share your email.</FieldDescription>
       </Field>
       <Field invalid>
-        <FieldLabel htmlFor="username">Username</FieldLabel>
-        <Input id="username" name="username" />
+        <FieldLabel>Username</FieldLabel>
+        <Input name="username" />
         <FieldError>That username is taken.</FieldError>
       </Field>
     </FieldGroup>
@@ -90,15 +90,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 </script>
 
 <template>
-  <FieldGroup>
+  <FieldGroup class="w-full max-w-sm">
     <Field>
-      <FieldLabel for="email" required>Email</FieldLabel>
-      <Input id="email" type="email" name="email" />
+      <FieldLabel required>Email</FieldLabel>
+      <Input type="email" name="email" required />
       <FieldDescription>We never share your email.</FieldDescription>
     </Field>
     <Field invalid>
-      <FieldLabel for="username">Username</FieldLabel>
-      <Input id="username" name="username" />
+      <FieldLabel>Username</FieldLabel>
+      <Input name="username" />
       <FieldError>That username is taken.</FieldError>
     </Field>
   </FieldGroup>
@@ -112,15 +112,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
   import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@butterui/svelte";
 </script>
 
-<FieldGroup>
+<FieldGroup class="w-full max-w-sm">
   <Field>
-    <FieldLabel for="email" required>Email</FieldLabel>
-    <Input id="email" type="email" name="email" />
+    <FieldLabel required>Email</FieldLabel>
+    <Input type="email" name="email" required />
     <FieldDescription>We never share your email.</FieldDescription>
   </Field>
   <Field invalid>
-    <FieldLabel for="username">Username</FieldLabel>
-    <Input id="username" name="username" />
+    <FieldLabel>Username</FieldLabel>
+    <Input name="username" />
     <FieldError>That username is taken.</FieldError>
   </Field>
 </FieldGroup>
@@ -133,15 +133,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 
 export function Example() {
   return (
-    <FieldGroup>
+    <FieldGroup class="w-full max-w-sm">
       <Field>
-        <FieldLabel for="email" required>Email</FieldLabel>
-        <Input id="email" type="email" name="email" />
+        <FieldLabel required>Email</FieldLabel>
+        <Input type="email" name="email" required />
         <FieldDescription>We never share your email.</FieldDescription>
       </Field>
       <Field invalid>
-        <FieldLabel for="username">Username</FieldLabel>
-        <Input id="username" name="username" />
+        <FieldLabel>Username</FieldLabel>
+        <Input name="username" />
         <FieldError>That username is taken.</FieldError>
       </Field>
     </FieldGroup>
@@ -157,15 +157,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 
 export const Example = component$(() => {
   return (
-    <FieldGroup>
+    <FieldGroup class="w-full max-w-sm">
       <Field>
-        <FieldLabel for="email" required>Email</FieldLabel>
-        <Input id="email" type="email" name="email" />
+        <FieldLabel required>Email</FieldLabel>
+        <Input type="email" name="email" required />
         <FieldDescription>We never share your email.</FieldDescription>
       </Field>
       <Field invalid>
-        <FieldLabel for="username">Username</FieldLabel>
-        <Input id="username" name="username" />
+        <FieldLabel>Username</FieldLabel>
+        <Input name="username" />
         <FieldError>That username is taken.</FieldError>
       </Field>
     </FieldGroup>
@@ -183,17 +183,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
   selector: "app-example",
   imports: [Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input],
   template: `
-    <uf-field-group>
+    <uf-field-group class="w-full max-w-sm">
       <uf-field>
-        <uf-field-label [required]="true" [ufAttributes]="{ 'for': 'email' }">
-          Email
-        </uf-field-label>
-        <uf-input type="email" name="email" [ufAttributes]="{ 'id': 'email' }" />
+        <uf-field-label [required]="true">Email</uf-field-label>
+        <uf-input type="email" name="email" [required]="true" />
         <uf-field-description>We never share your email.</uf-field-description>
       </uf-field>
       <uf-field [invalid]="true">
-        <uf-field-label [ufAttributes]="{ 'for': 'username' }">Username</uf-field-label>
-        <uf-input name="username" [ufAttributes]="{ 'id': 'username' }" />
+        <uf-field-label>Username</uf-field-label>
+        <uf-input name="username" />
         <uf-field-error>That username is taken.</uf-field-error>
       </uf-field>
     </uf-field-group>
@@ -209,15 +207,15 @@ export class Example {}
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "@butterui/astro";
 ---
 
-<FieldGroup>
+<FieldGroup class="w-full max-w-sm">
   <Field>
-    <FieldLabel for="email" required>Email</FieldLabel>
-    <Input id="email" type="email" name="email" />
+    <FieldLabel required>Email</FieldLabel>
+    <Input type="email" name="email" required />
     <FieldDescription>We never share your email.</FieldDescription>
   </Field>
   <Field invalid>
-    <FieldLabel for="username">Username</FieldLabel>
-    <Input id="username" name="username" />
+    <FieldLabel>Username</FieldLabel>
+    <Input name="username" />
     <FieldError>That username is taken.</FieldError>
   </Field>
 </FieldGroup>
@@ -233,7 +231,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `invalid` | `boolean` | `false` | Marks the field invalid: sets aria-invalid on the control and shows FieldError. |
+| `invalid` | `boolean` | `false` | Marks the field invalid: sets aria-invalid on the control, colours the label and shows FieldError. |
 
 Angular selector: `<uf-field>`
 
@@ -255,6 +253,6 @@ Angular selector: `<uf-field-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `required` | `boolean` | `false` | Shows a required marker after the text. |
+| `required` | `boolean` | `false` | Shows a required marker after the text. It is hidden from screen readers: mark the control itself `required`. |
 
 Angular selector: `<uf-field-label>`

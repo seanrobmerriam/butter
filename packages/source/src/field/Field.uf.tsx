@@ -13,7 +13,7 @@ import {
 import { wireFieldControl } from "./field-control";
 
 export interface FieldProps {
-	/** Marks the field invalid: sets aria-invalid on the control and shows FieldError. */
+	/** Marks the field invalid: sets aria-invalid on the control, colours the label and shows FieldError. */
 	invalid?: boolean;
 }
 
@@ -23,8 +23,8 @@ export interface FieldIds {
 	error: string;
 }
 
-export const FieldIdsKey: InjectionKey<FieldIds> = Symbol("astroaccess.field.ids");
-export const FieldInvalidKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.field.invalid");
+export const FieldIdsKey: InjectionKey<FieldIds> = Symbol("butterui.field.ids");
+export const FieldInvalidKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.field.invalid");
 
 export default function Field({ invalid = false }: FieldProps) {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -50,7 +50,7 @@ export default function Field({ invalid = false }: FieldProps) {
 	);
 
 	return (
-		<div ref={root} class="grid gap-2" data-field data-invalid={isInvalid.value ? "true" : undefined}>
+		<div ref={root} class="grid gap-2" data-slot="field" data-invalid={isInvalid.value ? "true" : undefined}>
 			{slots.default?.()}
 		</div>
 	);

@@ -3,15 +3,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 </script>
 
 <template>
-  <FieldGroup>
+  <FieldGroup class="w-full max-w-sm">
     <Field>
-      <FieldLabel for="email" required>Email</FieldLabel>
-      <Input id="email" type="email" name="email" />
+      <FieldLabel required>Email</FieldLabel>
+      <Input type="email" name="email" required />
       <FieldDescription>We never share your email.</FieldDescription>
     </Field>
     <Field invalid>
-      <FieldLabel for="username">Username</FieldLabel>
-      <Input id="username" name="username" />
+      <FieldLabel>Username</FieldLabel>
+      <Input name="username" />
       <FieldError>That username is taken.</FieldError>
     </Field>
   </FieldGroup>
