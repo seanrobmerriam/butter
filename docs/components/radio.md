@@ -3,7 +3,15 @@ title: Radio Group
 description: "A set of native radio buttons where only one can be checked."
 ---
 
+## Usage
+
 ::example{name="radio/usage"}
+
+## Horizontal
+
+`orientation="horizontal"` lays the items out in a row. `size` on each item is `xs`, `sm`, `default`, `lg` or `xl`.
+
+::example{name="radio/horizontal"}
 
 Native radio buttons sharing a `name`, so the browser gives them arrow-key navigation. The checked value is the `value` model, updated from the radios' change events.
 
@@ -55,7 +63,7 @@ import { RadioGroup, RadioGroupItem } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -209,8 +217,205 @@ import { Label, RadioGroup, RadioGroupItem } from "@butterui/astro";
 
 :::
 
+## Horizontal code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Label, RadioGroup, RadioGroupItem } from "@butterui/react";
+
+export function Example() {
+  return (
+    <RadioGroup
+      name="density"
+      defaultValue="comfortable"
+      orientation="horizontal"
+      className="gap-6"
+    >
+      <div className="flex items-center gap-2">
+        <RadioGroupItem value="compact" id="density-compact" size="lg" />
+        <Label htmlFor="density-compact">Compact</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem value="comfortable" id="density-comfortable" size="lg" />
+        <Label htmlFor="density-comfortable">Comfortable</Label>
+      </div>
+    </RadioGroup>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Label, RadioGroup, RadioGroupItem } from "@butterui/vue";
+</script>
+
+<template>
+  <RadioGroup
+    name="density"
+    defaultValue="comfortable"
+    orientation="horizontal"
+    class="gap-6"
+  >
+    <div class="flex items-center gap-2">
+      <RadioGroupItem value="compact" id="density-compact" size="lg" />
+      <Label for="density-compact">Compact</Label>
+    </div>
+    <div class="flex items-center gap-2">
+      <RadioGroupItem value="comfortable" id="density-comfortable" size="lg" />
+      <Label for="density-comfortable">Comfortable</Label>
+    </div>
+  </RadioGroup>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Label, RadioGroup, RadioGroupItem } from "@butterui/svelte";
+</script>
+
+<RadioGroup
+  name="density"
+  defaultValue="comfortable"
+  orientation="horizontal"
+  class="gap-6"
+>
+  <div class="flex items-center gap-2">
+    <RadioGroupItem value="compact" id="density-compact" size="lg" />
+    <Label for="density-compact">Compact</Label>
+  </div>
+  <div class="flex items-center gap-2">
+    <RadioGroupItem value="comfortable" id="density-comfortable" size="lg" />
+    <Label for="density-comfortable">Comfortable</Label>
+  </div>
+</RadioGroup>
+```
+
+**Solid**
+
+```tsx
+import { Label, RadioGroup, RadioGroupItem } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <RadioGroup
+      name="density"
+      defaultValue="comfortable"
+      orientation="horizontal"
+      class="gap-6"
+    >
+      <div class="flex items-center gap-2">
+        <RadioGroupItem value="compact" id="density-compact" size="lg" />
+        <Label for="density-compact">Compact</Label>
+      </div>
+      <div class="flex items-center gap-2">
+        <RadioGroupItem value="comfortable" id="density-comfortable" size="lg" />
+        <Label for="density-comfortable">Comfortable</Label>
+      </div>
+    </RadioGroup>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Label, RadioGroup, RadioGroupItem } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <RadioGroup
+      name="density"
+      defaultValue="comfortable"
+      orientation="horizontal"
+      class="gap-6"
+    >
+      <div class="flex items-center gap-2">
+        <RadioGroupItem value="compact" id="density-compact" size="lg" />
+        <Label for="density-compact">Compact</Label>
+      </div>
+      <div class="flex items-center gap-2">
+        <RadioGroupItem value="comfortable" id="density-comfortable" size="lg" />
+        <Label for="density-comfortable">Comfortable</Label>
+      </div>
+    </RadioGroup>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Label, RadioGroup, RadioGroupItem } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Label, RadioGroup, RadioGroupItem],
+  template: `
+    <uf-radio-group
+      name="density"
+      defaultValue="comfortable"
+      orientation="horizontal"
+      class="gap-6"
+    >
+      <div class="flex items-center gap-2">
+        <uf-radio-group-item
+          value="compact"
+          size="lg"
+          [ufAttributes]="{ 'id': 'density-compact' }"
+        />
+        <uf-label [ufAttributes]="{ 'for': 'density-compact' }">Compact</uf-label>
+      </div>
+      <div class="flex items-center gap-2">
+        <uf-radio-group-item
+          value="comfortable"
+          size="lg"
+          [ufAttributes]="{ 'id': 'density-comfortable' }"
+        />
+        <uf-label [ufAttributes]="{ 'for': 'density-comfortable' }">Comfortable</uf-label>
+      </div>
+    </uf-radio-group>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Label, RadioGroup, RadioGroupItem } from "@butterui/astro";
+---
+
+<RadioGroup
+  name="density"
+  defaultValue="comfortable"
+  orientation="horizontal"
+  class="gap-6"
+>
+  <div class="flex items-center gap-2">
+    <RadioGroupItem value="compact" id="density-compact" size="lg" />
+    <Label for="density-compact">Compact</Label>
+  </div>
+  <div class="flex items-center gap-2">
+    <RadioGroupItem value="comfortable" id="density-comfortable" size="lg" />
+    <Label for="density-comfortable">Comfortable</Label>
+  </div>
+</RadioGroup>
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -248,6 +453,7 @@ Angular selector: `<uf-radio-group>`
 | `value` * | `string` | — | Identifies this item in its group's value. |
 | `name` | `string` | — | Group name for standalone use outside a RadioGroup (which sets it automatically). |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 
 \* Required.
 

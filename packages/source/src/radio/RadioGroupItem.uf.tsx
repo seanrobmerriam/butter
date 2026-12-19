@@ -1,14 +1,27 @@
-import { computed, inject, ref, watch } from "@uxfront/unframework";
+import { computed, defineOptions, inject, ref, watch } from "@uxfront/unframework";
 import { RadioGroupContextKey, RadioGroupValueKey, type RadioGroupContext } from "./RadioGroup.uf.tsx";
+
+export type RadioGroupItemSize = "xs" | "sm" | "default" | "lg" | "xl";
 
 export interface RadioGroupItemProps {
 	value: string;
 	/** Group name for standalone use outside a RadioGroup (which sets it automatically). */
 	name?: string;
 	disabled?: boolean;
+	size?: RadioGroupItemSize;
 }
 
-export default function RadioGroupItem({ value, name, disabled = false }: RadioGroupItemProps) {
+const sizeStyles: Record<RadioGroupItemSize, string> = {
+	xs: "size-3 after:size-1",
+	sm: "size-3.5 after:size-1.5",
+	default: "size-4 after:size-1.5",
+	lg: "size-5 after:size-2",
+	xl: "size-6 after:size-2.5",
+};
+
+export default function RadioGroupItem({ value, name, disabled = false, size = "default", ...rest }: RadioGroupItemProps) {
+	// Attributes (id, aria-*) belong on the radio, so a Label's `for` names it.
+	defineOptions({ inheritAttrs: false });
 	const none = computed(() => "");
 	const groupValue = inject(RadioGroupValueKey, none);
 	const alone = computed((): RadioGroupContext | undefined => undefined);
@@ -22,20 +35,26 @@ export default function RadioGroupItem({ value, name, disabled = false }: RadioG
 	});
 
 	return (
-		<label
-			class="aspect-square size-4 shrink-0 rounded-full border border-input cursor-pointer ring-offset-background transition-colors focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 has-[:checked]:border-primary"
-			data-radio-group-item
-			data-disabled={isDisabled.value ? "true" : undefined}
+		<span
+			class={[
+				"relative inline-flex shrink-0 items-center justify-center rounded-full border border-input bg-background transition-colors",
+				"has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
+				"has-[:checked]:border-primary has-[:checked]:bg-primary has-[[aria-invalid=true]]:border-destructive-foreground",
+				"has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
+				"after:pointer-events-none after:rounded-full after:bg-primary-foreground after:content-[''] after:scale-0 after:transition-transform has-[:checked]:after:scale-100 motion-reduce:after:transition-none",
+				sizeStyles[size],
+			]}
+			data-slot="radio-group-item"
 		>
 			<input
 				type="radio"
 				name={group.value?.name ?? name ?? ""}
 				value={value}
 				disabled={isDisabled.value}
-				class="peer sr-only"
+				class="absolute inset-0 m-0 cursor-pointer appearance-none rounded-full outline-none disabled:cursor-not-allowed"
 				v-model={picked.value}
+				{...rest}
 			/>
-			<span class="flex items-center justify-center size-full rounded-full after:content-[''] after:block after:size-2 after:rounded-full after:bg-primary after:scale-0 after:transition-transform peer-checked:after:scale-100" />
-		</label>
+		</span>
 	);
 }
