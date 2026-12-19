@@ -1,11 +1,11 @@
 import { computed, defineOptions, inject, ref, watch } from "@uxfront/unframework";
-import { cleanChar } from "./otp";
+import { cleanChar, otpInputMode, slotLabel, slotSizeClasses } from "./otp";
 import { InputOTPContextKey, InputOTPValueKey, type InputOTPContext } from "./InputOTP.uf.tsx";
 
 export interface InputOTPSlotProps {
 	/** Index of the slot (0-based) */
 	index: number;
-	/** Whether to show an invalid state */
+	/** Marks this slot invalid. Set `invalid` on InputOTP to mark them all. */
 	invalid?: boolean;
 }
 
@@ -16,6 +16,7 @@ export default function InputOTPSlot({ index, invalid = false, ...rest }: InputO
 	const value = inject(InputOTPValueKey, empty);
 	const alone = computed((): InputOTPContext | undefined => undefined);
 	const otp = inject(InputOTPContextKey, alone);
+	const source = computed(() => otp.value?.pattern ?? "^[0-9]*$");
 	/** The slot's own binding: the field's character, which its input event reports to the field. */
 	const char = ref((value.value[index] ?? "").trim());
 
@@ -28,39 +29,45 @@ export default function InputOTPSlot({ index, invalid = false, ...rest }: InputO
 
 	// Keep only one valid character, as the field does with the same input.
 	function sanitize() {
-		char.value = cleanChar(char.value, otp.value?.pattern ?? "^[0-9]*$");
+		char.value = cleanChar(char.value, source.value);
 	}
 
 	return (
-		<div data-otp-slot-wrapper class="group relative">
+		<div class="group/otp-slot relative">
 			<input
 				type="text"
-				inputmode="numeric"
+				inputmode={otpInputMode(source.value)}
 				autocomplete="one-time-code"
 				disabled={otp.value?.disabled ?? false}
 				class={[
-					"relative w-10 h-12 text-center text-lg font-medium",
-					"bg-background border border-input rounded-md",
-					"transition-all duration-150",
-					"focus:z-10 focus:border-primary focus:ring-[3px] focus:ring-primary/10 focus:outline-none",
+					"relative text-center font-medium tabular-nums",
+					slotSizeClasses,
+					"bg-background border border-input rounded-md shadow-xs outline-none",
+					"transition-[color,border-color,box-shadow] duration-200 motion-reduce:transition-none",
+					"focus:z-10 focus:border-ring focus:ring-[3px] focus:ring-ring/30",
+					"aria-invalid:border-destructive-foreground aria-invalid:focus:ring-destructive-foreground/20",
 					"disabled:cursor-not-allowed disabled:opacity-50",
-					invalid ? "border-destructive focus:border-destructive focus:ring-destructive/10" : null,
 				]}
-				data-otp-slot
-				data-otp-index={index}
+				data-slot="input-otp-slot"
+				data-index={index}
 				data-filled={char.value ? "true" : undefined}
-				aria-label={`Digit ${index + 1}`}
-				aria-invalid={invalid ? "true" : undefined}
+				aria-label={slotLabel(index, source.value, otp.value?.length)}
+				aria-invalid={invalid || otp.value?.invalid ? "true" : undefined}
 				v-model={char.value}
 				onInput={() => sanitize()}
 				onFocus={(event) => (event.target as HTMLInputElement).select()}
 				{...rest}
 			/>
-			{char.value === "" ? (
-				<div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none opacity-0 group-focus-within:opacity-100">
-					<div class="w-px h-6 bg-foreground animate-pulse" />
-				</div>
-			) : null}
+			<div
+				class={[
+					"absolute inset-0 z-20 flex items-center justify-center pointer-events-none opacity-0 group-focus-within/otp-slot:opacity-100",
+					char.value === "" ? null : "hidden",
+				]}
+				data-slot="input-otp-caret"
+				aria-hidden="true"
+			>
+				<div class="w-px h-1/2 bg-foreground animate-pulse motion-reduce:animate-none" />
+			</div>
 		</div>
 	);
 }

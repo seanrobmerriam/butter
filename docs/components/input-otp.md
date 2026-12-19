@@ -3,11 +3,31 @@ title: Input OTP
 description: "A one-time-code field split into single-character slots."
 ---
 
-Give each slot its `index`. The `complete` event fires once every slot is filled.
+## Usage
+
+Give each slot its `index`. Typing moves to the next slot, Backspace and the arrow keys move back, and pasting a code fills the slots. The `complete` event fires once every slot is filled. `label` names the field for screen readers (default "One-time code").
 
 ::example{name="input-otp/usage"}
 
-A one-time-code field of InputOTPSlots (the `value` model). Typing fills a slot and moves to the next; Backspace in an empty slot clears the one before; arrows move between slots; a paste fills the slots from the focused one. Emits `complete` once every slot is filled.
+## Pattern
+
+`pattern` takes `digits` (the default, which opens a number pad on phones), `alphanumeric`, or a regex of your own. Characters that don't match are dropped.
+
+::example{name="input-otp/pattern"}
+
+## Sizes
+
+`size` takes the same names as Button: `xs`, `sm`, `default`, `lg` and `xl`.
+
+::example{name="input-otp/sizes"}
+
+## Invalid
+
+Set `invalid` on InputOTP to mark every slot, such as after a wrong code, or on one InputOTPSlot to mark only that slot.
+
+::example{name="input-otp/invalid"}
+
+A one-time-code field of InputOTPSlots (the `value` model). Typing fills a slot and moves to the next; Backspace in an empty slot clears the one before; arrows, Home and End move between slots; a paste fills the slots from the focused one. Emits `complete` once every slot is filled.
 
 ## Import
 
@@ -57,7 +77,7 @@ import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@butte
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -232,8 +252,560 @@ import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@butte
 
 :::
 
+## Pattern code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/react";
+
+export function Example() {
+  return (
+    <InputOTP maxLength={6} pattern="alphanumeric">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/vue";
+</script>
+
+<template>
+  <InputOTP :maxLength="6" pattern="alphanumeric">
+    <InputOTPGroup>
+      <InputOTPSlot :index="0" />
+      <InputOTPSlot :index="1" />
+      <InputOTPSlot :index="2" />
+      <InputOTPSlot :index="3" />
+      <InputOTPSlot :index="4" />
+      <InputOTPSlot :index="5" />
+    </InputOTPGroup>
+  </InputOTP>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/svelte";
+</script>
+
+<InputOTP maxLength={6} pattern="alphanumeric">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+**Solid**
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <InputOTP maxLength={6} pattern="alphanumeric">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <InputOTP maxLength={6} pattern="alphanumeric">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [InputOTP, InputOTPGroup, InputOTPSlot],
+  template: `
+    <uf-input-otp [maxLength]="6" pattern="alphanumeric">
+      <uf-input-otp-group>
+        <uf-input-otp-slot [index]="0" />
+        <uf-input-otp-slot [index]="1" />
+        <uf-input-otp-slot [index]="2" />
+        <uf-input-otp-slot [index]="3" />
+        <uf-input-otp-slot [index]="4" />
+        <uf-input-otp-slot [index]="5" />
+      </uf-input-otp-group>
+    </uf-input-otp>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/astro";
+---
+
+<InputOTP maxLength={6} pattern="alphanumeric">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+:::
+
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <InputOTP maxLength={4} size="sm">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+      <InputOTP maxLength={4} size="default">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+      <InputOTP maxLength={4} size="lg">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/vue";
+</script>
+
+<template>
+  <InputOTP :maxLength="4" size="sm">
+    <InputOTPGroup>
+      <InputOTPSlot :index="0" />
+      <InputOTPSlot :index="1" />
+      <InputOTPSlot :index="2" />
+      <InputOTPSlot :index="3" />
+    </InputOTPGroup>
+  </InputOTP>
+  <InputOTP :maxLength="4" size="default">
+    <InputOTPGroup>
+      <InputOTPSlot :index="0" />
+      <InputOTPSlot :index="1" />
+      <InputOTPSlot :index="2" />
+      <InputOTPSlot :index="3" />
+    </InputOTPGroup>
+  </InputOTP>
+  <InputOTP :maxLength="4" size="lg">
+    <InputOTPGroup>
+      <InputOTPSlot :index="0" />
+      <InputOTPSlot :index="1" />
+      <InputOTPSlot :index="2" />
+      <InputOTPSlot :index="3" />
+    </InputOTPGroup>
+  </InputOTP>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/svelte";
+</script>
+
+<InputOTP maxLength={4} size="sm">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+<InputOTP maxLength={4} size="default">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+<InputOTP maxLength={4} size="lg">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+**Solid**
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <InputOTP maxLength={4} size="sm">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+      <InputOTP maxLength={4} size="default">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+      <InputOTP maxLength={4} size="lg">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <InputOTP maxLength={4} size="sm">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+      <InputOTP maxLength={4} size="default">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+      <InputOTP maxLength={4} size="lg">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [InputOTP, InputOTPGroup, InputOTPSlot],
+  template: `
+    <uf-input-otp [maxLength]="4" size="sm">
+      <uf-input-otp-group>
+        <uf-input-otp-slot [index]="0" />
+        <uf-input-otp-slot [index]="1" />
+        <uf-input-otp-slot [index]="2" />
+        <uf-input-otp-slot [index]="3" />
+      </uf-input-otp-group>
+    </uf-input-otp>
+    <uf-input-otp [maxLength]="4" size="default">
+      <uf-input-otp-group>
+        <uf-input-otp-slot [index]="0" />
+        <uf-input-otp-slot [index]="1" />
+        <uf-input-otp-slot [index]="2" />
+        <uf-input-otp-slot [index]="3" />
+      </uf-input-otp-group>
+    </uf-input-otp>
+    <uf-input-otp [maxLength]="4" size="lg">
+      <uf-input-otp-group>
+        <uf-input-otp-slot [index]="0" />
+        <uf-input-otp-slot [index]="1" />
+        <uf-input-otp-slot [index]="2" />
+        <uf-input-otp-slot [index]="3" />
+      </uf-input-otp-group>
+    </uf-input-otp>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/astro";
+---
+
+<InputOTP maxLength={4} size="sm">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+<InputOTP maxLength={4} size="default">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+<InputOTP maxLength={4} size="lg">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+:::
+
+## Invalid code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/react";
+
+export function Example() {
+  return (
+    <InputOTP maxLength={4} invalid defaultValue="1234">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/vue";
+</script>
+
+<template>
+  <InputOTP :maxLength="4" invalid defaultValue="1234">
+    <InputOTPGroup>
+      <InputOTPSlot :index="0" />
+      <InputOTPSlot :index="1" />
+      <InputOTPSlot :index="2" />
+      <InputOTPSlot :index="3" />
+    </InputOTPGroup>
+  </InputOTP>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/svelte";
+</script>
+
+<InputOTP maxLength={4} invalid defaultValue="1234">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+**Solid**
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <InputOTP maxLength={4} invalid defaultValue="1234">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <InputOTP maxLength={4} invalid defaultValue="1234">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [InputOTP, InputOTPGroup, InputOTPSlot],
+  template: `
+    <uf-input-otp [maxLength]="4" [invalid]="true" defaultValue="1234">
+      <uf-input-otp-group>
+        <uf-input-otp-slot [index]="0" />
+        <uf-input-otp-slot [index]="1" />
+        <uf-input-otp-slot [index]="2" />
+        <uf-input-otp-slot [index]="3" />
+      </uf-input-otp-group>
+    </uf-input-otp>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/astro";
+---
+
+<InputOTP maxLength={4} invalid defaultValue="1234">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -247,6 +819,9 @@ The Astro version renders this component's initial state as static markup and sh
 | `maxLength` * | `number` | — | Maximum length of the OTP (number of slots) |
 | `pattern` | `string` | `"digits"` | "digits", "alphanumeric", or a regex of your own (default: digits) |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `invalid` | `boolean` | `false` | Marks every slot invalid, such as after a wrong code. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Slot size: xs, sm, default, lg or xl. |
+| `label` | `string` | `"One-time code"` | Names the group of slots for screen readers. |
 | `defaultValue` | `string` | `""` | Initial value, when the `value` model isn't bound. |
 | `name` | `string` | — | Name attribute for form submission |
 
@@ -283,7 +858,7 @@ Angular selector: `<uf-input-otp-separator>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `index` * | `number` | — | Index of the slot (0-based) |
-| `invalid` | `boolean` | `false` | Whether to show an invalid state |
+| `invalid` | `boolean` | `false` | Marks this slot invalid. Set `invalid` on InputOTP to mark them all. |
 
 \* Required.
 
