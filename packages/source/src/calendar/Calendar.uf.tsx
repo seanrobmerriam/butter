@@ -1,13 +1,23 @@
 import { computed, defineModel, ref, useTemplateRef, watch } from "@uxfront/unframework";
+import { buttonClasses } from "../button/styles";
+import HugeIcon from "../icon/HugeIcon.uf.tsx";
+import { ArrowLeft01Icon, ArrowRight01Icon } from "../icon/icons";
 import {
 	dayClasses,
 	dayOf,
 	focusDay,
+	isRtl,
+	keyShift,
 	monthGrid,
+	monthLabelClasses,
 	monthOf,
+	monthsClasses,
 	outsideBounds,
+	pick,
 	shiftDate,
+	stateOf,
 	todayISO,
+	weekdayClasses,
 	weekdayIndex,
 	weekdays,
 	type DayState,
@@ -32,13 +42,14 @@ export interface CalendarProps {
 	name?: string;
 }
 
-const navButton =
-	"absolute top-3 z-10 inline-flex size-7 items-center justify-center rounded-md border bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+// An outline icon Button, placed in the header's corners; the chevrons turn round right to left.
+const navButton = `${buttonClasses("outline", "xs", true)} absolute top-3 z-10 text-muted-foreground [&_svg]:rtl:rotate-180`;
 
 /**
  * A date picker grid. Dates are ISO strings. Arrows move by day and week, PageUp/PageDown by
  * month, Home/End to the week's ends, Enter or Space picks; picking the selected day again in
  * single mode clears it. In range mode the first pick starts a range and the second ends it.
+ * Today is marked with `aria-current="date"`. Left and right arrows follow right-to-left text.
  */
 export default function Calendar({
 	mode = "single",
@@ -74,19 +85,7 @@ export default function Calendar({
 	const liveLabel = computed(() => grid.value.map((month) => month.label).join(" – "));
 
 	function dayState(iso: string): DayState {
-		const start = mode === "range" ? from.value === iso : value.value === iso;
-		const end = mode === "range" && to.value !== "" && to.value === iso;
-		const inRange = mode === "range" && from.value !== "" && to.value !== "" && iso > from.value && iso < to.value;
-		return {
-			selected: start || end || inRange,
-			start,
-			end,
-			inRange,
-			today: iso === today.value,
-			disabled: outsideBounds(iso, min, max),
-			joinRight: mode === "range" && start && to.value !== "" && to.value !== iso,
-			joinLeft: mode === "range" && end && from.value !== iso,
-		};
+		return stateOf(iso, mode, value.value, from.value, to.value, today.value, min, max);
 	}
 
 	watch(
@@ -100,12 +99,11 @@ export default function Calendar({
 
 	function select(iso: string) {
 		if (outsideBounds(iso, min, max)) return;
-		if (mode === "single") value.value = value.value === iso ? "" : iso;
-		else if (!from.value || to.value || iso < from.value) {
-			from.value = iso;
-			to.value = "";
-		} else {
-			to.value = iso;
+		const next = pick(iso, mode, value.value, from.value, to.value);
+		if (mode === "single") value.value = next.value;
+		else {
+			from.value = next.from;
+			to.value = next.to;
 		}
 		focused.value = iso;
 	}
@@ -129,49 +127,57 @@ export default function Calendar({
 	}
 
 	function onKeydown(key: string) {
-		const offset = weekdayIndex(focusTarget.value, weekStartsOn);
-		if (key === "ArrowLeft") moveFocus(-1);
-		else if (key === "ArrowRight") moveFocus(1);
-		else if (key === "ArrowUp") moveFocus(-7);
-		else if (key === "ArrowDown") moveFocus(7);
-		else if (key === "PageUp") moveFocus(0, -1);
-		else if (key === "PageDown") moveFocus(0, 1);
-		else if (key === "Home") moveFocus(-offset);
-		else if (key === "End") moveFocus(6 - offset);
-		else if (key === "Enter" || key === " ") select(focusTarget.value);
+		if (key === "Enter" || key === " ") {
+			select(focusTarget.value);
+			return;
+		}
+		const shift = keyShift(key, weekdayIndex(focusTarget.value, weekStartsOn), isRtl(root.value));
+		if (shift) moveFocus(shift[0], shift[1]);
 	}
 
 	return (
-		<div ref={root} class="relative w-fit rounded-lg border bg-background p-3" data-calendar data-mode={mode}>
+		<div
+			ref={root}
+			class="relative w-fit rounded-lg border bg-background p-3"
+			data-slot="calendar"
+			data-mode={mode}
+			data-months={count.value}
+			data-min={min}
+			data-max={max}
+			data-week-starts-on={weekStartsOn}
+			data-locale={locale}
+			data-name={name}
+			data-value={mode === "single" ? value.value : undefined}
+			data-from={mode === "range" ? from.value : undefined}
+			data-to={mode === "range" ? to.value : undefined}
+		>
 			<button
 				type="button"
 				aria-label="Previous month"
-				class={[navButton, "left-3"]}
+				class={[navButton, "start-3"]}
+				data-slot="calendar-previous"
 				disabled={!canPrev.value}
 				onClick={() => (viewMonth.value = monthOf(firstMonth.value, -1))}
 			>
-				<svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-					<path d="m15 18-6-6 6-6" />
-				</svg>
+				<HugeIcon icon={ArrowLeft01Icon} />
 			</button>
 			<button
 				type="button"
 				aria-label="Next month"
-				class={[navButton, "right-3"]}
+				class={[navButton, "end-3"]}
+				data-slot="calendar-next"
 				disabled={!canNext.value}
 				onClick={() => (viewMonth.value = monthOf(firstMonth.value, 1))}
 			>
-				<svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-					<path d="m9 18 6-6-6-6" />
-				</svg>
+				<HugeIcon icon={ArrowRight01Icon} />
 			</button>
-			<span class="sr-only" aria-live="polite">
+			<span class="sr-only" aria-live="polite" data-slot="calendar-live">
 				{liveLabel.value}
 			</span>
 			<div
 				role="presentation"
-				class="flex flex-col gap-6 sm:flex-row"
-				data-calendar-months
+				class={monthsClasses}
+				data-slot="calendar-months"
 				onClick={(event) => onClick(event)}
 				onKeydown={(event) => {
 					if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", "Enter", " "].includes(event.key)) event.preventDefault();
@@ -180,7 +186,7 @@ export default function Calendar({
 			>
 				{grid.value.map((month) => (
 					<div key={month.key}>
-						<div class="flex h-7 items-center justify-center text-sm font-medium">{month.label}</div>
+						<div class={monthLabelClasses}>{month.label}</div>
 						<div role="grid" class="mt-3" aria-label={month.label}>
 							<div role="row" class="flex">
 								{headers.value.map((weekday) => (
@@ -188,7 +194,7 @@ export default function Calendar({
 										key={weekday.key}
 										role="columnheader"
 										aria-label={weekday.long}
-										class="flex size-8 items-center justify-center text-xs font-normal text-muted-foreground"
+										class={weekdayClasses}
 									>
 										{weekday.short}
 									</div>
@@ -201,7 +207,9 @@ export default function Calendar({
 											key={day.iso}
 											type="button"
 											role="gridcell"
+											data-slot="calendar-day"
 											data-calendar-day={day.iso}
+											aria-current={day.iso === today.value && !day.outside ? "date" : undefined}
 											aria-label={day.label}
 											aria-selected={dayState(day.iso).selected ? "true" : undefined}
 											disabled={dayState(day.iso).disabled || (day.outside && count.value > 1)}
@@ -217,9 +225,9 @@ export default function Calendar({
 					</div>
 				))}
 			</div>
-			{name && mode === "single" ? <input type="hidden" name={name} value={value.value} data-calendar-input /> : null}
-			{name && mode === "range" ? <input type="hidden" name={`${name}-from`} value={from.value} data-calendar-input-from /> : null}
-			{name && mode === "range" ? <input type="hidden" name={`${name}-to`} value={to.value} data-calendar-input-to /> : null}
+			{name && mode === "single" ? <input type="hidden" name={name} value={value.value} data-slot="calendar-value" /> : null}
+			{name && mode === "range" ? <input type="hidden" name={`${name}-from`} value={from.value} data-slot="calendar-from" /> : null}
+			{name && mode === "range" ? <input type="hidden" name={`${name}-to`} value={to.value} data-slot="calendar-to" /> : null}
 		</div>
 	);
 }

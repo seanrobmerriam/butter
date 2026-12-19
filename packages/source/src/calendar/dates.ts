@@ -113,20 +113,84 @@ export interface DayState {
 }
 
 const DAY_BASE =
-	"inline-flex size-8 items-center justify-center rounded-md text-sm font-normal transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+	"inline-flex size-8 items-center justify-center rounded-md text-sm font-normal tabular-nums outline-none transition-[color,background-color,box-shadow] duration-200 motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:relative focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
-/** A day button's classes. */
+/** A day button's classes. Range corners use logical sides, so ranges read right to left too. */
 export function dayClasses(state: DayState, outside: boolean, hiddenOutside: boolean): string {
 	if (outside && hiddenOutside) return `${DAY_BASE} invisible`;
 	const parts = [DAY_BASE];
 	if (state.start || state.end) parts.push("bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground");
 	else if (state.inRange) parts.push("rounded-none bg-accent text-accent-foreground");
-	else if (state.today) parts.push("bg-accent text-accent-foreground");
+	else if (state.today) parts.push("bg-accent text-accent-foreground font-medium");
 	else if (outside) parts.push("text-muted-foreground opacity-50");
-	if (state.joinRight) parts.push("rounded-r-none");
-	if (state.joinLeft) parts.push("rounded-l-none");
+	if (state.joinRight) parts.push("rounded-e-none");
+	if (state.joinLeft) parts.push("rounded-s-none");
 	if (state.disabled) parts.push("pointer-events-none opacity-30");
 	return parts.join(" ");
+}
+
+/** Classes shared by the Calendar and its Astro script, which redraws the months in the browser. */
+export const monthsClasses = "flex flex-col gap-6 sm:flex-row";
+export const monthLabelClasses = "flex h-7 items-center justify-center text-sm font-medium";
+export const weekdayClasses = "flex size-8 items-center justify-center text-xs font-normal text-muted-foreground";
+
+/** The day a key moves focus to, as days and months to shift by, or null for other keys. */
+export function keyShift(key: string, offset: number, rtl: boolean): [days: number, months: number] | null {
+	const back = rtl ? "ArrowRight" : "ArrowLeft";
+	const forward = rtl ? "ArrowLeft" : "ArrowRight";
+	if (key === back) return [-1, 0];
+	if (key === forward) return [1, 0];
+	if (key === "ArrowUp") return [-7, 0];
+	if (key === "ArrowDown") return [7, 0];
+	if (key === "PageUp") return [0, -1];
+	if (key === "PageDown") return [0, 1];
+	if (key === "Home") return [-offset, 0];
+	if (key === "End") return [6 - offset, 0];
+	return null;
+}
+
+/** Whether an element sits in right-to-left text. */
+export function isRtl(element: Element | null): boolean {
+	return element ? getComputedStyle(element).direction === "rtl" : false;
+}
+
+/** The state of a day, for the given mode and selection. */
+export function stateOf(
+	iso: string,
+	mode: "single" | "range",
+	value: string,
+	from: string,
+	to: string,
+	today: string,
+	min?: string,
+	max?: string,
+): DayState {
+	const start = mode === "range" ? from === iso : value === iso;
+	const end = mode === "range" && to !== "" && to === iso;
+	const inRange = mode === "range" && from !== "" && to !== "" && iso > from && iso < to;
+	return {
+		selected: start || end || inRange,
+		start,
+		end,
+		inRange,
+		today: iso === today,
+		disabled: outsideBounds(iso, min, max),
+		joinRight: mode === "range" && start && to !== "" && to !== iso,
+		joinLeft: mode === "range" && end && from !== iso,
+	};
+}
+
+/** The selection after picking `iso`. Single mode toggles; range mode starts, then ends a range. */
+export function pick(
+	iso: string,
+	mode: "single" | "range",
+	value: string,
+	from: string,
+	to: string,
+): { value: string; from: string; to: string } {
+	if (mode === "single") return { value: value === iso ? "" : iso, from, to };
+	if (!from || to || iso < from) return { value, from: iso, to: "" };
+	return { value, from, to: iso };
 }
 
 /** The day button that holds focus. */
