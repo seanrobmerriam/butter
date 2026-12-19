@@ -903,6 +903,22 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
           h("Input", { type: "search", placeholder: "Search…", disabled: true }),
         ],
       },
+      {
+        title: "Sizes",
+        description: "`size` matches Button's heights: `xs`, `sm`, `default`, `lg` or `xl`.",
+        tree: h("div", { class: "flex w-full max-w-sm flex-col gap-3" },
+          h("Input", { size: "xs", placeholder: "Extra small" }),
+          h("Input", { size: "sm", placeholder: "Small" }),
+          h("Input", { placeholder: "Default" }),
+          h("Input", { size: "lg", placeholder: "Large" }),
+          h("Input", { size: "xl", placeholder: "Extra large" }),
+        ),
+      },
+      {
+        title: "Invalid",
+        description: "Set `aria-invalid` to mark a value as wrong. Inside a `Field`, its `invalid` prop does this for you.",
+        tree: h("Input", { type: "email", placeholder: "you@example.com", "aria-invalid": "true" }),
+      },
     ],
   },
 
