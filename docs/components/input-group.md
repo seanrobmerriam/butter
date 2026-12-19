@@ -7,6 +7,12 @@ description: "Combines an input or textarea with addons such as icons, text and 
 
 ::example{name="input-group/usage"}
 
+## Text addons
+
+`InputGroupText` fits a prefix or suffix. Start addons come first and end addons last, wherever they sit in the markup.
+
+::example{name="input-group/text-addons"}
+
 ## Block layout
 
 With `layout="block"`, `block-start` and `block-end` addons sit above and below the control.
@@ -199,6 +205,141 @@ import { Search01Icon } from "@hugeicons/core-free-icons";
   <InputGroupInput placeholder="Search…" />
   <InputGroupAddon align="inline-end">
     <InputGroupButton>Go</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+:::
+
+## Text addons code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@butterui/react";
+
+export function Example() {
+  return (
+    <InputGroup>
+      <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+      <InputGroupInput placeholder="example" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupText>.com</InputGroupText>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@butterui/vue";
+</script>
+
+<template>
+  <InputGroup>
+    <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+    <InputGroupInput placeholder="example" />
+    <InputGroupAddon align="inline-end">
+      <InputGroupText>.com</InputGroupText>
+    </InputGroupAddon>
+  </InputGroup>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@butterui/svelte";
+</script>
+
+<InputGroup>
+  <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+  <InputGroupInput placeholder="example" />
+  <InputGroupAddon align="inline-end">
+    <InputGroupText>.com</InputGroupText>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+**Solid**
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <InputGroup>
+      <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+      <InputGroupInput placeholder="example" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupText>.com</InputGroupText>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <InputGroup>
+      <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+      <InputGroupInput placeholder="example" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupText>.com</InputGroupText>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [InputGroup, InputGroupAddon, InputGroupInput, InputGroupText],
+  template: `
+    <uf-input-group>
+      <uf-input-group-addon>
+        <uf-input-group-text>https://</uf-input-group-text>
+      </uf-input-group-addon>
+      <uf-input-group-input placeholder="example" />
+      <uf-input-group-addon align="inline-end">
+        <uf-input-group-text>.com</uf-input-group-text>
+      </uf-input-group-addon>
+    </uf-input-group>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@butterui/astro";
+---
+
+<InputGroup>
+  <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+  <InputGroupInput placeholder="example" />
+  <InputGroupAddon align="inline-end">
+    <InputGroupText>.com</InputGroupText>
   </InputGroupAddon>
 </InputGroup>
 ```

@@ -1,56 +1,48 @@
-/* The group's parts are other components, so these rules are global, keyed by data attributes. */
+/* The group's parts are other components, so these rules are global, keyed by data attributes.
+   They use descendant selectors rather than child ones, since in Angular each part sits inside its
+   component's host element. */
 
-/* Container focus ring when the control is focused */
-:global([data-input-group]:has([data-slot="input-group-control"]:focus)),
-:global([data-input-group]:has([data-popover] [data-slot="input-group-control"]:focus)) {
-	box-shadow: 0 0 0 3px oklch(var(--primary) / 0.1);
+/* The group draws the border and the focus ring: controls inside it draw none */
+:global([data-slot="input-group"]:has([data-slot="input-group-control"]:focus)) {
+	border-color: var(--color-ring);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ring) 30%, transparent);
 }
-
-/* The group draws the border: controls inside it draw none */
-:global([data-input-group] > [data-slot="input-group-control"]),
-:global([data-input-group][data-layout="inline"] > [data-popover] [data-slot="input-group-control"]) {
+:global([data-slot="input-group"]:has([data-slot="input-group-control"][aria-invalid="true"])) {
+	border-color: var(--color-destructive-foreground);
+}
+:global([data-slot="input-group"]:has([data-slot="input-group-control"][aria-invalid="true"]:focus)) {
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-destructive-foreground) 20%, transparent);
+}
+:global([data-slot="input-group"]:has([data-slot="input-group-control"]:disabled)) {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+:global([data-slot="input-group"] [data-slot="input-group-control"]) {
 	border: none;
 	border-radius: 0;
 	box-shadow: none;
 }
-:global([data-input-group] > [data-slot="input-group-control"]:focus),
-:global([data-input-group][data-layout="inline"] > [data-popover] [data-slot="input-group-control"]:focus) {
+:global([data-slot="input-group"] [data-slot="input-group-control"]:focus) {
 	box-shadow: none;
 	outline: none;
 }
 
-/* Inline layout: outer corners follow the group's radius */
-:global([data-input-group][data-layout="inline"] > *:first-child) {
-	border-top-left-radius: calc(0.375rem - 1px);
-	border-bottom-left-radius: calc(0.375rem - 1px);
-}
-:global([data-input-group][data-layout="inline"] > *:last-child) {
-	border-top-right-radius: calc(0.375rem - 1px);
-	border-bottom-right-radius: calc(0.375rem - 1px);
-}
-:global([data-input-group][data-layout="inline"] > [data-input-group-addon][data-align="inline-start"]) {
+/* Inline layout: start addons come first and end addons last, whatever their order in the markup */
+:global([data-slot="input-group"][data-layout="inline"] [data-slot="input-group-addon"][data-align="inline-start"]) {
 	order: -1;
-	border-right: 1px solid oklch(var(--border));
+	border-inline-end: 1px solid var(--color-border);
 }
-:global([data-input-group][data-layout="inline"] > [data-input-group-addon][data-align="inline-end"]) {
+:global([data-slot="input-group"][data-layout="inline"] [data-slot="input-group-addon"][data-align="inline-end"]) {
 	order: 1;
-	border-left: 1px solid oklch(var(--border));
+	border-inline-start: 1px solid var(--color-border);
 }
 
 /* Block layout */
-:global([data-input-group][data-layout="block"] > *:first-child) {
-	border-top-left-radius: calc(0.375rem - 1px);
-	border-top-right-radius: calc(0.375rem - 1px);
-}
-:global([data-input-group][data-layout="block"] > *:last-child) {
-	border-bottom-left-radius: calc(0.375rem - 1px);
-	border-bottom-right-radius: calc(0.375rem - 1px);
-}
-:global([data-input-group][data-layout="block"] > [data-input-group-addon][data-align="block-start"]) {
+:global([data-slot="input-group"][data-layout="block"] [data-slot="input-group-addon"][data-align="block-start"]) {
 	order: -1;
-	border-bottom: 1px solid oklch(var(--border));
+	border-bottom: 1px solid var(--color-border);
 }
-:global([data-input-group][data-layout="block"] > [data-input-group-addon][data-align="block-end"]) {
+:global([data-slot="input-group"][data-layout="block"] [data-slot="input-group-addon"][data-align="block-end"]) {
 	order: 1;
-	border-top: 1px solid oklch(var(--border));
+	border-top: 1px solid var(--color-border);
 }

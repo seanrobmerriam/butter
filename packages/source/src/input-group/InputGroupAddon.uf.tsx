@@ -15,7 +15,7 @@ export default function InputGroupAddon({ align = "inline-start" }: InputGroupAd
 				"flex items-center gap-1 text-muted-foreground",
 				align === "inline-start" || align === "inline-end" ? "px-3" : "px-3 py-2",
 			]}
-			data-input-group-addon
+			data-slot="input-group-addon"
 			data-align={align}
 		>
 			{slots.default?.()}

@@ -935,6 +935,15 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
         ),
       },
       {
+        title: "Text addons",
+        description: "`InputGroupText` fits a prefix or suffix. Start addons come first and end addons last, wherever they sit in the markup.",
+        tree: h("InputGroup", {},
+          h("InputGroupAddon", {}, h("InputGroupText", {}, "https://")),
+          h("InputGroupInput", { placeholder: "example" }),
+          h("InputGroupAddon", { align: "inline-end" }, h("InputGroupText", {}, ".com")),
+        ),
+      },
+      {
         title: "Block layout",
         description: "With `layout=\"block\"`, `block-start` and `block-end` addons sit above and below the control.",
         tree: h("InputGroup", { layout: "block" },
