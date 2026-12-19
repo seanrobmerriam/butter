@@ -421,7 +421,7 @@ import { Progress } from "@butterui/astro";
 | --- | --- | --- | --- |
 | `value` | `number` | — | How far the task is, from 0 to `max`. Leave it out while that isn't known, and the bar slides back and forth. |
 | `max` | `number` | `100` | The value that means done. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The bar's thickness. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The bar's thickness. |
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info"` | `"default"` | The bar's colour. |
 
 Takes no children.
