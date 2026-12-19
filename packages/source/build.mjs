@@ -144,6 +144,20 @@ for (const framework of trees.keys()) {
   fs.cpSync(shared, path.join(target, "shared"), { recursive: true });
   fs.copyFileSync(path.join(root, "theme.css"), path.join(packages, framework, "theme.css"));
 }
+
+// 6. Angular's compiled templates escape `&` (as `&amp;` in static attributes, `\u0026` in bound
+// expressions), so Tailwind, which scans dist/ through styles.css, can't read classes such as
+// `[&_svg]:size-4` there. A copy of the build with them unescaped, beside it, lets it find them.
+const angularDist = path.join(packages, "angular", "dist");
+if (fs.existsSync(angularDist)) {
+  const bundles = fs.readdirSync(path.join(angularDist, "fesm2022")).filter((name) => name.endsWith(".mjs"));
+  const text = bundles
+    .map((name) => fs.readFileSync(path.join(angularDist, "fesm2022", name), "utf8"))
+    .join("\n")
+    .replaceAll("&amp;", "&")
+    .replace(/\\+u0026/g, "&");
+  fs.writeFileSync(path.join(angularDist, "tailwind-classes.txt"), text);
+}
 console.log(`Wrote ${[...trees.keys()].join(", ")} to packages/*/dist`);
 
 /** Writes one compiled file, with its source map beside it, as `unframework build` does. */
