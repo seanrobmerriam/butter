@@ -304,6 +304,18 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
         },
         tree: h("Breadcrumb", { items: v("items") }),
       },
+      {
+        title: "Custom separator",
+        description: "Replace the arrow with the `separator` slot.",
+        data: {
+          items: `[
+  { label: "Home", href: "/" },
+  { label: "Components", href: "/docs/components/" },
+  { label: "Breadcrumb" },
+]`,
+        },
+        tree: h("Breadcrumb", { items: v("items") }, slot("separator", h("span", {}, "/"))),
+      },
     ],
     extra: `\`BreadcrumbLink\`, \`BreadcrumbPage\` and \`BreadcrumbEllipsis\` are building blocks for Breadcrumb's \`item\` slot, which receives \`{ item, index, current }\` for each item. See [slots](/docs/framework-conventions/#slots) for how to pass a slot in each framework.`,
   },

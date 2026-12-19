@@ -7,7 +7,11 @@ export interface BreadcrumbLinkProps {
 export default function BreadcrumbLink({ href }: BreadcrumbLinkProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<a href={href} class="transition-colors hover:text-foreground">
+		<a
+			href={href}
+			class="rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+			data-slot="breadcrumb-link"
+		>
 			{slots.default?.()}
 		</a>
 	);
