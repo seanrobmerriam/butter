@@ -1,17 +1,29 @@
 import { computed } from "@uxfront/unframework";
 
+export type RatingSize = "xs" | "sm" | "default" | "lg" | "xl";
+
 export interface RatingProps {
 	/** Rating value; fractions render partially filled stars (e.g. 4.5). */
 	value: number;
 	max?: number;
 	/** Custom accessible label. Defaults to "Rated {value} out of {max}". */
 	label?: string;
+	size?: RatingSize;
 }
+
+const sizeStyles: Record<RatingSize, string> = {
+	xs: "[&_svg]:size-3",
+	sm: "[&_svg]:size-3.5",
+	default: "[&_svg]:size-4",
+	lg: "[&_svg]:size-5",
+	xl: "[&_svg]:size-6",
+};
 
 const starPath =
 	"M12 2l2.917 6.256 6.855.834-5.056 4.702 1.325 6.774L12 17.207l-6.041 3.359 1.325-6.774-5.056-4.702 6.855-.834L12 2z";
 
-export default function Rating({ value, max = 5, label }: RatingProps) {
+/** A read-only star rating. A partial star fills from the start side, so right to left in RTL pages. */
+export default function Rating({ value, max = 5, label, size = "default" }: RatingProps) {
 	const clamped = computed(() => Math.max(0, Math.min(value, max)));
 	// Per-star fill fraction: 1 = full, 0 = empty, in between = partial
 	const stars = computed(() =>
@@ -20,10 +32,10 @@ export default function Rating({ value, max = 5, label }: RatingProps) {
 
 	return (
 		<div
-			class="inline-flex items-center gap-0.5 [&_svg]:size-4"
+			class={["inline-flex items-center gap-0.5", sizeStyles[size]]}
 			role="img"
 			aria-label={label ?? `Rated ${clamped.value} out of ${max}`}
-			data-rating
+			data-slot="rating"
 		>
 			{stars.value.map((star) => (
 				<span key={star.index} class="relative shrink-0">

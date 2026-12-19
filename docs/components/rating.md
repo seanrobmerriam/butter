@@ -3,9 +3,19 @@ title: Rating
 description: "A read-only star rating, including partial stars."
 ---
 
+## Usage
+
 Fractional values fill part of a star. Screen readers announce the `label`, or “Rated 3.5 out of 5”.
 
 ::example{name="rating/usage"}
+
+## Sizes
+
+`size` is `xs`, `sm`, `default`, `lg` or `xl`. `max` sets the number of stars.
+
+::example{name="rating/sizes"}
+
+A read-only star rating. A partial star fills from the start side, so right to left in RTL pages.
 
 ## Import
 
@@ -55,7 +65,7 @@ import { Rating } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -146,6 +156,125 @@ import { Rating } from "@butterui/astro";
 
 :::
 
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Rating } from "@butterui/react";
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <Rating value={4} size="xs" />
+      <Rating value={4} />
+      <Rating value={7.5} max={10} size="xl" />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Rating } from "@butterui/vue";
+</script>
+
+<template>
+  <div class="flex flex-col items-center gap-3">
+    <Rating :value="4" size="xs" />
+    <Rating :value="4" />
+    <Rating :value="7.5" :max="10" size="xl" />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Rating } from "@butterui/svelte";
+</script>
+
+<div class="flex flex-col items-center gap-3">
+  <Rating value={4} size="xs" />
+  <Rating value={4} />
+  <Rating value={7.5} max={10} size="xl" />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Rating } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <div class="flex flex-col items-center gap-3">
+      <Rating value={4} size="xs" />
+      <Rating value={4} />
+      <Rating value={7.5} max={10} size="xl" />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Rating } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex flex-col items-center gap-3">
+      <Rating value={4} size="xs" />
+      <Rating value={4} />
+      <Rating value={7.5} max={10} size="xl" />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Rating } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Rating],
+  template: `
+    <div class="flex flex-col items-center gap-3">
+      <uf-rating [value]="4" size="xs" />
+      <uf-rating [value]="4" />
+      <uf-rating [value]="7.5" [max]="10" size="xl" />
+    </div>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Rating } from "@butterui/astro";
+---
+
+<div class="flex flex-col items-center gap-3">
+  <Rating value={4} size="xs" />
+  <Rating value={4} />
+  <Rating value={7.5} max={10} size="xl" />
+</div>
+```
+
+:::
+
 ## API reference
 
 ### Props
@@ -155,6 +284,7 @@ import { Rating } from "@butterui/astro";
 | `value` * | `number` | — | Rating value; fractions render partially filled stars (e.g. 4.5). |
 | `max` | `number` | `5` | The number of stars. |
 | `label` | `string` | — | Custom accessible label. Defaults to "Rated {value} out of {max}". |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 
 \* Required.
 

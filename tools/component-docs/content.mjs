@@ -1333,6 +1333,15 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
         description: "Fractional values fill part of a star. Screen readers announce the `label`, or “Rated 3.5 out of 5”.",
         tree: h("Rating", { value: 3.5 }),
       },
+      {
+        title: "Sizes",
+        description: "`size` is `xs`, `sm`, `default`, `lg` or `xl`. `max` sets the number of stars.",
+        tree: h("div", { class: "flex flex-col items-center gap-3" },
+          h("Rating", { value: 4, size: "xs" }),
+          h("Rating", { value: 4 }),
+          h("Rating", { value: 7.5, max: 10, size: "xl" }),
+        ),
+      },
     ],
   },
 
