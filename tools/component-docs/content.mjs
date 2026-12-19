@@ -1525,10 +1525,20 @@ The pulse stops for users who turn on reduced motion.`,
         description: "The value is an array with one number per thumb.",
         tree: [
           h("Slider", { defaultValue: e("[50]"), max: 100, step: 1, "aria-label": "Volume" }),
-          h("Slider", { defaultValue: e("[20, 80]"), name: "price", "aria-label": "Price range" }),
+          h("Slider", { defaultValue: e("[20, 80]"), name: "price", "aria-label": "Price range", thumbLabels: e('["Minimum price", "Maximum price"]') }),
         ],
       },
+      {
+        title: "Sizes",
+        description: "`size` sets the track and thumb: `xs`, `sm`, `default`, `lg` or `xl`.",
+        tree: h("div", { class: "flex w-full flex-col gap-6" },
+          h("Slider", { defaultValue: e("[30]"), size: "xs", "aria-label": "Extra small" }),
+          h("Slider", { defaultValue: e("[50]"), "aria-label": "Default" }),
+          h("Slider", { defaultValue: e("[70]"), size: "xl", "aria-label": "Extra large" }),
+        ),
+      },
     ],
+    extra: "`thumbLabels` names each thumb for screen readers. The Astro version's slider dispatches a `valuechange` event with `{ value }`.",
   },
 
   spinner: {
