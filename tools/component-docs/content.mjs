@@ -990,7 +990,7 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "Scrolls its content horizontally in a continuous loop.",
     examples: [
       {
-        description: "`duration` is the seconds one loop takes. Motion stops for users who prefer reduced motion.",
+        description: "`duration` is the seconds one loop takes. It pauses while the pointer is over it or focus is inside it; set `paused` to stop it from your own control. For users who prefer reduced motion, it stands still and wraps its items instead.",
         tree: h("Marquee", { duration: 20, gap: 48 },
           h("span", {}, "Astro"),
           h("span", {}, "React"),
@@ -999,6 +999,17 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
           h("span", {}, "Solid"),
           h("span", {}, "Qwik"),
           h("span", {}, "Angular"),
+        ),
+      },
+      {
+        title: "Direction",
+        description: "`direction=\"right\"` runs the loop the other way. `fade` masks the edges; turn it off for a hard edge.",
+        tree: h("Marquee", { direction: "right", fade: false, duration: 25 },
+          h("span", { class: "rounded-full border px-3 py-1 text-sm" }, "Fast"),
+          h("span", { class: "rounded-full border px-3 py-1 text-sm" }, "Accessible"),
+          h("span", { class: "rounded-full border px-3 py-1 text-sm" }, "Themeable"),
+          h("span", { class: "rounded-full border px-3 py-1 text-sm" }, "Seven frameworks"),
+          h("span", { class: "rounded-full border px-3 py-1 text-sm" }, "Open source"),
         ),
       },
     ],
