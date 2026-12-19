@@ -675,17 +675,77 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
     summary: "A placeholder for when there's nothing to show yet, with a hint about what to do next.",
     examples: [
       {
+        description: "Put `EmptyMedia`, `EmptyTitle` and `EmptyDescription` in an `EmptyHeader`, then any actions in `EmptyContent`. Give `EmptyTitle` a `level` to make it a heading for screen readers.",
         icons: ["InboxIcon"],
         tree: h("Empty", {},
           h("EmptyHeader", {},
             h("EmptyMedia", { variant: "icon" }, h("HugeIcon", { icon: v("InboxIcon") })),
-            h("EmptyTitle", {}, "No messages"),
+            h("EmptyTitle", { level: 3 }, "No messages"),
             h("EmptyDescription", {}, "When someone writes to you, it shows up here."),
           ),
           h("EmptyContent", {}, h("Button", {}, "Compose")),
         ),
       },
+      {
+        title: "Outline",
+        description: "`outline` draws a dashed border around the area, as for an empty list or a place to drop files.",
+        icons: ["FolderAddIcon"],
+        tree: h("Empty", { outline: true, class: "max-w-md" },
+          h("EmptyHeader", {},
+            h("EmptyMedia", { variant: "icon" }, h("HugeIcon", { icon: v("FolderAddIcon") })),
+            h("EmptyTitle", {}, "No projects yet"),
+            h("EmptyDescription", {}, "Create a project to start organising your work."),
+          ),
+          h("EmptyContent", {},
+            h("Button", { size: "sm" }, "New project"),
+            h("Button", { size: "sm", variant: "outline" }, "Import"),
+          ),
+        ),
+      },
+      {
+        title: "Sizes",
+        description: "`size` scales the padding, the icon and the text together: `xs`, `sm`, `default`, `lg` or `xl`.",
+        icons: ["Search01Icon"],
+        tree: h("div", { class: "flex w-full flex-wrap items-start justify-center gap-4" },
+          h("Empty", { size: "sm", outline: true, class: "w-56" },
+            h("EmptyHeader", {},
+              h("EmptyMedia", { variant: "icon" }, h("HugeIcon", { icon: v("Search01Icon") })),
+              h("EmptyTitle", {}, "No results"),
+              h("EmptyDescription", {}, "Try another search."),
+            ),
+          ),
+          h("Empty", { size: "lg", outline: true, class: "w-72" },
+            h("EmptyHeader", {},
+              h("EmptyMedia", { variant: "icon" }, h("HugeIcon", { icon: v("Search01Icon") })),
+              h("EmptyTitle", {}, "No results"),
+              h("EmptyDescription", {}, "Try another search."),
+            ),
+          ),
+        ),
+      },
+      {
+        title: "With an image",
+        description: "The `default` media variant shows its content as it is, such as an illustration.",
+        tree: h("Empty", {},
+          h("EmptyHeader", {},
+            h("EmptyMedia", {}, h("img", { src: "/examples/mountain-lake.svg", alt: "", class: "h-24 rounded-lg" })),
+            h("EmptyTitle", {}, "Nothing planned"),
+            h("EmptyDescription", {}, "Your trips will show up here once you book one."),
+          ),
+          h("EmptyContent", {}, h("Button", { variant: "outline" }, "Plan a trip")),
+        ),
+      },
     ],
+    extra: `## Parts
+
+| Part | What it is |
+| --- | --- |
+| \`Empty\` | The centred area. Sets the size and the optional dashed outline. |
+| \`EmptyHeader\` | Stacks the media, title and description. |
+| \`EmptyMedia\` | An icon in a muted circle (\`variant="icon"\`) or any content, such as an image. |
+| \`EmptyTitle\` | A short title. Give it a \`level\` to make it a heading. |
+| \`EmptyDescription\` | Muted text saying what to do next. |
+| \`EmptyContent\` | Buttons or links below the header. |`,
   },
 
   field: {

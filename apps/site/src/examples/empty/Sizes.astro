@@ -1,0 +1,21 @@
+---
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, HugeIcon } from "@butterui/astro";
+import { Search01Icon } from "@hugeicons/core-free-icons";
+---
+
+<div class="flex w-full flex-wrap items-start justify-center gap-4">
+  <Empty size="sm" outline class="w-56">
+    <EmptyHeader>
+      <EmptyMedia variant="icon"><HugeIcon icon={Search01Icon} /></EmptyMedia>
+      <EmptyTitle>No results</EmptyTitle>
+      <EmptyDescription>Try another search.</EmptyDescription>
+    </EmptyHeader>
+  </Empty>
+  <Empty size="lg" outline class="w-72">
+    <EmptyHeader>
+      <EmptyMedia variant="icon"><HugeIcon icon={Search01Icon} /></EmptyMedia>
+      <EmptyTitle>No results</EmptyTitle>
+      <EmptyDescription>Try another search.</EmptyDescription>
+    </EmptyHeader>
+  </Empty>
+</div>
