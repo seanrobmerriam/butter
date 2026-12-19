@@ -22,17 +22,30 @@ export interface SelectProps {
 	required?: boolean;
 	/** Shown, disabled, while no option is chosen. */
 	placeholder?: string;
+	/** Height, padding and text size, matching Input's. */
+	size?: SelectSize;
 }
 
+export type SelectSize = "xs" | "sm" | "default" | "lg" | "xl";
+
 const classes = [
-	"flex h-10 w-full items-center justify-between rounded-lg border border-input bg-background px-3 py-2 text-sm",
-	"ring-offset-background",
-	"placeholder:text-muted-foreground",
-	"focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-	"aria-invalid:border-destructive aria-invalid:focus:ring-destructive",
-	"disabled:cursor-not-allowed disabled:opacity-50",
-	"[&>span]:line-clamp-1",
+	"block w-full rounded-md border border-input bg-background leading-tight",
+	"transition-[color,border-color,box-shadow] duration-200 ease-in-out motion-reduce:transition-none",
+	"focus:z-10 focus:border-ring focus:ring-[3px] focus:ring-ring/30 focus:outline-none",
+	"aria-invalid:border-destructive-foreground focus:aria-invalid:border-destructive-foreground focus:aria-invalid:ring-destructive-foreground/20",
+	"disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50",
+	// While the placeholder is chosen, the field shows it muted; the options keep the text colour.
+	"has-[option[value='']:checked]:text-muted-foreground [&_option]:text-foreground",
 ].join(" ");
+
+// Heights match Input's. The browser draws the arrow, in the page's colour scheme.
+const sizeStyles: Record<SelectSize, string> = {
+	xs: "h-7 px-2 text-xs",
+	sm: "h-8 px-2.5 text-sm",
+	default: "h-9 px-3 text-sm",
+	lg: "h-10 px-3.5 text-base",
+	xl: "h-11 px-4 text-base",
+};
 
 /**
  * A native <select>. Its options are data rather than child components, since a <select> can only
@@ -45,11 +58,19 @@ export default function Select({
 	disabled = false,
 	required = false,
 	placeholder,
+	size = "default",
 }: SelectProps) {
 	/** The chosen option's value: `""` selects the placeholder. */
 	const value = defineModel<string>("value", { default: "" });
 	return (
-		<select name={name} disabled={disabled} required={required} class={classes} v-model={value.value}>
+		<select
+			name={name}
+			disabled={disabled}
+			required={required}
+			class={[classes, sizeStyles[size]]}
+			data-slot="select"
+			v-model={value.value}
+		>
 			{placeholder ? (
 				<option value="" disabled>
 					{placeholder}

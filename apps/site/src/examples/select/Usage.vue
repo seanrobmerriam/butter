@@ -17,5 +17,5 @@ const groups = [
 </script>
 
 <template>
-  <Select name="food" placeholder="Pick one" :groups="groups" />
+  <Select name="food" placeholder="Pick one" :groups="groups" class="max-w-xs" />
 </template>
