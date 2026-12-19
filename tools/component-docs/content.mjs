@@ -236,13 +236,38 @@ export const CONTENT = {
     summary: "A full-width strip for site-wide announcements, optionally dismissible and pinned to the viewport.",
     examples: [
       {
-        description: "With a `storageKey`, a dismissed banner stays hidden on later visits.",
+        description: "With a `storageKey`, a dismissed banner stays hidden on later visits. Such a banner shows once the page's script has checked it wasn't dismissed, so it never flashes on screen first. `dismissLabel` names the close button for screen readers.",
         tree: h("Banner", { dismissible: true, storageKey: "launch-2026", variant: "muted" },
           "Butter UI 1.0 is here.",
           slot("actions", h("Button", { size: "sm", variant: "link", href: "/blog/launch" }, "Read the announcement")),
         ),
       },
+      {
+        title: "Variants",
+        description: "`default`, `muted`, `dark` and `outline`, plus Alert's tones (`destructive`, `success`, `warning`, `info`), each with a `-solid` version.",
+        tree: h("div", { class: "flex w-full flex-col gap-2" },
+          h("Banner", { variant: "default" }, "New: dark mode for every component."),
+          h("Banner", { variant: "muted" }, "Docs moved to a new address."),
+          h("Banner", { variant: "dark" }, "Black Friday: 40% off Pro."),
+          h("Banner", { variant: "outline" }, "Scheduled maintenance on Sunday."),
+          h("Banner", { variant: "warning" }, "Your trial ends in 3 days."),
+          h("Banner", { variant: "info-solid" }, "Version 2.0 is out."),
+        ),
+      },
+      {
+        title: "Floating",
+        description: "`floating` lifts the banner off the edge with margins, rounded corners and a shadow, pinned to the bottom unless `position` is `top`. `align` places it: `stretch` (the default), `start`, `center` or `end`. This preview keeps it inside the box.",
+        tree: h("div", { class: "relative h-36 w-full overflow-hidden rounded-lg border border-dashed [transform:translateZ(0)]" },
+          h("Banner", { floating: true, align: "end", dismissible: true, variant: "dark" },
+            "We use cookies to keep you signed in.",
+            slot("actions", h("Button", { size: "sm", variant: "secondary" }, "OK")),
+          ),
+        ),
+      },
     ],
+    extra: `## Pinned banners
+
+With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the window and covers what's beneath it. Leave room for it, such as with padding on the page's top or bottom that matches the banner's height.`,
   },
 
   breadcrumb: {
