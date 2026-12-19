@@ -1,0 +1,14 @@
+---
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@butterui/astro";
+---
+
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia>
+      <img src="/examples/mountain-lake.svg" alt="" class="h-24 rounded-lg" />
+    </EmptyMedia>
+    <EmptyTitle>Nothing planned</EmptyTitle>
+    <EmptyDescription>Your trips will show up here once you book one.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent><Button variant="outline">Plan a trip</Button></EmptyContent>
+</Empty>
