@@ -1,11 +1,19 @@
 import HugeIcon from "../icon/HugeIcon.uf.tsx";
 import { MoreHorizontalIcon } from "../icon/icons";
+import { ellipsisSizes } from "./pages";
+import type { PaginationSize } from "./PaginationLink.uf.tsx";
 
-export default function PaginationEllipsis() {
+export interface PaginationEllipsisProps {
+	size?: PaginationSize;
+	/** Read by screen readers in place of the skipped pages. */
+	label?: string;
+}
+
+export default function PaginationEllipsis({ size = "default", label = "More pages" }: PaginationEllipsisProps) {
 	return (
-		<span class="flex size-9 items-center justify-center">
-			<HugeIcon icon={MoreHorizontalIcon} class="size-4" />
-			<span class="sr-only">More pages</span>
+		<span class={["flex items-center justify-center", ellipsisSizes[size]]} data-slot="pagination-ellipsis">
+			<HugeIcon icon={MoreHorizontalIcon} />
+			<span class="sr-only">{label}</span>
 		</span>
 	);
 }

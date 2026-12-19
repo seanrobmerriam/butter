@@ -3,9 +3,23 @@ title: Pagination
 description: "Page navigation with previous and next links and the pages around the current one."
 ---
 
+## Usage
+
 With `href`, pages are links, `{page}` in it replaced by each page's number; without it they're buttons that update the `page` model. `siblings` sets how many pages show on each side of the current one before an ellipsis.
 
 ::example{name="pagination/usage"}
+
+## Buttons
+
+Without `href`, the pages are buttons that set the `page` model. Previous and next are disabled at either end.
+
+::example{name="pagination/buttons"}
+
+## Sizes
+
+`size` takes Button's sizes: `xs`, `sm`, `default`, `lg` or `xl`.
+
+::example{name="pagination/sizes"}
 
 Page navigation: previous, the pages around the current one, and next. The list is built here, since a list item must be the list's own child (a component's host element can't sit between).
 
@@ -57,7 +71,7 @@ import { Pagination, PaginationEllipsis, PaginationLink, PaginationNext, Paginat
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -148,10 +162,213 @@ import { Pagination } from "@butterui/astro";
 
 :::
 
-`PaginationLink`, `PaginationPrevious`, `PaginationNext` and `PaginationEllipsis` are the pieces Pagination renders, exported for building a custom pager.
+## Buttons code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Pagination } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Pagination total={8} />
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Pagination } from "@butterui/vue";
+</script>
+
+<template>
+  <Pagination :total="8" />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Pagination } from "@butterui/svelte";
+</script>
+
+<Pagination total={8} />
+```
+
+**Solid**
+
+```tsx
+import { Pagination } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Pagination total={8} />
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Pagination } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Pagination total={8} />
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Pagination } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Pagination],
+  template: `
+    <uf-pagination [total]="8" />
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Pagination } from "@butterui/astro";
+---
+
+<Pagination total={8} />
+```
+
+:::
+
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Pagination } from "@butterui/react";
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Pagination total={5} size="xs" href="#{page}" />
+      <Pagination total={5} size="lg" href="#{page}" />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Pagination } from "@butterui/vue";
+</script>
+
+<template>
+  <div class="flex flex-col gap-4">
+    <Pagination :total="5" size="xs" href="#{page}" />
+    <Pagination :total="5" size="lg" href="#{page}" />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Pagination } from "@butterui/svelte";
+</script>
+
+<div class="flex flex-col gap-4">
+  <Pagination total={5} size="xs" href={"#{page}"} />
+  <Pagination total={5} size="lg" href={"#{page}"} />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Pagination } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <div class="flex flex-col gap-4">
+      <Pagination total={5} size="xs" href="#{page}" />
+      <Pagination total={5} size="lg" href="#{page}" />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Pagination } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex flex-col gap-4">
+      <Pagination total={5} size="xs" href="#{page}" />
+      <Pagination total={5} size="lg" href="#{page}" />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Pagination } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Pagination],
+  template: `
+    <div class="flex flex-col gap-4">
+      <uf-pagination [total]="5" size="xs" href="#{page}" />
+      <uf-pagination [total]="5" size="lg" href="#{page}" />
+    </div>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Pagination } from "@butterui/astro";
+---
+
+<div class="flex flex-col gap-4">
+  <Pagination total={5} size="xs" href="#{page}" />
+  <Pagination total={5} size="lg" href="#{page}" />
+</div>
+```
+
+:::
+
+`PaginationLink`, `PaginationPrevious`, `PaginationNext` and `PaginationEllipsis` are the pieces Pagination renders, exported for building a custom pager. The Astro version's page buttons dispatch a `pagechange` event on the nav, with `{ page }`.
 
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -165,6 +382,8 @@ The Astro version renders this component's initial state as static markup and sh
 | `total` * | `number` | — | The number of pages. |
 | `siblings` | `number` | `1` | How many pages show on each side of the current one before an ellipsis. |
 | `href` | `string` | — | Links each page: `{page}` is replaced by its number. Without it, pages are buttons that set `page`. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `label` | `string` | `"Pagination"` | Names the navigation landmark for screen readers. |
 
 \* Required.
 
@@ -182,6 +401,13 @@ Angular selector: `<uf-pagination>`
 
 ### PaginationEllipsis
 
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `label` | `string` | `"More pages"` | Read by screen readers in place of the skipped pages. |
+
 Takes no children.
 
 Angular selector: `<uf-pagination-ellipsis>`
@@ -193,8 +419,8 @@ Angular selector: `<uf-pagination-ellipsis>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
-| `isActive` | `boolean` | `false` | Marks the current page. |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
+| `isActive` | `boolean` | `false` | Marks the current page: outlined, with `aria-current="page"`. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 | `iconOnly` | `boolean` | `true` | Square link sized for a single icon or page number (matches Button's iconOnly). |
 
 Angular selector: `<uf-pagination-link>`
@@ -206,6 +432,8 @@ Angular selector: `<uf-pagination-link>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
+| `disabled` | `boolean` | `false` | There is no next page: a button is disabled, and a link loses its href and leaves the tab order. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 
 Angular selector: `<uf-pagination-next>`
 
@@ -216,5 +444,7 @@ Angular selector: `<uf-pagination-next>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
+| `disabled` | `boolean` | `false` | There is no previous page: a button is disabled, and a link loses its href and leaves the tab order. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 
 Angular selector: `<uf-pagination-previous>`
