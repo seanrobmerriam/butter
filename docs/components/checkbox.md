@@ -3,9 +3,23 @@ title: Checkbox
 description: "A native checkbox, styled, for toggling an option on or off."
 ---
 
+## Usage
+
 Pair it with a `Label`. Bind the `checked` model to read or set its state.
 
 ::example{name="checkbox/usage"}
+
+## Indeterminate
+
+`indeterminate` shows a dash for a partly checked state, such as a box that selects all of a list where only some are selected.
+
+::example{name="checkbox/indeterminate"}
+
+## Sizes
+
+`size` is `xs`, `sm`, `default`, `lg` or `xl`.
+
+::example{name="checkbox/sizes"}
 
 ## Import
 
@@ -55,7 +69,7 @@ import { Checkbox } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -167,8 +181,269 @@ import { Checkbox, Label } from "@butterui/astro";
 
 :::
 
+## Indeterminate code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Checkbox, Label } from "@butterui/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2">
+      <Checkbox id="all" indeterminate />
+      <Label htmlFor="all">Select all</Label>
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Checkbox, Label } from "@butterui/vue";
+</script>
+
+<template>
+  <div class="flex items-center gap-2">
+    <Checkbox id="all" indeterminate />
+    <Label for="all">Select all</Label>
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Checkbox, Label } from "@butterui/svelte";
+</script>
+
+<div class="flex items-center gap-2">
+  <Checkbox id="all" indeterminate />
+  <Label for="all">Select all</Label>
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Checkbox, Label } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <div class="flex items-center gap-2">
+      <Checkbox id="all" indeterminate />
+      <Label for="all">Select all</Label>
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Checkbox, Label } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex items-center gap-2">
+      <Checkbox id="all" indeterminate />
+      <Label for="all">Select all</Label>
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Checkbox, Label } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Checkbox, Label],
+  template: `
+    <div class="flex items-center gap-2">
+      <uf-checkbox [indeterminate]="true" [ufAttributes]="{ 'id': 'all' }" />
+      <uf-label [ufAttributes]="{ 'for': 'all' }">Select all</uf-label>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Checkbox, Label } from "@butterui/astro";
+---
+
+<div class="flex items-center gap-2">
+  <Checkbox id="all" indeterminate />
+  <Label for="all">Select all</Label>
+</div>
+```
+
+:::
+
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Checkbox } from "@butterui/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <Checkbox size="xs" checked aria-label="Extra small" />
+      <Checkbox size="sm" checked aria-label="Small" />
+      <Checkbox checked aria-label="Default" />
+      <Checkbox size="lg" checked aria-label="Large" />
+      <Checkbox size="xl" checked aria-label="Extra large" />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Checkbox } from "@butterui/vue";
+</script>
+
+<template>
+  <div class="flex items-center gap-4">
+    <Checkbox size="xs" checked aria-label="Extra small" />
+    <Checkbox size="sm" checked aria-label="Small" />
+    <Checkbox checked aria-label="Default" />
+    <Checkbox size="lg" checked aria-label="Large" />
+    <Checkbox size="xl" checked aria-label="Extra large" />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Checkbox } from "@butterui/svelte";
+</script>
+
+<div class="flex items-center gap-4">
+  <Checkbox size="xs" checked aria-label="Extra small" />
+  <Checkbox size="sm" checked aria-label="Small" />
+  <Checkbox checked aria-label="Default" />
+  <Checkbox size="lg" checked aria-label="Large" />
+  <Checkbox size="xl" checked aria-label="Extra large" />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Checkbox } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <div class="flex items-center gap-4">
+      <Checkbox size="xs" checked aria-label="Extra small" />
+      <Checkbox size="sm" checked aria-label="Small" />
+      <Checkbox checked aria-label="Default" />
+      <Checkbox size="lg" checked aria-label="Large" />
+      <Checkbox size="xl" checked aria-label="Extra large" />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Checkbox } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex items-center gap-4">
+      <Checkbox size="xs" checked aria-label="Extra small" />
+      <Checkbox size="sm" checked aria-label="Small" />
+      <Checkbox checked aria-label="Default" />
+      <Checkbox size="lg" checked aria-label="Large" />
+      <Checkbox size="xl" checked aria-label="Extra large" />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Checkbox } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Checkbox],
+  template: `
+    <div class="flex items-center gap-4">
+      <uf-checkbox
+        size="xs"
+        [checked]="true"
+        [ufAttributes]="{ 'aria-label': 'Extra small' }"
+      />
+      <uf-checkbox
+        size="sm"
+        [checked]="true"
+        [ufAttributes]="{ 'aria-label': 'Small' }"
+      />
+      <uf-checkbox [checked]="true" [ufAttributes]="{ 'aria-label': 'Default' }" />
+      <uf-checkbox
+        size="lg"
+        [checked]="true"
+        [ufAttributes]="{ 'aria-label': 'Large' }"
+      />
+      <uf-checkbox
+        size="xl"
+        [checked]="true"
+        [ufAttributes]="{ 'aria-label': 'Extra large' }"
+      />
+    </div>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Checkbox } from "@butterui/astro";
+---
+
+<div class="flex items-center gap-4">
+  <Checkbox size="xs" checked aria-label="Extra small" />
+  <Checkbox size="sm" checked aria-label="Small" />
+  <Checkbox checked aria-label="Default" />
+  <Checkbox size="lg" checked aria-label="Large" />
+  <Checkbox size="xl" checked aria-label="Extra large" />
+</div>
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -181,6 +456,8 @@ The Astro version renders this component's initial state as static markup and sh
 | `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
 | `name` | `string` | — | The form field name the value is submitted under. |
 | `value` | `string` | `"on"` | Submitted with the form when checked (default "on", as the browser does). |
+| `indeterminate` | `boolean` | `false` | Shows a dash for a partly checked state, such as a "select all" box. Clicking clears it. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
 
 ### Models
 
