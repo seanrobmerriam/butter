@@ -1,4 +1,4 @@
-// Compiles src/ to every framework, applies overrides/, packages each framework, and writes:
+// Compiles src/ to every framework, applies overrides/ and astro-scripts/, packages each framework, and writes:
 //   - dist/<framework>/            the framework's source tree, which the docs generator reads
 //   - packages/<framework>/dist/   the packaged build that @butterui/<framework> publishes
 // Run: pnpm build
@@ -68,6 +68,20 @@ for (const framework of fs.readdirSync(path.join(root, "overrides"))) {
     file.contents = fs.readFileSync(from, "utf8");
     delete file.map;
   }
+}
+
+// 2b. Astro components render on the server only, so a component's browser behaviour lives in
+// astro-scripts/<dir>/<Name>.client.ts. Each one ships beside <Name>.astro, which loads it in a
+// <script> that Astro bundles once per page.
+const astroScripts = path.join(root, "astro-scripts");
+const astroFiles = trees.get("astro");
+for (const relative of fs.existsSync(astroScripts) ? fs.readdirSync(astroScripts, { recursive: true }) : []) {
+  const match = /^(.*)\.client\.ts$/.exec(relative.split(path.sep).join("/"));
+  if (!match) continue;
+  const component = astroFiles?.find((each) => each.path === `${match[1]}.astro`);
+  if (!component) throw new Error(`astro-scripts/${match[0]} has no ${match[1]}.astro to load it. Check its path.`);
+  astroFiles.push({ path: match[0], contents: fs.readFileSync(path.join(astroScripts, relative), "utf8") });
+  component.contents += `\n<script>\n  import "./${path.basename(match[0])}";\n</script>\n`;
 }
 
 // 3. Check every packager is installed, write the trees, then package them.

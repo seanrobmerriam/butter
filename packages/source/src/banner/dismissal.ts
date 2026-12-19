@@ -1,4 +1,4 @@
-const PREFIX = "bearnie-banner-";
+const PREFIX = "butterui-banner-";
 
 /** Whether the banner with this key was dismissed on an earlier visit. */
 export function isDismissed(key: string): boolean {
