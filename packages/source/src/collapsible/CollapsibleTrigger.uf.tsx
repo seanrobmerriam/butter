@@ -1,28 +1,32 @@
 import { computed, defineSlots, inject, type Element } from "@uxfront/unframework";
-import { clickTarget } from "../lib/dom";
-import { CollapsibleContentIdKey, CollapsibleOpenKey } from "./Collapsible.uf.tsx";
+import { buttonClasses, type ButtonSize, type ButtonVariant } from "../button/styles";
+import { CollapsibleContentIdKey, CollapsibleDisabledKey, CollapsibleOpenKey } from "./Collapsible.uf.tsx";
 
-// A wrapper rather than a <button>, so `<CollapsibleTrigger><Button /></CollapsibleTrigger>` stays valid HTML.
-export default function CollapsibleTrigger() {
+export interface CollapsibleTriggerProps {
+	/** Button's variants (default: ghost). */
+	variant?: ButtonVariant;
+	/** Button's sizes: xs, sm, default, lg or xl. */
+	size?: ButtonSize;
+}
+
+// A real button styled like Button, so the expanded state is on the control that takes focus.
+export default function CollapsibleTrigger({ variant = "ghost", size = "default" }: CollapsibleTriggerProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
 	const open = inject(CollapsibleOpenKey, closed);
+	const disabled = inject(CollapsibleDisabledKey, closed);
 	const contentId = inject(CollapsibleContentIdKey);
 	return (
-		<span
-			class="cursor-pointer"
-			data-collapsible-trigger
+		<button
+			type="button"
+			class={buttonClasses(variant, size)}
+			data-slot="collapsible-trigger"
 			data-state={open.value ? "open" : "closed"}
-			role="button"
-			tabindex="0"
+			disabled={disabled.value}
 			aria-expanded={open.value ? "true" : "false"}
 			aria-controls={contentId}
-			onKeydown={(event) => {
-				if (event.key === "Enter" || event.key === " ") event.preventDefault();
-				if (event.key === "Enter" || event.key === " ") clickTarget(event.currentTarget);
-			}}
 		>
 			{slots.default?.()}
-		</span>
+		</button>
 	);
 }
