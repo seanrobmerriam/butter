@@ -3,9 +3,17 @@ title: Number Input
 description: "A number field with increment and decrement buttons."
 ---
 
+## Usage
+
 The `value` model is a number, or `undefined` while the field is empty. Wrap it in a `Field` with a `FieldLabel` to label it.
 
 ::example{name="number-input/usage"}
+
+## Sizes
+
+`size` matches Input's heights: `xs`, `sm`, `default`, `lg` or `xl`.
+
+::example{name="number-input/sizes"}
 
 A number field with step buttons (the `value` model, empty while the field is).
 
@@ -57,7 +65,7 @@ import { NumberInput } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -169,8 +177,127 @@ import { Field, FieldLabel, NumberInput } from "@butterui/astro";
 
 :::
 
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { NumberInput } from "@butterui/react";
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <NumberInput size="xs" aria-label="Extra small" />
+      <NumberInput aria-label="Default" />
+      <NumberInput size="xl" aria-label="Extra large" />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { NumberInput } from "@butterui/vue";
+</script>
+
+<template>
+  <div class="flex flex-col items-start gap-3">
+    <NumberInput size="xs" aria-label="Extra small" />
+    <NumberInput aria-label="Default" />
+    <NumberInput size="xl" aria-label="Extra large" />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { NumberInput } from "@butterui/svelte";
+</script>
+
+<div class="flex flex-col items-start gap-3">
+  <NumberInput size="xs" aria-label="Extra small" />
+  <NumberInput aria-label="Default" />
+  <NumberInput size="xl" aria-label="Extra large" />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { NumberInput } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <div class="flex flex-col items-start gap-3">
+      <NumberInput size="xs" aria-label="Extra small" />
+      <NumberInput aria-label="Default" />
+      <NumberInput size="xl" aria-label="Extra large" />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { NumberInput } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex flex-col items-start gap-3">
+      <NumberInput size="xs" aria-label="Extra small" />
+      <NumberInput aria-label="Default" />
+      <NumberInput size="xl" aria-label="Extra large" />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { NumberInput } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [NumberInput],
+  template: `
+    <div class="flex flex-col items-start gap-3">
+      <uf-number-input size="xs" [ufAttributes]="{ 'aria-label': 'Extra small' }" />
+      <uf-number-input [ufAttributes]="{ 'aria-label': 'Default' }" />
+      <uf-number-input size="xl" [ufAttributes]="{ 'aria-label': 'Extra large' }" />
+    </div>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { NumberInput } from "@butterui/astro";
+---
+
+<div class="flex flex-col items-start gap-3">
+  <NumberInput size="xs" aria-label="Extra small" />
+  <NumberInput aria-label="Default" />
+  <NumberInput size="xl" aria-label="Extra large" />
+</div>
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -184,6 +311,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `max` | `number` | — | The highest value allowed. |
 | `step` | `number` | `1` | The amount each step changes the value by. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Height and text size, matching Input's. |
 
 ### Models
 
