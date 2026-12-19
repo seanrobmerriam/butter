@@ -776,7 +776,7 @@ import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia,
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Scales the padding, the icon and the text together. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Scales the padding, the icon and the text together. |
 | `outline` | `boolean` | `false` | Draws a dashed border around the area, as for an empty list or a drop zone. |
 
 Angular selector: `<uf-empty>`
