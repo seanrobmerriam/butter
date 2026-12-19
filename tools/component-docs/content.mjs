@@ -1576,7 +1576,7 @@ The pulse stops for users who turn on reduced motion.`,
     summary: "A vertical list of events in time order.",
     examples: [
       {
-        description: "The items are data. Mark the current one `active`.",
+        description: "The items are data. Mark the current one `active`, which fills its dot and sets `aria-current=\"step\"`. Give `level` to make the titles headings for screen readers.",
         data: {
           items: `[
   { title: "Order placed", time: "Dec 1", datetime: "2026-12-01" },
@@ -1584,7 +1584,23 @@ The pulse stops for users who turn on reduced motion.`,
   { title: "Delivered", description: "Expected Dec 5" },
 ]`,
         },
-        tree: h("Timeline", { items: v("items") }),
+        tree: h("Timeline", { items: v("items"), level: 3 }),
+      },
+      {
+        title: "Sizes",
+        description: "`size` sets the dot, spacing and text size: `xs`, `sm`, `default`, `lg` or `xl`.",
+        data: {
+          items: `[
+  { title: "Draft", time: "Mon" },
+  { title: "Review", time: "Tue", active: true },
+  { title: "Publish", time: "Wed" },
+]`,
+        },
+        tree: h("div", { class: "grid w-full grid-cols-3 gap-6" },
+          h("Timeline", { items: v("items"), size: "xs" }),
+          h("Timeline", { items: v("items"), size: "default" }),
+          h("Timeline", { items: v("items"), size: "xl" }),
+        ),
       },
     ],
     extra: "`TimelineTitle`, `TimelineTime` and `TimelineDescription` are building blocks for Timeline's `item` slot, which receives `{ item, index }`.",
