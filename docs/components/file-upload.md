@@ -3,11 +3,27 @@ title: File Upload
 description: "Picks files by browsing or by dragging them onto a dropzone, with validation and a preview list."
 ---
 
-Files that don't match `accept` or exceed `maxSize` (bytes) are left out and reported through the `reject` event.
+## Usage
+
+Clicking the dropzone opens the picker, and so do Enter and Space when it has focus. With `multiple`, each pick or drop adds to the list. Files that don't match `accept` or exceed `maxSize` (bytes) are left out, listed under the dropzone, and reported through the `reject` event. Name the `FileUploadInput` to submit the files with a form.
 
 ::example{name="file-upload/usage"}
 
-Picks files (the `files` model) from its FileUploadInput, opened by a FileUploadTrigger or a click on the FileUploadDropzone, or dropped on the dropzone. Files that don't match `accept` or exceed `maxSize` are left out, listed as errors, and reported with `reject`.
+## Custom dropzone
+
+Pass your own content to the dropzone. It acts as a button, so keep links and buttons out of it.
+
+::example{name="file-upload/custom-dropzone"}
+
+## Button only
+
+Leave out the dropzone and open the picker with a `FileUploadTrigger`. It takes Button's `variant` and `size` (default: `outline`).
+
+::example{name="file-upload/button-only"}
+
+Picks files (the `files` model) from its FileUploadInput, opened by a FileUploadTrigger or a click on the FileUploadDropzone, or dropped on the dropzone. With `multiple`, new files are added to the list; otherwise a new file replaces the old one. Files that don't match `accept` or exceed `maxSize` are left out, listed as errors, and reported with `reject`.
+
+A drop target that also opens the picker on click, Enter or Space; files dropped on it reach the FileUpload. It acts as a button, so put a FileUploadTrigger beside it rather than inside.
 
 ## Import
 
@@ -57,22 +73,19 @@ import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, Fil
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
 **React**
 
 ```tsx
-import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/react";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/react";
 
 export function Example() {
   return (
-    <FileUpload multiple accept="image/*" maxSize={5000000}>
-      <FileUploadDropzone>
-        <p>Drag images here, or</p>
-        <FileUploadTrigger>Browse files</FileUploadTrigger>
-      </FileUploadDropzone>
+    <FileUpload multiple accept="image/*" maxSize={5242880}>
+      <FileUploadDropzone />
       <FileUploadInput name="photos" />
       <FileUploadPreview />
     </FileUpload>
@@ -84,15 +97,12 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/vue";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/vue";
 </script>
 
 <template>
-  <FileUpload multiple accept="image/*" :maxSize="5000000">
-    <FileUploadDropzone>
-      <p>Drag images here, or</p>
-      <FileUploadTrigger>Browse files</FileUploadTrigger>
-    </FileUploadDropzone>
+  <FileUpload multiple accept="image/*" :maxSize="5242880">
+    <FileUploadDropzone />
     <FileUploadInput name="photos" />
     <FileUploadPreview />
   </FileUpload>
@@ -103,14 +113,11 @@ import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, Fil
 
 ```svelte
 <script lang="ts">
-  import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/svelte";
+  import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/svelte";
 </script>
 
-<FileUpload multiple accept="image/*" maxSize={5000000}>
-  <FileUploadDropzone>
-    <p>Drag images here, or</p>
-    <FileUploadTrigger>Browse files</FileUploadTrigger>
-  </FileUploadDropzone>
+<FileUpload multiple accept="image/*" maxSize={5242880}>
+  <FileUploadDropzone />
   <FileUploadInput name="photos" />
   <FileUploadPreview />
 </FileUpload>
@@ -119,15 +126,12 @@ import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, Fil
 **Solid**
 
 ```tsx
-import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/solid";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/solid";
 
 export function Example() {
   return (
-    <FileUpload multiple accept="image/*" maxSize={5000000}>
-      <FileUploadDropzone>
-        <p>Drag images here, or</p>
-        <FileUploadTrigger>Browse files</FileUploadTrigger>
-      </FileUploadDropzone>
+    <FileUpload multiple accept="image/*" maxSize={5242880}>
+      <FileUploadDropzone />
       <FileUploadInput name="photos" />
       <FileUploadPreview />
     </FileUpload>
@@ -139,15 +143,12 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/qwik";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
-    <FileUpload multiple accept="image/*" maxSize={5000000}>
-      <FileUploadDropzone>
-        <p>Drag images here, or</p>
-        <FileUploadTrigger>Browse files</FileUploadTrigger>
-      </FileUploadDropzone>
+    <FileUpload multiple accept="image/*" maxSize={5242880}>
+      <FileUploadDropzone />
       <FileUploadInput name="photos" />
       <FileUploadPreview />
     </FileUpload>
@@ -159,17 +160,14 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/angular";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/angular";
 
 @Component({
   selector: "app-example",
-  imports: [FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger],
+  imports: [FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview],
   template: `
-    <uf-file-upload [multiple]="true" accept="image/*" [maxSize]="5000000">
-      <uf-file-upload-dropzone>
-        <p>Drag images here, or</p>
-        <uf-file-upload-trigger>Browse files</uf-file-upload-trigger>
-      </uf-file-upload-dropzone>
+    <uf-file-upload [multiple]="true" accept="image/*" [maxSize]="5242880">
+      <uf-file-upload-dropzone />
       <uf-file-upload-input name="photos" />
       <uf-file-upload-preview />
     </uf-file-upload>
@@ -182,14 +180,11 @@ export class Example {}
 
 ```astro
 ---
-import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/astro";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/astro";
 ---
 
-<FileUpload multiple accept="image/*" maxSize={5000000}>
-  <FileUploadDropzone>
-    <p>Drag images here, or</p>
-    <FileUploadTrigger>Browse files</FileUploadTrigger>
-  </FileUploadDropzone>
+<FileUpload multiple accept="image/*" maxSize={5242880}>
+  <FileUploadDropzone />
   <FileUploadInput name="photos" />
   <FileUploadPreview />
 </FileUpload>
@@ -197,8 +192,267 @@ import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview, Fil
 
 :::
 
+## Custom dropzone code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/react";
+
+export function Example() {
+  return (
+    <FileUpload accept=".pdf">
+      <FileUploadDropzone>
+        <p className="text-sm font-medium">Drop your CV here</p>
+        <p className="text-xs text-muted-foreground">PDF only</p>
+      </FileUploadDropzone>
+      <FileUploadInput name="cv" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/vue";
+</script>
+
+<template>
+  <FileUpload accept=".pdf">
+    <FileUploadDropzone>
+      <p class="text-sm font-medium">Drop your CV here</p>
+      <p class="text-xs text-muted-foreground">PDF only</p>
+    </FileUploadDropzone>
+    <FileUploadInput name="cv" />
+    <FileUploadPreview />
+  </FileUpload>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/svelte";
+</script>
+
+<FileUpload accept=".pdf">
+  <FileUploadDropzone>
+    <p class="text-sm font-medium">Drop your CV here</p>
+    <p class="text-xs text-muted-foreground">PDF only</p>
+  </FileUploadDropzone>
+  <FileUploadInput name="cv" />
+  <FileUploadPreview />
+</FileUpload>
+```
+
+**Solid**
+
+```tsx
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <FileUpload accept=".pdf">
+      <FileUploadDropzone>
+        <p class="text-sm font-medium">Drop your CV here</p>
+        <p class="text-xs text-muted-foreground">PDF only</p>
+      </FileUploadDropzone>
+      <FileUploadInput name="cv" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <FileUpload accept=".pdf">
+      <FileUploadDropzone>
+        <p class="text-sm font-medium">Drop your CV here</p>
+        <p class="text-xs text-muted-foreground">PDF only</p>
+      </FileUploadDropzone>
+      <FileUploadInput name="cv" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview],
+  template: `
+    <uf-file-upload accept=".pdf">
+      <uf-file-upload-dropzone>
+        <p class="text-sm font-medium">Drop your CV here</p>
+        <p class="text-xs text-muted-foreground">PDF only</p>
+      </uf-file-upload-dropzone>
+      <uf-file-upload-input name="cv" />
+      <uf-file-upload-preview />
+    </uf-file-upload>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { FileUpload, FileUploadDropzone, FileUploadInput, FileUploadPreview } from "@butterui/astro";
+---
+
+<FileUpload accept=".pdf">
+  <FileUploadDropzone>
+    <p class="text-sm font-medium">Drop your CV here</p>
+    <p class="text-xs text-muted-foreground">PDF only</p>
+  </FileUploadDropzone>
+  <FileUploadInput name="cv" />
+  <FileUploadPreview />
+</FileUpload>
+```
+
+:::
+
+## Button only code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/react";
+
+export function Example() {
+  return (
+    <FileUpload>
+      <FileUploadTrigger>Choose file</FileUploadTrigger>
+      <FileUploadInput name="attachment" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/vue";
+</script>
+
+<template>
+  <FileUpload>
+    <FileUploadTrigger>Choose file</FileUploadTrigger>
+    <FileUploadInput name="attachment" />
+    <FileUploadPreview />
+  </FileUpload>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/svelte";
+</script>
+
+<FileUpload>
+  <FileUploadTrigger>Choose file</FileUploadTrigger>
+  <FileUploadInput name="attachment" />
+  <FileUploadPreview />
+</FileUpload>
+```
+
+**Solid**
+
+```tsx
+import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <FileUpload>
+      <FileUploadTrigger>Choose file</FileUploadTrigger>
+      <FileUploadInput name="attachment" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <FileUpload>
+      <FileUploadTrigger>Choose file</FileUploadTrigger>
+      <FileUploadInput name="attachment" />
+      <FileUploadPreview />
+    </FileUpload>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger],
+  template: `
+    <uf-file-upload>
+      <uf-file-upload-trigger>Choose file</uf-file-upload-trigger>
+      <uf-file-upload-input name="attachment" />
+      <uf-file-upload-preview />
+    </uf-file-upload>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } from "@butterui/astro";
+---
+
+<FileUpload>
+  <FileUploadTrigger>Choose file</FileUploadTrigger>
+  <FileUploadInput name="attachment" />
+  <FileUploadPreview />
+</FileUpload>
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -209,7 +463,7 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `multiple` | `boolean` | `false` | Allows more than one file. |
+| `multiple` | `boolean` | `false` | Allows several files. Each new pick or drop adds to the list. |
 | `accept` | `string` | `""` | Accepted types: extensions (`.png`), wildcards (`image/*`) or exact types, comma-separated. |
 | `maxSize` | `number` | `0` | Maximum file size in bytes. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
@@ -253,5 +507,12 @@ Takes no children.
 Angular selector: `<uf-file-upload-preview>`
 
 ### FileUploadTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
+| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 
 Angular selector: `<uf-file-upload-trigger>`

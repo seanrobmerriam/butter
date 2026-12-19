@@ -47,6 +47,27 @@ export function validateFiles(
 	return { valid, rejected };
 }
 
+/** A file's identity, for leaving out a file picked twice. */
+function fileKey(file: File): string {
+	return `${file.name}:${file.size}:${file.lastModified}`;
+}
+
+/**
+ * The files after a new pick or drop: added to the list (skipping ones already there) when
+ * `multiple`, otherwise the first new file alone.
+ */
+export function mergeFiles(current: File[], incoming: File[], multiple: boolean): File[] {
+	if (!multiple) return incoming.slice(0, 1);
+	const seen = new Set(current.map(fileKey));
+	return [...current, ...incoming.filter((file) => !seen.has(fileKey(file)))];
+}
+
+/** Classes of a FileUploadPreview row and its remove button, shared with the Astro script. */
+export const previewItemClasses =
+	"flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-2 text-sm [&_svg]:size-4 [&_svg]:shrink-0";
+export const previewRemoveClasses =
+	"inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 cursor-pointer";
+
 /** Puts files into a file input, so a form submits what the upload shows. */
 export function setInputFiles(input: HTMLInputElement | null, files: File[]): void {
 	if (!input) return;

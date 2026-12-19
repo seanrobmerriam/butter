@@ -5,7 +5,7 @@ export interface FileUploadInputProps {
 	name?: string;
 }
 
-// The native picker; `multiple`, `accept` and `disabled` come from the FileUpload.
+// The native picker, hidden; `multiple`, `accept` and `disabled` come from the FileUpload.
 export default function FileUploadInput({ name }: FileUploadInputProps) {
 	const alone = computed((): FileUploadOptions | undefined => undefined);
 	const options = inject(FileUploadOptionsKey, alone);
@@ -18,7 +18,8 @@ export default function FileUploadInput({ name }: FileUploadInputProps) {
 			disabled={options.value?.disabled ?? false}
 			class="sr-only"
 			tabindex="-1"
-			data-file-upload-input
+			aria-hidden="true"
+			data-slot="file-upload-input"
 		/>
 	);
 }

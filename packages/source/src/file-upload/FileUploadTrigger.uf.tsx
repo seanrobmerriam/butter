@@ -1,7 +1,16 @@
 import { computed, defineSlots, inject, type Element } from "@uxfront/unframework";
+import { buttonClasses, type ButtonSize, type ButtonVariant } from "../button/styles";
 import { FileUploadOptionsKey, type FileUploadOptions } from "./FileUpload.uf.tsx";
 
-export default function FileUploadTrigger() {
+export interface FileUploadTriggerProps {
+	/** Button's variants (default: outline). */
+	variant?: ButtonVariant;
+	/** Button's sizes: xs, sm, default, lg or xl. */
+	size?: ButtonSize;
+}
+
+// A button that opens the picker, styled like Button.
+export default function FileUploadTrigger({ variant = "outline", size = "default" }: FileUploadTriggerProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const alone = computed((): FileUploadOptions | undefined => undefined);
 	const options = inject(FileUploadOptionsKey, alone);
@@ -9,10 +18,10 @@ export default function FileUploadTrigger() {
 		<button
 			type="button"
 			disabled={options.value?.disabled ?? false}
-			class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground ring-offset-background transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-			data-file-upload-trigger
+			class={buttonClasses(variant, size)}
+			data-slot="file-upload-trigger"
 		>
-			{slots.default?.() ?? "Choose File"}
+			{slots.default?.() ?? "Choose file"}
 		</button>
 	);
 }
