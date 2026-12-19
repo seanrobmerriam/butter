@@ -1,0 +1,21 @@
+---
+import { Alert, AlertDescription, AlertTitle, HugeIcon } from "@butterui/astro";
+import { Alert02Icon, InformationCircleIcon } from "@hugeicons/core-free-icons";
+---
+
+<div class="flex w-full max-w-md flex-col gap-3">
+  <Alert variant="warning">
+    <AlertTitle>Storage almost full</AlertTitle>
+    <AlertDescription>
+      You've used 90% of your space. Upgrade to keep uploading.
+    </AlertDescription>
+    <HugeIcon slot="icon" icon={Alert02Icon} />
+  </Alert>
+  <Alert variant="info-solid">
+    <AlertTitle>Scheduled maintenance</AlertTitle>
+    <AlertDescription>
+      The dashboard is read-only on Sunday from 2 to 3 AM UTC.
+    </AlertDescription>
+    <HugeIcon slot="icon" icon={InformationCircleIcon} />
+  </Alert>
+</div>

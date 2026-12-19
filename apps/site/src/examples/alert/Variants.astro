@@ -2,9 +2,33 @@
 import { Alert, AlertDescription, AlertTitle } from "@butterui/astro";
 ---
 
-<Alert variant="destructive">
-  <AlertTitle>Payment failed</AlertTitle>
-  <AlertDescription>
-    Your card was declined. Update your billing details and try again.
-  </AlertDescription>
-</Alert>
+<div class="flex w-full max-w-md flex-col gap-3">
+  <Alert variant="default">
+    <AlertTitle>Heads up</AlertTitle>
+    <AlertDescription>Your changes sync across devices.</AlertDescription>
+  </Alert>
+  <Alert variant="destructive">
+    <AlertTitle>Payment failed</AlertTitle>
+    <AlertDescription>Your card was declined.</AlertDescription>
+  </Alert>
+  <Alert variant="success">
+    <AlertTitle>Saved</AlertTitle>
+    <AlertDescription>Your profile is up to date.</AlertDescription>
+  </Alert>
+  <Alert variant="warning">
+    <AlertTitle>Storage almost full</AlertTitle>
+    <AlertDescription>You've used 90% of your space.</AlertDescription>
+  </Alert>
+  <Alert variant="info">
+    <AlertTitle>New version</AlertTitle>
+    <AlertDescription>Reload to get the latest features.</AlertDescription>
+  </Alert>
+  <Alert variant="destructive-solid">
+    <AlertTitle>Account locked</AlertTitle>
+    <AlertDescription>Too many sign-in attempts.</AlertDescription>
+  </Alert>
+  <Alert variant="success-solid">
+    <AlertTitle>Deployed</AlertTitle>
+    <AlertDescription>Your site is live.</AlertDescription>
+  </Alert>
+</div>
