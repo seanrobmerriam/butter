@@ -1,0 +1,24 @@
+/* With no value, a short bar slides across the track until the task can report how far it is. */
+.indeterminate {
+	animation: progress-slide 1.5s ease-in-out infinite;
+}
+@keyframes progress-slide {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(250%);
+	}
+}
+/* For users who prefer reduced motion, the bar stays still and pulses instead. */
+@media (prefers-reduced-motion: reduce) {
+	.indeterminate {
+		width: 100%;
+		animation: progress-pulse 2s ease-in-out infinite;
+	}
+}
+@keyframes progress-pulse {
+	50% {
+		opacity: 0.4;
+	}
+}

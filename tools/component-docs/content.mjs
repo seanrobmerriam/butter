@@ -1170,7 +1170,28 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
   progress: {
     title: "Progress",
     summary: "Shows how far a task has progressed.",
-    examples: [{ tree: h("Progress", { value: 60, "aria-label": "Upload progress" }) }],
+    examples: [
+      {
+        description: "`value` runs from 0 to `max` (100 by default). Name the bar with `aria-label`, or point `aria-labelledby` at a visible label.",
+        tree: h("div", { class: "w-full max-w-sm" }, h("Progress", { value: 60, "aria-label": "Upload progress" })),
+      },
+      {
+        title: "Indeterminate",
+        description: "Leave out `value` while the task can't say how far it is, and a short bar slides across the track. For users who prefer reduced motion, it pulses in place instead.",
+        tree: h("div", { class: "w-full max-w-sm" }, h("Progress", { "aria-label": "Loading" })),
+      },
+      {
+        title: "Sizes and variants",
+        description: "`size` sets the thickness (`xs`, `sm`, `default`, `lg` or `xl`: 2 to 12 px). `variant` sets the colour: `default`, `success`, `warning`, `destructive` or `info`.",
+        tree: h("div", { class: "flex w-full max-w-sm flex-col gap-4" },
+          h("Progress", { value: 30, size: "xs", "aria-label": "Extra small" }),
+          h("Progress", { value: 45, size: "sm", variant: "info", "aria-label": "Small" }),
+          h("Progress", { value: 60, variant: "success", "aria-label": "Default" }),
+          h("Progress", { value: 75, size: "lg", variant: "warning", "aria-label": "Large" }),
+          h("Progress", { value: 90, size: "xl", variant: "destructive", "aria-label": "Extra large" }),
+        ),
+      },
+    ],
   },
 
   radio: {
