@@ -11,7 +11,8 @@ export interface ToggleGroupItemProps {
 	disabled?: boolean;
 }
 
-// Rounded corners and border overlap are handled by the ToggleGroup.
+// Rounded corners and border overlap are handled by the ToggleGroup, which also passes its variant
+// and size down through CSS.
 export default function ToggleGroupItem({ value, variant, size, disabled = false }: ToggleGroupItemProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const none = computed((): string[] => []);
@@ -22,7 +23,7 @@ export default function ToggleGroupItem({ value, variant, size, disabled = false
 	return (
 		<button
 			type="button"
-			data-toggle-group-item
+			data-slot="toggle-group-item"
 			data-value={value}
 			data-state={pressed.value ? "on" : "off"}
 			aria-pressed={pressed.value ? "true" : "false"}

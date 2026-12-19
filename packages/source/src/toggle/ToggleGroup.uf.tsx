@@ -8,7 +8,7 @@ import {
 	type InjectionKey,
 } from "@uxfront/unframework";
 import { ownTarget } from "../lib/dom";
-import type { ToggleSize, ToggleVariant } from "./styles";
+import { groupJoined, groupSizes, groupVariants, type ToggleSize, type ToggleVariant } from "./styles";
 
 export interface ToggleGroupContext {
 	variant: ToggleVariant;
@@ -16,8 +16,8 @@ export interface ToggleGroupContext {
 	disabled: boolean;
 }
 
-export const ToggleGroupValueKey: InjectionKey<ComputedRef<string[]>> = Symbol("astroaccess.toggle-group.value");
-export const ToggleGroupContextKey: InjectionKey<ComputedRef<ToggleGroupContext | undefined>> = Symbol("astroaccess.toggle-group.context");
+export const ToggleGroupValueKey: InjectionKey<ComputedRef<string[]>> = Symbol("butterui.toggle-group.value");
+export const ToggleGroupContextKey: InjectionKey<ComputedRef<ToggleGroupContext | undefined>> = Symbol("butterui.toggle-group.context");
 
 export interface ToggleGroupProps {
 	/** `single` presses at most one item; `multiple` any number. */
@@ -30,15 +30,7 @@ export interface ToggleGroupProps {
 	defaultValue?: string[];
 }
 
-// Joins the items: inner corners square, and shared borders overlap by a pixel.
-const joined = {
-	horizontal:
-		"flex-row items-center [&>*:not(:first-child):not(:last-child)]:rounded-none [&>*:first-child:not(:last-child)]:rounded-r-none [&>*:last-child:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:-ml-px",
-	vertical:
-		"flex-col items-stretch [&>*:not(:first-child):not(:last-child)]:rounded-none [&>*:first-child:not(:last-child)]:rounded-b-none [&>*:last-child:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:-mt-px",
-};
-
-const scope = "[data-toggle-group]";
+const scope = '[data-slot="toggle-group"]';
 
 export default function ToggleGroup({
 	type = "single",
@@ -58,7 +50,7 @@ export default function ToggleGroup({
 	provide(ToggleGroupContextKey, context);
 
 	function onClick(event: MouseEvent) {
-		const item = ownTarget(event.target, event.currentTarget, "[data-toggle-group-item]", scope);
+		const item = ownTarget(event.target, event.currentTarget, '[data-slot="toggle-group-item"]', scope);
 		const itemValue = item?.dataset["value"];
 		if (itemValue === undefined || item?.hasAttribute("disabled")) return;
 		const current = pressed.value;
@@ -70,11 +62,12 @@ export default function ToggleGroup({
 		<div role="presentation" class="contents" onClick={(event) => onClick(event)}>
 			<div
 				role="group"
-				data-toggle-group
+				data-slot="toggle-group"
 				data-type={type}
+				data-value={JSON.stringify(pressed.value)}
 				data-orientation={orientation}
 				data-disabled={disabled ? "true" : undefined}
-				class={["inline-flex", joined[orientation]]}
+				class={["inline-flex", groupJoined[orientation], groupVariants[variant], groupSizes[size]]}
 			>
 				{slots.default?.()}
 			</div>

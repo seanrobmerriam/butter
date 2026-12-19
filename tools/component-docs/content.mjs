@@ -1865,7 +1865,17 @@ toast.dismiss(id);
           h("ToggleGroupItem", { value: "underline", "aria-label": "Underline" }, h("HugeIcon", { icon: v("TextUnderlineIcon"), size: "sm" })),
         ),
       },
+      {
+        title: "Sizes",
+        description: "`size` matches Button's heights: `xs`, `sm`, `default`, `lg` or `xl`. `default` has no border; `outline` adds one.",
+        tree: [
+          h("Toggle", { size: "xs", variant: "outline" }, "Extra small"),
+          h("Toggle", { variant: "outline" }, "Default"),
+          h("Toggle", { size: "xl", variant: "outline" }, "Extra large"),
+        ],
+      },
     ],
+    extra: "The Astro versions work in the browser too: a Toggle dispatches a `pressedchange` event with `{ pressed }`, and a ToggleGroup a `valuechange` event with `{ value }`.",
   },
 
   tooltip: {
