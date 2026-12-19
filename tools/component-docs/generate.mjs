@@ -201,7 +201,13 @@ function page(dir, component, content) {
   }
   if (content.extra) out.push(content.extra);
 
-  if (interactive) {
+  // A component with a script in packages/source/astro-scripts/ works in the browser in Astro too.
+  const astroScript = fs.existsSync(path.join(import.meta.dirname, "../../packages/source/astro-scripts", dir));
+  if (interactive && astroScript) {
+    out.push(
+      `:::note\nThe Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as \`addEventListener("dismiss", …)\`.\n:::`,
+    );
+  } else if (interactive) {
     out.push(
       `:::note\nThe Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).\n:::`,
     );

@@ -267,9 +267,7 @@ export const CONTENT = {
     ],
     extra: `## Pinned banners
 
-With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the window and covers what's beneath it. Leave room for it, such as with padding on the page's top or bottom that matches the banner's height.
-
-In Astro, the banner's close button and \`storageKey\` work through a small script that ships with the component.`,
+With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the window and covers what's beneath it. Leave room for it, such as with padding on the page's top or bottom that matches the banner's height.`,
   },
 
   breadcrumb: {

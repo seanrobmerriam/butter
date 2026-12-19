@@ -240,10 +240,12 @@ A slot that receives data is a function prop named after the slot:
 
 ## Astro
 
-The Astro components render on the server and ship no client-side script.
-Static components (Badge, Card, Alert and so on) work as they are. Interactive
-ones (Dialog, Tabs, Dropdown Menu and so on) render their initial state only,
-and Astro has no events.
+The Astro components render on the server. Static components (Badge, Card,
+Alert and so on) work as they are. Some interactive ones (Banner so far) add a
+small inline script after themselves, so they work in the browser too, and
+their events are DOM events on the component's root element. Their pages say
+so. The other interactive ones (Dialog, Tabs, Dropdown Menu and so on) render
+their initial state only, and Astro has no events.
 
 For an interactive component in an Astro page, build it in another framework
 and render that as an [island](https://docs.astro.build/en/concepts/islands/).

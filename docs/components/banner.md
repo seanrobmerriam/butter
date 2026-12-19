@@ -492,10 +492,8 @@ import { Banner, Button } from "@butterui/astro";
 
 With `position="top"` or `"bottom"`, the banner is fixed to that edge of the window and covers what's beneath it. Leave room for it, such as with padding on the page's top or bottom that matches the banner's height.
 
-In Astro, the banner's close button and `storageKey` work through a small script that ships with the component.
-
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -507,7 +505,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `storageKey` | `string` | — | Unique key. When set, dismissing the banner is remembered in localStorage so it stays hidden on future page loads. |
 | `dismissible` | `boolean` | `false` | Shows a close button that hides the banner. |
 | `dismissLabel` | `string` | `"Dismiss banner"` | The close button's name for screen readers. |
-| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "outline" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "muted" \| "dark"` | `"default"` | "dark" inverts the theme tokens (near-black in light mode); "outline" is a clean bordered card on the page background. The tones match Alert's, each with a stronger `-solid` version. |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "muted" \| "dark"` | `"default"` | "dark" inverts the theme tokens (near-black in light mode); "outline" is a clean bordered card on the page background. The tones match Alert's, each with a stronger `-solid` version. |
 | `position` | `"static" \| "top" \| "bottom"` | `"static"` | "static" renders in flow where placed; "top"/"bottom" pin the banner to the viewport edge. |
 | `floating` | `boolean` | `false` | Detach from the edge: margins, rounded corners, and a shadow. |
 | `align` | `"stretch" \| "start" \| "center" \| "end"` | `"stretch"` | Floating only. "stretch" spans the viewport width (minus margins); "start"/"center"/"end" shrink the banner to its content and place it. |
