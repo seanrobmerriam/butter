@@ -1,0 +1,11 @@
+---
+import { Progress } from "@butterui/astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+  <Progress value={30} size="xs" aria-label="Extra small" />
+  <Progress value={45} size="sm" variant="info" aria-label="Small" />
+  <Progress value={60} variant="success" aria-label="Default" />
+  <Progress value={75} size="lg" variant="warning" aria-label="Large" />
+  <Progress value={90} size="xl" variant="destructive" aria-label="Extra large" />
+</div>
