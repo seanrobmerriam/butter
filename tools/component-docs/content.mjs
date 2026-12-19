@@ -373,11 +373,20 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
     summary: "Joins related buttons into a single attached control.",
     examples: [
       {
-        tree: h("ButtonGroup", {},
+        description: "Buttons in a group share their borders and inner corners. `label` names the group for screen readers.",
+        tree: h("ButtonGroup", { label: "Message actions" },
           h("Button", { variant: "outline" }, "Archive"),
           h("Button", { variant: "outline" }, "Report"),
-          h("ButtonGroupSeparator", {}),
           h("Button", { variant: "outline" }, "Snooze"),
+        ),
+      },
+      {
+        title: "Vertical with separator",
+        description: "`ButtonGroupSeparator` draws a line between buttons that have no border of their own. It runs across the group, whichever way the group is laid out.",
+        tree: h("ButtonGroup", { orientation: "vertical", label: "Zoom" },
+          h("Button", { variant: "secondary" }, "Zoom in"),
+          h("ButtonGroupSeparator", {}),
+          h("Button", { variant: "secondary" }, "Zoom out"),
         ),
       },
       {

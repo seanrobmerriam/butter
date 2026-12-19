@@ -5,13 +5,23 @@ description: "Joins related buttons into a single attached control."
 
 ## Usage
 
+Buttons in a group share their borders and inner corners. `label` names the group for screen readers.
+
 ::example{name="button-group/usage"}
+
+## Vertical with separator
+
+`ButtonGroupSeparator` draws a line between buttons that have no border of their own. It runs across the group, whichever way the group is laid out.
+
+::example{name="button-group/vertical-with-separator"}
 
 ## With text
 
 `ButtonGroupText` adds a non-interactive segment such as a label or unit.
 
 ::example{name="button-group/with-text"}
+
+Joins related buttons, inputs and text segments into one attached control.
 
 ## Import
 
@@ -68,15 +78,133 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@butterui/as
 **React**
 
 ```tsx
+import { Button, ButtonGroup } from "@butterui/react";
+
+export function Example() {
+  return (
+    <ButtonGroup label="Message actions">
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Button, ButtonGroup } from "@butterui/vue";
+</script>
+
+<template>
+  <ButtonGroup label="Message actions">
+    <Button variant="outline">Archive</Button>
+    <Button variant="outline">Report</Button>
+    <Button variant="outline">Snooze</Button>
+  </ButtonGroup>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Button, ButtonGroup } from "@butterui/svelte";
+</script>
+
+<ButtonGroup label="Message actions">
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+  <Button variant="outline">Snooze</Button>
+</ButtonGroup>
+```
+
+**Solid**
+
+```tsx
+import { Button, ButtonGroup } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <ButtonGroup label="Message actions">
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Button, ButtonGroup } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <ButtonGroup label="Message actions">
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Button, ButtonGroup } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Button, ButtonGroup],
+  template: `
+    <uf-button-group label="Message actions">
+      <uf-button variant="outline">Archive</uf-button>
+      <uf-button variant="outline">Report</uf-button>
+      <uf-button variant="outline">Snooze</uf-button>
+    </uf-button-group>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Button, ButtonGroup } from "@butterui/astro";
+---
+
+<ButtonGroup label="Message actions">
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+  <Button variant="outline">Snooze</Button>
+</ButtonGroup>
+```
+
+:::
+
+## Vertical with separator code
+
+:::frameworks
+
+**React**
+
+```tsx
 import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/react";
 
 export function Example() {
   return (
-    <ButtonGroup>
-      <Button variant="outline">Archive</Button>
-      <Button variant="outline">Report</Button>
+    <ButtonGroup orientation="vertical" label="Zoom">
+      <Button variant="secondary">Zoom in</Button>
       <ButtonGroupSeparator />
-      <Button variant="outline">Snooze</Button>
+      <Button variant="secondary">Zoom out</Button>
     </ButtonGroup>
   );
 }
@@ -90,11 +218,10 @@ import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/vue";
 </script>
 
 <template>
-  <ButtonGroup>
-    <Button variant="outline">Archive</Button>
-    <Button variant="outline">Report</Button>
+  <ButtonGroup orientation="vertical" label="Zoom">
+    <Button variant="secondary">Zoom in</Button>
     <ButtonGroupSeparator />
-    <Button variant="outline">Snooze</Button>
+    <Button variant="secondary">Zoom out</Button>
   </ButtonGroup>
 </template>
 ```
@@ -106,11 +233,10 @@ import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/vue";
   import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/svelte";
 </script>
 
-<ButtonGroup>
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
+<ButtonGroup orientation="vertical" label="Zoom">
+  <Button variant="secondary">Zoom in</Button>
   <ButtonGroupSeparator />
-  <Button variant="outline">Snooze</Button>
+  <Button variant="secondary">Zoom out</Button>
 </ButtonGroup>
 ```
 
@@ -121,11 +247,10 @@ import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/solid";
 
 export function Example() {
   return (
-    <ButtonGroup>
-      <Button variant="outline">Archive</Button>
-      <Button variant="outline">Report</Button>
+    <ButtonGroup orientation="vertical" label="Zoom">
+      <Button variant="secondary">Zoom in</Button>
       <ButtonGroupSeparator />
-      <Button variant="outline">Snooze</Button>
+      <Button variant="secondary">Zoom out</Button>
     </ButtonGroup>
   );
 }
@@ -139,11 +264,10 @@ import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
-    <ButtonGroup>
-      <Button variant="outline">Archive</Button>
-      <Button variant="outline">Report</Button>
+    <ButtonGroup orientation="vertical" label="Zoom">
+      <Button variant="secondary">Zoom in</Button>
       <ButtonGroupSeparator />
-      <Button variant="outline">Snooze</Button>
+      <Button variant="secondary">Zoom out</Button>
     </ButtonGroup>
   );
 });
@@ -159,11 +283,10 @@ import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/angular";
   selector: "app-example",
   imports: [Button, ButtonGroup, ButtonGroupSeparator],
   template: `
-    <uf-button-group>
-      <uf-button variant="outline">Archive</uf-button>
-      <uf-button variant="outline">Report</uf-button>
+    <uf-button-group orientation="vertical" label="Zoom">
+      <uf-button variant="secondary">Zoom in</uf-button>
       <uf-button-group-separator />
-      <uf-button variant="outline">Snooze</uf-button>
+      <uf-button variant="secondary">Zoom out</uf-button>
     </uf-button-group>
   `,
 })
@@ -177,11 +300,10 @@ export class Example {}
 import { Button, ButtonGroup, ButtonGroupSeparator } from "@butterui/astro";
 ---
 
-<ButtonGroup>
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
+<ButtonGroup orientation="vertical" label="Zoom">
+  <Button variant="secondary">Zoom in</Button>
   <ButtonGroupSeparator />
-  <Button variant="outline">Snooze</Button>
+  <Button variant="secondary">Zoom out</Button>
 </ButtonGroup>
 ```
 
@@ -308,6 +430,7 @@ import { ButtonGroup, ButtonGroupText, Input } from "@butterui/astro";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
+| `label` | `string` | — | Names the group for screen readers, such as "Text formatting". |
 
 Angular selector: `<uf-button-group>`
 
@@ -317,7 +440,7 @@ Angular selector: `<uf-button-group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | The direction the component is laid out in. |
+| `orientation` | `"horizontal" \| "vertical"` | — | Without one, the line runs across the group: vertical in a horizontal group, and horizontal in a vertical one. |
 
 Takes no children.
 
