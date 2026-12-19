@@ -6,20 +6,7 @@
  *   @import "@butterui/<framework>/styles.css";
  *   @import "@butterui/<framework>/theme.css";
  *
- * Leave it out to define the tokens yourself. Dark mode applies under /* Tailwind 4 draws a bare `border` class in the text colour. Give every border the theme's border
-   colour instead, as Tailwind 3 did, so a component's `border` (or one you add, such as
-   `border-t` on a CardFooter) matches the rest of the theme. A border colour class still wins. */
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-border);
-  }
-}
-
-[data-theme="dark"].
+ * Leave it out to define the tokens yourself. Dark mode applies under [data-theme="dark"].
  * Written once in packages/source/theme.css and copied into every package by its build.
  */
 @theme {
@@ -59,6 +46,19 @@
   --color-sidebar-accent: #fff4bf;
   --color-sidebar-accent-foreground: #191916;
   --color-sidebar-ring: #775300;
+}
+
+/* Tailwind 4 draws a bare `border` class in the text colour. Give every border the theme's border
+   colour instead, as Tailwind 3 did, so a component's `border` (or one you add, such as
+   `border-t` on a CardFooter) matches the rest of the theme. A border colour class still wins. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
 }
 
 [data-theme="dark"] {
