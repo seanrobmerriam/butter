@@ -1229,8 +1229,20 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "A scrollable region with thin, styled scrollbars.",
     examples: [
       {
-        tree: h("ScrollArea", { class: "h-48 w-56 rounded-md border p-4" },
-          h("p", {}, "Long content scrolls inside the area while the page stays put. Add as much as you need; the scrollbar appears when it overflows."),
+        description: "Give the area a height (or width). Its content scrolls inside it while the page stays put. `label` names it for screen readers.",
+        tree: h("ScrollArea", { class: "h-56 w-48 rounded-md border px-4", label: "Releases" },
+          h("ul", {},
+            h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.12.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.11.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.10.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.9.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.8.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.7.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.6.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.5.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.4.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.3.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.2.0"), h("li", { class: "border-b py-2 text-sm last:border-0" }, "v1.1.0"),
+          ),
+        ),
+      },
+      {
+        title: "Horizontal",
+        description: "`orientation` can be `vertical`, `horizontal` or `both`.",
+        tree: h("ScrollArea", { orientation: "horizontal", class: "w-full max-w-sm rounded-md border", label: "Colours" },
+          h("div", { class: "flex w-max gap-3 p-4" },
+            h("div", { class: "flex h-20 w-28 items-center justify-center rounded-md bg-muted text-sm" }, "Butter"), h("div", { class: "flex h-20 w-28 items-center justify-center rounded-md bg-muted text-sm" }, "Cream"), h("div", { class: "flex h-20 w-28 items-center justify-center rounded-md bg-muted text-sm" }, "Honey"), h("div", { class: "flex h-20 w-28 items-center justify-center rounded-md bg-muted text-sm" }, "Lemon"), h("div", { class: "flex h-20 w-28 items-center justify-center rounded-md bg-muted text-sm" }, "Saffron"), h("div", { class: "flex h-20 w-28 items-center justify-center rounded-md bg-muted text-sm" }, "Mustard"),
+          ),
         ),
       },
     ],
