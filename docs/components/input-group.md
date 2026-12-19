@@ -370,7 +370,7 @@ Angular selector: `<uf-input-group-addon>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"sm" \| "xs"` | `"xs"` | The component's size. |
+| `size` | `"xs" \| "sm"` | `"xs"` | The component's size. |
 | `iconOnly` | `boolean` | `false` | Square button sized for a single icon (matches Button's iconOnly). |
 | `variant` | `"default" \| "destructive" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"ghost"` | The visual style. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
