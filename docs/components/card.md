@@ -593,7 +593,7 @@ import { Button, Card, CardContent, CardFooter } from "@butterui/astro";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Sets the card's padding and the gap between its parts. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Sets the card's padding and the gap between its parts. |
 
 Angular selector: `<uf-card>`
 

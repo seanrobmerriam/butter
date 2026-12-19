@@ -1,18 +1,23 @@
 import { computed, defineSlots, onMounted, ref, useTemplateRef, type Element } from "@uxfront/unframework";
 import "./AvatarGroup.css";
 
-export type AvatarGroupSize = "sm" | "default" | "lg";
+export type AvatarGroupSize = "xs" | "sm" | "default" | "lg" | "xl";
 
 export interface AvatarGroupProps {
 	/** Shows at most this many avatars (1 to 12), then a "+N" for the rest. */
 	max?: number;
+	/** Sizes every avatar in the group, and the "+N", whatever size each Avatar has. */
 	size?: AvatarGroupSize;
 }
 
-const overflowSizes: Record<AvatarGroupSize, string> = {
-	sm: "size-8 text-xs",
-	default: "size-10 text-sm",
-	lg: "size-12 text-base",
+// The group's size wins over each avatar's own, so the row lines up. Classes are written out in
+// full so Tailwind can find them; AvatarGroup.client.ts (Astro) uses the same ones.
+const sizeStyles: Record<AvatarGroupSize, string> = {
+	xs: "-space-x-1.5 [&_[data-slot=avatar]]:size-6 [&_[data-slot=avatar]]:text-[10px]",
+	sm: "-space-x-2 [&_[data-slot=avatar]]:size-8 [&_[data-slot=avatar]]:text-xs",
+	default: "-space-x-3 [&_[data-slot=avatar]]:size-10 [&_[data-slot=avatar]]:text-sm",
+	lg: "-space-x-3.5 [&_[data-slot=avatar]]:size-12 [&_[data-slot=avatar]]:text-base",
+	xl: "-space-x-4 [&_[data-slot=avatar]]:size-16 [&_[data-slot=avatar]]:text-lg",
 };
 
 export default function AvatarGroup({ max, size = "default" }: AvatarGroupProps) {
@@ -27,18 +32,19 @@ export default function AvatarGroup({ max, size = "default" }: AvatarGroupProps)
 		count.value = avatars?.length ?? 0;
 	});
 
-	// The stylesheet hides the avatars past `data-max`.
+	// The stylesheet hides the avatars past `data-max`. A ring in the page's background colour
+	// separates the overlapping avatars. In Astro, AvatarGroup.client.ts adds the "+N".
 	return (
-		<div ref={root} class="flex -space-x-3" data-avatar-group data-max={max} data-size={size}>
+		<div
+			ref={root}
+			class={["flex [&_[data-slot=avatar]]:ring-2 [&_[data-slot=avatar]]:ring-background", sizeStyles[size]]}
+			data-avatar-group
+			data-max={max}
+			data-size={size}
+		>
 			{slots.default?.()}
 			{overflow.value > 0 ? (
-				<span
-					data-avatar-overflow
-					class={[
-						"relative flex shrink-0 items-center justify-center rounded-full border-2 border-background bg-muted text-muted-foreground font-medium",
-						overflowSizes[size],
-					]}
-				>
+				<span data-slot="avatar" data-avatar-overflow class="relative flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground" aria-label={`${overflow.value} more`}>
 					+{overflow.value}
 				</span>
 			) : null}
