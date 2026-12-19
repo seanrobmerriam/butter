@@ -5,6 +5,8 @@ description: "A vertically stacked set of sections that each expand to reveal th
 
 ## Usage
 
+Give each `AccordionItem` a `value`. In `single` mode (the default) opening an item closes the others, and clicking an open item closes it. Each trigger sits in a heading, level 3 unless you set `level`. Up and Down move between triggers, and Home and End jump to the first and last.
+
 ::example{name="accordion/usage"}
 
 ## Multiple open items
@@ -12,6 +14,14 @@ description: "A vertically stacked set of sections that each expand to reveal th
 Set `type` to `"multiple"` to let several items stay open at once, and `defaultValue` to open some at first.
 
 ::example{name="accordion/multiple-open-items"}
+
+## Disabled item
+
+Set `disabled` on an `AccordionItem` to lock it, or on the `Accordion` to lock them all.
+
+::example{name="accordion/disabled-item"}
+
+Sections that expand and collapse. A trigger toggles its item; in `single` mode opening one closes the others. Up and Down move between triggers, Home and End to the first and last.
 
 ## Import
 
@@ -427,8 +437,162 @@ import { Accordion, AccordionContent, AccordionDescription, AccordionItem, Accor
 
 :::
 
+## Disabled item code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Accordion defaultValue={["plan"]}>
+      <AccordionItem value="plan">
+        <AccordionTrigger>Your plan</AccordionTrigger>
+        <AccordionContent>You're on the Team plan, billed monthly.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="sso" disabled>
+        <AccordionTrigger>Single sign-on (Enterprise only)</AccordionTrigger>
+        <AccordionContent>Connect your identity provider.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/vue";
+</script>
+
+<template>
+  <Accordion :defaultValue="['plan']">
+    <AccordionItem value="plan">
+      <AccordionTrigger>Your plan</AccordionTrigger>
+      <AccordionContent>You're on the Team plan, billed monthly.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="sso" disabled>
+      <AccordionTrigger>Single sign-on (Enterprise only)</AccordionTrigger>
+      <AccordionContent>Connect your identity provider.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/svelte";
+</script>
+
+<Accordion defaultValue={["plan"]}>
+  <AccordionItem value="plan">
+    <AccordionTrigger>Your plan</AccordionTrigger>
+    <AccordionContent>You're on the Team plan, billed monthly.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="sso" disabled>
+    <AccordionTrigger>Single sign-on (Enterprise only)</AccordionTrigger>
+    <AccordionContent>Connect your identity provider.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+**Solid**
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Accordion defaultValue={["plan"]}>
+      <AccordionItem value="plan">
+        <AccordionTrigger>Your plan</AccordionTrigger>
+        <AccordionContent>You're on the Team plan, billed monthly.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="sso" disabled>
+        <AccordionTrigger>Single sign-on (Enterprise only)</AccordionTrigger>
+        <AccordionContent>Connect your identity provider.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Accordion defaultValue={["plan"]}>
+      <AccordionItem value="plan">
+        <AccordionTrigger>Your plan</AccordionTrigger>
+        <AccordionContent>You're on the Team plan, billed monthly.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="sso" disabled>
+        <AccordionTrigger>Single sign-on (Enterprise only)</AccordionTrigger>
+        <AccordionContent>Connect your identity provider.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Accordion, AccordionContent, AccordionItem, AccordionTrigger],
+  template: `
+    <uf-accordion [defaultValue]="["plan"]">
+      <uf-accordion-item value="plan">
+        <uf-accordion-trigger>Your plan</uf-accordion-trigger>
+        <uf-accordion-content>You're on the Team plan, billed monthly.</uf-accordion-content>
+      </uf-accordion-item>
+      <uf-accordion-item value="sso" [disabled]="true">
+        <uf-accordion-trigger>Single sign-on (Enterprise only)</uf-accordion-trigger>
+        <uf-accordion-content>Connect your identity provider.</uf-accordion-content>
+      </uf-accordion-item>
+    </uf-accordion>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@butterui/astro";
+---
+
+<Accordion defaultValue={["plan"]}>
+  <AccordionItem value="plan">
+    <AccordionTrigger>Your plan</AccordionTrigger>
+    <AccordionContent>You're on the Team plan, billed monthly.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="sso" disabled>
+    <AccordionTrigger>Single sign-on (Enterprise only)</AccordionTrigger>
+    <AccordionContent>Connect your identity provider.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
 ## API reference
@@ -441,6 +605,7 @@ The Astro version renders this component's initial state as static markup and sh
 | --- | --- | --- | --- |
 | `type` | `"single" \| "multiple"` | `"single"` | `single` keeps at most one item open; `multiple` lets any number be open. |
 | `defaultValue` | `string[]` | `[]` | The items open at first, when the `value` model isn't bound. |
+| `disabled` | `boolean` | `false` | Disables every item. |
 
 #### Models
 
@@ -467,6 +632,7 @@ Angular selector: `<uf-accordion-description>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` * | `string` | — | Identifies this item in the Accordion's value. |
+| `disabled` | `boolean` | `false` | Stops this item from opening or closing. |
 
 \* Required.
 
@@ -477,5 +643,11 @@ Angular selector: `<uf-accordion-item>`
 Angular selector: `<uf-accordion-label>`
 
 ### AccordionTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level the trigger sits in, for screen readers' heading lists (default 3). |
 
 Angular selector: `<uf-accordion-trigger>`

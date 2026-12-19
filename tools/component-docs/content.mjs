@@ -8,6 +8,7 @@ export const CONTENT = {
     summary: "A vertically stacked set of sections that each expand to reveal their content.",
     examples: [
       {
+        description: "Give each `AccordionItem` a `value`. In `single` mode (the default) opening an item closes the others, and clicking an open item closes it. Each trigger sits in a heading, level 3 unless you set `level`. Up and Down move between triggers, and Home and End jump to the first and last.",
         tree: h("Accordion", { type: "single" },
           h("AccordionItem", { value: "shipping" },
             h("AccordionTrigger", {}, "What are the shipping options?"),
@@ -36,6 +37,20 @@ export const CONTENT = {
               h("AccordionDescription", {}, "Plans and invoices"),
             ),
             h("AccordionContent", {}, "Upgrade your plan or download past invoices."),
+          ),
+        ),
+      },
+      {
+        title: "Disabled item",
+        description: "Set `disabled` on an `AccordionItem` to lock it, or on the `Accordion` to lock them all.",
+        tree: h("Accordion", { defaultValue: e('["plan"]') },
+          h("AccordionItem", { value: "plan" },
+            h("AccordionTrigger", {}, "Your plan"),
+            h("AccordionContent", {}, "You're on the Team plan, billed monthly."),
+          ),
+          h("AccordionItem", { value: "sso", disabled: true },
+            h("AccordionTrigger", {}, "Single sign-on (Enterprise only)"),
+            h("AccordionContent", {}, "Connect your identity provider."),
           ),
         ),
       },
