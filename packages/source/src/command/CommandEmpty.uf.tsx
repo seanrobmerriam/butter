@@ -10,6 +10,7 @@ export default function CommandEmpty() {
 		<div
 			class={["py-6 text-center text-sm text-muted-foreground", state.value.matches > 0 ? "hidden" : null]}
 			data-command-empty
+			data-slot="command-empty"
 		>
 			{slots.default?.() ?? "No results found."}
 		</div>

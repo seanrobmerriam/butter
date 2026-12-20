@@ -2,7 +2,13 @@ import { computed, defineSlots, inject, useTemplateRef, type Element } from "@ux
 import { focusEdge } from "../lib/dom";
 import { CommandDialogIdsKey, CommandDialogOpenKey } from "./CommandDialog.uf.tsx";
 
-export default function CommandDialogContent() {
+export interface CommandDialogContentProps {
+	/** The dialog's accessible name. */
+	label?: string;
+}
+
+// Pinned near the top rather than centred, so the palette doesn't jump as the results filter.
+export default function CommandDialogContent({ label = "Command palette" }: CommandDialogContentProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
 	const open = inject(CommandDialogOpenKey, closed);
@@ -20,14 +26,12 @@ export default function CommandDialogContent() {
 			id={ids?.content}
 			role="dialog"
 			aria-modal="true"
-			aria-label="Command palette"
+			aria-label={label}
 			tabindex="-1"
 			data-command-dialog-content
+			data-slot="command-dialog-content"
 			data-state={open.value ? "open" : "closed"}
-			class={[
-				"fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg border bg-popover shadow-lg focus:outline-none",
-				open.value ? null : "hidden",
-			]}
+			class="fixed top-[15dvh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border bg-popover shadow-lg focus:outline-none data-[state=closed]:hidden"
 		>
 			<span tabindex="0" aria-hidden="true" data-focus-guard onFocus={() => wrapTo("last")} />
 			{slots.default?.()}

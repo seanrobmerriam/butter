@@ -1,8 +1,16 @@
-/** Whether any of `texts` contains the query, ignoring case; an empty query matches everything. */
+/** Lower case, with hyphens, underscores and runs of spaces read as one space. */
+function normalize(text: string): string {
+	return text.toLowerCase().replace(/[-_\s]+/g, " ").trim();
+}
+
+/**
+ * Whether any of `texts` contains the query, ignoring case and treating hyphens and underscores
+ * as spaces (so "search emoji" finds `search-emoji`); an empty query matches everything.
+ */
 export function matchesQuery(query: string, texts: (string | undefined)[]): boolean {
-	const needle = query.trim().toLowerCase();
+	const needle = normalize(query);
 	if (!needle) return true;
-	return texts.some((text) => text !== undefined && text.toLowerCase().includes(needle));
+	return texts.some((text) => text !== undefined && normalize(text).includes(needle));
 }
 
 /** An item's element id, from the command's id prefix and the item's value. */

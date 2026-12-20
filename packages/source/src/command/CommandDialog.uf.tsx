@@ -31,8 +31,8 @@ export interface CommandDialogIds {
 	description: string;
 }
 
-export const CommandDialogOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.command-dialog.open");
-export const CommandDialogIdsKey: InjectionKey<CommandDialogIds> = Symbol("astroaccess.command-dialog.ids");
+export const CommandDialogOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.command-dialog.open");
+export const CommandDialogIdsKey: InjectionKey<CommandDialogIds> = Symbol("butterui.command-dialog.ids");
 
 const scope = "[data-command-dialog]";
 
@@ -107,6 +107,8 @@ export default function CommandDialog({ hotkey = "k" }: CommandDialogProps) {
 			ref={root}
 			role="presentation"
 			data-command-dialog
+			data-slot="command-dialog"
+			data-hotkey={hotkey}
 			data-state={isOpen.value ? "open" : "closed"}
 			onClick={(event) => onClick(event)}
 			onKeydown={(event) => onKeydown(event)}

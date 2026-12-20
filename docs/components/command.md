@@ -9,11 +9,11 @@ description: "A searchable command menu, inline or as a dialog opened with a hot
 
 ## Dialog
 
-`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.
+`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`; `""` turns it off). The trigger is a button that takes Button's `variant` (default outline) and `size`. Listen to the Command's `select` event to act on a choice.
 
 ::example{name="command/dialog"}
 
-A searchable list of commands. Typing in its CommandInput filters the CommandItems; Up and Down move the highlight, Enter or a click picks the highlighted item, which emits the `select` event.
+A searchable list of commands. Typing in its CommandInput filters the CommandItems; Up and Down move the highlight, and Enter or a click picks the highlighted item, which emits the `select` event.
 
 ## Import
 
@@ -282,16 +282,14 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 **React**
 
 ```tsx
-import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/react";
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/react";
 
 export function Example() {
   return (
     <CommandDialog>
       <CommandDialogTrigger>
-        <Button variant="outline">
-          Search…
-          <Kbd>⌘K</Kbd>
-        </Button>
+        Search…
+        <Kbd>⌘K</Kbd>
       </CommandDialogTrigger>
       <CommandDialogOverlay />
       <CommandDialogContent>
@@ -313,16 +311,14 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/vue";
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/vue";
 </script>
 
 <template>
   <CommandDialog>
     <CommandDialogTrigger>
-      <Button variant="outline">
-        Search…
-        <Kbd>⌘K</Kbd>
-      </Button>
+      Search…
+      <Kbd>⌘K</Kbd>
     </CommandDialogTrigger>
     <CommandDialogOverlay />
     <CommandDialogContent>
@@ -343,15 +339,13 @@ import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOver
 
 ```svelte
 <script lang="ts">
-  import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/svelte";
+  import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/svelte";
 </script>
 
 <CommandDialog>
   <CommandDialogTrigger>
-    <Button variant="outline">
-      Search…
-      <Kbd>⌘K</Kbd>
-    </Button>
+    Search…
+    <Kbd>⌘K</Kbd>
   </CommandDialogTrigger>
   <CommandDialogOverlay />
   <CommandDialogContent>
@@ -370,16 +364,14 @@ import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOver
 **Solid**
 
 ```tsx
-import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/solid";
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/solid";
 
 export function Example() {
   return (
     <CommandDialog>
       <CommandDialogTrigger>
-        <Button variant="outline">
-          Search…
-          <Kbd>⌘K</Kbd>
-        </Button>
+        Search…
+        <Kbd>⌘K</Kbd>
       </CommandDialogTrigger>
       <CommandDialogOverlay />
       <CommandDialogContent>
@@ -401,16 +393,14 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/qwik";
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
     <CommandDialog>
       <CommandDialogTrigger>
-        <Button variant="outline">
-          Search…
-          <Kbd>⌘K</Kbd>
-        </Button>
+        Search…
+        <Kbd>⌘K</Kbd>
       </CommandDialogTrigger>
       <CommandDialogOverlay />
       <CommandDialogContent>
@@ -432,18 +422,16 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/angular";
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/angular";
 
 @Component({
   selector: "app-example",
-  imports: [Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd],
+  imports: [Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd],
   template: `
     <uf-command-dialog>
       <uf-command-dialog-trigger>
-        <uf-button variant="outline">
-          Search…
-          <uf-kbd>⌘K</uf-kbd>
-        </uf-button>
+        Search…
+        <uf-kbd>⌘K</uf-kbd>
       </uf-command-dialog-trigger>
       <uf-command-dialog-overlay />
       <uf-command-dialog-content>
@@ -466,15 +454,13 @@ export class Example {}
 
 ```astro
 ---
-import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/astro";
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/astro";
 ---
 
 <CommandDialog>
   <CommandDialogTrigger>
-    <Button variant="outline">
-      Search…
-      <Kbd>⌘K</Kbd>
-    </Button>
+    Search…
+    <Kbd>⌘K</Kbd>
   </CommandDialogTrigger>
   <CommandDialogOverlay />
   <CommandDialogContent>
@@ -492,8 +478,10 @@ import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOver
 
 :::
 
+The query matches each item's `value` and `keywords`, ignoring case and reading hyphens and underscores as spaces, so "search emoji" finds `search-emoji`. Separators hide while there's a query. `label` names CommandInput (default: its placeholder), CommandList (default "Suggestions") and CommandDialogContent (default "Command palette") for screen readers. In Astro, the Command root dispatches an `itemselect` DOM event with `{ value }` in its `detail` when an item is picked, and the CommandDialog root an `openchange` event with `{ open }`.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("onSelect", …)`.
 :::
 
 ## API reference
@@ -530,6 +518,12 @@ Angular selector: `<uf-command-dialog>`
 
 ### CommandDialogContent
 
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Command palette"` | The dialog's accessible name. |
+
 Angular selector: `<uf-command-dialog-content>`
 
 ### CommandDialogOverlay
@@ -539,6 +533,14 @@ Takes no children.
 Angular selector: `<uf-command-dialog-overlay>`
 
 ### CommandDialogTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 Angular selector: `<uf-command-dialog-trigger>`
 
@@ -563,6 +565,7 @@ Angular selector: `<uf-command-group>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `placeholder` | `string` | `"Search..."` | Text shown while the field is empty. |
+| `label` | `string` | — | The input's accessible name (default: the placeholder). |
 
 Takes no children.
 
@@ -583,6 +586,12 @@ Angular selector: `<uf-command-input>`
 Angular selector: `<uf-command-item>`
 
 ### CommandList
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Suggestions"` | The list's accessible name. |
 
 Angular selector: `<uf-command-list>`
 
