@@ -89,3 +89,26 @@ export function closesMenu(target: EventTarget | null, root: Element | null): bo
 	if (!item || !root.contains(item) || item.hasAttribute("data-disabled")) return false;
 	return !item.matches("[data-menu-sub-trigger], [data-menu-checkbox-item], [data-menu-radio-item]");
 }
+
+/**
+ * Where a context menu opens: at the pointer, or below the start of the focused element when the
+ * keyboard (the context-menu key or Shift+F10) opened it, which reports no pointer position.
+ */
+export function contextMenuPoint(target: EventTarget | null, button: number, x: number, y: number): { x: number; y: number } {
+	const fromKeyboard = button !== 2 && x === 0 && y === 0;
+	if (fromKeyboard && target instanceof Element) {
+		const rect = target.getBoundingClientRect();
+		return { x: isRtl(target) ? rect.right : rect.left, y: rect.bottom };
+	}
+	return { x, y };
+}
+
+/** Moves a fixed menu at `point` back inside the window, 8px from its edges, once it's displayed. */
+export function fitInViewport(menu: HTMLElement, point: { x: number; y: number }): { x: number; y: number } {
+	const margin = 8;
+	const { width, height } = menu.getBoundingClientRect();
+	return {
+		x: Math.max(margin, Math.min(point.x, window.innerWidth - width - margin)),
+		y: Math.max(margin, Math.min(point.y, window.innerHeight - height - margin)),
+	};
+}
