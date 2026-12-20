@@ -3,9 +3,17 @@ title: Timeline
 description: "A vertical list of events in time order."
 ---
 
-The items are data. Mark the current one `active`.
+## Usage
+
+The items are data. Mark the current one `active`, which fills its dot and sets `aria-current="step"`. Give `level` to make the titles headings for screen readers.
 
 ::example{name="timeline/usage"}
+
+## Sizes
+
+`size` sets the dot, spacing and text size: `xs`, `sm`, `default`, `lg` or `xl`.
+
+::example{name="timeline/sizes"}
 
 A vertical timeline. Its items are data rather than child components, since a list item must be the list's own child. Customize an item's text with the `item` slot (TimelineTitle, TimelineTime and TimelineDescription fit there).
 
@@ -57,7 +65,7 @@ import { Timeline, TimelineDescription, TimelineTime, TimelineTitle } from "@but
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -74,7 +82,7 @@ const items = [
 
 export function Example() {
   return (
-    <Timeline items={items} />
+    <Timeline items={items} level={3} />
   );
 }
 ```
@@ -93,7 +101,7 @@ const items = [
 </script>
 
 <template>
-  <Timeline :items="items" />
+  <Timeline :items="items" :level="3" />
 </template>
 ```
 
@@ -110,7 +118,7 @@ const items = [
   ];
 </script>
 
-<Timeline items={items} />
+<Timeline items={items} level={3} />
 ```
 
 **Solid**
@@ -126,7 +134,7 @@ const items = [
 
 export function Example() {
   return (
-    <Timeline items={items} />
+    <Timeline items={items} level={3} />
   );
 }
 ```
@@ -145,7 +153,7 @@ const items = [
 
 export const Example = component$(() => {
   return (
-    <Timeline items={items} />
+    <Timeline items={items} level={3} />
   );
 });
 ```
@@ -160,7 +168,7 @@ import { Timeline } from "@butterui/angular";
   selector: "app-example",
   imports: [Timeline],
   template: `
-    <uf-timeline [items]="items" />
+    <uf-timeline [items]="items" [level]="3" />
   `,
 })
 export class Example {
@@ -185,7 +193,168 @@ const items = [
 ];
 ---
 
-<Timeline items={items} />
+<Timeline items={items} level={3} />
+```
+
+:::
+
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Timeline } from "@butterui/react";
+
+const items = [
+  { title: "Draft", time: "Mon" },
+  { title: "Review", time: "Tue", active: true },
+  { title: "Publish", time: "Wed" },
+];
+
+export function Example() {
+  return (
+    <div className="grid w-full grid-cols-3 gap-6">
+      <Timeline items={items} size="xs" />
+      <Timeline items={items} size="default" />
+      <Timeline items={items} size="xl" />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Timeline } from "@butterui/vue";
+
+const items = [
+  { title: "Draft", time: "Mon" },
+  { title: "Review", time: "Tue", active: true },
+  { title: "Publish", time: "Wed" },
+];
+</script>
+
+<template>
+  <div class="grid w-full grid-cols-3 gap-6">
+    <Timeline :items="items" size="xs" />
+    <Timeline :items="items" size="default" />
+    <Timeline :items="items" size="xl" />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Timeline } from "@butterui/svelte";
+
+  const items = [
+    { title: "Draft", time: "Mon" },
+    { title: "Review", time: "Tue", active: true },
+    { title: "Publish", time: "Wed" },
+  ];
+</script>
+
+<div class="grid w-full grid-cols-3 gap-6">
+  <Timeline items={items} size="xs" />
+  <Timeline items={items} size="default" />
+  <Timeline items={items} size="xl" />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Timeline } from "@butterui/solid";
+
+const items = [
+  { title: "Draft", time: "Mon" },
+  { title: "Review", time: "Tue", active: true },
+  { title: "Publish", time: "Wed" },
+];
+
+export function Example() {
+  return (
+    <div class="grid w-full grid-cols-3 gap-6">
+      <Timeline items={items} size="xs" />
+      <Timeline items={items} size="default" />
+      <Timeline items={items} size="xl" />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Timeline } from "@butterui/qwik";
+
+const items = [
+  { title: "Draft", time: "Mon" },
+  { title: "Review", time: "Tue", active: true },
+  { title: "Publish", time: "Wed" },
+];
+
+export const Example = component$(() => {
+  return (
+    <div class="grid w-full grid-cols-3 gap-6">
+      <Timeline items={items} size="xs" />
+      <Timeline items={items} size="default" />
+      <Timeline items={items} size="xl" />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Timeline } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Timeline],
+  template: `
+    <div class="grid w-full grid-cols-3 gap-6">
+      <uf-timeline [items]="items" size="xs" />
+      <uf-timeline [items]="items" size="default" />
+      <uf-timeline [items]="items" size="xl" />
+    </div>
+  `,
+})
+export class Example {
+  protected readonly items = [
+    { title: "Draft", time: "Mon" },
+    { title: "Review", time: "Tue", active: true },
+    { title: "Publish", time: "Wed" },
+  ];
+}
+```
+
+**Astro**
+
+```astro
+---
+import { Timeline } from "@butterui/astro";
+
+const items = [
+  { title: "Draft", time: "Mon" },
+  { title: "Review", time: "Tue", active: true },
+  { title: "Publish", time: "Wed" },
+];
+---
+
+<div class="grid w-full grid-cols-3 gap-6">
+  <Timeline items={items} size="xs" />
+  <Timeline items={items} size="default" />
+  <Timeline items={items} size="xl" />
+</div>
 ```
 
 :::
@@ -201,6 +370,8 @@ const items = [
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` * | `TimelineItemData[]` | — | The items to show, in order. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Dot size, spacing and text size. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | — | Makes each item's title a heading of this level for screen readers. Without it, titles are plain text. |
 
 \* Required.
 
@@ -228,6 +399,12 @@ Angular selector: `<uf-timeline-time>`
 
 ### TimelineTitle
 
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | — | Makes the title a heading of this level for screen readers. Without it, the title is plain text. |
+
 Angular selector: `<uf-timeline-title>`
 
 ### Types
@@ -240,7 +417,7 @@ export interface TimelineItemData {
   /** The time as an ISO string, for the <time> element. */
   datetime?: string;
   description?: string;
-  /** Marks the current step — fills the dot with the primary color */
+  /** Marks the current step: fills its dot with the primary colour and sets `aria-current="step"`. */
   active?: boolean;
 }
 ```
