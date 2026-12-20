@@ -1059,10 +1059,13 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
           after: "/examples/kitchen-after.svg",
           beforeAlt: "Kitchen before the remodel",
           afterAlt: "Kitchen after the remodel",
+          beforeLabel: "Before",
+          afterLabel: "After",
           defaultPosition: 40,
         }),
       },
     ],
+    extra: "Drag anywhere over the images, or focus the handle and use the arrows (Shift for steps of 10), Page Up and Page Down, Home and End. Bind the `position` model (0 to 100) to read or set the divider; `label` names the handle for screen readers. In Astro, where there is no `v-model`, the root dispatches a `positionchange` DOM event with `{ position }` in its `detail`.",
   },
 
   input: {

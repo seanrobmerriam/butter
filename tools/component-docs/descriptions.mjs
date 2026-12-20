@@ -65,6 +65,7 @@ export const DESCRIPTIONS = {
   "models.numberValue": "The number entered when `type` is `number`; `undefined` while empty.",
   "models.open": "Whether it's open.",
   "models.page": "The current page, counted from 1.",
+  "models.position": "Where the divider sits, from 0 (all after) to 100 (all before).",
   "models.pressed": "Whether it's pressed.",
   "models.step": "The active step, counted from 0.",
   "models.to": "The last day of the range, as `YYYY-MM-DD`; empty when unset.",
