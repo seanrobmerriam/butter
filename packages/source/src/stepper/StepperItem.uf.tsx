@@ -7,7 +7,7 @@ export interface StepperItemProps {
 	step: number;
 }
 
-export const StepperItemStepKey: InjectionKey<number> = Symbol("astroaccess.stepper.item-step");
+export const StepperItemStepKey: InjectionKey<number> = Symbol("butterui.stepper.item-step");
 
 export default function StepperItem({ step }: StepperItemProps) {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -21,11 +21,10 @@ export default function StepperItem({ step }: StepperItemProps) {
 		<div
 			// min-w-0 (here and on children other than the circle trigger) lets
 			// descriptions wrap when the row runs out of space
-			class="stepper-item flex min-w-0 items-center gap-3 [&>:not([data-stepper-trigger])]:min-w-0"
-			data-stepper-item
+			class="flex min-w-0 items-center gap-3 [&>:not([data-slot=stepper-trigger])]:min-w-0"
+			data-slot="stepper-item"
 			data-step={step}
 			data-state={state.value}
-			aria-current={state.value === "active" ? "step" : undefined}
 		>
 			{slots.default?.()}
 		</div>

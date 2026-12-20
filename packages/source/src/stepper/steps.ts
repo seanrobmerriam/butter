@@ -12,3 +12,8 @@ export function stepLabel(step: number, total: number, state: StepState): string
 	const word = state === "active" ? "current" : state;
 	return `Step ${step + 1}${of}, ${word}`;
 }
+
+/** Whether a step's trigger is locked: past the furthest step reached, in linear mode. */
+export function isLocked(step: number, linear: boolean, reached: number): boolean {
+	return linear && step > reached;
+}

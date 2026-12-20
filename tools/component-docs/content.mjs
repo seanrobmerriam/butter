@@ -1669,7 +1669,7 @@ The pulse stops for users who turn on reduced motion.`,
     summary: "Shows progress through a sequence of numbered steps.",
     examples: [
       {
-        description: "Put the step's number in its `StepperTrigger`, and the title and description beside it. Here the text is hidden on small screens, leaving the numbers. Steps count from 0. Bind the `step` model to render each step's content. Add `linear` to stop users clicking past the furthest step reached, and advance `step` from a Next button.",
+        description: "Put the step's number in its `StepperTrigger`, and the title and description beside it. Here the text is hidden on small screens, leaving the numbers. Steps count from 0. Bind the `step` model to render each step's content. Add `linear` to stop users clicking past the furthest step reached, and advance `step` from a Next button. A completed step shows a tick, and give each `StepperSeparator` the `step` it follows so it fills in once that step is done. `label` names the steps for screen readers (default \"Progress\").",
         tree: h("Stepper", {},
           h("StepperItem", { step: 0 },
             h("StepperTrigger", {}, "1"),

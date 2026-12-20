@@ -14,8 +14,9 @@ export default function StepperSeparator({ step }: StepperSeparatorProps) {
 	// width/height utilities can never win over the vertical ones.
 	return (
 		<div
-			class="rounded-full bg-border data-[state=completed]:bg-primary transition-colors [[data-orientation=horizontal]_&]:h-0.5 [[data-orientation=horizontal]_&]:flex-1 [[data-orientation=horizontal]_&]:min-w-3 [[data-orientation=horizontal]_&]:mx-3 [[data-orientation=vertical]_&]:w-0.5 [[data-orientation=vertical]_&]:h-8 [[data-orientation=vertical]_&]:flex-none [[data-orientation=vertical]_&]:my-1 [[data-orientation=vertical]_&]:ml-[15px]"
-			data-stepper-separator
+			class="rounded-full bg-border data-[state=completed]:bg-primary transition-colors motion-reduce:transition-none in-[[data-slot=stepper][data-orientation=horizontal]]:h-0.5 in-[[data-slot=stepper][data-orientation=horizontal]]:flex-1 in-[[data-slot=stepper][data-orientation=horizontal]]:min-w-3 in-[[data-slot=stepper][data-orientation=horizontal]]:mx-3 in-[[data-slot=stepper][data-orientation=vertical]]:w-0.5 in-[[data-slot=stepper][data-orientation=vertical]]:h-8 in-[[data-slot=stepper][data-orientation=vertical]]:flex-none in-[[data-slot=stepper][data-orientation=vertical]]:my-1 in-[[data-slot=stepper][data-orientation=vertical]]:ms-[15px]"
+			data-slot="stepper-separator"
+			data-step={step}
 			data-state={completed.value ? "completed" : "upcoming"}
 			aria-hidden="true"
 		/>
