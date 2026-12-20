@@ -18,6 +18,7 @@ export default function ButtonGroupText({ size = "default" }: ButtonGroupTextPro
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
 		<span
+			data-slot="button-group-text"
 			class={[
 				"inline-flex items-center justify-center font-medium text-muted-foreground bg-background border border-input rounded-md",
 				sizeStyles[size],
