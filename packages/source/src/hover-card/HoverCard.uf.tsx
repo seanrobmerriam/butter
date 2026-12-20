@@ -1,6 +1,7 @@
 import {
 	computed,
 	defineSlots,
+	onMounted,
 	onUnmounted,
 	provide,
 	ref,
@@ -17,12 +18,14 @@ export interface HoverCardProps {
 	closeDelay?: number;
 }
 
-export const HoverCardOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.hover-card.open");
-export const HoverCardContentIdKey: InjectionKey<string> = Symbol("astroaccess.hover-card.content-id");
+export const HoverCardOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.hover-card.open");
+export const HoverCardContentIdKey: InjectionKey<string> = Symbol("butterui.hover-card.content-id");
 
 /**
- * A card that opens while the pointer or focus rests on its HoverCardTrigger. The content sits inside this root, so moving the pointer from the trigger onto the
- * content keeps it open. Escape closes it at once.
+ * A card that opens while the pointer or focus rests on its HoverCardTrigger. The content sits
+ * inside this root, so moving the pointer from the trigger onto the content keeps it open. Escape
+ * closes it at once, wherever focus is. It adds to what the trigger already says, so keep anything
+ * people need elsewhere too: touch screens can't hover.
  */
 export default function HoverCard({ openDelay = 200, closeDelay = 300 }: HoverCardProps) {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -53,26 +56,32 @@ export default function HoverCard({ openDelay = 200, closeDelay = 300 }: HoverCa
 		}, closeDelay);
 	}
 
-	function onKeydown(event: KeyboardEvent) {
-		if (event.key === "Escape") {
+	function onDocumentKeydown(event: KeyboardEvent) {
+		if (event.key === "Escape" && open.value) {
 			clearTimer();
 			open.value = false;
 		}
 	}
 
-	onUnmounted(() => clearTimer());
+	onMounted(() => document.addEventListener("keydown", onDocumentKeydown));
+	onUnmounted(() => {
+		clearTimer();
+		document.removeEventListener("keydown", onDocumentKeydown);
+	});
 
 	return (
 		<div
 			role="presentation"
 			class="relative inline-block"
 			data-hover-card
+			data-slot="hover-card"
+			data-open-delay={openDelay}
+			data-close-delay={closeDelay}
 			data-state={isOpen.value ? "open" : "closed"}
 			onMouseenter={() => show()}
 			onMouseleave={() => hide()}
 			onFocusin={() => show()}
 			onFocusout={() => hide()}
-			onKeydown={(event) => onKeydown(event)}
 		>
 			{slots.default?.()}
 		</div>
