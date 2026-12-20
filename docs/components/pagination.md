@@ -368,7 +368,7 @@ import { Pagination } from "@butterui/astro";
 `PaginationLink`, `PaginationPrevious`, `PaginationNext` and `PaginationEllipsis` are the pieces Pagination renders, exported for building a custom pager. The Astro version's page buttons dispatch a `pagechange` event on the nav, with `{ page }`.
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -382,7 +382,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `total` * | `number` | — | The number of pages. |
 | `siblings` | `number` | `1` | How many pages show on each side of the current one before an ellipsis. |
 | `href` | `string` | — | Links each page: `{page}` is replaced by its number. Without it, pages are buttons that set `page`. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `label` | `string` | `"Pagination"` | Names the navigation landmark for screen readers. |
 
 \* Required.
@@ -405,7 +405,7 @@ Angular selector: `<uf-pagination>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `label` | `string` | `"More pages"` | Read by screen readers in place of the skipped pages. |
 
 Takes no children.
@@ -420,7 +420,7 @@ Angular selector: `<uf-pagination-ellipsis>`
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
 | `isActive` | `boolean` | `false` | Marks the current page: outlined, with `aria-current="page"`. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `iconOnly` | `boolean` | `true` | Square link sized for a single icon or page number (matches Button's iconOnly). |
 
 Angular selector: `<uf-pagination-link>`
@@ -433,7 +433,7 @@ Angular selector: `<uf-pagination-link>`
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
 | `disabled` | `boolean` | `false` | There is no next page: a button is disabled, and a link loses its href and leaves the tab order. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
 Angular selector: `<uf-pagination-next>`
 
@@ -445,6 +445,6 @@ Angular selector: `<uf-pagination-next>`
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
 | `disabled` | `boolean` | `false` | There is no previous page: a button is disabled, and a link loses its href and leaves the tab order. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
 Angular selector: `<uf-pagination-previous>`
