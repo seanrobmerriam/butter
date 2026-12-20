@@ -89,6 +89,8 @@ for (const relative of fs.existsSync(astroScripts) ? fs.readdirSync(astroScripts
     outDir,
     format: "iife",
     platform: "browser",
+    // A page script can't import anything, so icon data and helpers are bundled in.
+    deps: { alwaysBundle: [/.*/] },
     minify: true,
     dts: false,
     logLevel: "warn",

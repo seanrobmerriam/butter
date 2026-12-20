@@ -1177,8 +1177,21 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
         description: "With `href`, pages are links, `{page}` in it replaced by each page's number; without it they're buttons that update the `page` model. `siblings` sets how many pages show on each side of the current one before an ellipsis.",
         tree: h("Pagination", { total: 12, siblings: 1, href: "/blog?page={page}" }),
       },
+      {
+        title: "Buttons",
+        description: "Without `href`, the pages are buttons that set the `page` model. Previous and next are disabled at either end.",
+        tree: h("Pagination", { total: 8 }),
+      },
+      {
+        title: "Sizes",
+        description: "`size` takes Button's sizes: `xs`, `sm`, `default`, `lg` or `xl`.",
+        tree: h("div", { class: "flex flex-col gap-4" },
+          h("Pagination", { total: 5, size: "xs", href: "#{page}" }),
+          h("Pagination", { total: 5, size: "lg", href: "#{page}" }),
+        ),
+      },
     ],
-    extra: "`PaginationLink`, `PaginationPrevious`, `PaginationNext` and `PaginationEllipsis` are the pieces Pagination renders, exported for building a custom pager.",
+    extra: "`PaginationLink`, `PaginationPrevious`, `PaginationNext` and `PaginationEllipsis` are the pieces Pagination renders, exported for building a custom pager. The Astro version's page buttons dispatch a `pagechange` event on the nav, with `{ page }`.",
   },
 
   popover: {
