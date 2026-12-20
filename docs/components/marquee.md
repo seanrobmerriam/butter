@@ -3,9 +3,19 @@ title: Marquee
 description: "Scrolls its content horizontally in a continuous loop."
 ---
 
-`duration` is the seconds one loop takes. Motion stops for users who prefer reduced motion.
+## Usage
+
+`duration` is the seconds one loop takes. It pauses while the pointer is over it or focus is inside it; set `paused` to stop it from your own control. For users who prefer reduced motion, it stands still and wraps its items instead.
 
 ::example{name="marquee/usage"}
+
+## Direction
+
+`direction="right"` runs the loop the other way. `fade` masks the edges; turn it off for a hard edge.
+
+::example{name="marquee/direction"}
+
+Scrolls its content horizontally in a continuous loop. The content is rendered twice for a seamless loop; the copy is hidden from assistive tech and can't take focus. With reduced motion, it stands still and wraps its items instead.
 
 ## Import
 
@@ -55,7 +65,7 @@ import { Marquee } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -204,6 +214,141 @@ import { Marquee } from "@butterui/astro";
 
 :::
 
+## Direction code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Marquee } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Marquee direction="right" fade={false} duration={25}>
+      <span className="rounded-full border px-3 py-1 text-sm">Fast</span>
+      <span className="rounded-full border px-3 py-1 text-sm">Accessible</span>
+      <span className="rounded-full border px-3 py-1 text-sm">Themeable</span>
+      <span className="rounded-full border px-3 py-1 text-sm">Seven frameworks</span>
+      <span className="rounded-full border px-3 py-1 text-sm">Open source</span>
+    </Marquee>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Marquee } from "@butterui/vue";
+</script>
+
+<template>
+  <Marquee direction="right" :fade="false" :duration="25">
+    <span class="rounded-full border px-3 py-1 text-sm">Fast</span>
+    <span class="rounded-full border px-3 py-1 text-sm">Accessible</span>
+    <span class="rounded-full border px-3 py-1 text-sm">Themeable</span>
+    <span class="rounded-full border px-3 py-1 text-sm">Seven frameworks</span>
+    <span class="rounded-full border px-3 py-1 text-sm">Open source</span>
+  </Marquee>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Marquee } from "@butterui/svelte";
+</script>
+
+<Marquee direction="right" fade={false} duration={25}>
+  <span class="rounded-full border px-3 py-1 text-sm">Fast</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Accessible</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Themeable</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Seven frameworks</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Open source</span>
+</Marquee>
+```
+
+**Solid**
+
+```tsx
+import { Marquee } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Marquee direction="right" fade={false} duration={25}>
+      <span class="rounded-full border px-3 py-1 text-sm">Fast</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Accessible</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Themeable</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Seven frameworks</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Open source</span>
+    </Marquee>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Marquee } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Marquee direction="right" fade={false} duration={25}>
+      <span class="rounded-full border px-3 py-1 text-sm">Fast</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Accessible</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Themeable</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Seven frameworks</span>
+      <span class="rounded-full border px-3 py-1 text-sm">Open source</span>
+    </Marquee>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Marquee, MarqueeDefault } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Marquee, MarqueeDefault],
+  template: `
+    <uf-marquee direction="right" [fade]="false" [duration]="25">
+      <ng-template ufMarqueeDefault>
+        <span class="rounded-full border px-3 py-1 text-sm">Fast</span>
+        <span class="rounded-full border px-3 py-1 text-sm">Accessible</span>
+        <span class="rounded-full border px-3 py-1 text-sm">Themeable</span>
+        <span class="rounded-full border px-3 py-1 text-sm">Seven frameworks</span>
+        <span class="rounded-full border px-3 py-1 text-sm">Open source</span>
+      </ng-template>
+    </uf-marquee>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Marquee } from "@butterui/astro";
+---
+
+<Marquee direction="right" fade={false} duration={25}>
+  <span class="rounded-full border px-3 py-1 text-sm">Fast</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Accessible</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Themeable</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Seven frameworks</span>
+  <span class="rounded-full border px-3 py-1 text-sm">Open source</span>
+</Marquee>
+```
+
+:::
+
 ## API reference
 
 ### Props
@@ -212,7 +357,8 @@ import { Marquee } from "@butterui/astro";
 | --- | --- | --- | --- |
 | `duration` | `number` | `30` | Seconds for one full loop. Lower is faster. |
 | `direction` | `"left" \| "right"` | `"left"` | The direction the content scrolls. |
-| `pauseOnHover` | `boolean` | `true` | Pauses the motion while the pointer is over it. |
+| `pauseOnHover` | `boolean` | `true` | Pauses while the pointer is over it or focus is inside it. |
+| `paused` | `boolean` | `false` | Stops the motion, for example from your own pause button. |
 | `fade` | `boolean` | `true` | Fade the edges out with a mask. |
 | `gap` | `number` | `32` | Gap between items in px. |
 
