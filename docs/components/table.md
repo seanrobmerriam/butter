@@ -436,7 +436,7 @@ const rows = [
 Customize cells with the `cell` slot (`{ row, column, value }`), heads with `head` (`{ column }`), and add a footer row with `footer` (`{ columns }`). In React and Solid these are the `renderCell`, `renderHead` and `renderFooter` props. See [slots](/docs/framework-conventions/#slots).
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("onSort", …)`.
 :::
 
 ## API reference
@@ -449,7 +449,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `rows` * | `T[]` | — | The data, one object per row. |
 | `rowKey` | `string` | — | The row field that identifies a row, for keyed updates. Defaults to the row's index. |
 | `caption` | `string` | — | A caption shown below the table. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Cell padding and text size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Cell padding and text size. |
 
 \* Required.
 
