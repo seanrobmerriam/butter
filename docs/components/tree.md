@@ -3,11 +3,11 @@ title: Tree
 description: "A keyboard-navigable tree view of nested items, such as a file browser."
 ---
 
-Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique.
+Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique. Up and Down move between visible items, Right opens a branch or steps into it, Left closes it or steps out, and Enter or Space toggles a branch or follows a link.
 
 ::example{name="tree/usage"}
 
-A tree view of `nodes` (the `expanded` model holds the open branches' ids). Its items are data rather than child components, since a tree item must be the tree's or group's own child. Clicking a branch toggles it; Up and Down move between visible rows, Right opens a branch or enters it, Left closes it or goes to its parent, Home and End go to the ends. Customize a row's content with the `node` slot.
+A tree view of `nodes` (the `expanded` model holds the open branches' ids). Its items are data rather than child components, since a tree item must be the tree's or group's own child. Clicking a branch toggles it; Up and Down move between visible items, Right opens a branch or enters it, Left closes it or goes to its parent (both follow right-to-left text), Home and End go to the ends, and Enter or Space toggles a branch or follows a link. Customize an item's content with the `node` slot.
 
 One level of a Tree: the tree itself at level 1, a group of a branch's children below.
 
@@ -237,7 +237,7 @@ const nodes = [
 Customize a row with the `node` slot, which receives `{ node, open }` (the `renderNode` prop in React and Solid). `TreeBranch` is the level the Tree renders for each set of children; you don't use it directly.
 
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference

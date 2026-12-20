@@ -2032,7 +2032,7 @@ toast.dismiss(id);
     summary: "A keyboard-navigable tree view of nested items, such as a file browser.",
     examples: [
       {
-        description: "Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique.",
+        description: "Nodes are data; a node with `children` is a branch and one with `href` is a link. Every `id` must be unique. Up and Down move between visible items, Right opens a branch or steps into it, Left closes it or steps out, and Enter or Space toggles a branch or follows a link.",
         data: {
           nodes: `[
   {
