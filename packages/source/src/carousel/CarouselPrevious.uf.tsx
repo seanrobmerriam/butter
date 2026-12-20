@@ -3,20 +3,27 @@ import HugeIcon from "../icon/HugeIcon.uf.tsx";
 import { ArrowLeft01Icon } from "../icon/icons";
 import { CarouselStateKey } from "./Carousel.uf.tsx";
 import { emptyCarouselState } from "./scroll";
+import { arrowClasses, arrowIconClasses, previousClasses } from "./styles";
 
-export default function CarouselPrevious() {
+export interface CarouselPreviousProps {
+	/** The button's accessible name. */
+	label?: string;
+}
+
+export default function CarouselPrevious({ label = "Previous slide" }: CarouselPreviousProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const none = computed(() => emptyCarouselState());
 	const carousel = inject(CarouselStateKey, none);
 	return (
 		<button
 			type="button"
-			class="absolute left-2 top-1/2 -translate-y-1/2 z-10 inline-flex size-8 items-center justify-center rounded-full bg-background/80 backdrop-blur-sm border shadow-sm hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 transition-colors"
+			class={[arrowClasses, previousClasses]}
 			disabled={!carousel.value.canPrev}
 			data-carousel-prev
-			aria-label="Previous slide"
+			data-slot="carousel-previous"
+			aria-label={label}
 		>
-			{slots.default?.() ?? <HugeIcon icon={ArrowLeft01Icon} class="size-4" />}
+			{slots.default?.() ?? <HugeIcon icon={ArrowLeft01Icon} class={arrowIconClasses} />}
 		</button>
 	);
 }
