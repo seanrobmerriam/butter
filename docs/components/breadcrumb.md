@@ -3,11 +3,23 @@ title: Breadcrumb
 description: "Shows where the current page sits in the site's hierarchy."
 ---
 
+## Usage
+
 The items are data. The last item is the current page and never links.
 
 ::example{name="breadcrumb/usage"}
 
-A breadcrumb trail. Its items are data rather than child components, since a list item must be the list's own child (a component's host element can't sit between them). Customize an item with the `item` slot (BreadcrumbLink, BreadcrumbPage and BreadcrumbEllipsis fit there), and the separator with `separator`.
+## Custom separator
+
+Replace the arrow with the `separator` slot.
+
+::example{name="breadcrumb/custom-separator"}
+
+A breadcrumb trail. Its items are data rather than child components, since a list item must be the list's own child (a component's host element can't sit between them). Customize an item with the `item` slot (BreadcrumbLink, BreadcrumbPage and BreadcrumbEllipsis fit there), and the separator with `separator`. The default separator flips in right-to-left pages.
+
+Stands in for collapsed items. Put it inside a menu trigger to reveal them.
+
+The current page, the last item of the trail. It isn't a link.
 
 ## Import
 
@@ -57,7 +69,7 @@ import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbLink, BreadcrumbPage } from "
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -190,6 +202,151 @@ const items = [
 
 :::
 
+## Custom separator code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Breadcrumb } from "@butterui/react";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Components", href: "/docs/components/" },
+  { label: "Breadcrumb" },
+];
+
+export function Example() {
+  return (
+    <Breadcrumb items={items} separator={<span>/</span>} />
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Breadcrumb } from "@butterui/vue";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Components", href: "/docs/components/" },
+  { label: "Breadcrumb" },
+];
+</script>
+
+<template>
+  <Breadcrumb :items="items">
+    <template #separator>
+      <span>/</span>
+    </template>
+  </Breadcrumb>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Breadcrumb } from "@butterui/svelte";
+
+  const items = [
+    { label: "Home", href: "/" },
+    { label: "Components", href: "/docs/components/" },
+    { label: "Breadcrumb" },
+  ];
+</script>
+
+<Breadcrumb items={items}>
+  {#snippet separator()}
+    <span>/</span>
+  {/snippet}
+</Breadcrumb>
+```
+
+**Solid**
+
+```tsx
+import { Breadcrumb } from "@butterui/solid";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Components", href: "/docs/components/" },
+  { label: "Breadcrumb" },
+];
+
+export function Example() {
+  return (
+    <Breadcrumb items={items} separator={<span>/</span>} />
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Breadcrumb } from "@butterui/qwik";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Components", href: "/docs/components/" },
+  { label: "Breadcrumb" },
+];
+
+export const Example = component$(() => {
+  return (
+    <Breadcrumb items={items} separator$={() => <span>/</span>} />
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Breadcrumb, BreadcrumbSeparator } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Breadcrumb, BreadcrumbSeparator],
+  template: `
+    <uf-breadcrumb [items]="items">
+      <ng-template ufBreadcrumbSeparator>
+        <span>/</span>
+      </ng-template>
+    </uf-breadcrumb>
+  `,
+})
+export class Example {
+  protected readonly items = [
+    { label: "Home", href: "/" },
+    { label: "Components", href: "/docs/components/" },
+    { label: "Breadcrumb" },
+  ];
+}
+```
+
+**Astro**
+
+```astro
+---
+import { Breadcrumb } from "@butterui/astro";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Components", href: "/docs/components/" },
+  { label: "Breadcrumb" },
+];
+---
+
+<Breadcrumb items={items}><span slot="separator">/</span></Breadcrumb>
+```
+
+:::
+
 `BreadcrumbLink`, `BreadcrumbPage` and `BreadcrumbEllipsis` are building blocks for Breadcrumb's `item` slot, which receives `{ item, index, current }` for each item. See [slots](/docs/framework-conventions/#slots) for how to pass a slot in each framework.
 
 ## API reference
@@ -201,6 +358,7 @@ const items = [
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` * | `BreadcrumbItemData[]` | — | The items to show, in order. |
+| `label` | `string` | `"Breadcrumb"` | Names the navigation landmark for screen readers. |
 
 \* Required.
 
@@ -214,6 +372,12 @@ const items = [
 Angular selector: `<uf-breadcrumb>`
 
 ### BreadcrumbEllipsis
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"More"` | Read by screen readers in place of the hidden items. |
 
 Takes no children.
 
