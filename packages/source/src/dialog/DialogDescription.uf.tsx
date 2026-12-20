@@ -5,7 +5,7 @@ export default function DialogDescription() {
 	const slots = defineSlots<{ default?(): Element }>();
 	const ids = inject(DialogIdsKey);
 	return (
-		<div id={ids?.description} class="text-sm text-muted-foreground" data-dialog-description>
+		<div id={ids?.description} class="text-sm text-muted-foreground" data-dialog-description data-slot="dialog-description">
 			{slots.default?.()}
 		</div>
 	);

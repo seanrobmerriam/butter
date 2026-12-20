@@ -2,6 +2,7 @@ import {
 	computed,
 	defineModel,
 	defineSlots,
+	onMounted,
 	onUnmounted,
 	provide,
 	ref,
@@ -28,8 +29,13 @@ export interface DialogIds {
 	description: string;
 }
 
-export const DialogOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.dialog.open");
-export const DialogIdsKey: InjectionKey<DialogIds> = Symbol("astroaccess.dialog.ids");
+export const DialogOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.dialog.open");
+export const DialogIdsKey: InjectionKey<DialogIds> = Symbol("butterui.dialog.ids");
+
+export interface DialogProps {
+	/** Open at first, when `v-model:open` isn't bound. */
+	defaultOpen?: boolean;
+}
 
 const scope = "[data-dialog]";
 
@@ -39,19 +45,19 @@ const scope = "[data-dialog]";
  * and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back
  * to where it was on close, and the page doesn't scroll under it.
  */
-export default function Dialog() {
+export default function Dialog({ defaultOpen = false }: DialogProps) {
 	const slots = defineSlots<{ default?(): Element }>();
-	const open = defineModel<boolean>("open", { default: false });
+	const open = defineModel<boolean>("open");
 	const root = useTemplateRef<HTMLDivElement>();
 	const returnFocus = ref<HTMLElement | null>(null);
 	const id = useId();
-	const isOpen = computed(() => open.value);
+	const isOpen = computed(() => open.value ?? defaultOpen);
 
 	provide(DialogOpenKey, isOpen);
 	provide(DialogIdsKey, { content: `${id}-content`, title: `${id}-title`, description: `${id}-description` });
 
 	watch(
-		() => open.value,
+		() => isOpen.value,
 		(value) => {
 			if (value) {
 				returnFocus.value = activeElement();
@@ -65,8 +71,14 @@ export default function Dialog() {
 		},
 		{ flush: "post" },
 	);
+	onMounted(() => {
+		if (isOpen.value) {
+			lockScroll();
+			focusFirst(ownPart(root.value, "[data-dialog-content]", scope));
+		}
+	});
 	onUnmounted(() => {
-		if (open.value) unlockScroll();
+		if (isOpen.value) unlockScroll();
 	});
 
 	function onClick(event: MouseEvent) {
@@ -78,7 +90,7 @@ export default function Dialog() {
 
 	// Escape closes it while focus is in its own content (a modal opened from it closes first).
 	function onKeydown(event: KeyboardEvent) {
-		if (event.key === "Escape" && open.value && inOwnModal(event.target, ownPart(root.value, "[data-dialog-content]", scope))) {
+		if (event.key === "Escape" && isOpen.value && inOwnModal(event.target, ownPart(root.value, "[data-dialog-content]", scope))) {
 			open.value = false;
 		}
 	}
@@ -88,6 +100,7 @@ export default function Dialog() {
 			ref={root}
 			role="presentation"
 			data-dialog
+			data-slot="dialog"
 			data-state={isOpen.value ? "open" : "closed"}
 			onClick={(event) => onClick(event)}
 			onKeydown={(event) => onKeydown(event)}
