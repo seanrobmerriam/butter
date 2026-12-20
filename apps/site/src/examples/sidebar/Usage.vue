@@ -4,7 +4,7 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>
-  <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar">
+  <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar" label="App">
     <SidebarHeader>Acme Inc.</SidebarHeader>
     <SidebarContent>
       <SidebarGroup>
