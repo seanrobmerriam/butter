@@ -3,9 +3,11 @@ title: Alert Dialog
 description: "A modal dialog that interrupts the user with an important decision and waits for a response."
 ---
 
+AlertDialogTrigger is a button styled like Button (`variant` and `size`), so put text in it rather than another Button. Opening the dialog focuses AlertDialogCancel, the safe choice, and keeps Tab inside. Only AlertDialogAction, AlertDialogCancel or Escape closes it; a click outside doesn't, so the choice is deliberate. Act on the choice with the action's click handler.
+
 ::example{name="alert-dialog/usage"}
 
-A modal alert dialog. It owns the open state (the `open` model), and handles its parts' events here: a AlertDialogTrigger opens it, an AlertDialogAction, AlertDialogCancel close it, Escape closes it, and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back to where it was on close, and the page doesn't scroll under it.
+A modal alert dialog. It owns the open state (the `open` model), and handles its parts' events here: an AlertDialogTrigger opens it, and an AlertDialogAction, AlertDialogCancel or Escape closes it. A click outside doesn't, so the choice is deliberate. Tab stays inside the content while it's open (its focus guards). Focus moves to AlertDialogCancel (the safe choice) on open, or the first control without one, and back to where it was on close. The page doesn't scroll under it.
 
 ## Import
 
@@ -62,14 +64,12 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 **React**
 
 ```tsx
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/react";
 
 export function Example() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger>
-        <Button variant="destructive">Delete account</Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
       <AlertDialogOverlay />
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -92,14 +92,12 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/vue";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/vue";
 </script>
 
 <template>
   <AlertDialog>
-    <AlertDialogTrigger>
-      <Button variant="destructive">Delete account</Button>
-    </AlertDialogTrigger>
+    <AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
     <AlertDialogOverlay />
     <AlertDialogContent>
       <AlertDialogHeader>
@@ -121,13 +119,11 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 ```svelte
 <script lang="ts">
-  import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/svelte";
+  import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/svelte";
 </script>
 
 <AlertDialog>
-  <AlertDialogTrigger>
-    <Button variant="destructive">Delete account</Button>
-  </AlertDialogTrigger>
+  <AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
   <AlertDialogOverlay />
   <AlertDialogContent>
     <AlertDialogHeader>
@@ -147,14 +143,12 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 **Solid**
 
 ```tsx
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/solid";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/solid";
 
 export function Example() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger>
-        <Button variant="destructive">Delete account</Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
       <AlertDialogOverlay />
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -177,14 +171,12 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/qwik";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
     <AlertDialog>
-      <AlertDialogTrigger>
-        <Button variant="destructive">Delete account</Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
       <AlertDialogOverlay />
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -207,16 +199,14 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/angular";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/angular";
 
 @Component({
   selector: "app-example",
-  imports: [AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button],
+  imports: [AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger],
   template: `
     <uf-alert-dialog>
-      <uf-alert-dialog-trigger>
-        <uf-button variant="destructive">Delete account</uf-button>
-      </uf-alert-dialog-trigger>
+      <uf-alert-dialog-trigger variant="destructive">Delete account</uf-alert-dialog-trigger>
       <uf-alert-dialog-overlay />
       <uf-alert-dialog-content>
         <uf-alert-dialog-header>
@@ -240,13 +230,11 @@ export class Example {}
 
 ```astro
 ---
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/astro";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/astro";
 ---
 
 <AlertDialog>
-  <AlertDialogTrigger>
-    <Button variant="destructive">Delete account</Button>
-  </AlertDialogTrigger>
+  <AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
   <AlertDialogOverlay />
   <AlertDialogContent>
     <AlertDialogHeader>
@@ -265,13 +253,21 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 :::
 
+AlertDialogAction and AlertDialogCancel take Button's `variant` and `size` too (`default` and `outline` by default). `defaultOpen` opens the dialog on first render when `v-model:open` isn't bound. In Astro, the AlertDialog root dispatches an `openchange` DOM event with `{ open }` in its `detail`.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
 
 ### AlertDialog
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | Open at first, when the `open` model isn't bound. |
 
 #### Models
 
@@ -289,7 +285,8 @@ Angular selector: `<uf-alert-dialog>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive"` | `"default"` | The visual style. |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"default"` | Button's variants; `destructive` for a choice that deletes or can't be undone. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 Angular selector: `<uf-alert-dialog-action>`
@@ -300,6 +297,8 @@ Angular selector: `<uf-alert-dialog-action>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 Angular selector: `<uf-alert-dialog-cancel>`
@@ -331,5 +330,13 @@ Angular selector: `<uf-alert-dialog-overlay>`
 Angular selector: `<uf-alert-dialog-title>`
 
 ### AlertDialogTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 Angular selector: `<uf-alert-dialog-trigger>`

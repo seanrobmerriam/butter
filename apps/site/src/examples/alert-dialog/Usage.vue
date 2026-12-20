@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger, Button } from "@butterui/vue";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogTitle, AlertDialogTrigger } from "@butterui/vue";
 </script>
 
 <template>
   <AlertDialog>
-    <AlertDialogTrigger>
-      <Button variant="destructive">Delete account</Button>
-    </AlertDialogTrigger>
+    <AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
     <AlertDialogOverlay />
     <AlertDialogContent>
       <AlertDialogHeader>

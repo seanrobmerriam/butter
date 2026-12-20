@@ -2,5 +2,5 @@ import { defineSlots, type Element } from "@uxfront/unframework";
 
 export default function AlertDialogHeader() {
 	const slots = defineSlots<{ default?(): Element }>();
-	return <div class="flex flex-col gap-2 text-center sm:text-left p-6">{slots.default?.()}</div>;
+	return <div class="flex flex-col gap-2 p-6 text-center text-balance sm:text-start" data-slot="alert-dialog-header">{slots.default?.()}</div>;
 }

@@ -127,8 +127,9 @@ export const CONTENT = {
     summary: "A modal dialog that interrupts the user with an important decision and waits for a response.",
     examples: [
       {
+        description: "AlertDialogTrigger is a button styled like Button (`variant` and `size`), so put text in it rather than another Button. Opening the dialog focuses AlertDialogCancel, the safe choice, and keeps Tab inside. Only AlertDialogAction, AlertDialogCancel or Escape closes it; a click outside doesn't, so the choice is deliberate. Act on the choice with the action's click handler.",
         tree: h("AlertDialog", {},
-          h("AlertDialogTrigger", {}, h("Button", { variant: "destructive" }, "Delete account")),
+          h("AlertDialogTrigger", { variant: "destructive" }, "Delete account"),
           h("AlertDialogOverlay", {}),
           h("AlertDialogContent", {},
             h("AlertDialogHeader", {},
@@ -143,6 +144,7 @@ export const CONTENT = {
         ),
       },
     ],
+    extra: "AlertDialogAction and AlertDialogCancel take Button's `variant` and `size` too (`default` and `outline` by default). `defaultOpen` opens the dialog on first render when `v-model:open` isn't bound. In Astro, the AlertDialog root dispatches an `openchange` DOM event with `{ open }` in its `detail`.",
   },
 
   "aspect-ratio": {
