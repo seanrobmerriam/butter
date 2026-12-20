@@ -370,7 +370,7 @@ const items = [
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` * | `TimelineItemData[]` | — | The items to show, in order. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Dot size, spacing and text size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Dot size, spacing and text size. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | — | Makes each item's title a heading of this level for screen readers. Without it, titles are plain text. |
 
 \* Required.
