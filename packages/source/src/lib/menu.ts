@@ -19,7 +19,10 @@ export function focusFirstItem(level: Element | null): void {
 	menuItems(level)[0]?.focus();
 }
 
-/** Moves focus between a level's items for ArrowDown, ArrowUp, Home and End; other keys do nothing. */
+/**
+ * Moves focus between a level's items for ArrowDown, ArrowUp, Home and End, and to the next item
+ * whose text starts with a typed letter (typeahead); other keys do nothing.
+ */
 export function moveMenuFocus(level: EventTarget | null, key: string, active: EventTarget | null): void {
 	if (!(level instanceof Element)) return;
 	// Keys pressed in a submenu belong to it.
@@ -32,13 +35,44 @@ export function moveMenuFocus(level: EventTarget | null, key: string, active: Ev
 	else if (key === "ArrowUp") next = current <= 0 ? items.length - 1 : current - 1;
 	else if (key === "Home") next = 0;
 	else if (key === "End") next = items.length - 1;
+	else if (isTypeaheadKey(key)) next = typeaheadIndex(items, current, key);
 	else return;
-	items[next]?.focus();
+	if (next >= 0) items[next]?.focus();
+}
+
+/** Whether a key is a single printable character, which jumps to a matching item. */
+export function isTypeaheadKey(key: string): boolean {
+	return key.length === 1 && key !== " ";
+}
+
+/** The next item after `current` whose text starts with `key`, wrapping around; -1 for none. */
+function typeaheadIndex(items: HTMLElement[], current: number, key: string): number {
+	const letter = key.toLocaleLowerCase();
+	for (let step = 1; step <= items.length; step++) {
+		const index = (current + step) % items.length;
+		if ((items[index]?.textContent ?? "").trim().toLocaleLowerCase().startsWith(letter)) return index;
+	}
+	return -1;
 }
 
 /** Whether a key moves focus within a menu level. */
 export function isMenuKey(key: string): boolean {
 	return key === "ArrowDown" || key === "ArrowUp" || key === "Home" || key === "End";
+}
+
+/** Whether `element` lays out right to left, which swaps the keys that open and close submenus. */
+export function isRtl(element: Element | null): boolean {
+	return element !== null && getComputedStyle(element).direction === "rtl";
+}
+
+/** The key that opens a submenu from its trigger: ArrowRight, or ArrowLeft right to left. */
+export function subOpenKey(element: Element | null): string {
+	return isRtl(element) ? "ArrowLeft" : "ArrowRight";
+}
+
+/** The key that closes a submenu from inside it: ArrowLeft, or ArrowRight right to left. */
+export function subCloseKey(element: Element | null): string {
+	return isRtl(element) ? "ArrowRight" : "ArrowLeft";
 }
 
 /** Whether `target` is inside a submenu of `root` (Escape and Left there close the submenu only). */

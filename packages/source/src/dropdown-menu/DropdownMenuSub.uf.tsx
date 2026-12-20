@@ -12,16 +12,16 @@ import {
 	type InjectionKey,
 } from "@uxfront/unframework";
 import { ownPart, ownTarget } from "../lib/dom";
-import { focusFirstItem } from "../lib/menu";
+import { focusFirstItem, subCloseKey, subOpenKey } from "../lib/menu";
 
-export const DropdownMenuSubOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.dropdown-menu.sub-open");
-export const DropdownMenuSubContentIdKey: InjectionKey<string> = Symbol("astroaccess.dropdown-menu.sub-content-id");
+export const DropdownMenuSubOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.dropdown-menu.sub-open");
+export const DropdownMenuSubContentIdKey: InjectionKey<string> = Symbol("butterui.dropdown-menu.sub-content-id");
 
 const scope = "[data-menu-sub]";
 
 /**
- * A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right;
- * Left or Escape in it closes it and gives focus back to its trigger.
+ * A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right
+ * (Left right to left); Left (Right) or Escape in it closes it and gives focus back to its trigger.
  */
 export default function DropdownMenuSub() {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -71,11 +71,11 @@ export default function DropdownMenuSub() {
 
 	function onKeydown(event: KeyboardEvent) {
 		const self = event.currentTarget;
-		if (event.key === "ArrowRight" && ownTarget(event.target, self, "[data-menu-sub-trigger]", scope)) {
+		if (event.key === subOpenKey(root.value) && ownTarget(event.target, self, "[data-menu-sub-trigger]", scope)) {
 			byKey.value = true;
 			open.value = true;
 		} else if (
-			(event.key === "ArrowLeft" || event.key === "Escape") &&
+			(event.key === subCloseKey(root.value) || event.key === "Escape") &&
 			ownTarget(event.target, self, "[data-menu-sub-content]", scope)
 		) {
 			open.value = false;
@@ -91,6 +91,7 @@ export default function DropdownMenuSub() {
 			role="presentation"
 			class="relative"
 			data-menu-sub
+			data-slot="dropdown-menu-sub"
 			data-state={isOpen.value ? "open" : "closed"}
 			onMouseenter={() => show()}
 			onMouseleave={() => hide()}

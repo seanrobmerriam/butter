@@ -20,9 +20,7 @@ export default function DropdownMenuBasic() {
 	return (
 		<div class="h-80">
 			<DropdownMenu>
-				<DropdownMenuTrigger>
-					<Button variant="outline">Open menu</Button>
-				</DropdownMenuTrigger>
+				<DropdownMenuTrigger>Open menu</DropdownMenuTrigger>
 				<DropdownMenuContent align="start">
 					<DropdownMenuLabel>My account</DropdownMenuLabel>
 					<DropdownMenuItem>Profile</DropdownMenuItem>
