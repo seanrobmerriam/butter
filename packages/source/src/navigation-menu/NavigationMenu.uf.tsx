@@ -11,20 +11,26 @@ import {
 	type InjectionKey,
 } from "@uxfront/unframework";
 import { ownTarget } from "../lib/dom";
-import { contentLinks, itemTrigger, leftItem } from "./nav";
+import { adjacentTop, contentLinks, itemTrigger, leftItem } from "./nav";
 
 /** The open item's id, or `null`. */
-export const NavigationMenuActiveKey: InjectionKey<ComputedRef<string | null>> = Symbol("astroaccess.navigation-menu.active");
+export const NavigationMenuActiveKey: InjectionKey<ComputedRef<string | null>> = Symbol("butterui.navigation-menu.active");
+
+export interface NavigationMenuProps {
+	/** Names the navigation landmark, when the page has more than one. */
+	label?: string;
+}
 
 const scope = "[data-navigation-menu]";
 const CLOSE_DELAY = 150;
 
 /**
  * Site navigation whose items open panels: on hover, on a trigger's click, or with Down from the
- * trigger, which also focuses the panel's first link. Up and Down move between a panel's links;
- * Escape, a click outside, or focus or the pointer leaving closes it.
+ * trigger, which also focuses the panel's first link. Left and Right move between the top-level
+ * triggers and links (swapped right to left), Up and Down between a panel's links; Escape, a click
+ * outside, or focus or the pointer leaving closes it.
  */
-export default function NavigationMenu() {
+export default function NavigationMenu({ label }: NavigationMenuProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const root = useTemplateRef<HTMLElement>();
 	const active = ref<string | null>(null);
@@ -89,6 +95,8 @@ export default function NavigationMenu() {
 		} else if (event.key === "ArrowDown" && item !== null && ownTarget(event.target, self, "[data-navigation-menu-trigger]", scope)) {
 			active.value = item;
 			setTimeout(() => contentLinks(root.value, item)[0]?.focus());
+		} else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+			adjacentTop(root.value, event.target, event.key)?.focus();
 		} else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && item !== null) {
 			const links = contentLinks(root.value, item);
 			const index = links.findIndex((link) => link === event.target);
@@ -102,7 +110,9 @@ export default function NavigationMenu() {
 		<nav
 			ref={root}
 			class="relative z-10 flex max-w-max flex-1 items-center justify-center"
+			aria-label={label}
 			data-navigation-menu
+			data-slot="navigation-menu"
 		>
 			<div
 				role="presentation"
@@ -113,7 +123,7 @@ export default function NavigationMenu() {
 				onMouseleave={() => scheduleClose()}
 				onFocusout={(event) => onFocusout(event.relatedTarget)}
 				onKeydown={(event) => {
-					if (event.key === "ArrowDown" || event.key === "ArrowUp") event.preventDefault();
+					if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(event.key)) event.preventDefault();
 					onKeydown(event);
 				}}
 			>

@@ -20,3 +20,21 @@ export function leftItem(root: Element | null, open: string | null, next: EventT
 	const current = item(root, open);
 	return !(next instanceof Node && current?.contains(next));
 }
+
+/** The top-level triggers and links of a navigation menu, in order, leaving out a nested menu's. */
+export function topLevel(root: Element | null): HTMLElement[] {
+	if (!root) return [];
+	return Array.from(
+		root.querySelectorAll<HTMLElement>("[data-navigation-menu-trigger], [data-navigation-menu-link][data-variant=trigger]"),
+	).filter((element) => element.closest("[data-navigation-menu]") === root && !element.closest("[data-navigation-menu-content]"));
+}
+
+/** The top-level trigger or link Left or Right moves to from `from` (swapped right to left), wrapping. */
+export function adjacentTop(root: Element | null, from: EventTarget | null, key: string): HTMLElement | null {
+	const items = topLevel(root);
+	const index = items.findIndex((element) => element === from);
+	if (index === -1 || items.length === 0) return null;
+	const rtl = root !== null && getComputedStyle(root).direction === "rtl";
+	const step = (key === "ArrowRight") !== rtl ? 1 : -1;
+	return items[(index + step + items.length) % items.length] ?? null;
+}
