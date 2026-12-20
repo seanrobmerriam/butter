@@ -11,7 +11,9 @@ export interface FieldControlIds {
  * invalid, the error, and `aria-invalid` follows `invalid`.
  */
 export function wireFieldControl(field: HTMLElement, ids: FieldControlIds, invalid: boolean): void {
-	const control = field.querySelector<HTMLElement>('input:not([type="hidden"]), select, textarea');
+	// A control that isn't a form field, such as a Combobox's button, marks itself `data-field-control`;
+	// it comes before any input inside it, like a Combobox's search box.
+	const control = field.querySelector<HTMLElement>('[data-field-control], input:not([type="hidden"]), select, textarea');
 	if (!control) return;
 	if (!control.id) control.id = ids.control;
 
