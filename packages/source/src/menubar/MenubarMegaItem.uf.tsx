@@ -20,11 +20,12 @@ export default function MenubarMegaItem({ title, description, href, disabled = f
 			tabindex="-1"
 			data-menu-item
 			data-menu-mega-item
+			data-slot="menubar-mega-item"
 			data-disabled={disabled ? "" : undefined}
 			class={[
 				variant === "simple"
-					? "flex min-w-0 cursor-pointer select-none items-center gap-2.5 rounded-sm px-2 py-1.5 text-left outline-none transition-colors"
-					: "flex min-w-0 cursor-pointer select-none flex-col gap-1 rounded-sm px-2 py-1.5 text-left outline-none transition-colors",
+					? "flex min-w-0 cursor-pointer select-none items-center gap-2.5 rounded-sm px-2 py-1.5 text-start outline-none transition-colors"
+					: "flex min-w-0 cursor-pointer select-none flex-col gap-1 rounded-sm px-2 py-1.5 text-start outline-none transition-colors",
 				"focus:bg-accent focus:text-accent-foreground hover:bg-accent/50",
 				"data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
 				"[&_svg]:pointer-events-none [&_svg]:shrink-0",

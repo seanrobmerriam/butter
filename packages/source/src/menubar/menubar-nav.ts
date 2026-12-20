@@ -40,3 +40,16 @@ export function stepMegaItem(from: EventTarget | null, step: 1 | -1): void {
 export function within(target: EventTarget | null, selector: string): boolean {
 	return target instanceof Element && target.closest(selector) !== null;
 }
+
+/**
+ * Keeps the bar one tab stop: `current` (or the first trigger, for `null`) has tabindex 0 and the
+ * other triggers -1, so Tab leaves the bar and comes back to the trigger last used.
+ */
+export function rovingTriggers(menubar: Element | null, current: Element | null): void {
+	if (!menubar) return;
+	const triggers = Array.from(menubar.querySelectorAll<HTMLElement>("[data-menubar-trigger]")).filter(
+		(trigger) => trigger.closest("[data-menubar]") === menubar,
+	);
+	const active = current && triggers.includes(current as HTMLElement) ? current : triggers[0];
+	for (const trigger of triggers) trigger.tabIndex = trigger === active ? 0 : -1;
+}

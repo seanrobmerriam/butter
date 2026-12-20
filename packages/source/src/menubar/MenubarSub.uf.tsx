@@ -12,16 +12,16 @@ import {
 	type InjectionKey,
 } from "@uxfront/unframework";
 import { ownPart, ownTarget } from "../lib/dom";
-import { focusFirstItem } from "../lib/menu";
+import { focusFirstItem, subCloseKey, subOpenKey } from "../lib/menu";
 
-export const MenubarSubOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.menubar.sub-open");
-export const MenubarSubContentIdKey: InjectionKey<string> = Symbol("astroaccess.menubar.sub-content-id");
+export const MenubarSubOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.menubar.sub-open");
+export const MenubarSubContentIdKey: InjectionKey<string> = Symbol("butterui.menubar.sub-content-id");
 
 const scope = "[data-menu-sub]";
 
 /**
- * A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right;
- * Left or Escape in it closes it and gives focus back to its trigger.
+ * A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right
+ * (Left right to left); Left (Right) or Escape in it closes it and gives focus back to its trigger.
  */
 export default function MenubarSub() {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -71,11 +71,11 @@ export default function MenubarSub() {
 
 	function onKeydown(event: KeyboardEvent) {
 		const self = event.currentTarget;
-		if (event.key === "ArrowRight" && ownTarget(event.target, self, "[data-menu-sub-trigger]", scope)) {
+		if (event.key === subOpenKey(root.value) && ownTarget(event.target, self, "[data-menu-sub-trigger]", scope)) {
 			byKey.value = true;
 			open.value = true;
 		} else if (
-			(event.key === "ArrowLeft" || event.key === "Escape") &&
+			(event.key === subCloseKey(root.value) || event.key === "Escape") &&
 			ownTarget(event.target, self, "[data-menu-sub-content]", scope)
 		) {
 			open.value = false;
@@ -91,6 +91,7 @@ export default function MenubarSub() {
 			role="presentation"
 			class="relative"
 			data-menu-sub
+			data-slot="menubar-sub"
 			data-state={isOpen.value ? "open" : "closed"}
 			onMouseenter={() => show()}
 			onMouseleave={() => hide()}

@@ -14,9 +14,9 @@ export interface MenubarContentProps {
 }
 
 const alignClasses: Record<MenubarContentAlign, string> = {
-	start: "left-0",
+	start: "start-0",
 	center: "left-1/2 -translate-x-1/2",
-	end: "right-0",
+	end: "end-0",
 };
 
 export default function MenubarContent({ align = "start", sideOffset = 4, variant = "default" }: MenubarContentProps) {
@@ -31,19 +31,19 @@ export default function MenubarContent({ align = "start", sideOffset = 4, varian
 			role="menu"
 			tabindex="-1"
 			class={[
-				"absolute top-full z-50 overflow-visible rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
+				"absolute top-full z-50 w-max overflow-visible rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none data-[state=closed]:hidden",
 				variant === "mega" ? "min-w-[18rem]" : "min-w-48",
 				alignClasses[align],
-				open.value ? null : "hidden",
 			]}
 			style={{ marginTop: `${sideOffset}px` }}
 			data-menu-content
+			data-slot="menubar-content"
 			data-menu-id={menu}
 			data-menubar-variant={variant}
 			data-state={open.value ? "open" : "closed"}
 			onKeydown={(event) => {
-				if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End") event.preventDefault();
-				moveMenuFocus(event.currentTarget, event.key, event.target);
+				if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) event.preventDefault();
+				if (!event.ctrlKey && !event.metaKey && !event.altKey) moveMenuFocus(event.currentTarget, event.key, event.target);
 			}}
 		>
 			{slots.default?.()}

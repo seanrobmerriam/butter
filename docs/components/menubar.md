@@ -5,6 +5,8 @@ description: "A horizontal bar of menus, like a desktop application's menu bar."
 
 ## Usage
 
+Each MenubarMenu pairs a MenubarTrigger with its MenubarContent. The bar is a single tab stop: Left and Right move between menus (swapped in right-to-left pages), ArrowDown or a click opens one, and while a menu is open, pointing at another trigger switches to it. Inside a menu, items, submenus, checkbox and radio items, shortcuts and typeahead work as in Dropdown Menu.
+
 ::example{name="menubar/usage"}
 
 ## Mega menu
@@ -13,9 +15,9 @@ A `MenubarContent` with `variant="mega"` lays out `MenubarGroup`s of `MenubarMeg
 
 ::example{name="menubar/mega-menu"}
 
-A row of menus. A trigger's click opens its menu; while one is open, pointing at or focusing another trigger switches to it. Left and Right move between menus, Up and Down between items, and choosing an item, Escape or a click outside closes the menu.
+A row of menus. A trigger's click opens its menu; while one is open, pointing at or focusing another trigger switches to it. The bar is one tab stop; Left and Right (swapped right to left) move between menus, Up and Down between items, and choosing an item, Escape or a click outside closes the menu.
 
-A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right; Left or Escape in it closes it and gives focus back to its trigger.
+A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right (Left right to left); Left (Right) or Escape in it closes it and gives focus back to its trigger.
 
 ## Import
 
@@ -101,7 +103,7 @@ export function Example() {
           <MenubarCheckboxItem>Show full URLs</MenubarCheckboxItem>
           <MenubarSeparator />
           <MenubarLabel>Zoom</MenubarLabel>
-          <MenubarRadioGroup defaultValue="100">
+          <MenubarRadioGroup defaultValue="100" label="Zoom">
             <MenubarRadioItem value="75">75%</MenubarRadioItem>
             <MenubarRadioItem value="100">100%</MenubarRadioItem>
           </MenubarRadioGroup>
@@ -145,7 +147,7 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel
         <MenubarCheckboxItem>Show full URLs</MenubarCheckboxItem>
         <MenubarSeparator />
         <MenubarLabel>Zoom</MenubarLabel>
-        <MenubarRadioGroup defaultValue="100">
+        <MenubarRadioGroup defaultValue="100" label="Zoom">
           <MenubarRadioItem value="75">75%</MenubarRadioItem>
           <MenubarRadioItem value="100">100%</MenubarRadioItem>
         </MenubarRadioGroup>
@@ -187,7 +189,7 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel
       <MenubarCheckboxItem>Show full URLs</MenubarCheckboxItem>
       <MenubarSeparator />
       <MenubarLabel>Zoom</MenubarLabel>
-      <MenubarRadioGroup defaultValue="100">
+      <MenubarRadioGroup defaultValue="100" label="Zoom">
         <MenubarRadioItem value="75">75%</MenubarRadioItem>
         <MenubarRadioItem value="100">100%</MenubarRadioItem>
       </MenubarRadioGroup>
@@ -228,7 +230,7 @@ export function Example() {
           <MenubarCheckboxItem>Show full URLs</MenubarCheckboxItem>
           <MenubarSeparator />
           <MenubarLabel>Zoom</MenubarLabel>
-          <MenubarRadioGroup defaultValue="100">
+          <MenubarRadioGroup defaultValue="100" label="Zoom">
             <MenubarRadioItem value="75">75%</MenubarRadioItem>
             <MenubarRadioItem value="100">100%</MenubarRadioItem>
           </MenubarRadioGroup>
@@ -272,7 +274,7 @@ export const Example = component$(() => {
           <MenubarCheckboxItem>Show full URLs</MenubarCheckboxItem>
           <MenubarSeparator />
           <MenubarLabel>Zoom</MenubarLabel>
-          <MenubarRadioGroup defaultValue="100">
+          <MenubarRadioGroup defaultValue="100" label="Zoom">
             <MenubarRadioItem value="75">75%</MenubarRadioItem>
             <MenubarRadioItem value="100">100%</MenubarRadioItem>
           </MenubarRadioGroup>
@@ -318,7 +320,7 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel
           <uf-menubar-checkbox-item>Show full URLs</uf-menubar-checkbox-item>
           <uf-menubar-separator />
           <uf-menubar-label>Zoom</uf-menubar-label>
-          <uf-menubar-radio-group defaultValue="100">
+          <uf-menubar-radio-group defaultValue="100" label="Zoom">
             <uf-menubar-radio-item value="75">75%</uf-menubar-radio-item>
             <uf-menubar-radio-item value="100">100%</uf-menubar-radio-item>
           </uf-menubar-radio-group>
@@ -362,7 +364,7 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel
       <MenubarCheckboxItem>Show full URLs</MenubarCheckboxItem>
       <MenubarSeparator />
       <MenubarLabel>Zoom</MenubarLabel>
-      <MenubarRadioGroup defaultValue="100">
+      <MenubarRadioGroup defaultValue="100" label="Zoom">
         <MenubarRadioItem value="75">75%</MenubarRadioItem>
         <MenubarRadioItem value="100">100%</MenubarRadioItem>
       </MenubarRadioGroup>
@@ -616,8 +618,10 @@ import { ZapIcon } from "@hugeicons/core-free-icons";
 
 :::
 
+In Astro, the Menubar root dispatches `openchange` with `{ menu }` (the open menu's index, or `null`), checkbox items `checkedchange` (`{ checked }`) and radio groups `valuechange` (`{ value }`) as DOM events.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -632,6 +636,7 @@ Angular selector: `<uf-menubar>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `defaultChecked` | `boolean` | `false` | Checked at first, when the `checked` model isn't bound. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
@@ -717,6 +722,7 @@ Angular selector: `<uf-menubar-menu>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `defaultValue` | `string` | `""` | The item selected at first, when the `value` model isn't bound. |
+| `label` | `string` | — | Names the group for screen readers, when no MenubarLabel above it does. |
 
 #### Models
 

@@ -28,7 +28,7 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel
         <MenubarCheckboxItem>Show full URLs</MenubarCheckboxItem>
         <MenubarSeparator />
         <MenubarLabel>Zoom</MenubarLabel>
-        <MenubarRadioGroup defaultValue="100">
+        <MenubarRadioGroup defaultValue="100" label="Zoom">
           <MenubarRadioItem value="75">75%</MenubarRadioItem>
           <MenubarRadioItem value="100">100%</MenubarRadioItem>
         </MenubarRadioGroup>
