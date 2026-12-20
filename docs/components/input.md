@@ -421,7 +421,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
 | `name` | `string` | — | The form field name the value is submitted under. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Height, padding and text size, matching Button's. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Height, padding and text size, matching Button's. |
 
 ### Models
 
