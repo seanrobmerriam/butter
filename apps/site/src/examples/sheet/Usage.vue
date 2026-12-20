@@ -4,7 +4,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 
 <template>
   <Sheet>
-    <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+    <SheetTrigger>Open cart</SheetTrigger>
     <SheetOverlay />
     <SheetContent side="right">
       <SheetHeader>

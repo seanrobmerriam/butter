@@ -14,9 +14,7 @@ import SheetTrigger from "../src/sheet/SheetTrigger.uf.tsx";
 export default function SheetBasic() {
 	return (
 		<Sheet>
-			<SheetTrigger>
-				<Button variant="outline">Open sheet</Button>
-			</SheetTrigger>
+			<SheetTrigger>Open sheet</SheetTrigger>
 			<SheetOverlay />
 			<SheetContent>
 				<SheetHeader>

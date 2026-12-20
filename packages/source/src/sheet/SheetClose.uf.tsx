@@ -5,7 +5,7 @@ import { defineSlots, type Element } from "@uxfront/unframework";
 export default function SheetClose() {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<span data-sheet-close class="contents">
+		<span data-sheet-close data-slot="sheet-close" class="contents">
 			{slots.default?.()}
 		</span>
 	);
