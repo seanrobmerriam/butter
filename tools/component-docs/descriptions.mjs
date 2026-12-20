@@ -76,7 +76,7 @@ export const DESCRIPTIONS = {
   "events.onDismiss": "Fires when the banner is dismissed.",
   "events.onReject": "Fires with a message for each file that failed `accept` or `maxSize`.",
   "events.onSelect": "Fires with the `value` of the item chosen by click or Enter.",
-  "events.onSort": "Fires with the sorted column and direction after a sort button is clicked.",
+  "events.onSort": "Fires after a sort button is clicked, with the sorted column and direction, or `null` when the rows go back to their original order.",
 
   // Slots
   "Alert.icon": "An icon shown beside the title and description, in the variant's colour.",

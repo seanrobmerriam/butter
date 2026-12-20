@@ -1493,7 +1493,7 @@ The pulse stops for users who turn on reduced motion.`,
     summary: "A data table rendered from column and row data, with optional sorting.",
     examples: [
       {
-        description: "Mark a column `sortable` to let users sort by it. Numeric values (currency and percent signs stripped) sort as numbers.",
+        description: "Mark a column `sortable` to let users sort by it. Each click cycles ascending, descending and back to the original order. Numeric values (currency and percent signs stripped) sort as numbers.",
         data: {
           columns: `[
   { key: "invoice", label: "Invoice" },
@@ -1507,6 +1507,25 @@ The pulse stops for users who turn on reduced motion.`,
 ]`,
         },
         tree: h("Table", { columns: v("columns"), rows: v("rows"), rowKey: "invoice", caption: "Recent invoices" }),
+      },
+      {
+        title: "Sizes",
+        description: "`size` sets the cell padding and text size: `xs`, `sm`, `default`, `lg` or `xl`.",
+        data: {
+          columns: `[
+  { key: "name", label: "Name" },
+  { key: "role", label: "Role" },
+]`,
+          rows: `[
+  { name: "Ada", role: "Engineer" },
+  { name: "Grace", role: "Admiral" },
+]`,
+        },
+        tree: h("div", { class: "flex w-full flex-col gap-6" },
+          h("Table", { columns: v("columns"), rows: v("rows"), size: "xs" }),
+          h("Table", { columns: v("columns"), rows: v("rows"), size: "default" }),
+          h("Table", { columns: v("columns"), rows: v("rows"), size: "xl" }),
+        ),
       },
     ],
     extra: "Customize cells with the `cell` slot (`{ row, column, value }`), heads with `head` (`{ column }`), and add a footer row with `footer` (`{ columns }`). In React and Solid these are the `renderCell`, `renderHead` and `renderFooter` props. See [slots](/docs/framework-conventions/#slots).",
