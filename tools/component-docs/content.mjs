@@ -2046,6 +2046,7 @@ toast.dismiss(id);
     summary: "A short label that appears while the pointer or focus is on an element.",
     examples: [
       {
+        description: "Wrap a button or link in TooltipTrigger. When it takes focus, the tooltip shows and describes it with `aria-describedby`. A tooltip is extra help, so an icon-only button still needs its own `aria-label`.",
         icons: ["PlusSignIcon"],
         tree: h("Tooltip", {},
           h("TooltipTrigger", {},
@@ -2054,7 +2055,34 @@ toast.dismiss(id);
           h("TooltipContent", { side: "top" }, "Add to library"),
         ),
       },
+      {
+        title: "Plain text",
+        description: "Set `focusable` when the trigger is text rather than a control, so keyboard users can reach it too. It gets a dotted underline and a focus ring.",
+        tree: h("div", { class: "text-sm" },
+          "Builds run on ",
+          h("Tooltip", {},
+            h("TooltipTrigger", { focusable: true }, "CI"),
+            h("TooltipContent", {}, "Continuous integration"),
+          ),
+          " for every pull request.",
+        ),
+      },
+      {
+        title: "Placement and delay",
+        description: "`side` and `align` place it like Popover, and `sideOffset` sets the gap. Longer text wraps at 20rem. `delay` on Tooltip is how long the pointer rests before it shows (300 ms by default); focus shows it at once, and Escape hides it wherever focus is.",
+        tree: h("div", { class: "flex flex-wrap items-center gap-3 py-10" },
+          h("Tooltip", { delay: 0 },
+            h("TooltipTrigger", {}, h("Button", { variant: "outline", size: "sm" }, "No delay")),
+            h("TooltipContent", { side: "bottom", align: "start" }, "Shows as soon as the pointer arrives."),
+          ),
+          h("Tooltip", { delay: 800 },
+            h("TooltipTrigger", {}, h("Button", { variant: "outline", size: "sm" }, "Slow")),
+            h("TooltipContent", { side: "right" }, "Waits 800 ms, so it stays out of the way of a passing pointer."),
+          ),
+        ),
+      },
     ],
+    extra: "In Astro, the Tooltip root dispatches an `openchange` DOM event with `{ open }` in its `detail`.",
   },
 
   tree: {

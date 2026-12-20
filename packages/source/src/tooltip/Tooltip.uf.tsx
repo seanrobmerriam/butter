@@ -1,6 +1,7 @@
 import {
 	computed,
 	defineSlots,
+	onMounted,
 	onUnmounted,
 	provide,
 	ref,
@@ -9,63 +10,75 @@ import {
 	type Element,
 	type InjectionKey,
 } from "@uxfront/unframework";
+import { describeTarget } from "./describe";
 
-export const TooltipOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.tooltip.open");
-export const TooltipContentIdKey: InjectionKey<string> = Symbol("astroaccess.tooltip.content-id");
+export const TooltipOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.tooltip.open");
+export const TooltipContentIdKey: InjectionKey<string> = Symbol("butterui.tooltip.content-id");
+
+export interface TooltipProps {
+	/** Milliseconds the pointer rests on the trigger before it shows. Focus shows it at once. */
+	delay?: number;
+}
 
 /**
- * A tooltip that shows while the pointer or focus is on its TooltipTrigger, which it describes. The content sits inside this root, so moving the pointer from the trigger onto the
- * content keeps it open. Escape closes it at once.
+ * A tooltip that shows while the pointer or focus is on its TooltipTrigger, and describes the
+ * focused element inside it. The content sits inside this root, so moving the pointer from the
+ * trigger onto the content keeps it open. Escape closes it at once, wherever focus is.
  */
-export default function Tooltip() {
+export default function Tooltip({ delay = 300 }: TooltipProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const open = ref(false);
 	const timer = ref<ReturnType<typeof setTimeout> | null>(null);
 	const id = useId();
+	const contentId = `${id}-content`;
 	const isOpen = computed(() => open.value);
 
 	provide(TooltipOpenKey, isOpen);
-	provide(TooltipContentIdKey, `${id}-content`);
+	provide(TooltipContentIdKey, contentId);
 
 	function clearTimer() {
 		clearTimeout(timer.value ?? undefined);
 		timer.value = null;
 	}
 
-	function show() {
+	function later(next: boolean, wait: number) {
 		clearTimer();
 		timer.value = setTimeout(() => {
-			open.value = true;
-		}, 0);
+			open.value = next;
+		}, wait);
 	}
 
-	function hide() {
+	function onFocusin(event: FocusEvent) {
+		describeTarget(event.target, contentId);
 		clearTimer();
-		timer.value = setTimeout(() => {
-			open.value = false;
-		}, 0);
+		open.value = true;
 	}
 
-	function onKeydown(event: KeyboardEvent) {
-		if (event.key === "Escape") {
+	function onDocumentKeydown(event: KeyboardEvent) {
+		if (event.key === "Escape" && open.value) {
 			clearTimer();
 			open.value = false;
 		}
 	}
 
-	onUnmounted(() => clearTimer());
+	onMounted(() => document.addEventListener("keydown", onDocumentKeydown));
+	onUnmounted(() => {
+		clearTimer();
+		document.removeEventListener("keydown", onDocumentKeydown);
+	});
 
 	return (
 		<div
 			role="presentation"
 			class="relative inline-block"
 			data-tooltip
+			data-slot="tooltip"
+			data-delay={delay}
 			data-state={isOpen.value ? "open" : "closed"}
-			onMouseenter={() => show()}
-			onMouseleave={() => hide()}
-			onFocusin={() => show()}
-			onFocusout={() => hide()}
-			onKeydown={(event) => onKeydown(event)}
+			onMouseenter={() => later(true, delay)}
+			onMouseleave={() => later(false, 100)}
+			onFocusin={(event) => onFocusin(event)}
+			onFocusout={() => later(false, 0)}
 		>
 			{slots.default?.()}
 		</div>
