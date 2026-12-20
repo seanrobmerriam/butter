@@ -1,4 +1,3 @@
-import Button from "../src/button/Button.uf.tsx";
 import Input from "../src/input/Input.uf.tsx";
 import Popover from "../src/popover/Popover.uf.tsx";
 import PopoverContent from "../src/popover/PopoverContent.uf.tsx";
@@ -12,10 +11,8 @@ export default function PopoverBasic() {
 	return (
 		<div class="h-64">
 			<Popover>
-				<PopoverTrigger>
-					<Button variant="outline">Open popover</Button>
-				</PopoverTrigger>
-				<PopoverContent>
+				<PopoverTrigger>Open popover</PopoverTrigger>
+				<PopoverContent label="Dimensions">
 					<p class="mb-2 text-sm font-medium">Dimensions</p>
 					<Input placeholder="Width" />
 				</PopoverContent>

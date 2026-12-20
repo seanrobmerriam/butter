@@ -40,7 +40,7 @@ export default function Combobox({
 	inputGroupControl = false,
 }: ComboboxProps) {
 	const value = defineModel<string>("value");
-	const open = ref(false);
+	const open = ref<boolean | undefined>(false);
 	const current = computed(() => value.value ?? defaultValue);
 	const selected = computed(() => findOption(groups, current.value));
 
