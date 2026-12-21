@@ -13,8 +13,8 @@ export interface RadioGroupContext {
 	disabled: boolean;
 }
 
-export const RadioGroupValueKey: InjectionKey<ComputedRef<string>> = Symbol("astroaccess.radio-group.value");
-export const RadioGroupContextKey: InjectionKey<ComputedRef<RadioGroupContext | undefined>> = Symbol("astroaccess.radio-group.context");
+export const RadioGroupValueKey: InjectionKey<ComputedRef<string>> = Symbol("butterui.radio-group.value");
+export const RadioGroupContextKey: InjectionKey<ComputedRef<RadioGroupContext | undefined>> = Symbol("butterui.radio-group.context");
 
 export interface RadioGroupProps {
 	name: string;
@@ -52,9 +52,11 @@ export default function RadioGroup({
 	return (
 		<div
 			role="radiogroup"
-			aria-required={required ? "true" : "false"}
+			aria-required={required ? "true" : undefined}
 			aria-orientation={orientation}
-			data-radio-group
+			data-slot="radio-group"
+			data-name={name}
+			data-value={checked.value}
 			data-disabled={disabled ? "true" : undefined}
 			class={["grid gap-2", orientation === "horizontal" ? "grid-flow-col auto-cols-max" : null]}
 			onChange={(event) => onChange(event)}
