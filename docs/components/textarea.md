@@ -384,7 +384,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `invalid` | `boolean` | `false` | Marks the value as wrong: a destructive border, and `aria-invalid` for screen readers. |
 | `name` | `string` | — | The form field name the value is submitted under. |
 | `rows` | `number` | `4` | The visible lines; with `autoResize`, the fewest it shows. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Padding and text size, matching Input's. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Padding and text size, matching Input's. |
 | `autoResize` | `boolean` | `false` | Grows with its content instead of scrolling, in browsers that support `field-sizing`. |
 
 ### Models
