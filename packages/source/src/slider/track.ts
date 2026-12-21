@@ -10,11 +10,20 @@ export function valueAt(percent: number, min: number, max: number, step: number)
 	return Math.min(max, Math.max(min, Math.round(stepped * 1e10) / 1e10));
 }
 
-/** The pointer's position along a track, as a percentage (bottom-up when vertical). */
+/** Whether an element lays out right to left. */
+export function isRtl(element: Element | null): boolean {
+	return element ? getComputedStyle(element).direction === "rtl" : false;
+}
+
+/** The pointer's position along a track, as a percentage (bottom-up when vertical, right-to-left in RTL). */
 export function pointerPercent(track: Element | null, clientX: number, clientY: number, vertical: boolean): number {
 	if (!track) return 0;
 	const rect = track.getBoundingClientRect();
-	const percent = vertical ? ((rect.bottom - clientY) / rect.height) * 100 : ((clientX - rect.left) / rect.width) * 100;
+	const percent = vertical
+		? ((rect.bottom - clientY) / rect.height) * 100
+		: isRtl(track)
+			? ((rect.right - clientX) / rect.width) * 100
+			: ((clientX - rect.left) / rect.width) * 100;
 	return Math.min(100, Math.max(0, percent));
 }
 
@@ -27,10 +36,20 @@ export function closestIndex(values: number[], target: number): number {
 	return best;
 }
 
-/** The value a key moves a thumb to, or `null` for other keys. */
-export function keyValue(key: string, value: number, min: number, max: number, step: number): number | null {
-	if (key === "ArrowRight" || key === "ArrowUp") return Math.min(max, value + step);
-	if (key === "ArrowLeft" || key === "ArrowDown") return Math.max(min, value - step);
+/** The keys a thumb handles. */
+export const SLIDER_KEYS = ["ArrowRight", "ArrowUp", "ArrowLeft", "ArrowDown", "PageUp", "PageDown", "Home", "End"];
+
+/**
+ * The value a key moves a thumb to, or `null` for other keys. Page Up and Page Down move ten
+ * steps. In right-to-left pages, the left arrow increases the value.
+ */
+export function keyValue(key: string, value: number, min: number, max: number, step: number, rtl = false): number | null {
+	const up = rtl ? "ArrowLeft" : "ArrowRight";
+	const down = rtl ? "ArrowRight" : "ArrowLeft";
+	if (key === up || key === "ArrowUp") return Math.min(max, value + step);
+	if (key === down || key === "ArrowDown") return Math.max(min, value - step);
+	if (key === "PageUp") return Math.min(max, value + step * 10);
+	if (key === "PageDown") return Math.max(min, value - step * 10);
 	if (key === "Home") return min;
 	if (key === "End") return max;
 	return null;
