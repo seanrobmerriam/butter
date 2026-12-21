@@ -284,7 +284,7 @@ import { Rating } from "@butterui/astro";
 | `value` * | `number` | — | Rating value; fractions render partially filled stars (e.g. 4.5). |
 | `max` | `number` | `5` | The number of stars. |
 | `label` | `string` | — | Custom accessible label. Defaults to "Rated {value} out of {max}". |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
 \* Required.
 
