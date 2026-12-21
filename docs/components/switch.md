@@ -311,7 +311,7 @@ import { Switch } from "@butterui/astro";
 The Astro version's switch dispatches a `checkedchange` event with `{ checked }`.
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -322,7 +322,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | --- | --- | --- | --- |
 | `name` | `string` | — | Submits "on" or "off" under this name with a form. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
 ### Models
 
