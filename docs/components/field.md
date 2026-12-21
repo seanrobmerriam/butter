@@ -223,6 +223,10 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 
 :::
 
+:::note
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
+:::
+
 ## API reference
 
 ### Field
