@@ -15,12 +15,12 @@ export function wireFieldControl(field: HTMLElement, ids: FieldControlIds, inval
 	if (!control) return;
 	if (!control.id) control.id = ids.control;
 
-	const label = field.querySelector<HTMLLabelElement>("[data-field-label]");
+	const label = field.querySelector<HTMLLabelElement>('[data-slot="field-label"]');
 	if (label) label.htmlFor = control.id;
 
 	const describedBy: string[] = [];
-	if (field.querySelector("[data-field-description]")) describedBy.push(ids.description);
-	if (invalid && field.querySelector("[data-field-error]")) describedBy.push(ids.error);
+	if (field.querySelector('[data-slot="field-description"]')) describedBy.push(ids.description);
+	if (invalid && field.querySelector('[data-slot="field-error"]')) describedBy.push(ids.error);
 
 	if (describedBy.length > 0) control.setAttribute("aria-describedby", describedBy.join(" "));
 	else control.removeAttribute("aria-describedby");
