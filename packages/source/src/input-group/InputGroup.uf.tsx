@@ -13,10 +13,10 @@ export default function InputGroup({ layout = "inline" }: InputGroupProps) {
 	return (
 		<div
 			class={[
-				"relative flex min-w-0 rounded-md border border-input bg-background",
+				"relative flex min-w-0 rounded-md border border-input bg-background transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none",
 				layout === "inline" ? "flex-row items-stretch" : "flex-col",
 			]}
-			data-input-group
+			data-slot="input-group"
 			data-layout={layout}
 		>
 			{slots.default?.()}
