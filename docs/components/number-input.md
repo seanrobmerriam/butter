@@ -297,7 +297,7 @@ import { NumberInput } from "@butterui/astro";
 :::
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -311,7 +311,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `max` | `number` | — | The highest value allowed. |
 | `step` | `number` | `1` | The amount each step changes the value by. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Height and text size, matching Input's. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Height and text size, matching Input's. |
 
 ### Models
 
