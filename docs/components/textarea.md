@@ -3,7 +3,21 @@ title: Textarea
 description: "A styled multi-line text field."
 ---
 
+## Usage
+
 ::example{name="textarea/usage"}
+
+## Auto resize
+
+With `autoResize`, it grows with its content from `rows` lines up, in browsers that support CSS `field-sizing` (others keep the fixed height).
+
+::example{name="textarea/auto-resize"}
+
+## Sizes and states
+
+`size` matches Input's padding and text: `xs`, `sm`, `default`, `lg` or `xl`. `invalid` marks a wrong value.
+
+::example{name="textarea/sizes-and-states"}
 
 ## Import
 
@@ -53,7 +67,7 @@ import { Textarea } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -144,6 +158,216 @@ import { Textarea } from "@butterui/astro";
 
 :::
 
+## Auto resize code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Textarea } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Textarea autoResize rows={2} placeholder="Keep typing…" />
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Textarea } from "@butterui/vue";
+</script>
+
+<template>
+  <Textarea autoResize :rows="2" placeholder="Keep typing…" />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Textarea } from "@butterui/svelte";
+</script>
+
+<Textarea autoResize rows={2} placeholder="Keep typing…" />
+```
+
+**Solid**
+
+```tsx
+import { Textarea } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Textarea autoResize rows={2} placeholder="Keep typing…" />
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Textarea } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Textarea autoResize rows={2} placeholder="Keep typing…" />
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Textarea } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Textarea],
+  template: `
+    <uf-textarea [autoResize]="true" [rows]="2" placeholder="Keep typing…" />
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Textarea } from "@butterui/astro";
+---
+
+<Textarea autoResize rows={2} placeholder="Keep typing…" />
+```
+
+:::
+
+## Sizes and states code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Textarea } from "@butterui/react";
+
+export function Example() {
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <Textarea size="sm" rows={2} placeholder="Small" />
+      <Textarea size="lg" rows={2} placeholder="Large" />
+      <Textarea invalid rows={2} placeholder="Invalid" />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Textarea } from "@butterui/vue";
+</script>
+
+<template>
+  <div class="flex w-full max-w-sm flex-col gap-3">
+    <Textarea size="sm" :rows="2" placeholder="Small" />
+    <Textarea size="lg" :rows="2" placeholder="Large" />
+    <Textarea invalid :rows="2" placeholder="Invalid" />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Textarea } from "@butterui/svelte";
+</script>
+
+<div class="flex w-full max-w-sm flex-col gap-3">
+  <Textarea size="sm" rows={2} placeholder="Small" />
+  <Textarea size="lg" rows={2} placeholder="Large" />
+  <Textarea invalid rows={2} placeholder="Invalid" />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Textarea } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <div class="flex w-full max-w-sm flex-col gap-3">
+      <Textarea size="sm" rows={2} placeholder="Small" />
+      <Textarea size="lg" rows={2} placeholder="Large" />
+      <Textarea invalid rows={2} placeholder="Invalid" />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Textarea } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex w-full max-w-sm flex-col gap-3">
+      <Textarea size="sm" rows={2} placeholder="Small" />
+      <Textarea size="lg" rows={2} placeholder="Large" />
+      <Textarea invalid rows={2} placeholder="Invalid" />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Textarea } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Textarea],
+  template: `
+    <div class="flex w-full max-w-sm flex-col gap-3">
+      <uf-textarea size="sm" [rows]="2" placeholder="Small" />
+      <uf-textarea size="lg" [rows]="2" placeholder="Large" />
+      <uf-textarea [invalid]="true" [rows]="2" placeholder="Invalid" />
+    </div>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Textarea } from "@butterui/astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-3">
+  <Textarea size="sm" rows={2} placeholder="Small" />
+  <Textarea size="lg" rows={2} placeholder="Large" />
+  <Textarea invalid rows={2} placeholder="Invalid" />
+</div>
+```
+
+:::
+
 :::note
 The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
 :::
@@ -157,9 +381,11 @@ The Astro version renders this component's initial state as static markup and sh
 | `placeholder` | `string` | — | Text shown while the field is empty. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
-| `invalid` | `boolean` | `false` | Shows the invalid style and sets `aria-invalid`. |
+| `invalid` | `boolean` | `false` | Marks the value as wrong: a destructive border, and `aria-invalid` for screen readers. |
 | `name` | `string` | — | The form field name the value is submitted under. |
-| `rows` | `number` | `4` | The number of visible text lines. |
+| `rows` | `number` | `4` | The visible lines; with `autoResize`, the fewest it shows. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Padding and text size, matching Input's. |
+| `autoResize` | `boolean` | `false` | Grows with its content instead of scrolling, in browsers that support `field-sizing`. |
 
 ### Models
 

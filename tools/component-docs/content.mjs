@@ -1650,6 +1650,20 @@ The pulse stops for users who turn on reduced motion.`,
       {
         tree: h("Textarea", { name: "message", placeholder: "Type your message…", rows: 5 }),
       },
+      {
+        title: "Auto resize",
+        description: "With `autoResize`, it grows with its content from `rows` lines up, in browsers that support CSS `field-sizing` (others keep the fixed height).",
+        tree: h("Textarea", { autoResize: true, rows: 2, placeholder: "Keep typing…" }),
+      },
+      {
+        title: "Sizes and states",
+        description: "`size` matches Input's padding and text: `xs`, `sm`, `default`, `lg` or `xl`. `invalid` marks a wrong value.",
+        tree: h("div", { class: "flex w-full max-w-sm flex-col gap-3" },
+          h("Textarea", { size: "sm", rows: 2, placeholder: "Small" }),
+          h("Textarea", { size: "lg", rows: 2, placeholder: "Large" }),
+          h("Textarea", { invalid: true, rows: 2, placeholder: "Invalid" }),
+        ),
+      },
     ],
   },
 
