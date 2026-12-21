@@ -415,7 +415,7 @@ import { Label, RadioGroup, RadioGroupItem } from "@butterui/astro";
 :::
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -453,7 +453,7 @@ Angular selector: `<uf-radio-group>`
 | `value` * | `string` | — | Identifies this item in its group's value. |
 | `name` | `string` | — | Group name for standalone use outside a RadioGroup (which sets it automatically). |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
 \* Required.
 
