@@ -7,24 +7,36 @@ import { Component, ElementRef, computed, inject, input, model, viewChild } from
 
 export type InputType = "text" | "email" | "password" | "search" | "tel" | "url" | "number";
 
+export type InputSize = "xs" | "sm" | "default" | "lg" | "xl";
+
 export interface InputProps {
   type?: InputType;
   placeholder?: string;
   disabled?: boolean;
   required?: boolean;
   name?: string;
+  /** Height, padding and text size, matching Button's. */
+  size?: InputSize;
 }
 
 const classes = [
-  "block w-full h-9 px-4 py-2 text-sm leading-tight align-middle",
+  "block w-full py-1 leading-tight align-middle",
   "bg-transparent border border-input rounded-md",
   "placeholder:text-muted-foreground",
-  "transition duration-300 ease-in-out",
-  "focus:z-10 focus:border-primary focus:ring-[3px] focus:ring-primary/5 focus:outline-none",
-  "aria-invalid:border-destructive focus:aria-invalid:border-destructive focus:aria-invalid:ring-destructive/10",
-  "file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
-  "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50",
+  "transition-[color,border-color,box-shadow] duration-200 ease-in-out motion-reduce:transition-none",
+  "focus:z-10 focus:border-ring focus:ring-[3px] focus:ring-ring/30 focus:outline-none",
+  "aria-invalid:border-destructive-foreground focus:aria-invalid:border-destructive-foreground focus:aria-invalid:ring-destructive-foreground/20",
+  "file:border-0 file:bg-transparent file:font-medium file:text-foreground",
+  "disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50",
 ].join(" ");
+
+const sizeStyles: Record<InputSize, string> = {
+  xs: "h-7 px-2.5 text-xs",
+  sm: "h-8 px-3 text-sm",
+  default: "h-9 px-4 text-sm",
+  lg: "h-10 px-4 text-base",
+  xl: "h-11 px-5 text-base",
+};
 
 @Component({
   selector: "uf-input",
@@ -41,7 +53,8 @@ const classes = [
     @if (type === "number") {
       <input
         type="number"
-        [class]="[classes, this.class()].join(' ')"
+        [class]="[classes, sizeStyles[this.size()], this.class()].join(' ')"
+        data-slot="input"
         [attr.placeholder]="placeholder"
         [attr.disabled]="disabled ? '' : null"
         [attr.required]="required ? '' : null"
@@ -57,7 +70,8 @@ const classes = [
     } @else {
       <input
         [attr.type]="textType"
-        [class]="[classes, this.class()].join(' ')"
+        [class]="[classes, sizeStyles[this.size()], this.class()].join(' ')"
+        data-slot="input"
         [attr.placeholder]="placeholder"
         [attr.disabled]="disabled ? '' : null"
         [attr.required]="required ? '' : null"
@@ -85,6 +99,9 @@ export default class Input {
     transform: (value) => (value === undefined ? false : value),
   });
   readonly name = input<string>();
+  readonly size = input<InputSize, InputSize | undefined>("default", {
+    transform: (value) => (value === undefined ? "default" : value),
+  });
   readonly class = input<string>();
   readonly style = input<Record<string, string | null | undefined>>();
   readonly ufAttributes = input<Record<string, unknown>>();
@@ -98,6 +115,7 @@ export default class Input {
     },
   );
   protected readonly classes = classes;
+  protected readonly sizeStyles = sizeStyles;
   protected readonly modelText = modelText;
   protected readonly writeModelText = writeModelText;
   readonly ufElement = viewChild<ElementRef<HTMLInputElement>>("ufElement");

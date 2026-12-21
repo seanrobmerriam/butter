@@ -22,7 +22,7 @@ const root = import.meta.dirname;
 const dist = path.join(root, "dist");
 const packages = path.resolve(root, "..");
 const OVERRIDDEN = {
-  "input/Input.uf.tsx": "d747e224a2d4fa4c",
+  "input/Input.uf.tsx": "6120002e74ea83a5",
   "input-group/InputGroupInput.uf.tsx": "6aa7e2d46722e035",
 };
 
