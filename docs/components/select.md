@@ -3,9 +3,17 @@ title: Select
 description: "A styled native `<select>` built from option data."
 ---
 
+## Usage
+
 `options` come first, then each of `groups` as an `<optgroup>`.
 
 ::example{name="select/usage"}
+
+## Sizes
+
+`size` matches Input's heights: `xs`, `sm`, `default`, `lg` or `xl`.
+
+::example{name="select/sizes"}
 
 A native `<select>`. Its options are data rather than child components, since a `<select>` can only hold the `<option>`s it renders itself.
 
@@ -57,7 +65,7 @@ import { Select } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -82,7 +90,7 @@ const groups = [
 
 export function Example() {
   return (
-    <Select name="food" placeholder="Pick one" groups={groups} />
+    <Select name="food" placeholder="Pick one" groups={groups} className="max-w-xs" />
   );
 }
 ```
@@ -109,7 +117,7 @@ const groups = [
 </script>
 
 <template>
-  <Select name="food" placeholder="Pick one" :groups="groups" />
+  <Select name="food" placeholder="Pick one" :groups="groups" class="max-w-xs" />
 </template>
 ```
 
@@ -134,7 +142,7 @@ const groups = [
   ];
 </script>
 
-<Select name="food" placeholder="Pick one" groups={groups} />
+<Select name="food" placeholder="Pick one" groups={groups} class="max-w-xs" />
 ```
 
 **Solid**
@@ -158,7 +166,7 @@ const groups = [
 
 export function Example() {
   return (
-    <Select name="food" placeholder="Pick one" groups={groups} />
+    <Select name="food" placeholder="Pick one" groups={groups} class="max-w-xs" />
   );
 }
 ```
@@ -185,7 +193,7 @@ const groups = [
 
 export const Example = component$(() => {
   return (
-    <Select name="food" placeholder="Pick one" groups={groups} />
+    <Select name="food" placeholder="Pick one" groups={groups} class="max-w-xs" />
   );
 });
 ```
@@ -200,7 +208,7 @@ import { Select } from "@butterui/angular";
   selector: "app-example",
   imports: [Select],
   template: `
-    <uf-select name="food" placeholder="Pick one" [groups]="groups" />
+    <uf-select name="food" placeholder="Pick one" [groups]="groups" class="max-w-xs" />
   `,
 })
 export class Example {
@@ -241,7 +249,242 @@ const groups = [
 ];
 ---
 
-<Select name="food" placeholder="Pick one" groups={groups} />
+<Select name="food" placeholder="Pick one" groups={groups} class="max-w-xs" />
+```
+
+:::
+
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Select } from "@butterui/react";
+
+const options = [
+  { value: "s", label: "Small" },
+  { value: "m", label: "Medium" },
+  { value: "l", label: "Large" },
+];
+
+export function Example() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-3">
+      <Select
+        options={options}
+        size="xs"
+        placeholder="Extra small"
+        aria-label="Extra small"
+      />
+      <Select options={options} placeholder="Default" aria-label="Default" />
+      <Select
+        options={options}
+        size="xl"
+        placeholder="Extra large"
+        aria-label="Extra large"
+      />
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Select } from "@butterui/vue";
+
+const options = [
+  { value: "s", label: "Small" },
+  { value: "m", label: "Medium" },
+  { value: "l", label: "Large" },
+];
+</script>
+
+<template>
+  <div class="flex w-full max-w-xs flex-col gap-3">
+    <Select
+      :options="options"
+      size="xs"
+      placeholder="Extra small"
+      aria-label="Extra small"
+    />
+    <Select :options="options" placeholder="Default" aria-label="Default" />
+    <Select
+      :options="options"
+      size="xl"
+      placeholder="Extra large"
+      aria-label="Extra large"
+    />
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Select } from "@butterui/svelte";
+
+  const options = [
+    { value: "s", label: "Small" },
+    { value: "m", label: "Medium" },
+    { value: "l", label: "Large" },
+  ];
+</script>
+
+<div class="flex w-full max-w-xs flex-col gap-3">
+  <Select
+    options={options}
+    size="xs"
+    placeholder="Extra small"
+    aria-label="Extra small"
+  />
+  <Select options={options} placeholder="Default" aria-label="Default" />
+  <Select
+    options={options}
+    size="xl"
+    placeholder="Extra large"
+    aria-label="Extra large"
+  />
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Select } from "@butterui/solid";
+
+const options = [
+  { value: "s", label: "Small" },
+  { value: "m", label: "Medium" },
+  { value: "l", label: "Large" },
+];
+
+export function Example() {
+  return (
+    <div class="flex w-full max-w-xs flex-col gap-3">
+      <Select
+        options={options}
+        size="xs"
+        placeholder="Extra small"
+        aria-label="Extra small"
+      />
+      <Select options={options} placeholder="Default" aria-label="Default" />
+      <Select
+        options={options}
+        size="xl"
+        placeholder="Extra large"
+        aria-label="Extra large"
+      />
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Select } from "@butterui/qwik";
+
+const options = [
+  { value: "s", label: "Small" },
+  { value: "m", label: "Medium" },
+  { value: "l", label: "Large" },
+];
+
+export const Example = component$(() => {
+  return (
+    <div class="flex w-full max-w-xs flex-col gap-3">
+      <Select
+        options={options}
+        size="xs"
+        placeholder="Extra small"
+        aria-label="Extra small"
+      />
+      <Select options={options} placeholder="Default" aria-label="Default" />
+      <Select
+        options={options}
+        size="xl"
+        placeholder="Extra large"
+        aria-label="Extra large"
+      />
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Select } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Select],
+  template: `
+    <div class="flex w-full max-w-xs flex-col gap-3">
+      <uf-select
+        [options]="options"
+        size="xs"
+        placeholder="Extra small"
+        [ufAttributes]="{ 'aria-label': 'Extra small' }"
+      />
+      <uf-select
+        [options]="options"
+        placeholder="Default"
+        [ufAttributes]="{ 'aria-label': 'Default' }"
+      />
+      <uf-select
+        [options]="options"
+        size="xl"
+        placeholder="Extra large"
+        [ufAttributes]="{ 'aria-label': 'Extra large' }"
+      />
+    </div>
+  `,
+})
+export class Example {
+  protected readonly options = [
+    { value: "s", label: "Small" },
+    { value: "m", label: "Medium" },
+    { value: "l", label: "Large" },
+  ];
+}
+```
+
+**Astro**
+
+```astro
+---
+import { Select } from "@butterui/astro";
+
+const options = [
+  { value: "s", label: "Small" },
+  { value: "m", label: "Medium" },
+  { value: "l", label: "Large" },
+];
+---
+
+<div class="flex w-full max-w-xs flex-col gap-3">
+  <Select
+    options={options}
+    size="xs"
+    placeholder="Extra small"
+    aria-label="Extra small"
+  />
+  <Select options={options} placeholder="Default" aria-label="Default" />
+  <Select
+    options={options}
+    size="xl"
+    placeholder="Extra large"
+    aria-label="Extra large"
+  />
+</div>
 ```
 
 :::
@@ -262,6 +505,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
 | `placeholder` | `string` | — | Shown, disabled, while no option is chosen. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Height, padding and text size, matching Input's. |
 
 ### Models
 
