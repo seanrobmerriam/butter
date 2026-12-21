@@ -1210,6 +1210,15 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
           h("NumberInput", { name: "quantity", min: 1, max: 10, step: 1 }),
         ),
       },
+      {
+        title: "Sizes",
+        description: "`size` matches Input's heights: `xs`, `sm`, `default`, `lg` or `xl`.",
+        tree: h("div", { class: "flex flex-col items-start gap-3" },
+          h("NumberInput", { size: "xs", "aria-label": "Extra small" }),
+          h("NumberInput", { "aria-label": "Default" }),
+          h("NumberInput", { size: "xl", "aria-label": "Extra large" }),
+        ),
+      },
     ],
   },
 
