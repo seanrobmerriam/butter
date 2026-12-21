@@ -505,7 +505,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `required` | `boolean` | `false` | Requires a value before the form can be submitted. |
 | `placeholder` | `string` | — | Shown, disabled, while no option is chosen. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Height, padding and text size, matching Input's. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Height, padding and text size, matching Input's. |
 
 ### Models
 
