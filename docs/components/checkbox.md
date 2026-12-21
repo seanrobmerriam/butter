@@ -443,7 +443,7 @@ import { Checkbox } from "@butterui/astro";
 :::
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -457,7 +457,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `name` | `string` | — | The form field name the value is submitted under. |
 | `value` | `string` | `"on"` | Submitted with the form when checked (default "on", as the browser does). |
 | `indeterminate` | `boolean` | `false` | Shows a dash for a partly checked state, such as a "select all" box. Clicking clears it. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
 ### Models
 
