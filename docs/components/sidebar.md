@@ -3,11 +3,11 @@ title: Sidebar
 description: "A collapsible side panel for app navigation."
 ---
 
-Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page.
+Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it, so the trigger also shows whether it's open. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page, takes focus when it opens, and Escape or the backdrop closes it.
 
 ::example{name="sidebar/usage"}
 
-A side panel (the `open` model). A SidebarTrigger anywhere toggles it. Below 768px it overlays the page with a backdrop that closes it, and starts closed.
+A side panel (the `open` model). A SidebarTrigger anywhere toggles it, and the triggers that name it by id show whether it's open. Below 768px it overlays the page with a backdrop, starts closed, takes focus when it opens, and Escape or the backdrop closes it. While it's collapsed off-canvas, its contents are out of the tab order.
 
 ## Import
 
@@ -70,7 +70,7 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 export function Example() {
   return (
     <>
-      <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar">
+      <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar" label="App">
         <SidebarHeader>Acme Inc.</SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -109,7 +109,7 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 </script>
 
 <template>
-  <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar">
+  <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar" label="App">
     <SidebarHeader>Acme Inc.</SidebarHeader>
     <SidebarContent>
       <SidebarGroup>
@@ -145,7 +145,7 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
   import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 </script>
 
-<Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar">
+<Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar" label="App">
   <SidebarHeader>Acme Inc.</SidebarHeader>
   <SidebarContent>
     <SidebarGroup>
@@ -181,7 +181,7 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 export function Example() {
   return (
     <>
-      <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar">
+      <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar" label="App">
         <SidebarHeader>Acme Inc.</SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -221,7 +221,7 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 export const Example = component$(() => {
   return (
     <>
-      <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar">
+      <Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar" label="App">
         <SidebarHeader>Acme Inc.</SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -265,6 +265,7 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
     <uf-sidebar
       collapsible="icon"
       persist="app-sidebar"
+      label="App"
       [ufAttributes]="{ 'id': 'app-sidebar' }"
     >
       <uf-sidebar-header>Acme Inc.</uf-sidebar-header>
@@ -307,7 +308,7 @@ import { HugeIcon, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, Sidebar
 import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 ---
 
-<Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar">
+<Sidebar id="app-sidebar" collapsible="icon" persist="app-sidebar" label="App">
   <SidebarHeader>Acme Inc.</SidebarHeader>
   <SidebarContent>
     <SidebarGroup>
@@ -336,8 +337,10 @@ import { Home01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
 
 :::
 
+With `collapsible: "icon"` the collapsed sidebar keeps an icon rail on desktop; wrap each button's text in a `<span>` so it hides from sight but still names the button for screen readers. A sidebar collapsed to nothing is taken out of the tab order. `label` names the sidebar's landmark, and SidebarTrigger takes a `label` for its button. In Astro, where there is no `v-model`, the Sidebar dispatches an `openchange` DOM event with `{ open }` in its `detail`.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -352,6 +355,7 @@ The Astro version renders this component's initial state as static markup and sh
 | `collapsible` | `false \| true \| "icon"` | `true` | true: collapses off-canvas (width 0). "icon": collapses to a 3rem icon rail on desktop (labels hidden). false: cannot collapse. |
 | `defaultOpen` | `boolean` | `true` | Open at first, when the `open` model isn't bound. |
 | `persist` | `string` | — | localStorage key. When set, the open/collapsed state survives page loads (desktop only; mobile always starts closed). |
+| `label` | `string` | — | Names the sidebar's landmark, when the page has more than one. |
 
 #### Models
 
@@ -415,6 +419,7 @@ Angular selector: `<uf-sidebar-separator>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `target` | `string` | — | The id of the sidebar it toggles; without it, the nearest one. |
+| `target` | `string` | — | The id of the sidebar it toggles; without it, the nearest one. With it, the trigger also shows whether that sidebar is open. |
+| `label` | `string` | `"Toggle sidebar"` | The button's accessible name. |
 
 Angular selector: `<uf-sidebar-trigger>`

@@ -1731,10 +1731,10 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "A collapsible side panel for app navigation.",
     examples: [
       {
-        description: "Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page.",
+        description: "Give the Sidebar an `id` and point a `SidebarTrigger`'s `target` at it, so the trigger also shows whether it's open. `persist` remembers the open state under that key. Below 768px the sidebar overlays the page, takes focus when it opens, and Escape or the backdrop closes it.",
         icons: ["Home01Icon", "Settings01Icon"],
         tree: [
-          h("Sidebar", { id: "app-sidebar", collapsible: "icon", persist: "app-sidebar" },
+          h("Sidebar", { id: "app-sidebar", collapsible: "icon", persist: "app-sidebar", label: "App" },
             h("SidebarHeader", {}, "Acme Inc."),
             h("SidebarContent", {},
               h("SidebarGroup", {},
@@ -1756,6 +1756,7 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
         ],
       },
     ],
+    extra: "With `collapsible: \"icon\"` the collapsed sidebar keeps an icon rail on desktop; wrap each button's text in a `<span>` so it hides from sight but still names the button for screen readers. A sidebar collapsed to nothing is taken out of the tab order. `label` names the sidebar's landmark, and SidebarTrigger takes a `label` for its button. In Astro, where there is no `v-model`, the Sidebar dispatches an `openchange` DOM event with `{ open }` in its `detail`.",
   },
 
   skeleton: {

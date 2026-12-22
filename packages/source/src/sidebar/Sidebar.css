@@ -13,9 +13,17 @@
 		width: 3rem;
 		overflow: hidden;
 	}
-	.sidebar[data-state="closed"][data-collapsible="icon"] :deep([data-sidebar-group-label]),
-	.sidebar[data-state="closed"][data-collapsible="icon"] :deep([data-sidebar-menu-button] span) {
+	.sidebar[data-state="closed"][data-collapsible="icon"] :deep([data-sidebar-group-label]) {
 		display: none;
+	}
+	/* The labels hide from sight only, so the icon buttons keep their names for screen readers. */
+	.sidebar[data-state="closed"][data-collapsible="icon"] :deep([data-sidebar-menu-button] span) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.sidebar[data-state="closed"][data-collapsible="icon"] :deep([data-sidebar-menu-button]) {
 		justify-content: center;
@@ -40,5 +48,10 @@
 	}
 	.sidebar[data-side="right"][data-state="closed"] {
 		transform: translateX(100%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sidebar {
+		transition: none;
 	}
 }

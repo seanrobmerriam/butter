@@ -1,18 +1,30 @@
-export const SIDEBAR_TOGGLE = "astroaccess:sidebar-toggle";
+export const SIDEBAR_TOGGLE = "butterui:sidebar-toggle";
 
 /**
- * Asks a sidebar to toggle: the one with id `targetId`, else one in the trigger's container,
- * else the page's first.
+ * Asks a sidebar to toggle: the one with id `targetId`, else the nearest one around the trigger
+ * (the first sidebar inside the trigger's closest ancestor that holds one).
  */
 export function requestSidebarToggle(trigger: EventTarget | null, targetId?: string): void {
-	let sidebar: Element | null = null;
-	if (targetId) sidebar = document.getElementById(targetId);
-	else if (trigger instanceof Element) {
-		const container = trigger.closest('.flex, [data-preview], [class*="border"]');
-		sidebar = container?.querySelector("[data-sidebar]") ?? null;
+	findSidebar(trigger, targetId)?.dispatchEvent(new CustomEvent(SIDEBAR_TOGGLE));
+}
+
+/** The sidebar a trigger toggles: the one with id `targetId`, else the nearest one around it. */
+export function findSidebar(trigger: EventTarget | null, targetId?: string): HTMLElement | null {
+	let sidebar: HTMLElement | null = targetId ? document.getElementById(targetId) : null;
+	if (!sidebar && trigger instanceof Element) {
+		for (let node = trigger.parentElement; node && !sidebar; node = node.parentElement) {
+			sidebar = node.querySelector<HTMLElement>("[data-sidebar]");
+		}
 	}
-	sidebar ??= document.querySelector("[data-sidebar]");
-	sidebar?.dispatchEvent(new CustomEvent(SIDEBAR_TOGGLE));
+	return sidebar;
+}
+
+/** Sets `aria-expanded` on the triggers that name this sidebar by id. */
+export function syncTriggers(sidebar: Element | null, open: boolean): void {
+	if (!sidebar?.id) return;
+	for (const trigger of document.querySelectorAll(`[data-sidebar-trigger][aria-controls="${CSS.escape(sidebar.id)}"]`)) {
+		trigger.setAttribute("aria-expanded", open ? "true" : "false");
+	}
 }
 
 /** Whether the viewport is narrower than the sidebar's mobile breakpoint. */
