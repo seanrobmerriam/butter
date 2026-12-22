@@ -68,4 +68,5 @@ It should have a filled background, rounded corners and a focus ring when you pr
 | Dark mode doesn't switch | `theme.css` looks for `data-theme="dark"`, not a `dark` class; put the attribute on `<html>` |
 | Can't resolve `@hugeicons/core-free-icons` | It isn't in the app's own `package.json`; pnpm requires that |
 | `ERR_PNPM_ADDING_TO_ROOT` | The command ran in a pnpm workspace root; see step 2 |
+| `Unknown file extension ".css"` in Nuxt | Add `build: { transpile: ["@butterui/vue"] }` to `nuxt.config.ts` |
 | No toasts appear | The page has no `<Toaster />` |

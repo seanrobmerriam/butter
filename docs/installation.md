@@ -59,7 +59,20 @@ export default defineConfig({
 });
 ```
 
-For Nuxt, follow [Tailwind's Nuxt guide](https://tailwindcss.com/docs/installation/framework-guides/nuxt).
+In a Nuxt app, run the same command, but add the plugin and your stylesheet to the Nuxt config instead:
+
+```ts
+// nuxt.config.ts
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineNuxtConfig({
+  css: ["~/assets/css/main.css"],
+  build: { transpile: ["@butterui/vue"] },
+  vite: { plugins: [tailwindcss()] },
+});
+```
+
+Then create `app/assets/css/main.css` and put the imports from [Add the styles](#add-the-styles) in it. `transpile` has Nuxt bundle the components for the server; without it, server-rendered pages fail with `Unknown file extension ".css"`. The other steps follow [Tailwind's Nuxt guide](https://tailwindcss.com/docs/installation/framework-guides/nuxt).
 
 **Svelte**
 
