@@ -1,7 +1,7 @@
 import { computed, defineSlots, inject, type Element } from "@uxfront/unframework";
 import HugeIcon from "../icon/HugeIcon.uf.tsx";
-import { Link02Icon } from "../icon/icons";
-import { stepLabel, stepState } from "./steps";
+import { Link02Icon, Tick02Icon } from "../icon/icons";
+import { isLocked, stepLabel, stepState } from "./steps";
 import { StepperStateKey, type StepperState } from "./Stepper.uf.tsx";
 import { StepperItemStepKey } from "./StepperItem.uf.tsx";
 
@@ -10,30 +10,42 @@ export interface StepperTriggerProps {
 	href?: string;
 }
 
+const triggerClasses = [
+	"group/stepper-trigger relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-sm font-medium tabular-nums outline-none",
+	"transition-[color,background-color,box-shadow] duration-200 motion-reduce:transition-none",
+	"bg-muted text-muted-foreground",
+	"in-[[data-slot=stepper-item][data-state=completed]]:bg-primary in-[[data-slot=stepper-item][data-state=completed]]:text-primary-foreground",
+	"in-[[data-slot=stepper-item][data-state=active]]:bg-primary in-[[data-slot=stepper-item][data-state=active]]:text-primary-foreground",
+	"focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
+].join(" ");
+
 export default function StepperTrigger({ href }: StepperTriggerProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const initial = computed((): StepperState => ({ active: 0, total: 0, reached: 0, linear: false }));
 	const stepper = inject(StepperStateKey, initial);
 	const step = inject(StepperItemStepKey, 0);
 	const state = computed(() => stepState(step, stepper.value.active));
-	const locked = computed(() => stepper.value.linear && step > stepper.value.reached);
+	const locked = computed(() => isLocked(step, stepper.value.linear, stepper.value.reached));
 	return (
 		<component
 			is={href ? "a" : "button"}
 			href={href}
 			type={href ? undefined : "button"}
-			data-stepper-trigger
+			data-slot="stepper-trigger"
 			aria-label={stepLabel(step, stepper.value.total, state.value)}
+			aria-current={state.value === "active" ? "step" : undefined}
 			aria-disabled={locked.value ? "true" : undefined}
-			class="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium transition-colors bg-muted text-muted-foreground [[data-state=completed]_&]:bg-primary [[data-state=completed]_&]:text-primary-foreground [[data-state=active]_&]:bg-primary [[data-state=active]_&]:text-primary-foreground [[data-state=upcoming]_&]:bg-muted [[data-state=upcoming]_&]:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+			class={triggerClasses}
 		>
+			{/* A completed step shows a tick in place of its number. */}
+			<HugeIcon icon={Tick02Icon} class="hidden size-4 in-[[data-slot=stepper-item][data-state=completed]]:block" />
 			{href ? (
 				<>
-					<span class="transition-opacity group-hover:opacity-0">{slots.default?.()}</span>
-					<HugeIcon icon={Link02Icon} class="absolute size-4 opacity-0 transition-opacity group-hover:opacity-100" />
+					<span class="transition-opacity group-hover/stepper-trigger:opacity-0 in-[[data-slot=stepper-item][data-state=completed]]:hidden">{slots.default?.()}</span>
+					<HugeIcon icon={Link02Icon} class="absolute size-4 opacity-0 transition-opacity group-hover/stepper-trigger:opacity-100" />
 				</>
 			) : (
-				slots.default?.()
+				<span class="in-[[data-slot=stepper-item][data-state=completed]]:hidden">{slots.default?.()}</span>
 			)}
 		</component>
 	);

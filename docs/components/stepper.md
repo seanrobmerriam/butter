@@ -5,7 +5,7 @@ description: "Shows progress through a sequence of numbered steps."
 
 ## Usage
 
-Put the step's number in its `StepperTrigger`, and the title and description beside it. Here the text is hidden on small screens, leaving the numbers. Steps count from 0. Bind the `step` model to render each step's content. Add `linear` to stop users clicking past the furthest step reached, and advance `step` from a Next button.
+Put the step's number in its `StepperTrigger`, and the title and description beside it. Here the text is hidden on small screens, leaving the numbers. Steps count from 0. Bind the `step` model to render each step's content. Add `linear` to stop users clicking past the furthest step reached, and advance `step` from a Next button. A completed step shows a tick, and give each `StepperSeparator` the `step` it follows so it fills in once that step is done. `label` names the steps for screen readers (default "Progress").
 
 ::example{name="stepper/usage"}
 
@@ -584,7 +584,7 @@ import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitl
 :::
 
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -597,6 +597,7 @@ The Astro version renders this component's initial state as static markup and sh
 | --- | --- | --- | --- |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `linear` | `boolean` | `false` | Gate navigation: steps beyond the furthest step reached so far can't be clicked. Advance by setting the `step` model (from a Next button) instead. |
+| `label` | `string` | `"Progress"` | Names the steps for screen readers. |
 
 #### Models
 
