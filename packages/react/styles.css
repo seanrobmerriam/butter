@@ -1,2 +1,4 @@
-/* Lets Tailwind find the classes these components use. Import it after "tailwindcss". */
+/* The components' own styles, and the source of the classes they use, for Tailwind to find.
+   Import it after "tailwindcss". */
+@import "./dist/components.css";
 @source "./dist";

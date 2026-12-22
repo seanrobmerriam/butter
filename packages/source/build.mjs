@@ -167,6 +167,27 @@ for (const framework of trees.keys()) {
   fs.copyFileSync(path.join(root, "theme.css"), path.join(packages, framework, "theme.css"));
 }
 
+// 5a. The React and Vue builds are plain JavaScript, which a server-rendered app (Nuxt, React Router)
+// loads straight into Node, and Node can't import a .css file ('Unknown file extension ".css"'). So
+// their component styles go into one dist/components.css, which the package's styles.css imports, and
+// the JavaScript imports none. Svelte, Solid and Astro keep theirs beside each component: on a server,
+// those packages always go through the app's bundler, which has to compile them.
+for (const framework of ["react", "vue"]) {
+  const target = path.join(packages, framework, "dist");
+  const files = fs.readdirSync(target, { recursive: true }).map((file) => path.join(target, file));
+  const stylesheets = files.filter((file) => file.endsWith(".css")).sort();
+  if (stylesheets.length === 0) throw new Error(`The ${framework} build has no .css files. If the compiler stopped writing them, remove step 5a.`);
+  const css = stylesheets.map((file) => fs.readFileSync(file, "utf8").trim()).join("\n\n");
+  for (const file of stylesheets) fs.rmSync(file);
+  fs.writeFileSync(path.join(target, "components.css"), `${css}\n`);
+  for (const file of files.filter((each) => each.endsWith(".js"))) {
+    const code = fs.readFileSync(file, "utf8");
+    const without = code.replace(/^import "[^"]+\.css";\n/gm, "");
+    if (/["'][^"'\n]+\.css["']/.test(without)) throw new Error(`${path.relative(packages, file)} still refers to a .css file. Update step 5a in build.mjs.`);
+    if (without !== code) fs.writeFileSync(file, without);
+  }
+}
+
 // 6. Angular's compiled templates escape `&` (as `&amp;` in static attributes, `\u0026` in bound
 // expressions), so Tailwind, which scans dist/ through styles.css, can't read classes such as
 // `[&_svg]:size-4` there. A copy of the build with them unescaped, beside it, lets it find them.

@@ -6,9 +6,10 @@
  * Loaded by the `head` entry in theme.config.json; Lotus appends it to its Tailwind entry file.
  */
 
-/* The components' classes, from the packages the live examples render. */
+/* The components' classes, from the packages the live examples render, and the Vue components' own
+   styles (the Astro components import theirs). */
 @source "../../node_modules/@butterui/astro/dist";
-@source "../../node_modules/@butterui/vue/dist";
+@import "@butterui/vue/styles.css";
 
 @theme inline {
   --color-background: var(--lotus-background);
