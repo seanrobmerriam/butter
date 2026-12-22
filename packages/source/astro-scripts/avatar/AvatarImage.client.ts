@@ -5,6 +5,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const image of document.querySelectorAll<HTMLImageElement>("img[data-avatar-image]:not([data-avatar-ready])")) {
 		if (stillParsing(image)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (image.closest("astro-island")) continue;
 		image.dataset.avatarReady = "";
 		const hide = () => image.classList.add("hidden");
 		if (image.complete && image.naturalWidth === 0) hide();

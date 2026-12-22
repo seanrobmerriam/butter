@@ -8,6 +8,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="image-compare"]:not([data-image-compare-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.imageCompareReady = "";
 		const handle = root.querySelector<HTMLElement>("[data-image-compare-handle]");
 		let position = Number(handle?.getAttribute("aria-valuenow") ?? "50");

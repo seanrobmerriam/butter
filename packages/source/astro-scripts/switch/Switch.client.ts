@@ -8,6 +8,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-slot="switch"]:not([data-switch-ready])')) {
 		if (stillParsing(button)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (button.closest("astro-island")) continue;
 		button.dataset.switchReady = "";
 		button.addEventListener("click", () => {
 			const checked = button.getAttribute("aria-checked") !== "true";

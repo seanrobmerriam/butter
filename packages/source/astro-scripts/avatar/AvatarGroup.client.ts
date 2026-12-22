@@ -6,6 +6,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const group of document.querySelectorAll<HTMLElement>("[data-avatar-group][data-max]:not([data-avatar-ready])")) {
 		if (stillParsing(group)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (group.closest("astro-island")) continue;
 		group.dataset.avatarReady = "";
 		const max = Number(group.dataset.max);
 		const count = group.querySelectorAll(":scope > :not([data-avatar-overflow])").length;

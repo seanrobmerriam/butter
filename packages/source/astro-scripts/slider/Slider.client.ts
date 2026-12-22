@@ -10,6 +10,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="slider"]:not([data-slider-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.sliderReady = "";
 		if (root.dataset.disabled === "true") continue;
 		const track = root.querySelector<HTMLElement>('[data-slot="slider-track"]');

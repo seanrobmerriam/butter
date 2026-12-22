@@ -8,6 +8,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const group of document.querySelectorAll<HTMLElement>('[data-slot="toggle-group"]:not([data-toggle-group-ready])')) {
 		if (stillParsing(group)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (group.closest("astro-island")) continue;
 		group.dataset.toggleGroupReady = "";
 		const single = group.dataset.type !== "multiple";
 		const items = [...group.querySelectorAll<HTMLButtonElement>('[data-slot="toggle-group-item"]')];

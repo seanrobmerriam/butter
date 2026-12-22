@@ -26,6 +26,8 @@ function lockScroll(lock: boolean) {
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="dialog"]:not([data-dialog-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.dialogReady = "";
 		const own = (selector: string) =>
 			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-dialog]") === root);

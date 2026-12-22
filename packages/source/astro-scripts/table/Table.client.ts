@@ -13,6 +13,8 @@ type Direction = "ascending" | "descending";
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>("[data-table]:not([data-table-ready])")) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.tableReady = "";
 		const table = root.querySelector("table");
 		const body = table?.tBodies[0];

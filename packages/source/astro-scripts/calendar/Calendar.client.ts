@@ -34,6 +34,8 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<st
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="calendar"]:not([data-calendar-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.calendarReady = "";
 		const data = root.dataset;
 		const mode = data.mode === "range" ? "range" : "single";

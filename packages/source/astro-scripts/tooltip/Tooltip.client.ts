@@ -14,6 +14,8 @@ function nextCount(): number {
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="tooltip"]:not([data-tooltip-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.tooltipReady = "";
 		const own = (selector: string) =>
 			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-tooltip]") === root);

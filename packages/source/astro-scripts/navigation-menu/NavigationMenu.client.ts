@@ -20,6 +20,8 @@ const CLOSE_DELAY = 150;
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="navigation-menu"]:not([data-navigation-menu-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.navigationMenuReady = "";
 		const mine = (element: Element) => element.closest("[data-navigation-menu]") === root;
 		const items = [...root.querySelectorAll<HTMLElement>("[data-navigation-menu-item]")].filter(mine);
