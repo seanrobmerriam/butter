@@ -627,8 +627,27 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
         },
         tree: h("Combobox", { groups: v("groups"), name: "framework", placeholder: "Pick a framework", clearable: true }),
       },
+      {
+        title: "Labelled",
+        description: "In a Field, the FieldLabel names the Combobox's trigger. Outside one, give the Combobox an `id` for a label's `for`. `size` takes Input's sizes.",
+        data: {
+          groups: `[
+  {
+    options: [
+      { value: "light", label: "Light" },
+      { value: "dark", label: "Dark" },
+      { value: "system", label: "System" },
     ],
-    extra: "`ComboboxTrigger` and `ComboboxItem` are the trigger button and the option rows the Combobox renders; they're exported for building a custom combobox.",
+  },
+]`,
+        },
+        tree: h("Field", { class: "w-56" },
+          h("FieldLabel", {}, "Theme"),
+          h("Combobox", { groups: v("groups"), defaultValue: "system", size: "sm" }),
+        ),
+      },
+    ],
+    extra: "The search matches each option's `value` and `label`. `ComboboxTrigger` and `ComboboxItem` are the trigger button and the option rows the Combobox renders; they're exported for building a custom combobox. In Astro, where there is no `v-model`, the Combobox root dispatches a `valuechange` DOM event with `{ value }` in its `detail`, and the hidden input named by `name` carries the value in a form.",
   },
 
   command: {

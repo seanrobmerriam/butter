@@ -14,7 +14,8 @@ export interface ComboboxItemProps {
 	checked?: boolean;
 }
 
-// A Command item laid out for a combobox option; the query matches its value and label.
+// A Command item laid out for a combobox option; the query matches its value and label. The check
+// shows on the chosen option (`aria-selected`).
 export default function ComboboxItem({ value, label, description, meta, disabled = false, checked = false }: ComboboxItemProps) {
 	const slots = defineSlots<{ default?(): Element; leftIcon?(): Element; rightIcon?(): Element }>();
 	const empty = computed((): CommandState => ({ query: "", active: "", matches: 0 }));
@@ -26,7 +27,7 @@ export default function ComboboxItem({ value, label, description, meta, disabled
 		<div
 			id={itemId(base, value)}
 			class={[
-				"relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none",
+				"group/combobox-item relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none",
 				"hover:bg-accent hover:text-accent-foreground",
 				"data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground",
 				"data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
@@ -34,8 +35,10 @@ export default function ComboboxItem({ value, label, description, meta, disabled
 			]}
 			data-command-item
 			data-combobox-item
+			data-slot="combobox-item"
 			data-value={value}
 			data-label={label}
+			data-keywords={label === undefined ? undefined : JSON.stringify([label])}
 			data-selected={selected.value ? "true" : "false"}
 			data-disabled={disabled ? "true" : undefined}
 			role="option"
@@ -49,7 +52,7 @@ export default function ComboboxItem({ value, label, description, meta, disabled
 			</div>
 			{meta ? <span class="text-xs text-muted-foreground">{meta}</span> : null}
 			{slots.rightIcon?.()}
-			<HugeIcon icon={Tick02Icon} size="sm" class={["text-current transition-opacity", checked ? "opacity-100" : "opacity-0"]} />
+			<HugeIcon icon={Tick02Icon} size="sm" class="shrink-0 text-current opacity-0 group-aria-selected/combobox-item:opacity-100" />
 		</div>
 	);
 }
