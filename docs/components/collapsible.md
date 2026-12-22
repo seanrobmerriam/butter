@@ -3,7 +3,17 @@ title: Collapsible
 description: "Shows and hides a single region of content."
 ---
 
+## Usage
+
+`CollapsibleTrigger` is a button that takes Button's `variant` (default `ghost`) and `size`, and tells screen readers whether the content is open. Bind the `open` model, or set `defaultOpen` to start open.
+
 ::example{name="collapsible/usage"}
+
+## Open at first
+
+`defaultOpen` starts the content open, and `disabled` locks it as it is.
+
+::example{name="collapsible/open-at-first"}
 
 Shows and hides its CollapsibleContent when its CollapsibleTrigger is clicked (the `open` model).
 
@@ -55,22 +65,22 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/a
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
 **React**
 
 ```tsx
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/react";
 
 export function Example() {
   return (
-    <Collapsible>
-      <CollapsibleTrigger>
-        <Button variant="ghost">Show advanced settings</Button>
-      </CollapsibleTrigger>
-      <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+    <Collapsible className="max-w-sm">
+      <CollapsibleTrigger variant="outline">Show advanced settings</CollapsibleTrigger>
+      <CollapsibleContent>
+        <p className="pt-3 text-sm">These settings are for experienced users.</p>
+      </CollapsibleContent>
     </Collapsible>
   );
 }
@@ -80,15 +90,15 @@ export function Example() {
 
 ```vue
 <script setup lang="ts">
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/vue";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/vue";
 </script>
 
 <template>
-  <Collapsible>
-    <CollapsibleTrigger>
-      <Button variant="ghost">Show advanced settings</Button>
-    </CollapsibleTrigger>
-    <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+  <Collapsible class="max-w-sm">
+    <CollapsibleTrigger variant="outline">Show advanced settings</CollapsibleTrigger>
+    <CollapsibleContent>
+      <p class="pt-3 text-sm">These settings are for experienced users.</p>
+    </CollapsibleContent>
   </Collapsible>
 </template>
 ```
@@ -97,29 +107,29 @@ import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@bu
 
 ```svelte
 <script lang="ts">
-  import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/svelte";
+  import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/svelte";
 </script>
 
-<Collapsible>
-  <CollapsibleTrigger>
-    <Button variant="ghost">Show advanced settings</Button>
-  </CollapsibleTrigger>
-  <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+<Collapsible class="max-w-sm">
+  <CollapsibleTrigger variant="outline">Show advanced settings</CollapsibleTrigger>
+  <CollapsibleContent>
+    <p class="pt-3 text-sm">These settings are for experienced users.</p>
+  </CollapsibleContent>
 </Collapsible>
 ```
 
 **Solid**
 
 ```tsx
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/solid";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/solid";
 
 export function Example() {
   return (
-    <Collapsible>
-      <CollapsibleTrigger>
-        <Button variant="ghost">Show advanced settings</Button>
-      </CollapsibleTrigger>
-      <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+    <Collapsible class="max-w-sm">
+      <CollapsibleTrigger variant="outline">Show advanced settings</CollapsibleTrigger>
+      <CollapsibleContent>
+        <p class="pt-3 text-sm">These settings are for experienced users.</p>
+      </CollapsibleContent>
     </Collapsible>
   );
 }
@@ -129,15 +139,15 @@ export function Example() {
 
 ```tsx
 import { component$ } from "@qwik.dev/core";
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/qwik";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/qwik";
 
 export const Example = component$(() => {
   return (
-    <Collapsible>
-      <CollapsibleTrigger>
-        <Button variant="ghost">Show advanced settings</Button>
-      </CollapsibleTrigger>
-      <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+    <Collapsible class="max-w-sm">
+      <CollapsibleTrigger variant="outline">Show advanced settings</CollapsibleTrigger>
+      <CollapsibleContent>
+        <p class="pt-3 text-sm">These settings are for experienced users.</p>
+      </CollapsibleContent>
     </Collapsible>
   );
 });
@@ -147,18 +157,16 @@ export const Example = component$(() => {
 
 ```ts
 import { Component } from "@angular/core";
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/angular";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/angular";
 
 @Component({
   selector: "app-example",
-  imports: [Button, Collapsible, CollapsibleContent, CollapsibleTrigger],
+  imports: [Collapsible, CollapsibleContent, CollapsibleTrigger],
   template: `
-    <uf-collapsible>
-      <uf-collapsible-trigger>
-        <uf-button variant="ghost">Show advanced settings</uf-button>
-      </uf-collapsible-trigger>
+    <uf-collapsible class="max-w-sm">
+      <uf-collapsible-trigger variant="outline">Show advanced settings</uf-collapsible-trigger>
       <uf-collapsible-content>
-        <p>These settings are for experienced users.</p>
+        <p class="pt-3 text-sm">These settings are for experienced users.</p>
       </uf-collapsible-content>
     </uf-collapsible>
   `,
@@ -170,26 +178,208 @@ export class Example {}
 
 ```astro
 ---
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/astro";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/astro";
 ---
 
-<Collapsible>
-  <CollapsibleTrigger>
-    <Button variant="ghost">Show advanced settings</Button>
-  </CollapsibleTrigger>
-  <CollapsibleContent><p>These settings are for experienced users.</p></CollapsibleContent>
+<Collapsible class="max-w-sm">
+  <CollapsibleTrigger variant="outline">Show advanced settings</CollapsibleTrigger>
+  <CollapsibleContent>
+    <p class="pt-3 text-sm">These settings are for experienced users.</p>
+  </CollapsibleContent>
+</Collapsible>
+```
+
+:::
+
+## Open at first code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Collapsible defaultOpen className="max-w-sm">
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-sm font-medium">3 people starred this</span>
+        <CollapsibleTrigger size="sm">Toggle</CollapsibleTrigger>
+      </div>
+      <CollapsibleContent>
+        <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+          <li>Ada</li>
+          <li>Grace</li>
+          <li>Linus</li>
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/vue";
+</script>
+
+<template>
+  <Collapsible defaultOpen class="max-w-sm">
+    <div class="flex items-center justify-between gap-4">
+      <span class="text-sm font-medium">3 people starred this</span>
+      <CollapsibleTrigger size="sm">Toggle</CollapsibleTrigger>
+    </div>
+    <CollapsibleContent>
+      <ul class="mt-2 space-y-1 text-sm text-muted-foreground">
+        <li>Ada</li>
+        <li>Grace</li>
+        <li>Linus</li>
+      </ul>
+    </CollapsibleContent>
+  </Collapsible>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/svelte";
+</script>
+
+<Collapsible defaultOpen class="max-w-sm">
+  <div class="flex items-center justify-between gap-4">
+    <span class="text-sm font-medium">3 people starred this</span>
+    <CollapsibleTrigger size="sm">Toggle</CollapsibleTrigger>
+  </div>
+  <CollapsibleContent>
+    <ul class="mt-2 space-y-1 text-sm text-muted-foreground">
+      <li>Ada</li>
+      <li>Grace</li>
+      <li>Linus</li>
+    </ul>
+  </CollapsibleContent>
+</Collapsible>
+```
+
+**Solid**
+
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Collapsible defaultOpen class="max-w-sm">
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-sm font-medium">3 people starred this</span>
+        <CollapsibleTrigger size="sm">Toggle</CollapsibleTrigger>
+      </div>
+      <CollapsibleContent>
+        <ul class="mt-2 space-y-1 text-sm text-muted-foreground">
+          <li>Ada</li>
+          <li>Grace</li>
+          <li>Linus</li>
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Collapsible defaultOpen class="max-w-sm">
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-sm font-medium">3 people starred this</span>
+        <CollapsibleTrigger size="sm">Toggle</CollapsibleTrigger>
+      </div>
+      <CollapsibleContent>
+        <ul class="mt-2 space-y-1 text-sm text-muted-foreground">
+          <li>Ada</li>
+          <li>Grace</li>
+          <li>Linus</li>
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Collapsible, CollapsibleContent, CollapsibleTrigger],
+  template: `
+    <uf-collapsible [defaultOpen]="true" class="max-w-sm">
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-sm font-medium">3 people starred this</span>
+        <uf-collapsible-trigger size="sm">Toggle</uf-collapsible-trigger>
+      </div>
+      <uf-collapsible-content>
+        <ul class="mt-2 space-y-1 text-sm text-muted-foreground">
+          <li>Ada</li>
+          <li>Grace</li>
+          <li>Linus</li>
+        </ul>
+      </uf-collapsible-content>
+    </uf-collapsible>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/astro";
+---
+
+<Collapsible defaultOpen class="max-w-sm">
+  <div class="flex items-center justify-between gap-4">
+    <span class="text-sm font-medium">3 people starred this</span>
+    <CollapsibleTrigger size="sm">Toggle</CollapsibleTrigger>
+  </div>
+  <CollapsibleContent>
+    <ul class="mt-2 space-y-1 text-sm text-muted-foreground">
+      <li>Ada</li>
+      <li>Grace</li>
+      <li>Linus</li>
+    </ul>
+  </CollapsibleContent>
 </Collapsible>
 ```
 
 :::
 
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
 
 ### Collapsible
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | Open at first, when the `open` model isn't bound. |
+| `disabled` | `boolean` | `false` | Stops the trigger from opening or closing it. |
 
 #### Models
 
@@ -206,5 +396,12 @@ Angular selector: `<uf-collapsible>`
 Angular selector: `<uf-collapsible-content>`
 
 ### CollapsibleTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"ghost"` | Button's variants (default: ghost). |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 
 Angular selector: `<uf-collapsible-trigger>`
