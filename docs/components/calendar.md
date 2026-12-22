@@ -5,7 +5,7 @@ description: "A keyboard-accessible month grid for picking a date or a date rang
 
 ## Usage
 
-Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date.
+Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date, and give a `name` to submit it with a form. The arrow keys move by day and week, PageUp and PageDown by month, and Home and End to the ends of the week. Today is marked for screen readers.
 
 ::example{name="calendar/usage"}
 
@@ -15,7 +15,13 @@ In `range` mode, the `from` and `to` models hold the range's ends. Show several 
 
 ::example{name="calendar/range"}
 
-A date picker grid. Dates are ISO strings. Arrows move by day and week, PageUp/PageDown by month, Home/End to the week's ends, Enter or Space picks; picking the selected day again in single mode clears it. In range mode the first pick starts a range and the second ends it.
+## Limits and locale
+
+`min` and `max` disable the days outside them, and the month buttons stop there. `locale` sets the month and weekday names, and `weekStartsOn` picks Sunday (`0`) or Monday (`1`, the default).
+
+::example{name="calendar/limits-and-locale"}
+
+A date picker grid. Dates are ISO strings. Arrows move by day and week, PageUp/PageDown by month, Home/End to the week's ends, Enter or Space picks; picking the selected day again in single mode clears it. In range mode the first pick starts a range and the second ends it. Today is marked with `aria-current="date"`. Left and right arrows follow right-to-left text.
 
 ## Import
 
@@ -247,8 +253,99 @@ import { Calendar } from "@butterui/astro";
 
 :::
 
+## Limits and locale code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Calendar } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Calendar min="2026-12-05" max="2027-01-20" locale="fr-FR" weekStartsOn={1} />
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Calendar } from "@butterui/vue";
+</script>
+
+<template>
+  <Calendar min="2026-12-05" max="2027-01-20" locale="fr-FR" :weekStartsOn="1" />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Calendar } from "@butterui/svelte";
+</script>
+
+<Calendar min="2026-12-05" max="2027-01-20" locale="fr-FR" weekStartsOn={1} />
+```
+
+**Solid**
+
+```tsx
+import { Calendar } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Calendar min="2026-12-05" max="2027-01-20" locale="fr-FR" weekStartsOn={1} />
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Calendar } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Calendar min="2026-12-05" max="2027-01-20" locale="fr-FR" weekStartsOn={1} />
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Calendar } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Calendar],
+  template: `
+    <uf-calendar min="2026-12-05" max="2027-01-20" locale="fr-FR" [weekStartsOn]="1" />
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Calendar } from "@butterui/astro";
+---
+
+<Calendar min="2026-12-05" max="2027-01-20" locale="fr-FR" weekStartsOn={1} />
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference

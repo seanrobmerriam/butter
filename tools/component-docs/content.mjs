@@ -417,13 +417,18 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
     summary: "A keyboard-accessible month grid for picking a date or a date range.",
     examples: [
       {
-        description: "Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date.",
+        description: "Dates are ISO strings (`YYYY-MM-DD`). Bind the `value` model to read the picked date, and give a `name` to submit it with a form. The arrow keys move by day and week, PageUp and PageDown by month, and Home and End to the ends of the week. Today is marked for screen readers.",
         tree: h("Calendar", { min: "2026-01-01", name: "date" }),
       },
       {
         title: "Range",
         description: "In `range` mode, the `from` and `to` models hold the range's ends. Show several months with `months`.",
         tree: h("Calendar", { mode: "range", months: 2 }),
+      },
+      {
+        title: "Limits and locale",
+        description: "`min` and `max` disable the days outside them, and the month buttons stop there. `locale` sets the month and weekday names, and `weekStartsOn` picks Sunday (`0`) or Monday (`1`, the default).",
+        tree: h("Calendar", { min: "2026-12-05", max: "2027-01-20", locale: "fr-FR", weekStartsOn: 1 }),
       },
     ],
   },
