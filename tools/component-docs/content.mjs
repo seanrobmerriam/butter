@@ -1019,7 +1019,7 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
   icon: {
     title: "Icon",
     summary: "Renders a Hugeicons stroke icon from its icon data.",
-    intro: "Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package depends on. Add it to your own app too (`pnpm add @hugeicons/core-free-icons`), then import any icon from it by its official Hugeicons name.",
+    intro: "Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package depends on. The icons inside components work without any setup. To use icons in your own code, add it to your app too (`pnpm add @hugeicons/core-free-icons`), then import any icon from it by its official Hugeicons name.",
     extra: `## Sizes
 
 \`size\` takes a name or a number of pixels. A size class you pass (such as \`class="size-10"\`) or the size a Button gives its icons also works.

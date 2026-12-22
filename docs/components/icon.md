@@ -7,7 +7,7 @@ Without a `size`, an icon is 1em, the size of the text around it, and uses the t
 
 ::example{name="icon/usage"}
 
-Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package depends on. Add it to your own app too (`pnpm add @hugeicons/core-free-icons`), then import any icon from it by its official Hugeicons name.
+Icon data comes from [`@hugeicons/core-free-icons`](https://hugeicons.com), which every Butter UI package depends on. The icons inside components work without any setup. To use icons in your own code, add it to your app too (`pnpm add @hugeicons/core-free-icons`), then import any icon from it by its official Hugeicons name.
 
 ## Import
 

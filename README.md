@@ -22,7 +22,7 @@ All seven are released together and always share a version.
 
 ## Quick start
 
-Butter UI needs Tailwind CSS 4 in your app. Install the package for your framework:
+Butter UI needs Tailwind CSS 4 in your app. If you don't have it yet, [set it up first](https://butterui.cc/docs/installation/#set-up-tailwind-css). Then install the package for your framework:
 
 ```sh
 pnpm add @butterui/react

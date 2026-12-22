@@ -8,7 +8,7 @@ Butter UI components for Angular, styled with Tailwind CSS. The same components 
 pnpm add @butterui/angular
 ```
 
-It needs `@angular/core`, `@angular/common` and Tailwind CSS 4 in your app.
+It needs `@angular/core`, `@angular/common` and Tailwind CSS 4 in your app. The package doesn't install Tailwind; if you don't have it yet, [set it up first](https://butterui.cc/docs/installation/#set-up-tailwind-css).
 
 ## Set up styles
 
@@ -34,7 +34,7 @@ import { Button } from "@butterui/angular";
 export class App {}
 ```
 
-Every component is a named export. Show toasts with `toast()` from `@butterui/angular/toast`, and import icon data for `HugeIcon` from `@hugeicons/core-free-icons`. See the [documentation](https://github.com/seanrobmerriam/butter/tree/main/docs) for each component's props, models, events and slots.
+Every component is a named export. Show toasts with `toast()` from `@butterui/angular/toast`, and draw icons with `HugeIcon`. The icons inside the components need no setup; to import icons in your own code, add `@hugeicons/core-free-icons` to your app. See the [documentation](https://github.com/seanrobmerriam/butter/tree/main/docs) for each component's props, models, events and slots.
 
 ## License
 
