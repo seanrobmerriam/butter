@@ -9,9 +9,9 @@ export interface NavigationMenuContentProps {
 }
 
 const alignClasses: Record<NavigationMenuContentAlign, string> = {
-	start: "left-0",
+	start: "start-0",
 	center: "left-1/2 -translate-x-1/2",
-	end: "right-0",
+	end: "end-0",
 };
 
 export default function NavigationMenuContent({ align = "start" }: NavigationMenuContentProps) {
@@ -24,11 +24,11 @@ export default function NavigationMenuContent({ align = "start" }: NavigationMen
 		<div
 			id={`${item}-content`}
 			class={[
-				"absolute top-full z-50 mt-1.5 w-max rounded-md border bg-popover p-2 text-popover-foreground shadow-md",
+				"absolute top-full z-50 mt-1.5 w-max rounded-md border bg-popover p-2 text-popover-foreground shadow-md data-[state=closed]:hidden",
 				alignClasses[align],
-				open.value ? null : "hidden",
 			]}
 			data-navigation-menu-content
+			data-slot="navigation-menu-content"
 			data-state={open.value ? "open" : "closed"}
 		>
 			{slots.default?.()}

@@ -3,7 +3,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 </script>
 
 <template>
-  <NavigationMenu>
+  <NavigationMenu label="Main">
     <NavigationMenuList>
       <NavigationMenuItem>
         <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>

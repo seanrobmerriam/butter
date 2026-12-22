@@ -1339,7 +1339,8 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "Site navigation whose items open panels of links.",
     examples: [
       {
-        tree: h("NavigationMenu", {},
+        description: "An item without a panel holds a NavigationMenuLink with `variant: \"trigger\"`, styled like a trigger. `active` on a link marks the current page, and `label` names the landmark when the page has more than one navigation.",
+        tree: h("NavigationMenu", { label: "Main" },
           h("NavigationMenuList", {},
             h("NavigationMenuItem", {},
               h("NavigationMenuTrigger", {}, "Getting started"),
@@ -1355,6 +1356,7 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
         ),
       },
     ],
+    extra: "`align` on NavigationMenuContent lines a panel up with the start, center or end of its trigger. In Astro, the NavigationMenu root dispatches an `openchange` DOM event with `{ open, index }` in its `detail`, `index` being the open item's position, or -1 when every panel is closed.",
   },
 
   "number-input": {

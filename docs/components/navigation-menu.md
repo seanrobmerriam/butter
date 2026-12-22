@@ -3,9 +3,11 @@ title: Navigation Menu
 description: "Site navigation whose items open panels of links."
 ---
 
+An item without a panel holds a NavigationMenuLink with `variant: "trigger"`, styled like a trigger. `active` on a link marks the current page, and `label` names the landmark when the page has more than one navigation.
+
 ::example{name="navigation-menu/usage"}
 
-Site navigation whose items open panels: on hover, on a trigger's click, or with Down from the trigger, which also focuses the panel's first link. Up and Down move between a panel's links; Escape, a click outside, or focus or the pointer leaving closes it.
+Site navigation whose items open panels: on hover, on a trigger's click, or with Down from the trigger, which also focuses the panel's first link. Left and Right move between the top-level triggers and links (swapped right to left), Up and Down between a panel's links; Escape, a click outside, or focus or the pointer leaving closes it.
 
 ## Import
 
@@ -66,7 +68,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu label="Main">
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
@@ -94,7 +96,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 </script>
 
 <template>
-  <NavigationMenu>
+  <NavigationMenu label="Main">
     <NavigationMenuList>
       <NavigationMenuItem>
         <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
@@ -120,7 +122,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
   import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@butterui/svelte";
 </script>
 
-<NavigationMenu>
+<NavigationMenu label="Main">
   <NavigationMenuList>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
@@ -145,7 +147,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu label="Main">
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
@@ -173,7 +175,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 
 export const Example = component$(() => {
   return (
-    <NavigationMenu>
+    <NavigationMenu label="Main">
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
@@ -203,7 +205,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
   selector: "app-example",
   imports: [NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger],
   template: `
-    <uf-navigation-menu>
+    <uf-navigation-menu label="Main">
       <uf-navigation-menu-list>
         <uf-navigation-menu-item>
           <uf-navigation-menu-trigger>Getting started</uf-navigation-menu-trigger>
@@ -235,7 +237,7 @@ export class Example {}
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@butterui/astro";
 ---
 
-<NavigationMenu>
+<NavigationMenu label="Main">
   <NavigationMenuList>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
@@ -255,9 +257,21 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 
 :::
 
+`align` on NavigationMenuContent lines a panel up with the start, center or end of its trigger. In Astro, the NavigationMenu root dispatches an `openchange` DOM event with `{ open, index }` in its `detail`, `index` being the open item's position, or -1 when every panel is closed.
+
+:::note
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
+:::
+
 ## API reference
 
 ### NavigationMenu
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Names the navigation landmark, when the page has more than one. |
 
 Angular selector: `<uf-navigation-menu>`
 
@@ -283,7 +297,7 @@ Angular selector: `<uf-navigation-menu-item>`
 | --- | --- | --- | --- |
 | `href` * | `string` | — | The URL the link points to. |
 | `variant` | `"default" \| "trigger"` | `"default"` | Top-level style matching NavigationMenuTrigger, for items without a panel |
-| `active` | `boolean` | `false` | Marks the link to the current page. |
+| `active` | `boolean` | `false` | Marks the link as the current page (`aria-current="page"`). |
 
 \* Required.
 
