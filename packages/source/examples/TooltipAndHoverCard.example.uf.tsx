@@ -13,7 +13,7 @@ export default function TooltipAndHoverCard() {
 	return (
 		<div class="flex h-48 items-center gap-12">
 			<Tooltip>
-				<TooltipTrigger>Hover me</TooltipTrigger>
+				<TooltipTrigger focusable>Hover me</TooltipTrigger>
 				<TooltipContent>Add to library</TooltipContent>
 			</Tooltip>
 			<HoverCard>
