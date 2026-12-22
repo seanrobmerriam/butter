@@ -460,7 +460,7 @@ import { Toggle } from "@butterui/astro";
 The Astro versions work in the browser too: a Toggle dispatches a `pressedchange` event with `{ pressed }`, and a ToggleGroup a `valuechange` event with `{ value }`.
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -472,7 +472,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
@@ -493,7 +493,7 @@ Angular selector: `<uf-toggle>`
 | --- | --- | --- | --- |
 | `type` | `"single" \| "multiple"` | `"single"` | `single` presses at most one item; `multiple` any number. |
 | `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `defaultValue` | `string[]` | `[]` | The items pressed at first, when the `value` model isn't bound. |
@@ -516,7 +516,7 @@ Angular selector: `<uf-toggle-group>`
 | --- | --- | --- | --- |
 | `value` * | `string` | — | Identifies this item in its group's value. |
 | `variant` | `"default" \| "outline"` | — | Defaults to the group's. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | — | Defaults to the group's. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | — | Defaults to the group's. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
