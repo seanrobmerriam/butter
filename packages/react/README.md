@@ -8,7 +8,7 @@ Butter UI components for React, styled with Tailwind CSS. The same components ar
 pnpm add @butterui/react
 ```
 
-It needs `react`, `react-dom` and Tailwind CSS 4 in your app.
+It needs `react`, `react-dom` and Tailwind CSS 4 in your app. The package doesn't install Tailwind; if you don't have it yet, [set it up first](https://butterui.cc/docs/installation/#set-up-tailwind-css).
 
 ## Set up styles
 
@@ -30,7 +30,7 @@ export function App() {
 }
 ```
 
-Every component is a named export. Show toasts with `toast()` from `@butterui/react/toast`, and import icon data for `HugeIcon` from `@hugeicons/core-free-icons`. See the [documentation](https://github.com/seanrobmerriam/butter/tree/main/docs) for each component's props, models, events and slots.
+Every component is a named export. Show toasts with `toast()` from `@butterui/react/toast`, and draw icons with `HugeIcon`. The icons inside the components need no setup; to import icons in your own code, add `@hugeicons/core-free-icons` to your app. See the [documentation](https://github.com/seanrobmerriam/butter/tree/main/docs) for each component's props, models, events and slots.
 
 ## License
 

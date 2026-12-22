@@ -1,9 +1,9 @@
 ---
 title: Installation
-description: Install the Butter UI package for your framework and connect it to Tailwind CSS.
+description: Set up Tailwind CSS, install the Butter UI package for your framework and connect the two.
 ---
 
-Butter UI is published as one package per framework: `@butterui/astro`, `@butterui/react`, `@butterui/vue`, `@butterui/svelte`, `@butterui/solid`, `@butterui/qwik` and `@butterui/angular`. Each one needs Tailwind CSS 4 in your app, and works with these framework versions:
+Butter UI is published as one package per framework: `@butterui/astro`, `@butterui/react`, `@butterui/vue`, `@butterui/svelte`, `@butterui/solid`, `@butterui/qwik` and `@butterui/angular`. Each one works with these framework versions:
 
 | Package | Needs |
 | --- | --- |
@@ -14,6 +14,143 @@ Butter UI is published as one package per framework: `@butterui/astro`, `@butter
 | `@butterui/qwik` | Qwik 2 (`@qwik.dev/core`) |
 | `@butterui/angular` | Angular 22 |
 | `@butterui/astro` | Astro 7 |
+
+## Set up Tailwind CSS
+
+The components are styled with Tailwind CSS 4, which the Butter UI package doesn't install for you. If your app already uses it, go to the next step. If it uses Tailwind 3, [upgrade](https://tailwindcss.com/docs/upgrade-guide) first.
+
+Install Tailwind and add its plugin to your build:
+
+:::frameworks
+
+**React**
+
+```sh
+pnpm add tailwindcss @tailwindcss/vite
+```
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [tailwindcss(), react()],
+});
+```
+
+Next.js uses PostCSS instead of Vite: follow [Tailwind's Next.js guide](https://tailwindcss.com/docs/installation/framework-guides/nextjs).
+
+**Vue**
+
+```sh
+pnpm add tailwindcss @tailwindcss/vite
+```
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [tailwindcss(), vue()],
+});
+```
+
+For Nuxt, follow [Tailwind's Nuxt guide](https://tailwindcss.com/docs/installation/framework-guides/nuxtjs).
+
+**Svelte**
+
+```sh
+pnpm add tailwindcss @tailwindcss/vite
+```
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import { sveltekit } from "@sveltejs/kit/vite";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [tailwindcss(), sveltekit()],
+});
+```
+
+Without SvelteKit, keep the `svelte()` plugin you have in place of `sveltekit()`.
+
+**Solid**
+
+```sh
+pnpm add tailwindcss @tailwindcss/vite
+```
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import solid from "vite-plugin-solid";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [tailwindcss(), solid()],
+});
+```
+
+**Qwik**
+
+```sh
+pnpm add tailwindcss @tailwindcss/vite
+```
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import { qwikVite } from "@qwik.dev/core/optimizer";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [tailwindcss(), qwikVite()],
+});
+```
+
+Keep any other plugins your app has, such as the Qwik router's.
+
+**Angular**
+
+```sh
+pnpm add tailwindcss @tailwindcss/postcss postcss
+```
+
+Create `.postcssrc.json` in the root of your app:
+
+```json
+{
+  "plugins": {
+    "@tailwindcss/postcss": {}
+  }
+}
+```
+
+**Astro**
+
+```sh
+pnpm add tailwindcss @tailwindcss/vite
+```
+
+```js
+// astro.config.mjs
+import { defineConfig } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  vite: { plugins: [tailwindcss()] },
+});
+```
+
+:::
+
+For other setups, see [Tailwind's installation guide](https://tailwindcss.com/docs/installation).
 
 ## Install the package
 
@@ -65,9 +202,15 @@ pnpm add @butterui/astro
 
 npm, Yarn and Bun work the same way: `npm install @butterui/react`.
 
+This is the only Butter UI package you need. The icons inside the components come with it; [add the icon package](#use-icons-in-your-own-code) only if your own code uses icons.
+
+:::note
+If pnpm stops with `ERR_PNPM_ADDING_TO_ROOT`, you're in the root of a pnpm workspace. Run the command in your app's folder instead, or name the app from anywhere in the workspace: `pnpm --filter my-app add @butterui/react`. If the root is your app, add `-w`.
+:::
+
 ## Add the styles
 
-The components use Tailwind utilities like `bg-primary` and `border-input`. In the stylesheet that loads Tailwind, import the package's `styles.css` so Tailwind scans the components for those classes. `theme.css` is optional: it sets the default colors, light and dark. Leave it out to [define the colors yourself](/docs/styling/).
+The components use Tailwind utilities like `bg-primary` and `border-input`. In the stylesheet that loads Tailwind, import the package's `styles.css` so Tailwind scans the components for those classes. If you just installed Tailwind, use your app's global stylesheet, and make sure your app imports it. `theme.css` is optional: it sets the default colors, light and dark. Leave it out to [define the colors yourself](/docs/styling/).
 
 :::frameworks
 
@@ -214,9 +357,21 @@ import { Button } from "@butterui/astro";
 
 :::
 
-Hover over the button to see the accent background, and press Tab to see the focus ring. To show toasts, import `toast()` from `@butterui/<framework>/toast`. Icon data for `HugeIcon` comes from `@hugeicons/core-free-icons`. The package depends on it, but to import icons in your own code, add it to your app as well (`pnpm add @hugeicons/core-free-icons`); pnpm won't let your code import a package you haven't listed.
+Hover over the button to see the accent background, and press Tab to see the focus ring. To show toasts, import `toast()` from `@butterui/<framework>/toast`.
 
 For how props, two-way bindings, events and slots are spelled in each framework, see [Use](/docs/framework-conventions/).
+
+## Use icons in your own code
+
+This step is optional. Components that draw icons, such as the chevron in Accordion, work without it.
+
+To show an icon yourself with [`HugeIcon`](/docs/components/icon/), add the package that holds the icon data to your app:
+
+```sh
+pnpm add @hugeicons/core-free-icons
+```
+
+Butter UI already depends on it, but your app should list every package its own code imports, and pnpm requires that.
 
 ## Copy the source instead
 

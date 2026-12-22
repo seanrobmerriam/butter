@@ -8,7 +8,7 @@ Butter UI components for Svelte, styled with Tailwind CSS. The same components a
 pnpm add @butterui/svelte
 ```
 
-It needs `svelte` and Tailwind CSS 4 in your app.
+It needs `svelte` and Tailwind CSS 4 in your app. The package doesn't install Tailwind; if you don't have it yet, [set it up first](https://butterui.cc/docs/installation/#set-up-tailwind-css).
 
 ## Set up styles
 
@@ -30,7 +30,7 @@ Add the package to the stylesheet that loads Tailwind, so Tailwind picks up the 
 <Button variant="outline">Hello</Button>
 ```
 
-Every component is a named export. Show toasts with `toast()` from `@butterui/svelte/toast`, and import icon data for `HugeIcon` from `@hugeicons/core-free-icons`. See the [documentation](https://github.com/seanrobmerriam/butter/tree/main/docs) for each component's props, models, events and slots.
+Every component is a named export. Show toasts with `toast()` from `@butterui/svelte/toast`, and draw icons with `HugeIcon`. The icons inside the components need no setup; to import icons in your own code, add `@hugeicons/core-free-icons` to your app. See the [documentation](https://github.com/seanrobmerriam/butter/tree/main/docs) for each component's props, models, events and slots.
 
 ## License
 

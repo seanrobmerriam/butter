@@ -20,15 +20,19 @@ Read `package.json` and find the framework, its version and the package manager 
 | Angular | `@butterui/angular` |
 | Astro | `@butterui/astro` |
 
-Tailwind CSS must be version 4 and already working. If it isn't, set it up from https://tailwindcss.com/docs/installation first. A Tailwind 3 app needs upgrading; ask the user first, because that touches the whole app.
+Tailwind CSS must be version 4 and already working; the package doesn't install it. If it's missing, set it up first with the steps for the framework in `https://butterui.cc/<framework>/installation.md`, or https://tailwindcss.com/docs/installation for other setups such as Next.js. A Tailwind 3 app needs upgrading; ask the user first, because that touches the whole app.
 
 ## 2. Install
 
-Use the app's package manager. Add the icon data too, if the app will render icons:
+Use the app's package manager:
 
 ```sh
-npm install @butterui/react @hugeicons/core-free-icons
+npm install @butterui/react
 ```
+
+The icons inside components work with just that. Add `@hugeicons/core-free-icons` as well only if the app's own code imports icons, for example to pass one to `HugeIcon`.
+
+In a pnpm workspace, install into the app, not the root: `pnpm --filter <app> add @butterui/react`. Use `-w` only when the root is the app.
 
 ## 3. Import the styles
 
@@ -63,4 +67,5 @@ It should have a filled background, rounded corners and a focus ring when you pr
 | Layout but no colors | `theme.css` isn't imported and the tokens aren't defined |
 | Dark mode doesn't switch | `theme.css` looks for `data-theme="dark"`, not a `dark` class; put the attribute on `<html>` |
 | Can't resolve `@hugeicons/core-free-icons` | It isn't in the app's own `package.json`; pnpm requires that |
+| `ERR_PNPM_ADDING_TO_ROOT` | The command ran in a pnpm workspace root; see step 2 |
 | No toasts appear | The page has no `<Toaster />` |
