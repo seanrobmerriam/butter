@@ -70,6 +70,26 @@ for (const framework of fs.readdirSync(path.join(root, "overrides"))) {
   }
 }
 
+// 2a. Small fixes to compiled files, for compiler output that is wrong in one framework. Each one
+// must match exactly, so the build stops when a new Unframework version changes the output and the
+// fix can be checked (and dropped, if the compiler now gets it right).
+const FIXES = [
+  {
+    // Solid types Spinner's attributes as HugeIcon's props minus the ones Spinner declares, but keeps
+    // `icon`, which Spinner sets itself, so `<Spinner />` failed to type-check for want of an `icon`.
+    // The other frameworks leave it out.
+    framework: "solid",
+    file: "spinner/Spinner.tsx",
+    from: 'Omit<ComponentProps<typeof HugeIcon>, "size" | "label" | "color">',
+    to: 'Omit<ComponentProps<typeof HugeIcon>, "size" | "label" | "color" | "icon">',
+  },
+];
+for (const { framework, file: filePath, from, to } of FIXES) {
+  const file = trees.get(framework)?.find((each) => each.path === filePath);
+  if (!file?.contents.includes(from)) throw new Error(`The ${framework} fix for ${filePath} no longer matches its compiled output. Check it, then update or remove it in build.mjs.`);
+  file.contents = file.contents.replace(from, to);
+}
+
 // 2b. Astro components render on the server only, so a component's browser behaviour lives in
 // astro-scripts/<dir>/<Name>.client.ts. Each one is bundled into a small script and inlined right
 // after the component's markup (Astro doesn't bundle a <script> in a component that comes from a
