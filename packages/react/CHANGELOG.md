@@ -1,5 +1,13 @@
 # @butterui/react
 
+## 0.7.2
+
+### Patch Changes
+
+- [#138](https://github.com/seanrobmerriam/butter/pull/138) [`ac5e48f`](https://github.com/seanrobmerriam/butter/commit/ac5e48f9f0869f54dc5d6fe528d6ac5c5d4d3b9d) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - READMEs: say that Tailwind CSS 4 has to be set up first and link to the steps, and that `@hugeicons/core-free-icons` is only needed when your own code imports icons.
+
+- [#140](https://github.com/seanrobmerriam/butter/pull/140) [`0774d18`](https://github.com/seanrobmerriam/butter/commit/0774d18252320c0f81612d01b96b4cb36a54243c) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Fix server rendering failing with `Unknown file extension ".css"` in Nuxt and other apps that load the package straight into Node. The React and Vue components' own styles now come with `styles.css` instead of being imported by the JavaScript, so Nuxt apps no longer need `build.transpile`.
+
 ## 0.7.1
 
 ### Patch Changes
