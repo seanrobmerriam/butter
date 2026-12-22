@@ -10,7 +10,8 @@
       "@butterui/svelte",
       "@butterui/solid",
       "@butterui/qwik",
-      "@butterui/angular"
+      "@butterui/angular",
+      "@butterui/mcp"
     ]
   ],
   "linked": [],

@@ -6,6 +6,7 @@ This repo is a pnpm workspace. Run `pnpm install` once at the root.
 - `apps/site/` is the Astro website. `pnpm dev` and `pnpm build` at the root run it.
 - `packages/source/` holds the component sources (`.uf.tsx`), compiled by Unframework to seven frameworks. See `packages/source/AGENTS.md`.
 - `packages/<framework>/` are the published packages, `@butterui/<framework>`. Their `dist/` and `theme.css` are build output.
+- `packages/mcp/` is `@butterui/mcp`, an MCP server for coding agents. Its `build.mjs` saves the docs into `dist/docs.json`, using the same `tools/component-docs/agent-docs.mjs` as the site's Markdown pages, so a docs change needs no change there.
 - `tools/component-docs/` generates the component docs pages; `tools/fixtures/` holds one small app per framework that builds against the packages.
 
 Write docs in `docs/*.md`. They have to read well on GitHub, so use plain Markdown plus these directives, which the site turns into its live parts (`apps/site/integrations/markdown-docs.mjs` converts every page to MDX in the gitignored `apps/site/src/content/docs/`):
@@ -22,4 +23,4 @@ Edit components in `packages/source/src/`, then run `pnpm build:packages`, which
 
 The default theme is `packages/source/theme.css`; the build copies it into every package.
 
-A pull request that changes what the packages ship needs a changeset: `pnpm changeset`, picking any `@butterui/<framework>` package (all seven are versioned together). Releases go out through the Version Packages pull request that `.github/workflows/release.yml` opens; see `docs/internal/releasing.md`. Never publish to npm by hand without the maintainer asking.
+A pull request that changes what the packages ship needs a changeset: `pnpm changeset`, picking any `@butterui/<framework>` package (all seven and `@butterui/mcp` are versioned together). Releases go out through the Version Packages pull request that `.github/workflows/release.yml` opens; see `docs/internal/releasing.md`. Never publish to npm by hand without the maintainer asking.
