@@ -436,7 +436,7 @@ const rows = [
 Customize cells with the `cell` slot (`{ row, column, value }`), heads with `head` (`{ column }`), and add a footer row with `footer` (`{ columns }`). In React and Solid these are the `renderCell`, `renderHead` and `renderFooter` props. See [slots](/docs/framework-conventions/#slots).
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("onSort", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("sort", …)`.
 :::
 
 ## API reference

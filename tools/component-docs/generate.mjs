@@ -207,7 +207,7 @@ function page(dir, component, content) {
     out.push(
       `:::note\nThe Astro version adds a small inline script after itself, so it works in the browser with no framework island.${
         parts.some((p) => p.events.length)
-          ? ` Its events are DOM events on the component's root element, such as \`addEventListener("${parts.flatMap((p) => p.events)[0].name}", …)\`.`
+          ? ` Its events are DOM events on the component's root element, such as \`addEventListener("${eventName(parts.flatMap((p) => p.events)[0].name)}", …)\`.`
           : ""
       }\n:::`,
     );

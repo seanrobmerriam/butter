@@ -805,7 +805,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@butterui/astro";
 :::
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("complete", …)`.
 :::
 
 ## API reference
@@ -820,7 +820,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `pattern` | `string` | `"digits"` | "digits", "alphanumeric", or a regex of your own (default: digits) |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `invalid` | `boolean` | `false` | Marks every slot invalid, such as after a wrong code. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Slot size: xs, sm, default, lg or xl. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Slot size: xs, sm, default, lg or xl. |
 | `label` | `string` | `"One-time code"` | Names the group of slots for screen readers. |
 | `defaultValue` | `string` | `""` | Initial value, when the `value` model isn't bound. |
 | `name` | `string` | — | Name attribute for form submission |
