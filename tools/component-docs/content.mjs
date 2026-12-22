@@ -1726,10 +1726,20 @@ The pulse stops for users who turn on reduced motion.`,
     summary: "A text field that turns entries into removable tags.",
     examples: [
       {
-        description: "Enter, a comma or leaving the field adds a tag; Backspace in the empty field removes the last one. `max` caps the number of tags.",
-        tree: h("TagsInput", { name: "tags", defaultValue: e('["design", "ui"]'), max: 5 }),
+        description: "Enter, a comma or leaving the field adds a tag, and a pasted comma-separated list adds several; Backspace in the empty field removes the last one. `max` caps the number of tags. An `id` or `aria-label` goes to the text field.",
+        tree: h("TagsInput", { name: "tags", defaultValue: e('["design", "ui"]'), max: 5, "aria-label": "Tags" }),
+      },
+      {
+        title: "Sizes",
+        description: "`size` matches Input's heights: `xs`, `sm`, `default`, `lg` or `xl`.",
+        tree: h("div", { class: "flex w-full max-w-sm flex-col gap-3" },
+          h("TagsInput", { size: "xs", defaultValue: e('["small"]'), "aria-label": "Extra small" }),
+          h("TagsInput", { defaultValue: e('["default"]'), "aria-label": "Default" }),
+          h("TagsInput", { size: "xl", defaultValue: e('["large"]'), "aria-label": "Extra large" }),
+        ),
       },
     ],
+    extra: "The Astro version works in the browser too, and dispatches a `valuechange` event with `{ value }`.",
   },
 
   textarea: {

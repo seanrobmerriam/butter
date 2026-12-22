@@ -1,5 +1,7 @@
-import { computed, defineModel, ref, useTemplateRef } from "@uxfront/unframework";
-import { addTag } from "./tags";
+import { computed, defineModel, defineOptions, ref, useTemplateRef } from "@uxfront/unframework";
+import HugeIcon from "../icon/HugeIcon.uf.tsx";
+import { Cancel01Icon } from "../icon/icons";
+import { addTags, removeClasses, rootSizes, tagClasses, type TagsInputSize } from "./tags";
 
 export interface TagsInputProps {
 	/** Form field name — a hidden input carries each tag. */
@@ -10,13 +12,26 @@ export interface TagsInputProps {
 	/** Maximum number of tags */
 	max?: number;
 	disabled?: boolean;
+	/** Height, padding and text size, matching Input's. */
+	size?: TagsInputSize;
 }
 
 /**
- * Text that turns into tags on Enter, a comma or leaving the field (`v-model:value`). Backspace
- * in the empty field removes the last tag; duplicates (ignoring case) are skipped.
+ * Text that turns into tags on Enter, a comma or leaving the field (`v-model:value`); a pasted
+ * comma-separated list becomes several. Backspace in the empty field removes the last tag;
+ * duplicates (ignoring case) are skipped. Attributes such as `id` and `aria-label` go to the text
+ * field, so a label names it.
  */
-export default function TagsInput({ name, defaultValue = [], placeholder = "Add tag…", max, disabled = false }: TagsInputProps) {
+export default function TagsInput({
+	name,
+	defaultValue = [],
+	placeholder = "Add tag…",
+	max,
+	disabled = false,
+	size = "default",
+	...rest
+}: TagsInputProps) {
+	defineOptions({ inheritAttrs: false });
 	const value = defineModel<string[]>("value");
 	const draft = ref("");
 	const field = useTemplateRef<HTMLInputElement>();
@@ -24,7 +39,7 @@ export default function TagsInput({ name, defaultValue = [], placeholder = "Add 
 	const full = computed(() => max !== undefined && tags.value.length >= max);
 
 	function commit() {
-		const next = addTag(tags.value, draft.value, max);
+		const next = addTags(tags.value, draft.value, max);
 		if (next !== tags.value) value.value = next;
 		draft.value = "";
 	}
@@ -43,31 +58,23 @@ export default function TagsInput({ name, defaultValue = [], placeholder = "Add 
 		<div
 			role="presentation"
 			class={[
-				"flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent px-2 py-1.5 text-sm",
-				"transition duration-300 ease-in-out",
-				"focus-within:border-primary focus-within:ring-[3px] focus-within:ring-primary/5",
-				"aria-invalid:border-destructive",
+				"flex w-full cursor-text flex-wrap items-center rounded-md border border-input bg-transparent",
+				"transition-[border-color,box-shadow] duration-200 ease-in-out motion-reduce:transition-none",
+				"focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30",
+				"has-[[aria-invalid=true]]:border-destructive-foreground",
+				rootSizes[size],
 				disabled ? "pointer-events-none cursor-not-allowed bg-input/50 opacity-50" : null,
 			]}
-			data-tags-input
+			data-slot="tags-input"
+			data-max={max}
+			data-name={name}
 			onClick={() => field.value?.focus()}
 		>
 			{tags.value.map((tag, index) => (
-				<span
-					key={tag}
-					class="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground"
-					data-tags-input-tag
-				>
+				<span key={tag} class={tagClasses} data-slot="tags-input-tag">
 					<span>{tag}</span>
-					<button
-						type="button"
-						class="inline-flex items-center justify-center rounded-sm text-secondary-foreground/70 transition-colors hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						aria-label={`Remove ${tag}`}
-						onClick={() => remove(index)}
-					>
-						<svg class="size-3" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-							<path d="M18 6 6 18M6 6l12 12" />
-						</svg>
+					<button type="button" class={removeClasses} aria-label={`Remove ${tag}`} onClick={() => remove(index)}>
+						<HugeIcon icon={Cancel01Icon} />
 					</button>
 					{name ? <input type="hidden" name={name} value={tag} /> : null}
 				</span>
@@ -75,16 +82,17 @@ export default function TagsInput({ name, defaultValue = [], placeholder = "Add 
 			<input
 				ref={field}
 				type="text"
-				class="min-w-24 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+				class="min-w-24 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
 				placeholder={full.value ? "" : placeholder}
-				disabled={disabled || full.value}
-				data-tags-input-field
+				disabled={disabled}
+				data-slot="tags-input-field"
 				v-model={draft.value}
 				onKeydown={(event) => {
 					if (event.key === "Enter" || event.key === ",") event.preventDefault();
 					onKeydown(event);
 				}}
 				onBlur={() => commit()}
+				{...rest}
 			/>
 		</div>
 	);
