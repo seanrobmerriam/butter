@@ -1,5 +1,11 @@
 # @butterui/solid
 
+## 0.7.1
+
+### Patch Changes
+
+- [#135](https://github.com/seanrobmerriam/butter/pull/135) [`49fd67b`](https://github.com/seanrobmerriam/butter/commit/49fd67bedcd26d1e1a79a6c5d0999d015ca48b80) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Astro components' browser scripts now leave alone any component rendered inside an island (`client:*`) by another framework, which runs it itself. Before, on a page mixing Astro and, say, Vue components, the Astro script also wired the Vue copy, so it could react twice to a click or key.
+
 ## 0.7.0
 
 ### Minor Changes
