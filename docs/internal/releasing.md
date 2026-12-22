@@ -39,7 +39,7 @@ From then on, releases go through the Version Packages pull request.
 
 The workflow can't publish a package that npm has never seen, because a trusted publisher can only be attached to an existing one. Its first release is by hand, like 0.1.0 above:
 
-1. Merge the Version Packages pull request that includes the new package. The workflow publishes the others and fails on the new one, which is expected.
+1. Add the package with the version the others have now and no changeset, then merge it. The release workflow tries to publish it and fails, which is expected.
 2. On an up-to-date `main`, run `npm login`, then the commands from step 2 above. `changeset publish` skips every version npm already has, so it publishes only what's missing.
 3. Add the package's trusted publisher as in step 3 above, at most two days before the next release.
 
