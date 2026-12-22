@@ -18,6 +18,8 @@ Tailwind-styled UI components for **React, Vue, Svelte, Solid, Qwik, Angular and
 
 All seven are released together and always share a version.
 
+[`@butterui/mcp`](https://www.npmjs.com/package/@butterui/mcp) is an MCP server that gives coding agents the docs for the same version. See [MCP server](https://butterui.cc/docs/mcp-server/).
+
 ## Quick start
 
 Butter UI needs Tailwind CSS 4 in your app. Install the package for your framework:
@@ -79,6 +81,7 @@ pnpm dev        # builds the packages, then starts the docs site
 ```text
 packages/source/    component sources (.uf.tsx), compiled by Unframework into every package
 packages/<name>/    the published packages: @butterui/react, vue, svelte, solid, qwik, angular, astro
+packages/mcp/       @butterui/mcp, the MCP server for coding agents
 apps/site/          the docs website (Astro), deployed to butterui.cc
 docs/               the documentation as Markdown, rendered by the site
 skills/             agent skills for people who use Butter UI
@@ -92,7 +95,7 @@ tools/              the component docs generator and one test app per framework
 | `pnpm check` | Run Astro type and content checks. |
 | `pnpm build:packages` | Compile the components into every `packages/<name>/dist/`. |
 | `pnpm lint:packages` | Check each package's manifest and types with publint and attw. |
-| `pnpm test:packages` | Build a small app per framework against the packages. |
+| `pnpm test:packages` | Build a small app per framework against the packages, and test the MCP server. |
 | `pnpm docs:components` | Regenerate the component docs pages and examples. |
 | `pnpm changeset` | Record a change for the next release. |
 

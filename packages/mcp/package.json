@@ -1,0 +1,48 @@
+{
+  "name": "@butterui/mcp",
+  "version": "0.7.0",
+  "description": "MCP server that gives coding agents the Butter UI component docs",
+  "keywords": [
+    "butterui",
+    "components",
+    "ui",
+    "tailwind",
+    "mcp",
+    "modelcontextprotocol"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seanrobmerriam/butter.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/seanrobmerriam/butter/issues",
+  "bin": {
+    "butterui-mcp": "./src/cli.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0"
+  }
+}
