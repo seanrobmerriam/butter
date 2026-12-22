@@ -299,7 +299,7 @@ import { TagsInput } from "@butterui/astro";
 The Astro version works in the browser too, and dispatches a `valuechange` event with `{ value }`.
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -313,7 +313,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `placeholder` | `string` | `"Add tag…"` | Text shown while the field is empty. |
 | `max` | `number` | — | Maximum number of tags |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Height, padding and text size, matching Input's. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Height, padding and text size, matching Input's. |
 
 ### Models
 
