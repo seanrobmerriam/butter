@@ -510,7 +510,8 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
     summary: "A swipeable, scroll-snapping set of slides with previous/next controls, dots and thumbnails.",
     examples: [
       {
-        tree: h("Carousel", { loop: true, class: "w-full max-w-sm" },
+        description: "Left and Right move the slides while focus is in the carousel, and `label` names it for screen readers.",
+        tree: h("Carousel", { loop: true, label: "Featured slides", class: "w-full max-w-sm" },
           h("CarouselContent", {},
             h("CarouselItem", {}, h("img", { src: "/examples/slide-1.svg", alt: "Slide 1" })),
             h("CarouselItem", {}, h("img", { src: "/examples/slide-2.svg", alt: "Slide 2" })),
@@ -541,7 +542,24 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
           h("CarouselNext", {}),
         ),
       },
+      {
+        title: "Thumbnails and autoplay",
+        description: "Each CarouselThumbnail jumps to the slide its `index` names. `autoplay` turns the slides every `autoplayDelay` ms; it pauses while the pointer is over the carousel or focus is in it, and doesn't run with reduced motion.",
+        tree: h("Carousel", { autoplay: true, loop: true, autoplayDelay: 5000, class: "w-full max-w-sm" },
+          h("CarouselContent", {},
+            h("CarouselItem", {}, h("img", { src: "/examples/slide-1.svg", alt: "Slide 1" })),
+            h("CarouselItem", {}, h("img", { src: "/examples/slide-2.svg", alt: "Slide 2" })),
+            h("CarouselItem", {}, h("img", { src: "/examples/slide-3.svg", alt: "Slide 3" })),
+          ),
+          h("CarouselThumbnails", {},
+            h("CarouselThumbnail", { index: 0 }, h("img", { src: "/examples/slide-1.svg", alt: "", class: "h-10 w-16 object-cover" })),
+            h("CarouselThumbnail", { index: 1 }, h("img", { src: "/examples/slide-2.svg", alt: "", class: "h-10 w-16 object-cover" })),
+            h("CarouselThumbnail", { index: 2 }, h("img", { src: "/examples/slide-3.svg", alt: "", class: "h-10 w-16 object-cover" })),
+          ),
+        ),
+      },
     ],
+    extra: "With `orientation: \"vertical\"`, give the Carousel a height; Up and Down move it, and the arrows sit above and below the slides. Each slide is named \"1 of 3\" and so on unless it has an `aria-label` of its own. CarouselPrevious and CarouselNext take a `label`. In Astro, where there is no `v-model`, the Carousel root dispatches an `indexchange` DOM event with `{ index }` in its `detail`.",
   },
 
   checkbox: {
@@ -627,8 +645,27 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
         },
         tree: h("Combobox", { groups: v("groups"), name: "framework", placeholder: "Pick a framework", clearable: true }),
       },
+      {
+        title: "Labelled",
+        description: "In a Field, the FieldLabel names the Combobox's trigger. Outside one, give the Combobox an `id` for a label's `for`. `size` takes Input's sizes.",
+        data: {
+          groups: `[
+  {
+    options: [
+      { value: "light", label: "Light" },
+      { value: "dark", label: "Dark" },
+      { value: "system", label: "System" },
     ],
-    extra: "`ComboboxTrigger` and `ComboboxItem` are the trigger button and the option rows the Combobox renders; they're exported for building a custom combobox.",
+  },
+]`,
+        },
+        tree: h("Field", { class: "w-56" },
+          h("FieldLabel", {}, "Theme"),
+          h("Combobox", { groups: v("groups"), defaultValue: "system", size: "sm" }),
+        ),
+      },
+    ],
+    extra: "The search matches each option's `value` and `label`. `ComboboxTrigger` and `ComboboxItem` are the trigger button and the option rows the Combobox renders; they're exported for building a custom combobox. In Astro, where there is no `v-model`, the Combobox root dispatches a `valuechange` DOM event with `{ value }` in its `detail`, and the hidden input named by `name` carries the value in a form.",
   },
 
   command: {

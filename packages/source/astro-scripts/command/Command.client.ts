@@ -48,7 +48,8 @@ function setUp() {
 			for (const item of items) {
 				const selected = item.dataset.value === active;
 				item.dataset.selected = String(selected);
-				item.setAttribute("aria-selected", String(selected));
+				// A Combobox's items mark the chosen option instead, which its own script keeps.
+				if (!item.hasAttribute("data-combobox-item")) item.setAttribute("aria-selected", String(selected));
 			}
 			const current = items.find((item) => item.dataset.value === active && !item.classList.contains("hidden"));
 			if (current) input?.setAttribute("aria-activedescendant", current.id);

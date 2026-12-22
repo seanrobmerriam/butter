@@ -5,6 +5,8 @@ description: "A swipeable, scroll-snapping set of slides with previous/next cont
 
 ## Usage
 
+Left and Right move the slides while focus is in the carousel, and `label` names it for screen readers.
+
 ::example{name="carousel/usage"}
 
 ## Responsive slides
@@ -13,7 +15,13 @@ description: "A swipeable, scroll-snapping set of slides with previous/next cont
 
 ::example{name="carousel/responsive-slides"}
 
-A slide carousel on native scroll snapping, so it swipes and scrolls like the page. Its CarouselPrevious/Next, CarouselDots and CarouselThumbnails move it; the current slide is the `index` model.
+## Thumbnails and autoplay
+
+Each CarouselThumbnail jumps to the slide its `index` names. `autoplay` turns the slides every `autoplayDelay` ms; it pauses while the pointer is over the carousel or focus is in it, and doesn't run with reduced motion.
+
+::example{name="carousel/thumbnails-and-autoplay"}
+
+A slide carousel on native scroll snapping, so it swipes and scrolls like the page. Its CarouselPrevious/Next, CarouselDots and CarouselThumbnails move it, and so do Left and Right (Up and Down when vertical) while focus is inside it; the current slide is the `index` model. Autoplay pauses while the pointer is over it or focus is in it, and doesn't run with reduced motion.
 
 ## Import
 
@@ -74,7 +82,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export function Example() {
   return (
-    <Carousel loop className="w-full max-w-sm">
+    <Carousel loop label="Featured slides" className="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -96,7 +104,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 </script>
 
 <template>
-  <Carousel loop class="w-full max-w-sm">
+  <Carousel loop label="Featured slides" class="w-full max-w-sm">
     <CarouselContent>
       <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
       <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -116,7 +124,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
   import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@butterui/svelte";
 </script>
 
-<Carousel loop class="w-full max-w-sm">
+<Carousel loop label="Featured slides" class="w-full max-w-sm">
   <CarouselContent>
     <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
     <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -135,7 +143,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export function Example() {
   return (
-    <Carousel loop class="w-full max-w-sm">
+    <Carousel loop label="Featured slides" class="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -157,7 +165,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 
 export const Example = component$(() => {
   return (
-    <Carousel loop class="w-full max-w-sm">
+    <Carousel loop label="Featured slides" class="w-full max-w-sm">
       <CarouselContent>
         <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
         <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -181,7 +189,7 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
   selector: "app-example",
   imports: [Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious],
   template: `
-    <uf-carousel [loop]="true" class="w-full max-w-sm">
+    <uf-carousel [loop]="true" label="Featured slides" class="w-full max-w-sm">
       <uf-carousel-content>
         <uf-carousel-item><img src="/examples/slide-1.svg" alt="Slide 1" /></uf-carousel-item>
         <uf-carousel-item><img src="/examples/slide-2.svg" alt="Slide 2" /></uf-carousel-item>
@@ -203,7 +211,7 @@ export class Example {}
 import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@butterui/astro";
 ---
 
-<Carousel loop class="w-full max-w-sm">
+<Carousel loop label="Featured slides" class="w-full max-w-sm">
   <CarouselContent>
     <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
     <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
@@ -414,8 +422,225 @@ const breakpoints = [
 
 :::
 
+## Thumbnails and autoplay code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Carousel autoplay loop autoplayDelay={5000} className="w-full max-w-sm">
+      <CarouselContent>
+        <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+      </CarouselContent>
+      <CarouselThumbnails>
+        <CarouselThumbnail index={0}>
+          <img src="/examples/slide-1.svg" alt="" className="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+        <CarouselThumbnail index={1}>
+          <img src="/examples/slide-2.svg" alt="" className="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+        <CarouselThumbnail index={2}>
+          <img src="/examples/slide-3.svg" alt="" className="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+      </CarouselThumbnails>
+    </Carousel>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails } from "@butterui/vue";
+</script>
+
+<template>
+  <Carousel autoplay loop :autoplayDelay="5000" class="w-full max-w-sm">
+    <CarouselContent>
+      <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+      <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+      <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+    </CarouselContent>
+    <CarouselThumbnails>
+      <CarouselThumbnail :index="0">
+        <img src="/examples/slide-1.svg" alt="" class="h-10 w-16 object-cover" />
+      </CarouselThumbnail>
+      <CarouselThumbnail :index="1">
+        <img src="/examples/slide-2.svg" alt="" class="h-10 w-16 object-cover" />
+      </CarouselThumbnail>
+      <CarouselThumbnail :index="2">
+        <img src="/examples/slide-3.svg" alt="" class="h-10 w-16 object-cover" />
+      </CarouselThumbnail>
+    </CarouselThumbnails>
+  </Carousel>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails } from "@butterui/svelte";
+</script>
+
+<Carousel autoplay loop autoplayDelay={5000} class="w-full max-w-sm">
+  <CarouselContent>
+    <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+  </CarouselContent>
+  <CarouselThumbnails>
+    <CarouselThumbnail index={0}>
+      <img src="/examples/slide-1.svg" alt="" class="h-10 w-16 object-cover" />
+    </CarouselThumbnail>
+    <CarouselThumbnail index={1}>
+      <img src="/examples/slide-2.svg" alt="" class="h-10 w-16 object-cover" />
+    </CarouselThumbnail>
+    <CarouselThumbnail index={2}>
+      <img src="/examples/slide-3.svg" alt="" class="h-10 w-16 object-cover" />
+    </CarouselThumbnail>
+  </CarouselThumbnails>
+</Carousel>
+```
+
+**Solid**
+
+```tsx
+import { Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Carousel autoplay loop autoplayDelay={5000} class="w-full max-w-sm">
+      <CarouselContent>
+        <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+      </CarouselContent>
+      <CarouselThumbnails>
+        <CarouselThumbnail index={0}>
+          <img src="/examples/slide-1.svg" alt="" class="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+        <CarouselThumbnail index={1}>
+          <img src="/examples/slide-2.svg" alt="" class="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+        <CarouselThumbnail index={2}>
+          <img src="/examples/slide-3.svg" alt="" class="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+      </CarouselThumbnails>
+    </Carousel>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Carousel autoplay loop autoplayDelay={5000} class="w-full max-w-sm">
+      <CarouselContent>
+        <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+        <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+      </CarouselContent>
+      <CarouselThumbnails>
+        <CarouselThumbnail index={0}>
+          <img src="/examples/slide-1.svg" alt="" class="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+        <CarouselThumbnail index={1}>
+          <img src="/examples/slide-2.svg" alt="" class="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+        <CarouselThumbnail index={2}>
+          <img src="/examples/slide-3.svg" alt="" class="h-10 w-16 object-cover" />
+        </CarouselThumbnail>
+      </CarouselThumbnails>
+    </Carousel>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails],
+  template: `
+    <uf-carousel
+      [autoplay]="true"
+      [loop]="true"
+      [autoplayDelay]="5000"
+      class="w-full max-w-sm"
+    >
+      <uf-carousel-content>
+        <uf-carousel-item><img src="/examples/slide-1.svg" alt="Slide 1" /></uf-carousel-item>
+        <uf-carousel-item><img src="/examples/slide-2.svg" alt="Slide 2" /></uf-carousel-item>
+        <uf-carousel-item><img src="/examples/slide-3.svg" alt="Slide 3" /></uf-carousel-item>
+      </uf-carousel-content>
+      <uf-carousel-thumbnails>
+        <uf-carousel-thumbnail [index]="0">
+          <img src="/examples/slide-1.svg" alt="" class="h-10 w-16 object-cover" />
+        </uf-carousel-thumbnail>
+        <uf-carousel-thumbnail [index]="1">
+          <img src="/examples/slide-2.svg" alt="" class="h-10 w-16 object-cover" />
+        </uf-carousel-thumbnail>
+        <uf-carousel-thumbnail [index]="2">
+          <img src="/examples/slide-3.svg" alt="" class="h-10 w-16 object-cover" />
+        </uf-carousel-thumbnail>
+      </uf-carousel-thumbnails>
+    </uf-carousel>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Carousel, CarouselContent, CarouselItem, CarouselThumbnail, CarouselThumbnails } from "@butterui/astro";
+---
+
+<Carousel autoplay loop autoplayDelay={5000} class="w-full max-w-sm">
+  <CarouselContent>
+    <CarouselItem><img src="/examples/slide-1.svg" alt="Slide 1" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-2.svg" alt="Slide 2" /></CarouselItem>
+    <CarouselItem><img src="/examples/slide-3.svg" alt="Slide 3" /></CarouselItem>
+  </CarouselContent>
+  <CarouselThumbnails>
+    <CarouselThumbnail index={0}>
+      <img src="/examples/slide-1.svg" alt="" class="h-10 w-16 object-cover" />
+    </CarouselThumbnail>
+    <CarouselThumbnail index={1}>
+      <img src="/examples/slide-2.svg" alt="" class="h-10 w-16 object-cover" />
+    </CarouselThumbnail>
+    <CarouselThumbnail index={2}>
+      <img src="/examples/slide-3.svg" alt="" class="h-10 w-16 object-cover" />
+    </CarouselThumbnail>
+  </CarouselThumbnails>
+</Carousel>
+```
+
+:::
+
+With `orientation: "vertical"`, give the Carousel a height; Up and Down move it, and the arrows sit above and below the slides. Each slide is named "1 of 3" and so on unless it has an `aria-label` of its own. CarouselPrevious and CarouselNext take a `label`. In Astro, where there is no `v-model`, the Carousel root dispatches an `indexchange` DOM event with `{ index }` in its `detail`.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -426,6 +651,7 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `label` | `string` | `"Carousel"` | Names the carousel for screen readers. |
 | `loop` | `boolean` | `false` | Wraps around from the last slide to the first, and back. |
 | `autoplay` | `boolean` | `false` | Advances the slides automatically. |
 | `autoplayDelay` | `number` | `4000` | Milliseconds between automatic advances. |
@@ -455,7 +681,7 @@ Angular selector: `<uf-carousel-content>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `count` | `number` | — | How many dots; defaults to the number of slides. |
+| `count` | `number` | — | How many dots; defaults to one per position the carousel can scroll to. |
 
 Takes no children.
 
@@ -467,9 +693,21 @@ Angular selector: `<uf-carousel-item>`
 
 ### CarouselNext
 
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Next slide"` | The button's accessible name. |
+
 Angular selector: `<uf-carousel-next>`
 
 ### CarouselPrevious
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Previous slide"` | The button's accessible name. |
 
 Angular selector: `<uf-carousel-previous>`
 
