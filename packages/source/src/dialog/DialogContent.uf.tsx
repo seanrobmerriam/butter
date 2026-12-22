@@ -4,7 +4,17 @@ import HugeIcon from "../icon/HugeIcon.uf.tsx";
 import { Cancel01Icon } from "../icon/icons";
 import { DialogIdsKey, DialogOpenKey } from "./Dialog.uf.tsx";
 
-export default function DialogContent() {
+export interface DialogContentProps {
+	/** Shows the X button in the top corner. */
+	showClose?: boolean;
+	/** The X button's accessible name. */
+	closeLabel?: string;
+}
+
+const contentClasses =
+	"fixed left-1/2 top-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-lg border bg-background p-6 shadow-lg focus:outline-none data-[state=closed]:hidden";
+
+export default function DialogContent({ showClose = true, closeLabel = "Close" }: DialogContentProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
 	const open = inject(DialogOpenKey, closed);
@@ -26,22 +36,23 @@ export default function DialogContent() {
 			aria-describedby={ids?.description}
 			tabindex="-1"
 			data-dialog-content
+			data-slot="dialog-content"
 			data-state={open.value ? "open" : "closed"}
-			class={[
-				"fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg focus:outline-none",
-				open.value ? "grid" : "hidden",
-			]}
+			class={contentClasses}
 		>
 			<span tabindex="0" aria-hidden="true" data-focus-guard onFocus={() => wrapTo("last")} />
 			{slots.default?.()}
-			<button
-				type="button"
-				data-dialog-close
-				class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
-			>
-				<HugeIcon icon={Cancel01Icon} size={16} />
-				<span class="sr-only">Close</span>
-			</button>
+			{showClose ? (
+				<button
+					type="button"
+					data-dialog-close
+					data-slot="dialog-close-button"
+					aria-label={closeLabel}
+					class="absolute end-4 top-4 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+				>
+					<HugeIcon icon={Cancel01Icon} size={16} />
+				</button>
+			) : null}
 			<span tabindex="0" aria-hidden="true" data-focus-guard onFocus={() => wrapTo("first")} />
 		</div>
 	);

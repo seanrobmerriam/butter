@@ -5,7 +5,7 @@ import { defineSlots, type Element } from "@uxfront/unframework";
 export default function DialogClose() {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<span data-dialog-close class="contents">
+		<span data-dialog-close data-slot="dialog-close" class="contents">
 			{slots.default?.()}
 		</span>
 	);

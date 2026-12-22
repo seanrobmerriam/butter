@@ -17,9 +17,7 @@ import Input from "../src/input/Input.uf.tsx";
 export default function DialogBasic() {
 	return (
 		<Dialog>
-			<DialogTrigger>
-				<Button variant="outline">Edit profile</Button>
-			</DialogTrigger>
+			<DialogTrigger>Edit profile</DialogTrigger>
 			<DialogOverlay />
 			<DialogContent>
 				<DialogHeader>

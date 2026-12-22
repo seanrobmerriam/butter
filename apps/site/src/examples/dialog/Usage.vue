@@ -4,7 +4,7 @@ import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFo
 
 <template>
   <Dialog>
-    <DialogTrigger><Button variant="outline">Edit profile</Button></DialogTrigger>
+    <DialogTrigger>Edit profile</DialogTrigger>
     <DialogOverlay />
     <DialogContent>
       <DialogHeader>
@@ -17,7 +17,7 @@ import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFo
       </Field>
       <DialogFooter>
         <DialogClose><Button variant="outline">Cancel</Button></DialogClose>
-        <Button>Save</Button>
+        <DialogClose><Button>Save</Button></DialogClose>
       </DialogFooter>
     </DialogContent>
   </Dialog>
