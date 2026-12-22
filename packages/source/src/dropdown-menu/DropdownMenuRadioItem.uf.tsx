@@ -1,5 +1,5 @@
 import { computed, defineSlots, inject, type Element } from "@uxfront/unframework";
-import { indicatorItemBase } from "../lib/menu-styles";
+import { indicatorItemBase, indicatorSlot } from "../lib/menu-styles";
 import { DropdownMenuRadioValueKey } from "./DropdownMenuRadioGroup.uf.tsx";
 
 export interface DropdownMenuRadioItemProps {
@@ -21,17 +21,14 @@ export default function DropdownMenuRadioItem({ value, disabled = false }: Dropd
 			tabindex="-1"
 			data-menu-item
 			data-menu-radio-item
+			data-slot="dropdown-menu-radio-item"
 			data-value={value}
 			data-checked={checked.value ? "true" : "false"}
 			data-disabled={disabled ? "" : undefined}
 			class={indicatorItemBase}
 		>
-			<span class="absolute left-2 flex size-3.5 items-center justify-center">
-				{checked.value ? (
-					<svg class="size-2 fill-current" aria-hidden="true" viewBox="0 0 24 24">
-						<circle cx="12" cy="12" r="10" />
-					</svg>
-				) : null}
+			<span class={indicatorSlot}>
+				<span class="size-2 rounded-full bg-current" />
 			</span>
 			{slots.default?.()}
 		</button>

@@ -348,7 +348,7 @@ The Astro version renders this component's initial state as static markup and sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `side` | `"left" \| "right"` | `"left"` | The side of the page the sidebar sits on. |
+| `side` | `"right" \| "left"` | `"left"` | The side of the page the sidebar sits on. |
 | `collapsible` | `false \| true \| "icon"` | `true` | true: collapses off-canvas (width 0). "icon": collapses to a 3rem icon rail on desktop (labels hidden). false: cannot collapse. |
 | `defaultOpen` | `boolean` | `true` | Open at first, when the `open` model isn't bound. |
 | `persist` | `string` | — | localStorage key. When set, the open/collapsed state survives page loads (desktop only; mobile always starts closed). |

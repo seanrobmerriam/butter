@@ -1,5 +1,7 @@
 import { computed, defineSlots, inject, type Element } from "@uxfront/unframework";
-import { itemBase, subTriggerOpen } from "../lib/menu-styles";
+import HugeIcon from "../icon/HugeIcon.uf.tsx";
+import { ArrowRight01Icon } from "../icon/icons";
+import { itemBase, subTriggerChevron, subTriggerOpen } from "../lib/menu-styles";
 import { DropdownMenuSubContentIdKey, DropdownMenuSubOpenKey } from "./DropdownMenuSub.uf.tsx";
 
 export interface DropdownMenuSubTriggerProps {
@@ -24,14 +26,13 @@ export default function DropdownMenuSubTrigger({ disabled = false, inset = false
 			aria-controls={contentId}
 			data-menu-item
 			data-menu-sub-trigger
+			data-slot="dropdown-menu-sub-trigger"
 			data-state={open.value ? "open" : "closed"}
 			data-disabled={disabled ? "" : undefined}
-			class={[itemBase, subTriggerOpen, inset ? "pl-8" : null]}
+			class={[itemBase, subTriggerOpen, inset ? "ps-8" : null]}
 		>
 			{slots.default?.()}
-			<svg class="ml-auto size-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-				<polyline points="9 18 15 12 9 6" />
-			</svg>
+			<HugeIcon icon={ArrowRight01Icon} size="sm" class={subTriggerChevron} />
 		</button>
 	);
 }

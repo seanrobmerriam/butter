@@ -356,7 +356,7 @@ import { Marquee } from "@butterui/astro";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `duration` | `number` | `30` | Seconds for one full loop. Lower is faster. |
-| `direction` | `"left" \| "right"` | `"left"` | The direction the content scrolls. |
+| `direction` | `"right" \| "left"` | `"left"` | The direction the content scrolls. |
 | `pauseOnHover` | `boolean` | `true` | Pauses while the pointer is over it or focus is inside it. |
 | `paused` | `boolean` | `false` | Stops the motion, for example from your own pause button. |
 | `fade` | `boolean` | `true` | Fade the edges out with a mask. |

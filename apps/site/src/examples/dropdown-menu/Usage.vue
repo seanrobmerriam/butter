@@ -1,15 +1,21 @@
 <script setup lang="ts">
-import { Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@butterui/vue";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@butterui/vue";
 </script>
 
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger><Button variant="outline">Options</Button></DropdownMenuTrigger>
+    <DropdownMenuTrigger>Options</DropdownMenuTrigger>
     <DropdownMenuContent align="start">
       <DropdownMenuLabel>My account</DropdownMenuLabel>
       <DropdownMenuSeparator />
-      <DropdownMenuItem href="/profile">Profile</DropdownMenuItem>
-      <DropdownMenuItem>Settings</DropdownMenuItem>
+      <DropdownMenuItem href="/profile">
+        Profile
+        <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+      </DropdownMenuItem>
+      <DropdownMenuItem>
+        Settings
+        <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>
+      </DropdownMenuItem>
       <DropdownMenuSub>
         <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
         <DropdownMenuSubContent>
@@ -17,12 +23,6 @@ import { Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, Dr
           <DropdownMenuItem>Message</DropdownMenuItem>
         </DropdownMenuSubContent>
       </DropdownMenuSub>
-      <DropdownMenuSeparator />
-      <DropdownMenuCheckboxItem>Show status bar</DropdownMenuCheckboxItem>
-      <DropdownMenuRadioGroup defaultValue="comfortable">
-        <DropdownMenuRadioItem value="compact">Compact</DropdownMenuRadioItem>
-        <DropdownMenuRadioItem value="comfortable">Comfortable</DropdownMenuRadioItem>
-      </DropdownMenuRadioGroup>
       <DropdownMenuSeparator />
       <DropdownMenuItem destructive>Log out</DropdownMenuItem>
     </DropdownMenuContent>

@@ -625,7 +625,7 @@ Angular selector: `<uf-popover>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | How the panel lines up with its trigger. |
-| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | The side of the trigger the panel opens on. |
+| `side` | `"top" \| "bottom" \| "right" \| "left"` | `"bottom"` | The side of the trigger the panel opens on. |
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the content. |
 | `label` | `string` | — | Names the panel. Without it, the panel takes its name from the trigger. |
 
