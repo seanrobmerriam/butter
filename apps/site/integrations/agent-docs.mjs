@@ -93,7 +93,7 @@ export default function agentDocs() {
         }
         // An agent can't recover from a dead link, so fail the build on one.
         for (const [file, text] of files) {
-          for (const [, href] of text.matchAll(/\]\(([^)#\s]+\.(?:md|txt))(?:#[^)]*)?\)/g)) {
+          for (const [, href] of text.matchAll(/\]\(([^)#?\s]+\.(?:md|txt))(?:[#?][^)]*)?\)/g)) {
             if (!href.startsWith(`${origin}/`)) continue;
             const target = href.slice(origin.length + 1);
             if (!files.has(target) && !fs.existsSync(new URL(target, dir))) throw new Error(`${file} links to ${href}, which doesn't exist`);

@@ -15,10 +15,11 @@ export default function CarouselThumbnail({ index }: CarouselThumbnailProps) {
 	return (
 		<button
 			type="button"
-			class="overflow-hidden rounded-md border-2 border-transparent transition-colors hover:border-muted-foreground/50 data-[active]:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			class="overflow-hidden rounded-md border-2 border-transparent transition-colors outline-none hover:border-muted-foreground/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[active=true]:border-primary"
 			data-carousel-thumbnail
+			data-slot="carousel-thumbnail"
 			data-index={index}
-			data-active={active.value ? "true" : undefined}
+			data-active={active.value ? "true" : "false"}
 			aria-label={`Go to slide ${index + 1}`}
 			aria-current={active.value ? "true" : undefined}
 		>
