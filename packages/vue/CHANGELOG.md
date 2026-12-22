@@ -1,5 +1,11 @@
 # @butterui/vue
 
+## 0.7.2
+
+### Patch Changes
+
+- [#140](https://github.com/seanrobmerriam/butter/pull/140) [`0774d18`](https://github.com/seanrobmerriam/butter/commit/0774d18252320c0f81612d01b96b4cb36a54243c) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Fix server rendering failing with `Unknown file extension ".css"` in Nuxt and other apps that load the package straight into Node. The React and Vue components' own styles now come with `styles.css` instead of being imported by the JavaScript, so Nuxt apps no longer need `build.transpile`.
+
 ## 0.7.1
 
 ### Patch Changes
