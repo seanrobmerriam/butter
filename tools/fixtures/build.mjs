@@ -1,6 +1,7 @@
 // Builds one small app per framework against the @butterui packages, then checks that each build
 // holds the components' Tailwind classes and the theme's tokens. A package with a broken `exports`
-// map, a missing file or a `styles.css` that Tailwind can't follow fails here.
+// map, a missing file or a `styles.css` that Tailwind can't follow fails here. So does a React or Vue
+// package that Node can't import, which is how Nuxt and React Router load it to render on the server.
 // Run after `pnpm build:packages`: node build.mjs [framework…]
 import fs from "node:fs";
 import path from "node:path";
@@ -25,6 +26,29 @@ const FRAMEWORKS = [...Object.keys(PLUGINS), "astro"];
 
 // Rules each build's CSS must hold: a component class from the package, and a token from theme.css.
 const EXPECTED = [/\.bg-primary\b/, /\.border-input\b/, /--color-primary:\s*#fcd748/];
+
+// React and Vue ship their components' own styles through styles.css, not through the JavaScript.
+const COMPONENT_STYLES = /\[data-avatar-group\]/;
+
+// Renders a component in Node, straight from the package, with no bundler in between.
+const SERVER_RENDER = {
+  react: async () => {
+    const [{ createElement }, { renderToString }, { AvatarGroup }] = await Promise.all([
+      import("react"),
+      import("react-dom/server"),
+      import("@butterui/react"),
+    ]);
+    return renderToString(createElement(AvatarGroup));
+  },
+  vue: async () => {
+    const [{ createSSRApp }, { renderToString }, { AvatarGroup }] = await Promise.all([
+      import("vue"),
+      import("vue/server-renderer"),
+      import("@butterui/vue"),
+    ]);
+    return renderToString(createSSRApp(AvatarGroup));
+  },
+};
 
 const chosen = process.argv.slice(2);
 for (const name of chosen) if (!FRAMEWORKS.includes(name)) throw new Error(`Unknown framework ${name}.`);
@@ -54,8 +78,11 @@ for (const framework of chosen.length > 0 ? chosen : FRAMEWORKS) {
       .filter((file) => file.endsWith(".css"))
       .map((file) => fs.readFileSync(path.join(target, file), "utf8"))
       .join("\n");
-    const missing = EXPECTED.filter((pattern) => !pattern.test(css));
+    const expected = framework in SERVER_RENDER ? [...EXPECTED, COMPONENT_STYLES] : EXPECTED;
+    const missing = expected.filter((pattern) => !pattern.test(css));
     if (missing.length > 0) throw new Error(`the built CSS lacks ${missing.join(", ")}`);
+    const html = await SERVER_RENDER[framework]?.();
+    if (html !== undefined && !html.includes("data-avatar-group")) throw new Error(`it rendered ${html} on the server`);
     console.log(`✓ ${framework}`);
   } catch (error) {
     console.error(`✗ ${framework}: ${error instanceof Error ? error.message : error}`);

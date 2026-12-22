@@ -44,7 +44,7 @@ Find the stylesheet that has `@import "tailwindcss"` and add these after it, wit
 @import "@butterui/react/theme.css";
 ```
 
-- `styles.css` is required. It tells Tailwind to scan the package for the classes the components use.
+- `styles.css` is required. It tells Tailwind to scan the package for the classes the components use, and in React and Vue it also holds the components' own styles.
 - `theme.css` sets the default colors, light and dark. If the app defines its own color tokens, import `theme.css` before them so the app's win, or leave it out and define every token (see https://butterui.cc/docs/styling.md).
 
 ## 4. Check it
@@ -68,5 +68,5 @@ It should have a filled background, rounded corners and a focus ring when you pr
 | Dark mode doesn't switch | `theme.css` looks for `data-theme="dark"`, not a `dark` class; put the attribute on `<html>` |
 | Can't resolve `@hugeicons/core-free-icons` | It isn't in the app's own `package.json`; pnpm requires that |
 | `ERR_PNPM_ADDING_TO_ROOT` | The command ran in a pnpm workspace root; see step 2 |
-| `Unknown file extension ".css"` in Nuxt | Add `build: { transpile: ["@butterui/vue"] }` to `nuxt.config.ts` |
+| `Unknown file extension ".css"` on a server-rendered page | `@butterui/vue` or `@butterui/react` is 0.7.1 or older; update it |
 | No toasts appear | The page has no `<Toaster />` |
