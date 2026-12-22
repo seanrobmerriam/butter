@@ -2030,7 +2030,7 @@ The pulse stops for users who turn on reduced motion.`,
   toast: {
     title: "Toast",
     summary: "Brief notifications that appear in a corner of the screen and dismiss themselves.",
-    intro: "Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none.\n\n:::note\nThe Astro `Toaster` renders static markup and ships no client script, so it doesn't show toasts on its own. In an Astro page, render another framework's `Toaster` as an island (for example with `client:load`).\n:::",
+    intro: "Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none. The Astro `Toaster` works in the browser too, with no framework island: call `toast()` from `@butterui/astro/toast` in a page script, or `window.toast()` from inline code.\n\nEach toast is announced to screen readers when it appears (a destructive one interrupts, the rest wait their turn), and its timer pauses while the pointer or keyboard focus is on it. `label` names the Toaster's region and `dismissLabel` the dismiss buttons, for other languages.",
     examples: [
       {
         title: "Add the Toaster",

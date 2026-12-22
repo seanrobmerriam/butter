@@ -5,13 +5,11 @@ description: "Brief notifications that appear in a corner of the screen and dism
 
 ::example{component="ToastPreview"}
 
-Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none.
+Put one `Toaster` in your layout, then call `toast()` from anywhere. `toast()` signals the Toaster through a window event, so it works from any framework's code, or none. The Astro `Toaster` works in the browser too, with no framework island: call `toast()` from `@butterui/astro/toast` in a page script, or `window.toast()` from inline code.
 
-:::note
-The Astro `Toaster` renders static markup and ships no client script, so it doesn't show toasts on its own. In an Astro page, render another framework's `Toaster` as an island (for example with `client:load`).
-:::
+Each toast is announced to screen readers when it appears (a destructive one interrupts, the rest wait their turn), and its timer pauses while the pointer or keyboard focus is on it. `label` names the Toaster's region and `dismissLabel` the dismiss buttons, for other languages.
 
-Shows the toasts `toast()` sends. A toast dismisses itself after its duration, paused while the pointer is on it. Put one Toaster in the page.
+Shows the toasts `toast()` sends. A toast dismisses itself after its duration, paused while the pointer or keyboard focus is on it. Put one Toaster in the page.
 
 ## Import
 
@@ -196,6 +194,10 @@ toast.dismiss(id);
 | `duration` | `number` | Milliseconds before it dismisses itself; `0` keeps it. Default `4000`. |
 | `action` | `{ label: string; onClick: () => void }` | A button in the toast. |
 
+:::note
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
+:::
+
 ## API reference
 
 ### Props
@@ -204,6 +206,8 @@ toast.dismiss(id);
 | --- | --- | --- | --- |
 | `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` | Where on the screen the toasts appear. |
 | `max` | `number` | `5` | Maximum number of toasts shown at once; the oldest is dismissed when exceeded. |
+| `label` | `string` | `"Notifications"` | Names the notifications region for screen readers. |
+| `dismissLabel` | `string` | `"Dismiss notification"` | The accessible name of each toast's dismiss button. |
 
 Takes no children.
 
