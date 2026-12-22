@@ -118,7 +118,7 @@ Events are listed by name on each component page, such as Table's `sort`.
 | Svelte | `onsort={(sort) => …}` |
 | Qwik | `onSort$={(sort) => …}` |
 | Angular | `(sort)="handleSort($event)"` |
-| Astro | Not available; see [Astro](#astro). |
+| Astro | DOM events, where available; see [Astro](#astro). |
 
 In Angular, Command's `select` is `(ufSelect)`, because `select` is also a native
 DOM event.
@@ -241,14 +241,14 @@ A slot that receives data is a function prop named after the slot:
 ## Astro
 
 The Astro components render on the server. Static components (Badge, Card,
-Alert and so on) work as they are. Some interactive ones (Banner so far) add a
-small inline script after themselves, so they work in the browser too, and
-their events are DOM events on the component's root element. Their pages say
-so. The other interactive ones (Dialog, Tabs, Dropdown Menu and so on) render
-their initial state only, and Astro has no events.
+Alert and so on) work as they are. Most interactive ones add a small inline
+script after themselves, so they work in the browser too, and their events are
+DOM events on the component's root element. The rest render their initial state
+only and have no events. Each interactive component's page says which it is.
 
-For an interactive component in an Astro page, build it in another framework
-and render that as an [island](https://docs.astro.build/en/concepts/islands/).
+When you need one that only renders its initial state, or want to bind its
+state to your own code, build it in another framework and render that as an
+[island](https://docs.astro.build/en/concepts/islands/).
 Put the whole component, parts and all, in one island: parts share state
 through their parent, and children passed in from Astro arrive as static HTML.
 

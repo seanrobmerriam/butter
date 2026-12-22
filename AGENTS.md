@@ -14,7 +14,9 @@ Write docs in `docs/*.md`. They have to read well on GitHub, so use plain Markdo
 - `:::frameworks` … `:::` makes synced framework tabs. Start each tab with a paragraph that is only the framework's name in bold, `**React**`, followed by its code.
 - `:::note` … `:::` is a callout.
 
-The component pages in `docs/components/` are generated: edit `tools/component-docs/` and run `pnpm docs:components` to regenerate them and the Astro and Vue examples. Verify the result with `pnpm build` and `pnpm check`.
+`apps/site/integrations/agent-docs.mjs` also publishes every page as plain Markdown for coding agents, with an `llms.txt` for the site and one per framework. `skills/` holds the agent skills that people who use Butter UI install. Their `SKILL.md` files are written by hand; `skills/butterui/references/` is generated.
+
+The component pages in `docs/components/` are generated: edit `tools/component-docs/` and run `pnpm docs:components` to regenerate them, the Astro and Vue examples and the skill references. Run it after editing `docs/framework-conventions.md` too. Verify the result with `pnpm build` and `pnpm check`.
 
 Edit components in `packages/source/src/`, then run `pnpm build:packages`, which writes every `packages/<framework>/dist/` (and `packages/source/dist/<framework>/`, the compiled sources the docs generator reads). The site imports `@butterui/astro` and `@butterui/vue` from the workspace, so `pnpm dev` and `pnpm build` build the packages first. Check the packages with `pnpm lint:packages` and `pnpm test:packages`. `Input` and `InputGroupInput` also have hand-written outputs in `packages/source/overrides/`, which `packages/source/build.mjs` puts into the packages.
 

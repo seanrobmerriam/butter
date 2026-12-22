@@ -166,6 +166,14 @@
   },
   "head": [
     {
+      "tag": "link",
+      "attrs": {
+        "rel": "describedby",
+        "type": "text/plain",
+        "href": "/llms.txt"
+      }
+    },
+    {
       "tag": "style",
       "src": "src/styles/components.css"
     },
