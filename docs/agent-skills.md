@@ -1,29 +1,54 @@
 ---
 title: Agent Skills
-description: Give a coding assistant project-specific instructions for working with Butter UI.
+description: Skills and Markdown docs that help coding agents find and use Butter UI components.
 ---
 
-## Write a project skill
+## Install the skills
 
-Include your framework, the Butter UI package you import from and your styling conventions. Link the relevant component reference so the assistant can check the supported props before editing.
+Skills are instructions a coding agent loads when a task calls for them. Butter UI's follow the open [Agent Skills](https://agentskills.io) format, which Claude Code, Codex, Cursor and others read. Run this in your project and choose your agent:
 
-For a Vue project set up as in [Installation](/docs/installation/), start with these instructions.
-
-```text
-Use Vue 3 with TypeScript and script setup.
-Import Butter UI components by name from @butterui/vue, for example:
-  import { Button } from "@butterui/vue";
-Import icons from @hugeicons/core-free-icons and render them with HugeIcon.
-Check a component's props, models, events and slots on its page at
-https://butterui.cc/docs/components/<name>/ before using it.
-Use the outline variant for secondary actions.
-Use href for links and a click handler for actions.
-Style with the theme tokens (bg-primary, text-muted-foreground) rather than raw colors.
-Test keyboard focus and both color themes.
+```sh
+npx skills add seanrobmerriam/butter
 ```
 
-For another framework, replace the first line with your framework and setup, swap the package name, and see [Use](/docs/framework-conventions/) for how props, models and slots are spelled there.
+| Skill | What the agent learns |
+| --- | --- |
+| [`butterui`](https://github.com/seanrobmerriam/butter/tree/main/skills/butterui) | Which components exist, and how to write their props, bindings, events and slots in your framework |
+| [`butterui-setup`](https://github.com/seanrobmerriam/butter/tree/main/skills/butterui-setup) | How to install Butter UI, connect it to Tailwind and fix missing styles |
+| [`butterui-theming`](https://github.com/seanrobmerriam/butter/tree/main/skills/butterui-theming) | How to change colors, dark mode and single components |
 
-## Check the result
+To install only one, add its name: `npx skills add seanrobmerriam/butter --skill butterui`.
 
-Compare the rendered controls with the [Button examples](/docs/components/button/). Check that links navigate and buttons respond to keyboard activation.
+Then ask for what you want, such as "add a settings form with Butter UI". The agent picks the skill up by itself.
+
+## Point an agent at the docs
+
+An agent without skills can read the docs directly. [llms.txt](https://butterui.cc/llms.txt) lists every guide and component, with a link to each page as plain Markdown.
+
+Each framework also has its own index, whose pages show only that framework's code. They're much shorter, so give your agent the one you use:
+
+| Framework | Index |
+| --- | --- |
+| React | [/react/llms.txt](https://butterui.cc/react/llms.txt) |
+| Vue | [/vue/llms.txt](https://butterui.cc/vue/llms.txt) |
+| Svelte | [/svelte/llms.txt](https://butterui.cc/svelte/llms.txt) |
+| Solid | [/solid/llms.txt](https://butterui.cc/solid/llms.txt) |
+| Qwik | [/qwik/llms.txt](https://butterui.cc/qwik/llms.txt) |
+| Angular | [/angular/llms.txt](https://butterui.cc/angular/llms.txt) |
+| Astro | [/astro/llms.txt](https://butterui.cc/astro/llms.txt) |
+
+For example, add this line to your project's `AGENTS.md` or `CLAUDE.md`:
+
+```text
+This project uses Butter UI. Before using a component, read its page from https://butterui.cc/react/llms.txt.
+```
+
+## Add your own conventions
+
+The skills don't know your project's choices. Put those in the same file, for example:
+
+```text
+Use the outline variant for secondary actions.
+Wrap every form control in a Field.
+Test keyboard focus and both color themes.
+```

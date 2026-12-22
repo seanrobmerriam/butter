@@ -57,7 +57,15 @@ Swap `react` for your framework in both places. The [installation guide](https:/
 - **Feedback:** Alert, Alert Dialog, Banner, Dialog, Empty, Popover, Progress, Sheet, Skeleton, Spinner, Toast
 - **Layout:** Accordion, Aspect Ratio, Collapsible, Scroll Area, Separator
 
-Colors come from theme tokens (`bg-primary`, `border-input`, …), so you can [restyle everything from your Tailwind theme](https://butterui.cc/docs/styling/) or [change one component](https://butterui.cc/docs/customization/). Astro components render static HTML; for interactive parts in an Astro page, use another framework's component as an island.
+Colors come from theme tokens (`bg-primary`, `border-input`, …), so you can [restyle everything from your Tailwind theme](https://butterui.cc/docs/styling/) or [change one component](https://butterui.cc/docs/customization/). Astro components render on the server, and most interactive ones add a small script so they work in the browser; see [Astro](https://butterui.cc/docs/framework-conventions/#astro).
+
+## For coding agents
+
+[`butterui.cc/llms.txt`](https://butterui.cc/llms.txt) indexes the docs as plain Markdown, with a shorter index per framework, such as [`/react/llms.txt`](https://butterui.cc/react/llms.txt). To teach your agent to find, set up and theme the components, install the [agent skills](skills/):
+
+```sh
+npx skills add seanrobmerriam/butter
+```
 
 ## Contributing
 
@@ -73,6 +81,7 @@ packages/source/    component sources (.uf.tsx), compiled by Unframework into ev
 packages/<name>/    the published packages: @butterui/react, vue, svelte, solid, qwik, angular, astro
 apps/site/          the docs website (Astro), deployed to butterui.cc
 docs/               the documentation as Markdown, rendered by the site
+skills/             agent skills for people who use Butter UI
 tools/              the component docs generator and one test app per framework
 ```
 

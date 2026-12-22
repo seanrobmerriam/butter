@@ -13,7 +13,7 @@ To start, follow [Installation](/docs/installation/): add the package for your f
 
 Butter UI generates components for Astro, React, Vue, Svelte, Solid, Qwik and Angular from a shared source. Names carry over between frameworks. The [Use guide](/docs/framework-conventions/) shows how to pass props, bind values and handle events in each one.
 
-Astro components render static HTML. For a calendar that responds to clicks, render a Vue or React calendar as a [client island](/docs/framework-conventions/#astro).
+Astro components render on the server, and most interactive ones add a small script so they work in the browser. To bind a component's state to your own code, render its Vue or React version as a [client island](/docs/framework-conventions/#astro).
 
 ## Make it yours
 
