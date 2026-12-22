@@ -462,7 +462,7 @@ const groups = [
 The search matches each option's `value` and `label`. `ComboboxTrigger` and `ComboboxItem` are the trigger button and the option rows the Combobox renders; they're exported for building a custom combobox. In Astro, where there is no `v-model`, the Combobox root dispatches a `valuechange` DOM event with `{ value }` in its `detail`, and the hidden input named by `name` carries the value in a form.
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("onClear", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("valuechange", …)`.
 :::
 
 ## API reference
