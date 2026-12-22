@@ -8,6 +8,8 @@ import { ImageCompare } from "@butterui/vue";
     after="/examples/kitchen-after.svg"
     beforeAlt="Kitchen before the remodel"
     afterAlt="Kitchen after the remodel"
+    beforeLabel="Before"
+    afterLabel="After"
     :defaultPosition="40"
   />
 </template>
