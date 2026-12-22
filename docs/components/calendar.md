@@ -345,7 +345,7 @@ import { Calendar } from "@butterui/astro";
 :::
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
