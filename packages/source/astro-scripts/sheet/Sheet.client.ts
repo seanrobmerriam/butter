@@ -1,0 +1,119 @@
+// Browser behaviour for the Astro Sheet, which renders on the server only. Its parts can't share
+// ids or the open state through context there, so this links them and runs the sheet as the other
+// frameworks do: a SheetTrigger opens it, a SheetClose, the X button and the overlay close it,
+// Escape closes it, Tab stays inside, focus moves in on open and back on close, and the page
+// doesn't scroll under it. Each change dispatches an `openchange` event with `{ open }`. The build
+// inlines this after every Sheet. It sets up each one once, and again after Astro's client-side
+// navigations.
+
+// This script is inlined once per component on the page, so the id counter lives on window.
+function nextCount(): number {
+	const shared = window as unknown as { __butteruiCount?: number };
+	return (shared.__butteruiCount = (shared.__butteruiCount ?? 0) + 1);
+}
+
+const FOCUSABLE =
+	"a[href],button:not([disabled]),input:not([disabled]):not([type='hidden']),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1']),[contenteditable='true']";
+
+function lockScroll(lock: boolean) {
+	const html = document.documentElement;
+	const locks = Math.max(0, Number(html.dataset.scrollLocks ?? "0") + (lock ? 1 : -1));
+	html.dataset.scrollLocks = String(locks);
+	html.style.overflow = locks > 0 ? "hidden" : "";
+}
+
+function setUp() {
+	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="sheet"]:not([data-sheet-ready])')) {
+		root.dataset.sheetReady = "";
+		const own = (selector: string) =>
+			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-sheet]") === root);
+		const content = own("[data-sheet-content]")[0];
+		if (!content) continue;
+		const triggers = own("[data-sheet-trigger]");
+		const overlays = own("[data-sheet-overlay]");
+		const title = own("[data-sheet-title]")[0];
+		const description = own("[data-sheet-description]")[0];
+		const base = `butterui-sheet-${nextCount()}`;
+		content.id ||= `${base}-content`;
+		if (title) content.setAttribute("aria-labelledby", (title.id ||= `${base}-title`));
+		else content.removeAttribute("aria-labelledby");
+		if (description) content.setAttribute("aria-describedby", (description.id ||= `${base}-description`));
+		else content.removeAttribute("aria-describedby");
+		for (const trigger of triggers) trigger.setAttribute("aria-controls", content.id);
+		if (root.dataset.duration) {
+			for (const part of [content, ...own("[data-sheet-overlay]")]) part.style.transitionDuration = `${root.dataset.duration}ms`;
+		}
+
+		let open = false;
+		let returnFocus: HTMLElement | null = null;
+		const items = () =>
+			[...content.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+				(el) => !el.hasAttribute("data-focus-guard") && el.getClientRects().length > 0,
+			);
+		const focusEdge = (edge: "first" | "last") => {
+			const list = items();
+			const target = edge === "first" ? list[0] : list[list.length - 1];
+			(target ?? content!).focus();
+		};
+
+		function render() {
+			const state = open ? "open" : "closed";
+			for (const part of [root, content!, ...overlays, ...triggers]) part.dataset.state = state;
+			for (const trigger of triggers) trigger.setAttribute("aria-expanded", String(open));
+			// While it slides out it is still displayed, so keep focus and clicks out of it.
+			content!.inert = !open;
+		}
+
+		function set(next: boolean) {
+			if (next === open) return;
+			open = next;
+			render();
+			if (open) {
+				returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+				lockScroll(true);
+				focusEdge("first");
+			} else {
+				lockScroll(false);
+				returnFocus?.focus();
+				returnFocus = null;
+			}
+			root.dispatchEvent(new CustomEvent("openchange", { bubbles: true, detail: { open } }));
+		}
+
+		root.addEventListener("click", (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			if (!target) return;
+			const ownPart = (selector: string) => {
+				const match = target.closest(selector);
+				return match && match.closest("[data-sheet]") === root ? match : null;
+			};
+			if (ownPart("[data-sheet-trigger]")) set(true);
+			else if (ownPart("[data-sheet-close]") || ownPart("[data-sheet-overlay]")) set(false);
+		});
+		root.addEventListener("keydown", (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			if (event.key === "Escape" && open && target?.closest('[aria-modal="true"]') === content) set(false);
+		});
+		const guards = [...content.children].filter((el) => el.hasAttribute("data-focus-guard"));
+		guards[0]?.addEventListener("focus", () => focusEdge("last"));
+		guards[1]?.addEventListener("focus", () => focusEdge("first"));
+
+		if (root.dataset.state === "open") {
+			open = false;
+			set(true);
+		} else render();
+	}
+}
+
+setUp();
+const flag = "__butteruiSheet";
+if (!(flag in window)) {
+	Object.assign(window, { [flag]: true });
+	document.addEventListener("astro:page-load", setUp);
+	// A sheet left open by a client-side navigation shouldn't keep the new page from scrolling.
+	document.addEventListener("astro:before-swap", () => {
+		const html = document.documentElement;
+		delete html.dataset.scrollLocks;
+		html.style.overflow = "";
+	});
+}

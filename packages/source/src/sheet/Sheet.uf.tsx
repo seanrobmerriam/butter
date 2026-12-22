@@ -2,6 +2,7 @@ import {
 	computed,
 	defineModel,
 	defineSlots,
+	onMounted,
 	onUnmounted,
 	provide,
 	ref,
@@ -28,14 +29,16 @@ export interface SheetIds {
 	description: string;
 }
 
-export const SheetOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("astroaccess.sheet.open");
-export const SheetIdsKey: InjectionKey<SheetIds> = Symbol("astroaccess.sheet.ids");
+export const SheetOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.sheet.open");
+export const SheetIdsKey: InjectionKey<SheetIds> = Symbol("butterui.sheet.ids");
 
-export const SheetDurationKey: InjectionKey<ComputedRef<number>> = Symbol("astroaccess.sheet.duration");
+export const SheetDurationKey: InjectionKey<ComputedRef<number>> = Symbol("butterui.sheet.duration");
 
 export interface SheetProps {
 	/** Milliseconds the panel takes to slide in and out. */
 	duration?: number;
+	/** Open at first, when `v-model:open` isn't bound. */
+	defaultOpen?: boolean;
 }
 
 const scope = "[data-sheet]";
@@ -46,13 +49,13 @@ const scope = "[data-sheet]";
  * and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back
  * to where it was on close, and the page doesn't scroll under it.
  */
-export default function Sheet({ duration = 500 }: SheetProps) {
+export default function Sheet({ duration = 500, defaultOpen = false }: SheetProps) {
 	const slots = defineSlots<{ default?(): Element }>();
-	const open = defineModel<boolean>("open", { default: false });
+	const open = defineModel<boolean>("open");
 	const root = useTemplateRef<HTMLDivElement>();
 	const returnFocus = ref<HTMLElement | null>(null);
 	const id = useId();
-	const isOpen = computed(() => open.value);
+	const isOpen = computed(() => open.value ?? defaultOpen);
 	const slideDuration = computed(() => duration);
 
 	provide(SheetOpenKey, isOpen);
@@ -60,7 +63,7 @@ export default function Sheet({ duration = 500 }: SheetProps) {
 	provide(SheetIdsKey, { content: `${id}-content`, title: `${id}-title`, description: `${id}-description` });
 
 	watch(
-		() => open.value,
+		() => isOpen.value,
 		(value) => {
 			if (value) {
 				returnFocus.value = activeElement();
@@ -74,8 +77,14 @@ export default function Sheet({ duration = 500 }: SheetProps) {
 		},
 		{ flush: "post" },
 	);
+	onMounted(() => {
+		if (isOpen.value) {
+			lockScroll();
+			focusFirst(ownPart(root.value, "[data-sheet-content]", scope));
+		}
+	});
 	onUnmounted(() => {
-		if (open.value) unlockScroll();
+		if (isOpen.value) unlockScroll();
 	});
 
 	function onClick(event: MouseEvent) {
@@ -87,7 +96,7 @@ export default function Sheet({ duration = 500 }: SheetProps) {
 
 	// Escape closes it while focus is in its own content (a modal opened from it closes first).
 	function onKeydown(event: KeyboardEvent) {
-		if (event.key === "Escape" && open.value && inOwnModal(event.target, ownPart(root.value, "[data-sheet-content]", scope))) {
+		if (event.key === "Escape" && isOpen.value && inOwnModal(event.target, ownPart(root.value, "[data-sheet-content]", scope))) {
 			open.value = false;
 		}
 	}
@@ -97,6 +106,8 @@ export default function Sheet({ duration = 500 }: SheetProps) {
 			ref={root}
 			role="presentation"
 			data-sheet
+			data-slot="sheet"
+			data-duration={duration}
 			data-state={isOpen.value ? "open" : "closed"}
 			onClick={(event) => onClick(event)}
 			onKeydown={(event) => onKeydown(event)}

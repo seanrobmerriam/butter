@@ -3,9 +3,17 @@ title: Sheet
 description: "A modal panel that slides in from an edge of the screen."
 ---
 
-Set `duration` to change how long the slide takes, in milliseconds. It's skipped for users who prefer reduced motion.
+## Usage
+
+SheetTrigger is a button styled like Button (`variant` defaults to `outline`; `size` takes Button's sizes), so put text or an icon in it rather than another Button. The sheet works like Dialog: focus moves in and stays inside, and Escape, the overlay, the X button or anything in a SheetClose closes it. Set `duration` to change how long the slide takes, in milliseconds. It's skipped for users who prefer reduced motion.
 
 ::example{name="sheet/usage"}
+
+## Sides and floating
+
+`side` slides the panel in from the `top`, `right`, `bottom` or `left`. `floating` keeps it off the screen's edges with rounded corners. Long content scrolls inside the panel, and SheetFooter stays at the bottom.
+
+::example{name="sheet/sides-and-floating"}
 
 A modal sheet. It owns the open state (the `open` model), and handles its parts' events here: a SheetTrigger opens it, a SheetClose and the overlay close it, Escape closes it, and Tab stays inside the content while it's open (its focus guards). Focus moves into the content on open and back to where it was on close, and the page doesn't scroll under it.
 
@@ -57,7 +65,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHe
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -69,7 +77,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 export function Example() {
   return (
     <Sheet>
-      <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+      <SheetTrigger>Open cart</SheetTrigger>
       <SheetOverlay />
       <SheetContent side="right">
         <SheetHeader>
@@ -95,7 +103,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 
 <template>
   <Sheet>
-    <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+    <SheetTrigger>Open cart</SheetTrigger>
     <SheetOverlay />
     <SheetContent side="right">
       <SheetHeader>
@@ -119,7 +127,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 </script>
 
 <Sheet>
-  <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+  <SheetTrigger>Open cart</SheetTrigger>
   <SheetOverlay />
   <SheetContent side="right">
     <SheetHeader>
@@ -142,7 +150,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 export function Example() {
   return (
     <Sheet>
-      <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+      <SheetTrigger>Open cart</SheetTrigger>
       <SheetOverlay />
       <SheetContent side="right">
         <SheetHeader>
@@ -168,7 +176,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 export const Example = component$(() => {
   return (
     <Sheet>
-      <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+      <SheetTrigger>Open cart</SheetTrigger>
       <SheetOverlay />
       <SheetContent side="right">
         <SheetHeader>
@@ -196,7 +204,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
   imports: [Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger],
   template: `
     <uf-sheet>
-      <uf-sheet-trigger><uf-button variant="outline">Open cart</uf-button></uf-sheet-trigger>
+      <uf-sheet-trigger>Open cart</uf-sheet-trigger>
       <uf-sheet-overlay />
       <uf-sheet-content side="right">
         <uf-sheet-header>
@@ -222,7 +230,7 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 ---
 
 <Sheet>
-  <SheetTrigger><Button variant="outline">Open cart</Button></SheetTrigger>
+  <SheetTrigger>Open cart</SheetTrigger>
   <SheetOverlay />
   <SheetContent side="right">
     <SheetHeader>
@@ -239,8 +247,318 @@ import { Button, Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
 
 :::
 
+## Sides and floating code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@butterui/react";
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Sheet>
+        <SheetTrigger size="sm">Left</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="left">
+          <SheetHeader>
+            <SheetTitle>Menu</SheetTitle>
+            <SheetDescription>Slides in from the left.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+      <Sheet>
+        <SheetTrigger size="sm">Bottom</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="bottom">
+          <SheetHeader>
+            <SheetTitle>Share</SheetTitle>
+            <SheetDescription>Slides up from the bottom.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+      <Sheet>
+        <SheetTrigger size="sm">Floating</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="right" floating>
+          <SheetHeader>
+            <SheetTitle>Notifications</SheetTitle>
+            <SheetDescription>Keeps a gap from the edges.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@butterui/vue";
+</script>
+
+<template>
+  <div class="flex flex-wrap gap-3">
+    <Sheet>
+      <SheetTrigger size="sm">Left</SheetTrigger>
+      <SheetOverlay />
+      <SheetContent side="left">
+        <SheetHeader>
+          <SheetTitle>Menu</SheetTitle>
+          <SheetDescription>Slides in from the left.</SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+    <Sheet>
+      <SheetTrigger size="sm">Bottom</SheetTrigger>
+      <SheetOverlay />
+      <SheetContent side="bottom">
+        <SheetHeader>
+          <SheetTitle>Share</SheetTitle>
+          <SheetDescription>Slides up from the bottom.</SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+    <Sheet>
+      <SheetTrigger size="sm">Floating</SheetTrigger>
+      <SheetOverlay />
+      <SheetContent side="right" floating>
+        <SheetHeader>
+          <SheetTitle>Notifications</SheetTitle>
+          <SheetDescription>Keeps a gap from the edges.</SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  </div>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@butterui/svelte";
+</script>
+
+<div class="flex flex-wrap gap-3">
+  <Sheet>
+    <SheetTrigger size="sm">Left</SheetTrigger>
+    <SheetOverlay />
+    <SheetContent side="left">
+      <SheetHeader>
+        <SheetTitle>Menu</SheetTitle>
+        <SheetDescription>Slides in from the left.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger size="sm">Bottom</SheetTrigger>
+    <SheetOverlay />
+    <SheetContent side="bottom">
+      <SheetHeader>
+        <SheetTitle>Share</SheetTitle>
+        <SheetDescription>Slides up from the bottom.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger size="sm">Floating</SheetTrigger>
+    <SheetOverlay />
+    <SheetContent side="right" floating>
+      <SheetHeader>
+        <SheetTitle>Notifications</SheetTitle>
+        <SheetDescription>Keeps a gap from the edges.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+</div>
+```
+
+**Solid**
+
+```tsx
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <div class="flex flex-wrap gap-3">
+      <Sheet>
+        <SheetTrigger size="sm">Left</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="left">
+          <SheetHeader>
+            <SheetTitle>Menu</SheetTitle>
+            <SheetDescription>Slides in from the left.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+      <Sheet>
+        <SheetTrigger size="sm">Bottom</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="bottom">
+          <SheetHeader>
+            <SheetTitle>Share</SheetTitle>
+            <SheetDescription>Slides up from the bottom.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+      <Sheet>
+        <SheetTrigger size="sm">Floating</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="right" floating>
+          <SheetHeader>
+            <SheetTitle>Notifications</SheetTitle>
+            <SheetDescription>Keeps a gap from the edges.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <div class="flex flex-wrap gap-3">
+      <Sheet>
+        <SheetTrigger size="sm">Left</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="left">
+          <SheetHeader>
+            <SheetTitle>Menu</SheetTitle>
+            <SheetDescription>Slides in from the left.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+      <Sheet>
+        <SheetTrigger size="sm">Bottom</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="bottom">
+          <SheetHeader>
+            <SheetTitle>Share</SheetTitle>
+            <SheetDescription>Slides up from the bottom.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+      <Sheet>
+        <SheetTrigger size="sm">Floating</SheetTrigger>
+        <SheetOverlay />
+        <SheetContent side="right" floating>
+          <SheetHeader>
+            <SheetTitle>Notifications</SheetTitle>
+            <SheetDescription>Keeps a gap from the edges.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger],
+  template: `
+    <div class="flex flex-wrap gap-3">
+      <uf-sheet>
+        <uf-sheet-trigger size="sm">Left</uf-sheet-trigger>
+        <uf-sheet-overlay />
+        <uf-sheet-content side="left">
+          <uf-sheet-header>
+            <uf-sheet-title>Menu</uf-sheet-title>
+            <uf-sheet-description>Slides in from the left.</uf-sheet-description>
+          </uf-sheet-header>
+        </uf-sheet-content>
+      </uf-sheet>
+      <uf-sheet>
+        <uf-sheet-trigger size="sm">Bottom</uf-sheet-trigger>
+        <uf-sheet-overlay />
+        <uf-sheet-content side="bottom">
+          <uf-sheet-header>
+            <uf-sheet-title>Share</uf-sheet-title>
+            <uf-sheet-description>Slides up from the bottom.</uf-sheet-description>
+          </uf-sheet-header>
+        </uf-sheet-content>
+      </uf-sheet>
+      <uf-sheet>
+        <uf-sheet-trigger size="sm">Floating</uf-sheet-trigger>
+        <uf-sheet-overlay />
+        <uf-sheet-content side="right" [floating]="true">
+          <uf-sheet-header>
+            <uf-sheet-title>Notifications</uf-sheet-title>
+            <uf-sheet-description>Keeps a gap from the edges.</uf-sheet-description>
+          </uf-sheet-header>
+        </uf-sheet-content>
+      </uf-sheet>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, SheetTitle, SheetTrigger } from "@butterui/astro";
+---
+
+<div class="flex flex-wrap gap-3">
+  <Sheet>
+    <SheetTrigger size="sm">Left</SheetTrigger>
+    <SheetOverlay />
+    <SheetContent side="left">
+      <SheetHeader>
+        <SheetTitle>Menu</SheetTitle>
+        <SheetDescription>Slides in from the left.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger size="sm">Bottom</SheetTrigger>
+    <SheetOverlay />
+    <SheetContent side="bottom">
+      <SheetHeader>
+        <SheetTitle>Share</SheetTitle>
+        <SheetDescription>Slides up from the bottom.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger size="sm">Floating</SheetTrigger>
+    <SheetOverlay />
+    <SheetContent side="right" floating>
+      <SheetHeader>
+        <SheetTitle>Notifications</SheetTitle>
+        <SheetDescription>Keeps a gap from the edges.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+</div>
+```
+
+:::
+
+`showClose: false` on SheetContent hides the X button, and `closeLabel` renames it. `defaultOpen` opens the sheet on first render when `v-model:open` isn't bound. In Astro, the Sheet root dispatches an `openchange` DOM event with `{ open }` in its `detail`.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -252,6 +570,7 @@ The Astro version renders this component's initial state as static markup and sh
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `duration` | `number` | `500` | Milliseconds the panel takes to slide in and out. |
+| `defaultOpen` | `boolean` | `false` | Open at first, when the `open` model isn't bound. |
 
 #### Models
 
@@ -275,7 +594,8 @@ Angular selector: `<uf-sheet-close>`
 | --- | --- | --- | --- |
 | `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | The edge of the screen the panel slides in from. |
 | `floating` | `boolean` | `false` | Detach the panel from the screen edges with margins and rounded corners |
-| `showCloseButton` | `boolean` | `true` | Shows a close button in the panel's corner. |
+| `showClose` | `boolean` | `true` | Shows the X button in the top corner. |
+| `closeLabel` | `string` | `"Close"` | The X button's accessible name. |
 
 Angular selector: `<uf-sheet-content>`
 
@@ -302,5 +622,13 @@ Angular selector: `<uf-sheet-overlay>`
 Angular selector: `<uf-sheet-title>`
 
 ### SheetTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 Angular selector: `<uf-sheet-trigger>`
