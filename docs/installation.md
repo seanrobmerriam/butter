@@ -59,7 +59,7 @@ export default defineConfig({
 });
 ```
 
-For Nuxt, follow [Tailwind's Nuxt guide](https://tailwindcss.com/docs/installation/framework-guides/nuxtjs).
+For Nuxt, follow [Tailwind's Nuxt guide](https://tailwindcss.com/docs/installation/framework-guides/nuxt).
 
 **Svelte**
 
