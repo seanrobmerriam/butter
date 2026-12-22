@@ -14,9 +14,9 @@ const sideClasses: Record<FloatingSide, string> = {
 };
 
 const horizontalAlign: Record<FloatingAlign, string> = {
-	start: "left-0",
+	start: "start-0",
 	center: "left-1/2 -translate-x-1/2",
-	end: "right-0",
+	end: "end-0",
 };
 
 const verticalAlign: Record<FloatingAlign, string> = {

@@ -1,28 +1,35 @@
 import { computed, defineSlots, inject, type Element } from "@uxfront/unframework";
-import { clickTarget } from "../lib/dom";
-import { PopoverContentIdKey, PopoverOpenKey } from "./Popover.uf.tsx";
+import { buttonClasses, type ButtonSize, type ButtonVariant } from "../button/styles";
+import { PopoverIdKey, PopoverOpenKey } from "./Popover.uf.tsx";
 
-// A wrapper rather than a <button>, so `<PopoverTrigger><Button /></PopoverTrigger>` stays valid HTML.
-export default function PopoverTrigger() {
+export interface PopoverTriggerProps {
+	/** Button's variants (default: outline). */
+	variant?: ButtonVariant;
+	/** Button's sizes: xs, sm, default, lg or xl. */
+	size?: ButtonSize;
+	disabled?: boolean;
+}
+
+// A real button styled like Button, so the expanded state is on the control that takes focus.
+export default function PopoverTrigger({ variant = "outline", size = "default", disabled = false }: PopoverTriggerProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
 	const open = inject(PopoverOpenKey, closed);
-	const contentId = inject(PopoverContentIdKey);
+	const id = inject(PopoverIdKey);
 	return (
-		<span
-			class="inline-block cursor-pointer"
+		<button
+			type="button"
+			id={id ? `${id}-trigger` : undefined}
+			class={buttonClasses(variant, size)}
 			data-popover-trigger
-			role="button"
-			tabindex="0"
+			data-slot="popover-trigger"
+			data-state={open.value ? "open" : "closed"}
+			disabled={disabled}
 			aria-haspopup="dialog"
 			aria-expanded={open.value ? "true" : "false"}
-			aria-controls={contentId}
-			onKeydown={(event) => {
-				if (event.key === "Enter" || event.key === " ") event.preventDefault();
-				if (event.key === "Enter" || event.key === " ") clickTarget(event.currentTarget);
-			}}
+			aria-controls={id ? `${id}-content` : undefined}
 		>
 			{slots.default?.()}
-		</span>
+		</button>
 	);
 }
