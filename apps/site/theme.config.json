@@ -67,7 +67,6 @@
             "components/image-compare",
             "components/kbd",
             "components/marquee",
-            "components/mockup",
             "components/table",
             "components/timeline",
             "components/tooltip",
@@ -137,7 +136,9 @@
         },
         {
           "label": "Mockup",
-          "items": []
+          "items": [
+            "components/mockup"
+          ]
         }
       ]
     }
