@@ -34,29 +34,63 @@ export function slides(content: Element | null): HTMLElement[] {
 	return Array.from(content.querySelectorAll<HTMLElement>(":scope > [data-carousel-item]"));
 }
 
-/** The slide nearest the start of the content's scroll. */
+/** How far a slide's start edge sits past the content's (the right edge, right to left), in px. */
+function startOffset(content: HTMLElement, item: HTMLElement, vertical: boolean): number {
+	const box = content.getBoundingClientRect();
+	const rect = item.getBoundingClientRect();
+	if (vertical) return rect.top - box.top;
+	return getComputedStyle(content).direction === "rtl" ? box.right - rect.right : rect.left - box.left;
+}
+
+/** The slide whose start is nearest the start of the content's scroll. Works right to left too. */
 export function visibleIndex(content: Element | null, vertical: boolean): number {
 	if (!(content instanceof HTMLElement)) return 0;
-	const items = slides(content);
-	const position = vertical ? content.scrollTop : content.scrollLeft;
 	let best = 0;
-	items.forEach((item, index) => {
-		const offset = vertical ? item.offsetTop - content.offsetTop : item.offsetLeft - content.offsetLeft;
-		const bestItem = items[best];
-		const bestOffset = bestItem ? (vertical ? bestItem.offsetTop - content.offsetTop : bestItem.offsetLeft - content.offsetLeft) : 0;
-		if (Math.abs(offset - position) < Math.abs(bestOffset - position)) best = index;
+	let bestDistance = Infinity;
+	slides(content).forEach((item, index) => {
+		const distance = Math.abs(startOffset(content, item, vertical));
+		if (distance < bestDistance) {
+			best = index;
+			bestDistance = distance;
+		}
 	});
 	return best;
 }
 
-/** Scrolls the content so slide `index` sits at its start. */
+/** Scrolls the content so slide `index` sits at its start, smoothly unless reduced motion is on. */
 export function scrollToSlide(content: Element | null, index: number, vertical: boolean): void {
 	if (!(content instanceof HTMLElement)) return;
 	const item = slides(content)[index];
 	if (!item) return;
 	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	const offset = vertical ? item.offsetTop - content.offsetTop : item.offsetLeft - content.offsetLeft;
-	content.scrollTo({ [vertical ? "top" : "left"]: offset, behavior: reduce ? "auto" : "smooth" });
+	const offset = startOffset(content, item, vertical);
+	const rtl = !vertical && getComputedStyle(content).direction === "rtl";
+	content.scrollBy({ [vertical ? "top" : "left"]: rtl ? -offset : offset, behavior: reduce ? "auto" : "smooth" });
+}
+
+/**
+ * How many slides a key moves: Left and Right (Up and Down when vertical), swapped right to left,
+ * or 0 for any other key, a key with a modifier, or one typed into a field inside a slide.
+ */
+export function slideStep(key: string, target: EventTarget | null, modified: boolean, orientation: "horizontal" | "vertical"): number {
+	if (modified) return 0;
+	if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return 0;
+	const vertical = orientation === "vertical";
+	const [back, forward] = vertical ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"];
+	if (key !== back && key !== forward) return 0;
+	const rtl = !vertical && target instanceof Element && getComputedStyle(target).direction === "rtl";
+	return (key === forward) !== rtl ? 1 : -1;
+}
+
+/** Names each slide "N of M" for screen readers, unless it has a label of its own. */
+export function labelSlides(content: Element | null): void {
+	const items = slides(content);
+	items.forEach((item, index) => {
+		if (!item.hasAttribute("aria-label") || item.dataset["carouselLabel"] !== undefined) {
+			item.setAttribute("aria-label", `${index + 1} of ${items.length}`);
+			item.dataset["carouselLabel"] = "";
+		}
+	});
 }
 
 /** The last index the carousel can scroll to, given how many slides show at once. */
@@ -73,6 +107,7 @@ export function emptyCarouselState(): {
 	canNext: boolean;
 	vertical: boolean;
 	layout: CarouselLayout;
+	rotating: boolean;
 } {
-	return { index: 0, count: 0, canPrev: false, canNext: false, vertical: false, layout: { slidesPerView: 1, spacing: 16 } };
+	return { index: 0, count: 0, canPrev: false, canNext: false, vertical: false, layout: { slidesPerView: 1, spacing: 16 }, rotating: false };
 }

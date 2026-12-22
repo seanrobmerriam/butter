@@ -8,6 +8,7 @@ export default function CarouselItem() {
 			aria-roledescription="slide"
 			class="min-w-0 shrink-0 grow-0 basis-[var(--carousel-slide)] snap-start"
 			data-carousel-item
+			data-slot="carousel-item"
 		>
 			{slots.default?.()}
 		</div>
