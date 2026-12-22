@@ -14,7 +14,7 @@ export default function Toggle({ variant = "default", size = "default", disabled
 	return (
 		<button
 			type="button"
-			data-toggle
+			data-slot="toggle"
 			data-state={pressed.value ? "on" : "off"}
 			aria-pressed={pressed.value ? "true" : "false"}
 			disabled={disabled}

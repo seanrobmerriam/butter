@@ -13,6 +13,12 @@ A `ToggleGroup` of `type="single"` allows one pressed item; `"multiple"` allows 
 
 ::example{name="toggle/group"}
 
+## Sizes
+
+`size` matches Button's heights: `xs`, `sm`, `default`, `lg` or `xl`. `default` has no border; `outline` adds one.
+
+::example{name="toggle/sizes"}
+
 A two-state button (the `pressed` model).
 
 ## Import
@@ -340,8 +346,121 @@ import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core
 
 :::
 
+## Sizes code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Toggle } from "@butterui/react";
+
+export function Example() {
+  return (
+    <>
+      <Toggle size="xs" variant="outline">Extra small</Toggle>
+      <Toggle variant="outline">Default</Toggle>
+      <Toggle size="xl" variant="outline">Extra large</Toggle>
+    </>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Toggle } from "@butterui/vue";
+</script>
+
+<template>
+  <Toggle size="xs" variant="outline">Extra small</Toggle>
+  <Toggle variant="outline">Default</Toggle>
+  <Toggle size="xl" variant="outline">Extra large</Toggle>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Toggle } from "@butterui/svelte";
+</script>
+
+<Toggle size="xs" variant="outline">Extra small</Toggle>
+<Toggle variant="outline">Default</Toggle>
+<Toggle size="xl" variant="outline">Extra large</Toggle>
+```
+
+**Solid**
+
+```tsx
+import { Toggle } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <>
+      <Toggle size="xs" variant="outline">Extra small</Toggle>
+      <Toggle variant="outline">Default</Toggle>
+      <Toggle size="xl" variant="outline">Extra large</Toggle>
+    </>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Toggle } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <>
+      <Toggle size="xs" variant="outline">Extra small</Toggle>
+      <Toggle variant="outline">Default</Toggle>
+      <Toggle size="xl" variant="outline">Extra large</Toggle>
+    </>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Toggle } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Toggle],
+  template: `
+    <uf-toggle size="xs" variant="outline">Extra small</uf-toggle>
+    <uf-toggle variant="outline">Default</uf-toggle>
+    <uf-toggle size="xl" variant="outline">Extra large</uf-toggle>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Toggle } from "@butterui/astro";
+---
+
+<Toggle size="xs" variant="outline">Extra small</Toggle>
+<Toggle variant="outline">Default</Toggle>
+<Toggle size="xl" variant="outline">Extra large</Toggle>
+```
+
+:::
+
+The Astro versions work in the browser too: a Toggle dispatches a `pressedchange` event with `{ pressed }`, and a ToggleGroup a `valuechange` event with `{ value }`.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -353,7 +472,7 @@ The Astro version renders this component's initial state as static markup and sh
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
@@ -374,7 +493,7 @@ Angular selector: `<uf-toggle>`
 | --- | --- | --- | --- |
 | `type` | `"single" \| "multiple"` | `"single"` | `single` presses at most one item; `multiple` any number. |
 | `variant` | `"default" \| "outline"` | `"default"` | The visual style. |
-| `size` | `"default" \| "sm" \| "lg"` | `"default"` | The component's size. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `defaultValue` | `string[]` | `[]` | The items pressed at first, when the `value` model isn't bound. |
@@ -397,7 +516,7 @@ Angular selector: `<uf-toggle-group>`
 | --- | --- | --- | --- |
 | `value` * | `string` | — | Identifies this item in its group's value. |
 | `variant` | `"default" \| "outline"` | — | Defaults to the group's. |
-| `size` | `"default" \| "sm" \| "lg"` | — | Defaults to the group's. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | — | Defaults to the group's. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
