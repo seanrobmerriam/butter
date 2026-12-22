@@ -28,7 +28,9 @@ export default function CommandItem({ value, keywords = [], disabled = false }: 
 				shown.value ? null : "hidden",
 			]}
 			data-command-item
+			data-slot="command-item"
 			data-value={value}
+			data-keywords={keywords.length > 0 ? JSON.stringify(keywords) : undefined}
 			data-selected={selected.value ? "true" : "false"}
 			data-disabled={disabled ? "true" : undefined}
 			role="option"

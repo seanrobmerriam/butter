@@ -6,21 +6,25 @@ import { CommandIdKey, CommandStateKey, type CommandState } from "./Command.uf.t
 
 export interface CommandInputProps {
 	placeholder?: string;
+	/** The input's accessible name (default: the placeholder). */
+	label?: string;
 }
 
-export default function CommandInput({ placeholder = "Search...", ...rest }: CommandInputProps) {
+export default function CommandInput({ placeholder = "Search...", label, ...rest }: CommandInputProps) {
 	// Attributes belong on the input, not its wrapper.
 	defineOptions({ inheritAttrs: false });
 	const empty = computed((): CommandState => ({ query: "", active: "", matches: 0 }));
 	const state = inject(CommandStateKey, empty);
 	const base = inject(CommandIdKey, "");
 	return (
-		<div class="flex items-center gap-2 border-b px-3">
+		<div class="flex items-center gap-2 border-b px-3" data-slot="command-input-wrapper">
 			<HugeIcon icon={Search01Icon} class="size-4 shrink-0 text-muted-foreground" />
 			<input
 				type="text"
 				data-command-input
+				data-slot="command-input"
 				role="combobox"
+				aria-label={label ?? placeholder}
 				aria-expanded="true"
 				aria-autocomplete="list"
 				aria-haspopup="listbox"

@@ -654,9 +654,9 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
       },
       {
         title: "Dialog",
-        description: "`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`). Listen to the Command's `select` event to act on a choice.",
+        description: "`CommandDialog` opens on its trigger or on ⌘/Ctrl + `hotkey` (default `k`; `\"\"` turns it off). The trigger is a button that takes Button's `variant` (default outline) and `size`. Listen to the Command's `select` event to act on a choice.",
         tree: h("CommandDialog", {},
-          h("CommandDialogTrigger", {}, h("Button", { variant: "outline" }, "Search…", h("Kbd", {}, "⌘K"))),
+          h("CommandDialogTrigger", {}, "Search…", h("Kbd", {}, "⌘K")),
           h("CommandDialogOverlay", {}),
           h("CommandDialogContent", {},
             h("Command", {},
@@ -671,6 +671,7 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
         ),
       },
     ],
+    extra: "The query matches each item's `value` and `keywords`, ignoring case and reading hyphens and underscores as spaces, so \"search emoji\" finds `search-emoji`. Separators hide while there's a query. `label` names CommandInput (default: its placeholder), CommandList (default \"Suggestions\") and CommandDialogContent (default \"Command palette\") for screen readers. In Astro, the Command root dispatches an `itemselect` DOM event with `{ value }` in its `detail` when an item is picked, and the CommandDialog root an `openchange` event with `{ open }`.",
   },
 
   "context-menu": {

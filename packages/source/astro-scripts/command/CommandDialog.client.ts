@@ -1,0 +1,108 @@
+// Browser behaviour for the Astro CommandDialog, which renders on the server only. Its parts can't
+// share ids or the open state through context there, so this runs the dialog as the other
+// frameworks do: a CommandDialogTrigger or Cmd/Ctrl + the hotkey opens it, picking an item, the
+// overlay or Escape closes it, Tab stays inside, focus moves in on open and back on close, and the
+// page doesn't scroll under it. Each change dispatches an `openchange` event with `{ open }`. The
+// build inlines this after every CommandDialog. It sets up each one once, and again after Astro's
+// client-side navigations.
+
+// This script is inlined once per component on the page, so the id counter lives on window.
+function nextCount(): number {
+	const shared = window as unknown as { __butteruiCount?: number };
+	return (shared.__butteruiCount = (shared.__butteruiCount ?? 0) + 1);
+}
+
+const FOCUSABLE =
+	"a[href],button:not([disabled]),input:not([disabled]):not([type='hidden']),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1']),[contenteditable='true']";
+
+function lockScroll(lock: boolean) {
+	const html = document.documentElement;
+	const locks = Math.max(0, Number(html.dataset.scrollLocks ?? "0") + (lock ? 1 : -1));
+	html.dataset.scrollLocks = String(locks);
+	html.style.overflow = locks > 0 ? "hidden" : "";
+}
+
+function setUp() {
+	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="command-dialog"]:not([data-command-dialog-ready])')) {
+		root.dataset.commandDialogReady = "";
+		const own = (selector: string) =>
+			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-command-dialog]") === root);
+		const content = own("[data-command-dialog-content]")[0];
+		if (!content) continue;
+		const triggers = own("[data-command-dialog-trigger]");
+		const overlays = own("[data-command-dialog-overlay]");
+		content.id = `butterui-command-dialog-${nextCount()}-content`;
+		for (const trigger of triggers) trigger.setAttribute("aria-controls", content.id);
+		const hotkey = (root.dataset.hotkey ?? "").toLowerCase();
+
+		let open = false;
+		let returnFocus: HTMLElement | null = null;
+		const focusable = () =>
+			[...content.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+				(el) => !el.hasAttribute("data-focus-guard") && el.getClientRects().length > 0,
+			);
+		const focusEdge = (edge: "first" | "last") => {
+			const list = focusable();
+			((edge === "first" ? list[0] : list[list.length - 1]) ?? content).focus();
+		};
+
+		function render() {
+			const state = open ? "open" : "closed";
+			for (const part of [root, content!, ...overlays, ...triggers]) part.dataset.state = state;
+			for (const trigger of triggers) trigger.setAttribute("aria-expanded", String(open));
+		}
+
+		function set(next: boolean) {
+			if (next === open) return;
+			open = next;
+			render();
+			if (open) {
+				returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+				lockScroll(true);
+				focusEdge("first");
+			} else {
+				lockScroll(false);
+				returnFocus?.focus();
+				returnFocus = null;
+			}
+			root.dispatchEvent(new CustomEvent("openchange", { bubbles: true, detail: { open } }));
+		}
+
+		root.addEventListener("click", (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			if (!target) return;
+			const ownPart = (selector: string) => {
+				const match = target.closest(selector);
+				return match && match.closest("[data-command-dialog]") === root ? match : null;
+			};
+			if (ownPart("[data-command-dialog-trigger]")) set(true);
+			else if (ownPart("[data-command-dialog-overlay]") || ownPart("[data-command-item]:not([data-disabled='true'])")) set(false);
+		});
+		root.addEventListener("keydown", (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			if (event.key === "Escape" && open && target?.closest('[aria-modal="true"]') === content) set(false);
+		});
+		document.addEventListener("keydown", (event) => {
+			if (!root.isConnected || hotkey === "" || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== hotkey) return;
+			event.preventDefault();
+			set(!open);
+		});
+		const guards = [...content.children].filter((el) => el.hasAttribute("data-focus-guard"));
+		guards[0]?.addEventListener("focus", () => focusEdge("last"));
+		guards[1]?.addEventListener("focus", () => focusEdge("first"));
+		render();
+	}
+}
+
+setUp();
+const flag = "__butteruiCommandDialog";
+if (!(flag in window)) {
+	Object.assign(window, { [flag]: true });
+	document.addEventListener("astro:page-load", setUp);
+	// A dialog left open by a client-side navigation shouldn't keep the new page from scrolling.
+	document.addEventListener("astro:before-swap", () => {
+		const html = document.documentElement;
+		delete html.dataset.scrollLocks;
+		html.style.overflow = "";
+	});
+}

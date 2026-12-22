@@ -202,12 +202,22 @@ function page(dir, component, content) {
   if (content.extra) out.push(content.extra);
 
   // A component with a script in packages/source/astro-scripts/ works in the browser in Astro too.
-  const astroScript = fs.existsSync(path.join(import.meta.dirname, "../../packages/source/astro-scripts", dir));
+  const scriptDir = path.join(import.meta.dirname, "../../packages/source/astro-scripts", dir);
+  const astroScript = fs.existsSync(scriptDir);
   if ((interactive || internalInteraction.includes(dir)) && astroScript) {
+    // Name an event the script really dispatches: it can differ from the prop (Command's `select`
+    // clashes with the native event, so the script sends `itemselect`).
+    const dispatched = fs
+      .readdirSync(scriptDir)
+      .filter((f) => f.endsWith(".client.ts"))
+      .sort()
+      .flatMap((f) => [...fs.readFileSync(path.join(scriptDir, f), "utf8").matchAll(/new CustomEvent\("([a-z]+)"/g)].map((m) => m[1]));
+    const propEvents = parts.flatMap((p) => p.events).map((ev) => eventName(ev.name));
+    const example = propEvents.find((name) => dispatched.includes(name)) ?? dispatched[0];
     out.push(
       `:::note\nThe Astro version adds a small inline script after itself, so it works in the browser with no framework island.${
-        parts.some((p) => p.events.length)
-          ? ` Its events are DOM events on the component's root element, such as \`addEventListener("${eventName(parts.flatMap((p) => p.events)[0].name)}", …)\`.`
+        parts.some((p) => p.events.length) && example
+          ? ` Its events are DOM events on the component's root element, such as \`addEventListener("${example}", …)\`.`
           : ""
       }\n:::`,
     );
