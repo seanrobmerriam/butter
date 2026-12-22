@@ -21,8 +21,8 @@ export interface TabsContext {
 	orientation: TabsOrientation;
 }
 
-export const TabsValueKey: InjectionKey<ComputedRef<string>> = Symbol("astroaccess.tabs.value");
-export const TabsContextKey: InjectionKey<ComputedRef<TabsContext | undefined>> = Symbol("astroaccess.tabs.context");
+export const TabsValueKey: InjectionKey<ComputedRef<string>> = Symbol("butterui.tabs.value");
+export const TabsContextKey: InjectionKey<ComputedRef<TabsContext | undefined>> = Symbol("butterui.tabs.context");
 
 export interface TabsProps {
 	/** The tab selected at first, when `v-model:value` isn't bound. */
@@ -35,7 +35,7 @@ export interface TabsProps {
 	syncKey?: string;
 }
 
-const scope = "[data-tabs]";
+const scope = '[data-slot="tabs"]';
 
 export default function Tabs({ defaultValue = "", orientation = "horizontal", syncKey }: TabsProps) {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -57,7 +57,7 @@ export default function Tabs({ defaultValue = "", orientation = "horizontal", sy
 	});
 
 	function onClick(event: MouseEvent) {
-		const trigger = ownTarget(event.target, event.currentTarget, "[data-tabs-trigger]", scope);
+		const trigger = ownTarget(event.target, event.currentTarget, '[data-slot="tabs-trigger"]', scope);
 		const next = trigger?.dataset["value"];
 		if (next !== undefined && !trigger?.hasAttribute("disabled")) value.value = next;
 	}
@@ -65,9 +65,11 @@ export default function Tabs({ defaultValue = "", orientation = "horizontal", sy
 	return (
 		<div
 			role="presentation"
-			class={["w-full", orientation === "vertical" ? "grid grid-cols-1 lg:grid-cols-2 gap-4" : null]}
-			data-tabs
+			class={["w-full", orientation === "vertical" ? "flex items-start gap-4" : "flex flex-col gap-2"]}
+			data-slot="tabs"
 			data-orientation={orientation}
+			data-value={selected.value}
+			data-sync-key={syncKey}
 			onClick={(event) => onClick(event)}
 		>
 			{slots.default?.()}

@@ -3,7 +3,23 @@ title: Tabs
 description: "Switches between panels of content, one visible at a time."
 ---
 
+## Usage
+
+Pair each `TabsTrigger` with a `TabsContent` of the same `value`. Left and Right move between tabs and select them, Home and End jump to the ends. Set `syncKey` to keep the selected tab in a URL search parameter, so it survives reloads and can be shared.
+
 ::example{name="tabs/usage"}
+
+## Line
+
+`variant="line"` on `TabsList` underlines the selected tab instead of raising it.
+
+::example{name="tabs/line"}
+
+## Vertical
+
+With `orientation="vertical"` the list sits beside the panels, and Up and Down move between tabs.
+
+::example{name="tabs/vertical"}
 
 ## Import
 
@@ -53,7 +69,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/astro";
 
 :::
 
-## Code
+## Usage code
 
 :::frameworks
 
@@ -207,8 +223,316 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/astro";
 
 :::
 
+## Line code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList variant="line">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="activity">Activity</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">A summary of the project.</TabsContent>
+      <TabsContent value="activity">Recent changes and comments.</TabsContent>
+      <TabsContent value="settings">Names, members and permissions.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/vue";
+</script>
+
+<template>
+  <Tabs defaultValue="overview">
+    <TabsList variant="line">
+      <TabsTrigger value="overview">Overview</TabsTrigger>
+      <TabsTrigger value="activity">Activity</TabsTrigger>
+      <TabsTrigger value="settings">Settings</TabsTrigger>
+    </TabsList>
+    <TabsContent value="overview">A summary of the project.</TabsContent>
+    <TabsContent value="activity">Recent changes and comments.</TabsContent>
+    <TabsContent value="settings">Names, members and permissions.</TabsContent>
+  </Tabs>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/svelte";
+</script>
+
+<Tabs defaultValue="overview">
+  <TabsList variant="line">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+    <TabsTrigger value="settings">Settings</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">A summary of the project.</TabsContent>
+  <TabsContent value="activity">Recent changes and comments.</TabsContent>
+  <TabsContent value="settings">Names, members and permissions.</TabsContent>
+</Tabs>
+```
+
+**Solid**
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList variant="line">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="activity">Activity</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">A summary of the project.</TabsContent>
+      <TabsContent value="activity">Recent changes and comments.</TabsContent>
+      <TabsContent value="settings">Names, members and permissions.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList variant="line">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="activity">Activity</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">A summary of the project.</TabsContent>
+      <TabsContent value="activity">Recent changes and comments.</TabsContent>
+      <TabsContent value="settings">Names, members and permissions.</TabsContent>
+    </Tabs>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Tabs, TabsContent, TabsList, TabsTrigger],
+  template: `
+    <uf-tabs defaultValue="overview">
+      <uf-tabs-list variant="line">
+        <uf-tabs-trigger value="overview">Overview</uf-tabs-trigger>
+        <uf-tabs-trigger value="activity">Activity</uf-tabs-trigger>
+        <uf-tabs-trigger value="settings">Settings</uf-tabs-trigger>
+      </uf-tabs-list>
+      <uf-tabs-content value="overview">A summary of the project.</uf-tabs-content>
+      <uf-tabs-content value="activity">Recent changes and comments.</uf-tabs-content>
+      <uf-tabs-content value="settings">Names, members and permissions.</uf-tabs-content>
+    </uf-tabs>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/astro";
+---
+
+<Tabs defaultValue="overview">
+  <TabsList variant="line">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+    <TabsTrigger value="settings">Settings</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">A summary of the project.</TabsContent>
+  <TabsContent value="activity">Recent changes and comments.</TabsContent>
+  <TabsContent value="settings">Names, members and permissions.</TabsContent>
+</Tabs>
+```
+
+:::
+
+## Vertical code
+
+:::frameworks
+
+**React**
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/react";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="general" orientation="vertical">
+      <TabsList>
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="security">Security</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
+      </TabsList>
+      <TabsContent value="general">Language, time zone and theme.</TabsContent>
+      <TabsContent value="security">Password and two-step sign-in.</TabsContent>
+      <TabsContent value="notifications">Email and push alerts.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/vue";
+</script>
+
+<template>
+  <Tabs defaultValue="general" orientation="vertical">
+    <TabsList>
+      <TabsTrigger value="general">General</TabsTrigger>
+      <TabsTrigger value="security">Security</TabsTrigger>
+      <TabsTrigger value="notifications">Notifications</TabsTrigger>
+    </TabsList>
+    <TabsContent value="general">Language, time zone and theme.</TabsContent>
+    <TabsContent value="security">Password and two-step sign-in.</TabsContent>
+    <TabsContent value="notifications">Email and push alerts.</TabsContent>
+  </Tabs>
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/svelte";
+</script>
+
+<Tabs defaultValue="general" orientation="vertical">
+  <TabsList>
+    <TabsTrigger value="general">General</TabsTrigger>
+    <TabsTrigger value="security">Security</TabsTrigger>
+    <TabsTrigger value="notifications">Notifications</TabsTrigger>
+  </TabsList>
+  <TabsContent value="general">Language, time zone and theme.</TabsContent>
+  <TabsContent value="security">Password and two-step sign-in.</TabsContent>
+  <TabsContent value="notifications">Email and push alerts.</TabsContent>
+</Tabs>
+```
+
+**Solid**
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/solid";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="general" orientation="vertical">
+      <TabsList>
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="security">Security</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
+      </TabsList>
+      <TabsContent value="general">Language, time zone and theme.</TabsContent>
+      <TabsContent value="security">Password and two-step sign-in.</TabsContent>
+      <TabsContent value="notifications">Email and push alerts.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+**Qwik**
+
+```tsx
+import { component$ } from "@qwik.dev/core";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/qwik";
+
+export const Example = component$(() => {
+  return (
+    <Tabs defaultValue="general" orientation="vertical">
+      <TabsList>
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="security">Security</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
+      </TabsList>
+      <TabsContent value="general">Language, time zone and theme.</TabsContent>
+      <TabsContent value="security">Password and two-step sign-in.</TabsContent>
+      <TabsContent value="notifications">Email and push alerts.</TabsContent>
+    </Tabs>
+  );
+});
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/angular";
+
+@Component({
+  selector: "app-example",
+  imports: [Tabs, TabsContent, TabsList, TabsTrigger],
+  template: `
+    <uf-tabs defaultValue="general" orientation="vertical">
+      <uf-tabs-list>
+        <uf-tabs-trigger value="general">General</uf-tabs-trigger>
+        <uf-tabs-trigger value="security">Security</uf-tabs-trigger>
+        <uf-tabs-trigger value="notifications">Notifications</uf-tabs-trigger>
+      </uf-tabs-list>
+      <uf-tabs-content value="general">Language, time zone and theme.</uf-tabs-content>
+      <uf-tabs-content value="security">Password and two-step sign-in.</uf-tabs-content>
+      <uf-tabs-content value="notifications">Email and push alerts.</uf-tabs-content>
+    </uf-tabs>
+  `,
+})
+export class Example {}
+```
+
+**Astro**
+
+```astro
+---
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/astro";
+---
+
+<Tabs defaultValue="general" orientation="vertical">
+  <TabsList>
+    <TabsTrigger value="general">General</TabsTrigger>
+    <TabsTrigger value="security">Security</TabsTrigger>
+    <TabsTrigger value="notifications">Notifications</TabsTrigger>
+  </TabsList>
+  <TabsContent value="general">Language, time zone and theme.</TabsContent>
+  <TabsContent value="security">Password and two-step sign-in.</TabsContent>
+  <TabsContent value="notifications">Email and push alerts.</TabsContent>
+</Tabs>
+```
+
+:::
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -246,6 +570,12 @@ Angular selector: `<uf-tabs>`
 Angular selector: `<uf-tabs-content>`
 
 ### TabsList
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "line"` | `"default"` | `default` sets the tabs in a muted pill; `line` underlines the selected tab. |
 
 Angular selector: `<uf-tabs-list>`
 

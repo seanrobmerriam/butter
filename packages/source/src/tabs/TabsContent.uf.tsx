@@ -19,13 +19,10 @@ export default function TabsContent({ value }: TabsContentProps) {
 			id={tabs.value ? tabId(tabs.value.idBase, "panel", value) : undefined}
 			aria-labelledby={tabs.value ? tabId(tabs.value.idBase, "trigger", value) : undefined}
 			tabindex="0"
-			data-tabs-content
+			data-slot="tabs-content"
 			data-value={value}
 			data-state={active.value ? "active" : "inactive"}
-			class={[
-				"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-				active.value ? null : "hidden",
-			]}
+			class="flex-1 rounded-md text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=inactive]:hidden"
 		>
 			{slots.default?.()}
 		</div>
