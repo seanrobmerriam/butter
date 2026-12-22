@@ -15,6 +15,8 @@ function nextCount(): number {
 function setUp() {
 	for (const field of document.querySelectorAll<HTMLElement>('[data-slot="field"]:not([data-field-ready])')) {
 		if (stillParsing(field)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (field.closest("astro-island")) continue;
 		field.dataset.fieldReady = "";
 		const base = `butterui-field-${nextCount()}`;
 		const description = field.querySelector<HTMLElement>('[data-slot="field-description"]');

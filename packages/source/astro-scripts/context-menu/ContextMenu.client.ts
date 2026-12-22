@@ -14,6 +14,8 @@ const SCOPE = "[data-context-menu]";
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="context-menu"]:not([data-context-menu-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.contextMenuReady = "";
 		const trigger = ownParts(root, "[data-context-menu-trigger]", SCOPE)[0];
 		const content = ownParts(root, "[data-menu-content]", SCOPE)[0];

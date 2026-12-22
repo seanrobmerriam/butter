@@ -35,6 +35,8 @@ function icon(): SVGSVGElement {
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="tags-input"]:not([data-tags-input-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.tagsInputReady = "";
 		const field = root.querySelector<HTMLInputElement>('[data-slot="tags-input-field"]');
 		if (!field || field.disabled) continue;

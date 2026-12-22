@@ -48,6 +48,8 @@ function parts<T extends Element>(root: HTMLElement, slot: string): T[] {
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="file-upload"]:not([data-file-upload-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.fileUploadReady = "";
 		const disabled = root.dataset.disabled === "true";
 		const multiple = root.dataset.multiple === "true";

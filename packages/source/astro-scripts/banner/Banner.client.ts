@@ -8,6 +8,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const banner of document.querySelectorAll<HTMLElement>("[data-banner]:not([data-banner-ready])")) {
 		if (stillParsing(banner)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (banner.closest("astro-island")) continue;
 		banner.dataset.bannerReady = "";
 		const key = banner.dataset.bannerKey;
 		if (key) banner.classList.toggle("hidden", isDismissed(key));

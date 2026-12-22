@@ -25,6 +25,8 @@ const SCOPE = "[data-dropdown]";
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="dropdown-menu"]:not([data-dropdown-menu-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.dropdownMenuReady = "";
 		const trigger = ownParts(root, "[data-menu-trigger]", SCOPE)[0];
 		const content = ownParts(root, "[data-menu-content]", SCOPE)[0];

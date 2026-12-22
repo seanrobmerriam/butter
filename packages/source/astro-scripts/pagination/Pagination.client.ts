@@ -46,6 +46,8 @@ function ellipsisItem(size: string): HTMLLIElement {
 function setUp() {
 	for (const nav of document.querySelectorAll<HTMLElement>("nav[data-slot=pagination]:not([data-pagination-ready])")) {
 		if (stillParsing(nav)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (nav.closest("astro-island")) continue;
 		nav.dataset.paginationReady = "";
 		const list = nav.querySelector("ul");
 		const pageButton = nav.querySelector<HTMLButtonElement>("button[data-slot=pagination-link]");

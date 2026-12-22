@@ -14,6 +14,8 @@ function nextCount(): number {
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="collapsible"]:not([data-collapsible-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.collapsibleReady = "";
 		const own = <T extends HTMLElement>(slot: string) =>
 			[...root.querySelectorAll<T>(`[data-slot="${slot}"]`)].filter((part) => part.closest('[data-slot="collapsible"]') === root);

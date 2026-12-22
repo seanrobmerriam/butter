@@ -7,6 +7,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-slot="toggle"]:not([data-toggle-ready])')) {
 		if (stillParsing(button)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (button.closest("astro-island")) continue;
 		button.dataset.toggleReady = "";
 		button.addEventListener("click", () => {
 			const pressed = button.getAttribute("aria-pressed") !== "true";

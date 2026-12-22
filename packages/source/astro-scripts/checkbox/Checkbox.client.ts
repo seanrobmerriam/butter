@@ -6,6 +6,8 @@ import { stillParsing } from "../shared/parsing";
 function setUp() {
 	for (const input of document.querySelectorAll<HTMLInputElement>("input[data-indeterminate]:not([data-checkbox-ready])")) {
 		if (stillParsing(input)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (input.closest("astro-island")) continue;
 		input.dataset.checkboxReady = "";
 		input.indeterminate = true;
 	}

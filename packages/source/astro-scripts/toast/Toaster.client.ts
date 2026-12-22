@@ -61,6 +61,8 @@ interface Live {
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="toaster"]:not([data-toaster-ready])')) {
 		if (stillParsing(root)) continue;
+		// Inside an island it belongs to that island's framework, which runs it.
+		if (root.closest("astro-island")) continue;
 		root.dataset.toasterReady = "";
 		installToastGlobal();
 		const max = Number(root.dataset.max ?? 5);
