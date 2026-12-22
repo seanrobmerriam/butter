@@ -13,7 +13,7 @@ Butter UI ships the same Tailwind CSS 4 components for seven frameworks. Names a
 1. Find the framework: look for `@butterui/<framework>` in the app's `package.json`. If there's none, set it up first: https://butterui.cc/docs/installation.md (or the `butterui-setup` skill). In an Astro project that also has `@butterui/react` or `@butterui/vue`, follow the package the file you're editing imports from.
 2. Read `references/<framework>.md` once (`references/react.md`, `references/vue.md`, …). It shows how to write models, events and slots in that framework.
 3. Pick components from `references/components.md`, which lists each one by purpose with everything it exports. Check it before building a control by hand.
-4. Read the page of each component you use: `https://butterui.cc/<framework>/components/<name>.md`, for example https://butterui.cc/react/components/dialog.md. It has examples and the API in that framework only.
+4. Read the page of each component you use: `https://butterui.cc/<framework>/components/<name>.md`, for example https://butterui.cc/react/components/dialog.md. It has examples and the API in that framework only. If the `butterui` MCP server is connected, call its `get_component` tool instead: it returns the same page for the server's version.
 
 The pages describe the latest source. If the installed version is older, or you're offline, read the installed component in `node_modules/@butterui/<framework>/dist/<name>/` (for Angular, `dist/types/`). Where they disagree, the installed version is right. Don't guess a prop from another library: Butter UI isn't shadcn/ui or Radix, and has no `asChild`.
 
