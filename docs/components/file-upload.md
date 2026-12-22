@@ -452,7 +452,7 @@ import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } fro
 :::
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("reject", …)`.
 :::
 
 ## API reference
@@ -513,6 +513,6 @@ Angular selector: `<uf-file-upload-preview>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
-| `size` | `"default" \| "sm" \| "lg" \| "xs" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 
 Angular selector: `<uf-file-upload-trigger>`
