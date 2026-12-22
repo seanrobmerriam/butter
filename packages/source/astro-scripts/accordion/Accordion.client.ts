@@ -5,6 +5,7 @@
 // change dispatches a `valuechange` event with `{ value }`. The build inlines this after every
 // Accordion. It sets up each one once, and again after Astro's client-side navigations.
 import { ownTriggers, toggleItem, triggerForKey } from "../../src/accordion/items";
+import { stillParsing } from "../shared/parsing";
 
 // This script is inlined once per component on the page, so the id counter lives on window.
 function nextCount(): number {
@@ -14,6 +15,7 @@ function nextCount(): number {
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="accordion"]:not([data-accordion-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.accordionReady = "";
 		const type = root.dataset.type === "multiple" ? "multiple" : "single";
 		const allDisabled = root.dataset.disabled === "true";

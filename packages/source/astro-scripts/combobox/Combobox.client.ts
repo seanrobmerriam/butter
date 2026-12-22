@@ -3,9 +3,11 @@
 // hidden input, the trigger's label and the check, and closes the popover, and the clear button
 // empties it. Each change dispatches a `valuechange` event with `{ value }`. The build inlines this
 // after every Combobox. It sets up each one once, and again after Astro's client-side navigations.
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="combobox"]:not([data-combobox-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.comboboxReady = "";
 		const own = (selector: string) =>
 			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-combobox]") === root);

@@ -6,9 +6,11 @@
 // order. Each change dispatches an `openchange` event with `{ open }`. The build inlines this after
 // every Sidebar. It sets up each one once, and again after Astro's client-side navigations.
 import { findSidebar, isMobileViewport, readSidebarState, SIDEBAR_TOGGLE, syncTriggers, writeSidebarState } from "../../src/sidebar/toggle";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const panel of document.querySelectorAll<HTMLElement>('[data-slot="sidebar"]:not([data-sidebar-ready])')) {
+		if (stillParsing(panel)) continue;
 		// A sidebar inside an island belongs to that island's framework, which runs it.
 		if (panel.closest("astro-island")) continue;
 		panel.dataset.sidebarReady = "";

@@ -4,11 +4,13 @@
 // typing. The build inlines this after every NumberInput. It sets up each one once, and again after
 // Astro's client-side navigations.
 import { atLimit, stepValue } from "../../src/number-input/step";
+import { stillParsing } from "../shared/parsing";
 
 const optional = (text: string | undefined) => (text === undefined || text === "" ? undefined : Number(text));
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="number-input"]:not([data-number-input-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.numberInputReady = "";
 		const field = root.querySelector<HTMLInputElement>('[data-slot="number-input-field"]');
 		const decrement = root.querySelector<HTMLButtonElement>('[data-slot="number-input-decrement"]');

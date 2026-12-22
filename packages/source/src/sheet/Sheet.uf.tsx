@@ -79,6 +79,8 @@ export default function Sheet({ duration = 500, defaultOpen = false }: SheetProp
 	);
 	onMounted(() => {
 		if (isOpen.value) {
+			// Opened from the start: focus goes back to whatever had it before, as when it opens later.
+			returnFocus.value = activeElement();
 			lockScroll();
 			focusFirst(ownPart(root.value, "[data-sheet-content]", scope));
 		}

@@ -2,8 +2,11 @@
 // aria-pressed and the state it's styled by, then dispatches a `pressedchange` event on it with
 // `{ pressed }`. The build inlines this after every Toggle. It sets up each one once, and again
 // after Astro's client-side navigations.
+import { stillParsing } from "../shared/parsing";
+
 function setUp() {
 	for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-slot="toggle"]:not([data-toggle-ready])')) {
+		if (stillParsing(button)) continue;
 		button.dataset.toggleReady = "";
 		button.addEventListener("click", () => {
 			const pressed = button.getAttribute("aria-pressed") !== "true";

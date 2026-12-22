@@ -6,6 +6,7 @@
 import { MoreHorizontalIcon } from "../../src/icon/icons";
 import { iconNodes } from "../../src/icon/icon-nodes";
 import { ellipsisSizes, pageItems } from "../../src/pagination/pages";
+import { stillParsing } from "../shared/parsing";
 
 const svgNs = "http://www.w3.org/2000/svg";
 
@@ -44,6 +45,7 @@ function ellipsisItem(size: string): HTMLLIElement {
 
 function setUp() {
 	for (const nav of document.querySelectorAll<HTMLElement>("nav[data-slot=pagination]:not([data-pagination-ready])")) {
+		if (stillParsing(nav)) continue;
 		nav.dataset.paginationReady = "";
 		const list = nav.querySelector("ul");
 		const pageButton = nav.querySelector<HTMLButtonElement>("button[data-slot=pagination-link]");

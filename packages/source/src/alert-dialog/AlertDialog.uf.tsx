@@ -81,6 +81,8 @@ export default function AlertDialog({ defaultOpen = false }: AlertDialogProps) {
 	);
 	onMounted(() => {
 		if (isOpen.value) {
+			// Opened from the start: focus goes back to whatever had it before, as when it opens later.
+			returnFocus.value = activeElement();
 			lockScroll();
 			focusInitial();
 		}

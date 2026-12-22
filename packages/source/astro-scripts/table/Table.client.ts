@@ -6,11 +6,13 @@
 // inlines this after every Table. It sets up each table once, and again after Astro's client-side
 // navigations.
 import { compareCells } from "../../src/table/sort";
+import { stillParsing } from "../shared/parsing";
 
 type Direction = "ascending" | "descending";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>("[data-table]:not([data-table-ready])")) {
+		if (stillParsing(root)) continue;
 		root.dataset.tableReady = "";
 		const table = root.querySelector("table");
 		const body = table?.tBodies[0];

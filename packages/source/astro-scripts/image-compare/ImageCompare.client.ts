@@ -3,9 +3,11 @@
 // dispatches a `positionchange` event with `{ position }`, 0–100. The build inlines this after
 // every ImageCompare. It sets up each one once, and again after Astro's client-side navigations.
 import { comparePosition, compareStep } from "../../src/image-compare/compare";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="image-compare"]:not([data-image-compare-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.imageCompareReady = "";
 		const handle = root.querySelector<HTMLElement>("[data-image-compare-handle]");
 		let position = Number(handle?.getAttribute("aria-valuenow") ?? "50");

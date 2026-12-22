@@ -1,8 +1,11 @@
 // Browser behaviour for the Astro AvatarGroup, which renders on the server only: with a `max`, it
 // adds the "+N" for the avatars past it, as the other frameworks' AvatarGroup does once mounted.
 // Inlined after every AvatarGroup by the build. The stylesheet already hides the extra avatars.
+import { stillParsing } from "../shared/parsing";
+
 function setUp() {
 	for (const group of document.querySelectorAll<HTMLElement>("[data-avatar-group][data-max]:not([data-avatar-ready])")) {
+		if (stillParsing(group)) continue;
 		group.dataset.avatarReady = "";
 		const max = Number(group.dataset.max);
 		const count = group.querySelectorAll(":scope > :not([data-avatar-overflow])").length;

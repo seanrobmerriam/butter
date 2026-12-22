@@ -3,9 +3,11 @@
 // The build inlines this after every Banner, so it runs as soon as the banner is parsed, before the
 // page paints. It sets up each banner once, and again after Astro's client-side navigations.
 import { isDismissed, rememberDismissed } from "../../src/banner/dismissal";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const banner of document.querySelectorAll<HTMLElement>("[data-banner]:not([data-banner-ready])")) {
+		if (stillParsing(banner)) continue;
 		banner.dataset.bannerReady = "";
 		const key = banner.dataset.bannerKey;
 		if (key) banner.classList.toggle("hidden", isDismissed(key));

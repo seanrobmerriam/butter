@@ -7,11 +7,13 @@
 // every ContextMenu. It sets up each one once, and again after Astro's client-side navigations.
 import { contextMenuPoint, fitInViewport } from "../../src/lib/menu";
 import { closeSubmenus, closesMenu, focusFirstItem, inSubmenu, ownParts, setState, wireChoices, wireLevel, wireSubmenus } from "../shared/menu";
+import { stillParsing } from "../shared/parsing";
 
 const SCOPE = "[data-context-menu]";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="context-menu"]:not([data-context-menu-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.contextMenuReady = "";
 		const trigger = ownParts(root, "[data-context-menu-trigger]", SCOPE)[0];
 		const content = ownParts(root, "[data-menu-content]", SCOPE)[0];

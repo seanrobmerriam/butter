@@ -5,9 +5,11 @@
 // `{ value }`. The build inlines this after every Slider. It sets up each one once, and again after
 // Astro's client-side navigations.
 import { SLIDER_KEYS, closestIndex, isRtl, keyValue, percentOf, pointerPercent, valueAt } from "../../src/slider/track";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="slider"]:not([data-slider-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.sliderReady = "";
 		if (root.dataset.disabled === "true") continue;
 		const track = root.querySelector<HTMLElement>('[data-slot="slider-track"]');

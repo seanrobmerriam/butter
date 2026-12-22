@@ -7,6 +7,7 @@
 import { Cancel01Icon } from "../../src/icon/icons";
 import { iconNodes } from "../../src/icon/icon-nodes";
 import { addTags, removeClasses, tagClasses } from "../../src/tags-input/tags";
+import { stillParsing } from "../shared/parsing";
 
 const svgNs = "http://www.w3.org/2000/svg";
 
@@ -33,6 +34,7 @@ function icon(): SVGSVGElement {
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="tags-input"]:not([data-tags-input-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.tagsInputReady = "";
 		const field = root.querySelector<HTMLInputElement>('[data-slot="tags-input-field"]');
 		if (!field || field.disabled) continue;
