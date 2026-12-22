@@ -2,6 +2,9 @@ import { computed, defineSlots, inject, useTemplateRef, type Element } from "@ux
 import { focusEdge } from "../lib/dom";
 import { AlertDialogIdsKey, AlertDialogOpenKey } from "./AlertDialog.uf.tsx";
 
+const contentClasses =
+	"fixed left-1/2 top-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border bg-background shadow-lg focus:outline-none data-[state=closed]:hidden";
+
 export default function AlertDialogContent() {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
@@ -24,11 +27,9 @@ export default function AlertDialogContent() {
 			aria-describedby={ids?.description}
 			tabindex="-1"
 			data-alert-dialog-content
+			data-slot="alert-dialog-content"
 			data-state={open.value ? "open" : "closed"}
-			class={[
-				"fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 border bg-background shadow-lg rounded-lg text-balance focus:outline-none",
-				open.value ? "grid" : "hidden",
-			]}
+			class={contentClasses}
 		>
 			<span tabindex="0" aria-hidden="true" data-focus-guard onFocus={() => wrapTo("last")} />
 			{slots.default?.()}

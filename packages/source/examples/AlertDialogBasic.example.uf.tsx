@@ -8,7 +8,6 @@ import AlertDialogHeader from "../src/alert-dialog/AlertDialogHeader.uf.tsx";
 import AlertDialogOverlay from "../src/alert-dialog/AlertDialogOverlay.uf.tsx";
 import AlertDialogTitle from "../src/alert-dialog/AlertDialogTitle.uf.tsx";
 import AlertDialogTrigger from "../src/alert-dialog/AlertDialogTrigger.uf.tsx";
-import Button from "../src/button/Button.uf.tsx";
 
 /**
  * A confirmation that only its buttons or Escape close.
@@ -17,9 +16,7 @@ import Button from "../src/button/Button.uf.tsx";
 export default function AlertDialogBasic() {
 	return (
 		<AlertDialog>
-			<AlertDialogTrigger>
-				<Button variant="destructive">Delete account</Button>
-			</AlertDialogTrigger>
+			<AlertDialogTrigger variant="destructive">Delete account</AlertDialogTrigger>
 			<AlertDialogOverlay />
 			<AlertDialogContent>
 				<AlertDialogHeader>
