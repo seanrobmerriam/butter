@@ -23,7 +23,6 @@ Every component by purpose, with everything it exports. The page for one is `htt
 - Image Compare (`image-compare`): Compares two images with a draggable divider. Exports: `ImageCompare`.
 - Kbd (`kbd`): Displays a keyboard key or shortcut. Exports: `Kbd`, `KbdGroup`.
 - Marquee (`marquee`): Scrolls its content horizontally in a continuous loop. Exports: `Marquee`.
-- Mockup (`mockup`): Frames for showing a screenshot or demo inside a browser window, a phone, a tablet or a monitor, and a placeholder payment card. Exports: `BrowserMockup`, `ComputerMockup`, `CreditCardMockup`, `IPadMockup`, `PhoneMockup`.
 - Table (`table`): A data table rendered from column and row data, with optional sorting. Exports: `Table`.
 - Timeline (`timeline`): A vertical list of events in time order. Exports: `Timeline`, `TimelineDescription`, `TimelineTime`, `TimelineTitle`.
 - Tooltip (`tooltip`): A short label that appears while the pointer or focus is on an element. Exports: `Tooltip`, `TooltipContent`, `TooltipTrigger`.
@@ -81,3 +80,7 @@ Every component by purpose, with everything it exports. The page for one is `htt
 - Collapsible (`collapsible`): Shows and hides a single region of content. Exports: `Collapsible`, `CollapsibleContent`, `CollapsibleTrigger`.
 - Scroll Area (`scroll-area`): A scrollable region with thin, styled scrollbars. Exports: `ScrollArea`.
 - Separator (`separator`): A thin line that separates content, horizontally or vertically. Exports: `Separator`.
+
+## Mockup
+
+- Mockup (`mockup`): Frames for showing a screenshot or demo inside a browser window, a phone, a tablet or a monitor, and a placeholder payment card. Exports: `BrowserMockup`, `ComputerMockup`, `CreditCardMockup`, `IPadMockup`, `PhoneMockup`.
