@@ -5,6 +5,7 @@
 // Enter or a click picks the highlighted item, which dispatches an `itemselect` event with
 // `{ value }`. The build inlines this after every Command. It sets up each one once, and again
 // after Astro's client-side navigations.
+import { stillParsing } from "../shared/parsing";
 
 // This script is inlined once per component on the page, so the id counter lives on window.
 function nextCount(): number {
@@ -25,6 +26,7 @@ function keywords(item: HTMLElement): string[] {
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="command"]:not([data-command-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.commandReady = "";
 		const own = (selector: string) =>
 			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-command]") === root);

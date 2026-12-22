@@ -3,8 +3,11 @@
 // name, checks the one matching its value, and disables them with the group, as the other
 // frameworks do. The build inlines this after every RadioGroup. It sets up each group once, and
 // again after Astro's client-side navigations.
+import { stillParsing } from "../shared/parsing";
+
 function setUp() {
 	for (const group of document.querySelectorAll<HTMLElement>('[data-slot="radio-group"]:not([data-radio-group-ready])')) {
+		if (stillParsing(group)) continue;
 		group.dataset.radioGroupReady = "";
 		const name = group.dataset.name ?? "";
 		const value = group.dataset.value ?? "";

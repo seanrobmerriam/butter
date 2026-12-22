@@ -5,9 +5,11 @@
 // `expandedchange` event with `{ expanded }`. The build inlines this after every Tree. It sets up
 // each one once, and again after Astro's client-side navigations.
 import { firstChildItem, focusItem, itemHasChildren, itemId, itemOf, parentItem, treeAction, treeKey } from "../../src/tree/nodes";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="tree"]:not([data-tree-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.treeReady = "";
 		let expanded: string[] = [];
 		try {

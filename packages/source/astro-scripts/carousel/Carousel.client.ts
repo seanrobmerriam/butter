@@ -17,9 +17,11 @@ import {
 	type CarouselBreakpointEntry,
 } from "../../src/carousel/scroll";
 import { dotClasses } from "../../src/carousel/styles";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="carousel"]:not([data-carousel-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.carouselReady = "";
 		const own = (selector: string) =>
 			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-carousel]") === root);

@@ -4,6 +4,7 @@
 // frameworks do. The build inlines this after every Field. It sets up each Field once, and again
 // after Astro's client-side navigations.
 import { wireFieldControl } from "../../src/field/field-control";
+import { stillParsing } from "../shared/parsing";
 
 // This script is inlined once per component on the page, so the id counter lives on window.
 function nextCount(): number {
@@ -13,6 +14,7 @@ function nextCount(): number {
 
 function setUp() {
 	for (const field of document.querySelectorAll<HTMLElement>('[data-slot="field"]:not([data-field-ready])')) {
+		if (stillParsing(field)) continue;
 		field.dataset.fieldReady = "";
 		const base = `butterui-field-${nextCount()}`;
 		const description = field.querySelector<HTMLElement>('[data-slot="field-description"]');

@@ -73,6 +73,8 @@ export default function Dialog({ defaultOpen = false }: DialogProps) {
 	);
 	onMounted(() => {
 		if (isOpen.value) {
+			// Opened from the start: focus goes back to whatever had it before, as when it opens later.
+			returnFocus.value = activeElement();
 			lockScroll();
 			focusFirst(ownPart(root.value, "[data-dialog-content]", scope));
 		}

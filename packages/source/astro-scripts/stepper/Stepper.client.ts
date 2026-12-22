@@ -5,9 +5,11 @@
 // with `{ step }`. The build inlines this after every Stepper. It sets up each one once, and again
 // after Astro's client-side navigations.
 import { isLocked, stepLabel, stepState } from "../../src/stepper/steps";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="stepper"]:not([data-stepper-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.stepperReady = "";
 		const own = (slot: string) =>
 			[...root.querySelectorAll<HTMLElement>(`[data-slot="${slot}"]`)].filter((part) => part.closest('[data-slot="stepper"]') === root);

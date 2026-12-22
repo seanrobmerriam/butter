@@ -8,6 +8,8 @@
 // The build inlines this after every NavigationMenu. It sets up each one once, and again after
 // Astro's client-side navigations.
 // This script is inlined once per component on the page, so the id counter lives on window.
+import { stillParsing } from "../shared/parsing";
+
 function nextCount(): number {
 	const shared = window as unknown as { __butteruiCount?: number };
 	return (shared.__butteruiCount = (shared.__butteruiCount ?? 0) + 1);
@@ -17,6 +19,7 @@ const CLOSE_DELAY = 150;
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="navigation-menu"]:not([data-navigation-menu-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.navigationMenuReady = "";
 		const mine = (element: Element) => element.closest("[data-navigation-menu]") === root;
 		const items = [...root.querySelectorAll<HTMLElement>("[data-navigation-menu-item]")].filter(mine);

@@ -5,6 +5,7 @@
 // open and back on close, and the page doesn't scroll under it. Each change dispatches an
 // `openchange` event with `{ open }`. The build inlines this after every AlertDialog. It sets up
 // each one once, and again after Astro's client-side navigations.
+import { stillParsing } from "../shared/parsing";
 
 // This script is inlined once per component on the page, so the id counter lives on window.
 function nextCount(): number {
@@ -24,6 +25,7 @@ function lockScroll(lock: boolean) {
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="alert-dialog"]:not([data-alert-dialog-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.alertDialogReady = "";
 		const own = (selector: string) =>
 			[...root.querySelectorAll<HTMLElement>(selector)].filter((part) => part.closest("[data-alert-dialog]") === root);
