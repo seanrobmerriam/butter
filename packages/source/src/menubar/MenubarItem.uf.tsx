@@ -23,8 +23,9 @@ export default function MenubarItem({ href, disabled = false, destructive = fals
 			role="menuitem"
 			tabindex="-1"
 			data-menu-item
+			data-slot="menubar-item"
 			data-disabled={disabled ? "" : undefined}
-			class={[itemBase, destructive ? destructiveItem : null, inset ? "pl-8" : null]}
+			class={[itemBase, destructive ? destructiveItem : null, inset ? "ps-8" : null]}
 		>
 			{slots.default?.()}
 		</component>

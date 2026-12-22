@@ -12,18 +12,19 @@ import {
 	type InjectionKey,
 } from "@uxfront/unframework";
 import { ownTarget } from "../lib/dom";
-import { closesMenu, focusFirstItem, inSubmenu } from "../lib/menu";
-import { adjacentMenu, menuContent, menuTrigger, stepMegaItem, within } from "./menubar-nav";
+import { closesMenu, focusFirstItem, inSubmenu, isRtl } from "../lib/menu";
+import { adjacentMenu, menuContent, menuTrigger, rovingTriggers, stepMegaItem, within } from "./menubar-nav";
 
 /** The open menu's id, or `null`. */
-export const MenubarActiveKey: InjectionKey<ComputedRef<string | null>> = Symbol("astroaccess.menubar.active");
+export const MenubarActiveKey: InjectionKey<ComputedRef<string | null>> = Symbol("butterui.menubar.active");
 
 const scope = "[data-menubar]";
 
 /**
  * A row of menus. A trigger's click opens its menu; while one is open, pointing at or focusing
- * another trigger switches to it. Left and Right move between menus, Up and Down between items,
- * and choosing an item, Escape or a click outside closes the menu.
+ * another trigger switches to it. The bar is one tab stop; Left and Right (swapped right to left)
+ * move between menus, Up and Down between items, and choosing an item, Escape or a click outside
+ * closes the menu.
  */
 export default function Menubar() {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -45,7 +46,10 @@ export default function Menubar() {
 		const target = event.target;
 		if (active.value !== null && target instanceof Node && !root.value?.contains(target)) active.value = null;
 	}
-	onMounted(() => document.addEventListener("click", onDocumentClick));
+	onMounted(() => {
+		document.addEventListener("click", onDocumentClick);
+		rovingTriggers(root.value, null);
+	});
 	onUnmounted(() => document.removeEventListener("click", onDocumentClick));
 
 	function onClick(event: MouseEvent) {
@@ -57,7 +61,8 @@ export default function Menubar() {
 
 	/** While a menu is open, pointing at or focusing another trigger opens its menu. */
 	function follow(target: EventTarget | null, self: EventTarget | null) {
-		const menu = ownTarget(target, self, "[data-menubar-trigger]", scope)?.dataset["menuId"];
+		const trigger = ownTarget(target, self, "[data-menubar-trigger]", scope);
+		const menu = trigger?.dataset["menuId"];
 		if (active.value !== null && menu !== undefined && menu !== active.value) active.value = menu;
 	}
 
@@ -82,13 +87,14 @@ export default function Menubar() {
 			if (menu !== undefined) active.value = menu;
 			return;
 		}
+		const step = (event.key === "ArrowRight") !== isRtl(root.value) ? 1 : -1;
 		if (within(target, "[data-menu-mega-item]")) {
-			stepMegaItem(target, event.key === "ArrowRight" ? 1 : -1);
+			stepMegaItem(target, step);
 			return;
 		}
 		const from = trigger?.dataset["menuId"] ?? active.value;
 		if (from === null || from === undefined) return;
-		const next = adjacentMenu(root.value, from, event.key === "ArrowRight" ? 1 : -1);
+		const next = adjacentMenu(root.value, from, step);
 		if (next === null) return;
 		if (trigger && active.value === null) menuTrigger(root.value, next)?.focus();
 		else active.value = next;
@@ -101,9 +107,13 @@ export default function Menubar() {
 			tabindex="-1"
 			class="flex h-9 items-center gap-1 rounded-md border bg-background p-1"
 			data-menubar
+			data-slot="menubar"
 			onClick={(event) => onClick(event)}
 			onMouseover={(event) => follow(event.target, event.currentTarget)}
-			onFocusin={(event) => follow(event.target, event.currentTarget)}
+			onFocusin={(event) => {
+				rovingTriggers(root.value, ownTarget(event.target, event.currentTarget, "[data-menubar-trigger]", scope));
+				follow(event.target, event.currentTarget);
+			}}
 			onKeydown={(event) => {
 				if (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === "ArrowDown") event.preventDefault();
 				onKeydown(event);

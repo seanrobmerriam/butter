@@ -1,4 +1,5 @@
 import { defineSlots, type Element } from "@uxfront/unframework";
+import { labelBase } from "../lib/menu-styles";
 
 export interface MenubarLabelProps {
 	/** Indents the label to line up with checkbox and radio items. */
@@ -7,5 +8,9 @@ export interface MenubarLabelProps {
 
 export default function MenubarLabel({ inset = false }: MenubarLabelProps) {
 	const slots = defineSlots<{ default?(): Element }>();
-	return <div class={["px-2 py-1.5 text-sm font-semibold", inset ? "pl-8" : null]}>{slots.default?.()}</div>;
+	return (
+		<div class={[labelBase, inset ? "ps-8" : null]} data-slot="menubar-label">
+			{slots.default?.()}
+		</div>
+	);
 }

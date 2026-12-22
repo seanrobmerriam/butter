@@ -1,3 +1,5 @@
+import { separatorBase } from "../lib/menu-styles";
+
 export default function MenubarSeparator() {
-	return <div class="-mx-1 my-1 h-px bg-border" role="separator" />;
+	return <div class={separatorBase} role="separator" data-slot="menubar-separator" />;
 }

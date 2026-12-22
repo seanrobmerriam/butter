@@ -11,8 +11,10 @@ export default function MenubarTrigger() {
 	return (
 		<button
 			type="button"
-			class="flex cursor-pointer select-none items-center rounded-sm px-3 py-1 text-sm font-medium outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
+			role="menuitem"
+			class="flex cursor-pointer select-none items-center rounded-sm px-3 py-1 text-sm font-medium outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
 			data-menubar-trigger
+			data-slot="menubar-trigger"
 			data-menu-id={menu}
 			data-state={open.value ? "open" : "closed"}
 			aria-haspopup="menu"

@@ -1241,6 +1241,7 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
     summary: "A horizontal bar of menus, like a desktop application's menu bar.",
     examples: [
       {
+        description: "Each MenubarMenu pairs a MenubarTrigger with its MenubarContent. The bar is a single tab stop: Left and Right move between menus (swapped in right-to-left pages), ArrowDown or a click opens one, and while a menu is open, pointing at another trigger switches to it. Inside a menu, items, submenus, checkbox and radio items, shortcuts and typeahead work as in Dropdown Menu.",
         tree: h("Menubar", {},
           h("MenubarMenu", {},
             h("MenubarTrigger", {}, "File"),
@@ -1263,7 +1264,7 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
               h("MenubarCheckboxItem", {}, "Show full URLs"),
               h("MenubarSeparator", {}),
               h("MenubarLabel", {}, "Zoom"),
-              h("MenubarRadioGroup", { defaultValue: "100" },
+              h("MenubarRadioGroup", { defaultValue: "100", label: "Zoom" },
                 h("MenubarRadioItem", { value: "75" }, "75%"),
                 h("MenubarRadioItem", { value: "100" }, "100%"),
               ),
@@ -1290,6 +1291,7 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
         ),
       },
     ],
+    extra: "In Astro, the Menubar root dispatches `openchange` with `{ menu }` (the open menu's index, or `null`), checkbox items `checkedchange` (`{ checked }`) and radio groups `valuechange` (`{ value }`) as DOM events.",
   },
 
   mockup: {

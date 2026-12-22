@@ -9,15 +9,17 @@ import {
 } from "@uxfront/unframework";
 import { ownTarget } from "../lib/dom";
 
-export const MenubarRadioValueKey: InjectionKey<ComputedRef<string>> = Symbol("astroaccess.menubar.radio-value");
+export const MenubarRadioValueKey: InjectionKey<ComputedRef<string>> = Symbol("butterui.menubar.radio-value");
 
 export interface MenubarRadioGroupProps {
 	/** The item selected at first, when `v-model:value` isn't bound. */
 	defaultValue?: string;
+	/** Names the group for screen readers, when no MenubarLabel above it does. */
+	label?: string;
 }
 
 // Its MenubarRadioItems pick `v-model:value`; the menu stays open.
-export default function MenubarRadioGroup({ defaultValue = "" }: MenubarRadioGroupProps) {
+export default function MenubarRadioGroup({ defaultValue = "", label }: MenubarRadioGroupProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const value = defineModel<string>("value");
 	const selected = computed(() => value.value ?? defaultValue);
@@ -31,8 +33,17 @@ export default function MenubarRadioGroup({ defaultValue = "" }: MenubarRadioGro
 	}
 
 	return (
-		<div role="presentation" class="contents" data-menu-radio-group onClick={(event) => onClick(event)}>
-			<div role="group">{slots.default?.()}</div>
+		<div
+			role="presentation"
+			class="contents"
+			data-menu-radio-group
+			data-slot="menubar-radio-group"
+			data-value={selected.value}
+			onClick={(event) => onClick(event)}
+		>
+			<div role="group" aria-label={label}>
+				{slots.default?.()}
+			</div>
 		</div>
 	);
 }
