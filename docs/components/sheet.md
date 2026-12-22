@@ -592,7 +592,7 @@ Angular selector: `<uf-sheet-close>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | The edge of the screen the panel slides in from. |
+| `side` | `"top" \| "bottom" \| "right" \| "left"` | `"right"` | The edge of the screen the panel slides in from. |
 | `floating` | `boolean` | `false` | Detach the panel from the screen edges with margins and rounded corners |
 | `showClose` | `boolean` | `true` | Shows the X button in the top corner. |
 | `closeLabel` | `string` | `"Close"` | The X button's accessible name. |

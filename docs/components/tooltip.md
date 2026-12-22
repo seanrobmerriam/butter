@@ -574,7 +574,7 @@ Angular selector: `<uf-tooltip>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"top"` | The side of the trigger the panel opens on. |
+| `side` | `"top" \| "bottom" \| "right" \| "left"` | `"top"` | The side of the trigger the panel opens on. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | How the panel lines up with its trigger. |
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the tooltip. |
 
