@@ -678,8 +678,9 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
     summary: "A menu that opens where the user right-clicks inside an area.",
     examples: [
       {
+        description: "Right-click inside ContextMenuTrigger to open the menu at the pointer; it moves back inside the window near an edge. `focusable` lets keyboard users reach the area itself and open the menu with the context-menu key or Shift+F10, below the area. Items, submenus, checkbox and radio items, shortcuts and typeahead work as in Dropdown Menu, and closing the menu returns focus to where it was.",
         tree: h("ContextMenu", {},
-          h("ContextMenuTrigger", { class: "flex h-36 w-72 items-center justify-center rounded-md border border-dashed" }, "Right-click here"),
+          h("ContextMenuTrigger", { focusable: true, class: "flex h-36 w-72 items-center justify-center rounded-md border border-dashed" }, "Right-click here"),
           h("ContextMenuContent", {},
             h("ContextMenuItem", {}, "Back", h("ContextMenuShortcut", {}, "⌘[")),
             h("ContextMenuItem", { disabled: true }, "Forward"),
@@ -694,10 +695,11 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
             h("ContextMenuSeparator", {}),
             h("ContextMenuCheckboxItem", {}, "Show bookmarks bar"),
             h("ContextMenuSeparator", {}),
-            h("ContextMenuLabel", { inset: true }, "People"),
-            h("ContextMenuRadioGroup", { defaultValue: "pedro" },
-              h("ContextMenuRadioItem", { value: "pedro" }, "Pedro Duarte"),
-              h("ContextMenuRadioItem", { value: "colm" }, "Colm Tuite"),
+            h("ContextMenuLabel", { inset: true }, "Theme"),
+            h("ContextMenuRadioGroup", { defaultValue: "system" },
+              h("ContextMenuRadioItem", { value: "light" }, "Light"),
+              h("ContextMenuRadioItem", { value: "dark" }, "Dark"),
+              h("ContextMenuRadioItem", { value: "system" }, "System"),
             ),
             h("ContextMenuSeparator", {}),
             h("ContextMenuItem", { destructive: true }, "Delete"),
@@ -705,6 +707,7 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
         ),
       },
     ],
+    extra: "`defaultChecked` on ContextMenuCheckboxItem and `label` on ContextMenuRadioGroup work as in Dropdown Menu. In Astro, the ContextMenu root dispatches `openchange` (`{ open }`), checkbox items `checkedchange` (`{ checked }`) and radio groups `valuechange` (`{ value }`) as DOM events.",
   },
 
   dialog: {

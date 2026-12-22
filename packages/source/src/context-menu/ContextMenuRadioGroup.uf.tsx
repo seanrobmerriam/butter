@@ -9,15 +9,17 @@ import {
 } from "@uxfront/unframework";
 import { ownTarget } from "../lib/dom";
 
-export const ContextMenuRadioValueKey: InjectionKey<ComputedRef<string>> = Symbol("astroaccess.context-menu.radio-value");
+export const ContextMenuRadioValueKey: InjectionKey<ComputedRef<string>> = Symbol("butterui.context-menu.radio-value");
 
 export interface ContextMenuRadioGroupProps {
 	/** The item selected at first, when `v-model:value` isn't bound. */
 	defaultValue?: string;
+	/** Names the group for screen readers, when no ContextMenuLabel above it does. */
+	label?: string;
 }
 
 // Its ContextMenuRadioItems pick `v-model:value`; the menu stays open.
-export default function ContextMenuRadioGroup({ defaultValue = "" }: ContextMenuRadioGroupProps) {
+export default function ContextMenuRadioGroup({ defaultValue = "", label }: ContextMenuRadioGroupProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const value = defineModel<string>("value");
 	const selected = computed(() => value.value ?? defaultValue);
@@ -31,8 +33,17 @@ export default function ContextMenuRadioGroup({ defaultValue = "" }: ContextMenu
 	}
 
 	return (
-		<div role="presentation" class="contents" data-menu-radio-group onClick={(event) => onClick(event)}>
-			<div role="group">{slots.default?.()}</div>
+		<div
+			role="presentation"
+			class="contents"
+			data-menu-radio-group
+			data-slot="context-menu-radio-group"
+			data-value={selected.value}
+			onClick={(event) => onClick(event)}
+		>
+			<div role="group" aria-label={label}>
+				{slots.default?.()}
+			</div>
 		</div>
 	);
 }

@@ -14,11 +14,12 @@ export default function ContextMenuSubContent() {
 			role="menu"
 			tabindex="-1"
 			data-menu-sub-content
+			data-slot="context-menu-sub-content"
 			data-state={open.value ? "open" : "closed"}
-			class={[subContentBase, open.value ? null : "hidden"]}
+			class={[subContentBase, "data-[state=closed]:hidden"]}
 			onKeydown={(event) => {
-				if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End") event.preventDefault();
-				moveMenuFocus(event.currentTarget, event.key, event.target);
+				if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) event.preventDefault();
+				if (!event.ctrlKey && !event.metaKey && !event.altKey) moveMenuFocus(event.currentTarget, event.key, event.target);
 			}}
 		>
 			{slots.default?.()}

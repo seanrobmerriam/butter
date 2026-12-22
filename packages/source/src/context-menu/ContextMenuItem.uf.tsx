@@ -23,8 +23,9 @@ export default function ContextMenuItem({ href, disabled = false, destructive = 
 			role="menuitem"
 			tabindex="-1"
 			data-menu-item
+			data-slot="context-menu-item"
 			data-disabled={disabled ? "" : undefined}
-			class={[itemBase, destructive ? destructiveItem : null, inset ? "pl-8" : null]}
+			class={[itemBase, destructive ? destructiveItem : null, inset ? "ps-8" : null]}
 		>
 			{slots.default?.()}
 		</component>

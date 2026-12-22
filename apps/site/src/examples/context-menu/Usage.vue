@@ -4,7 +4,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 
 <template>
   <ContextMenu>
-    <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+    <ContextMenuTrigger
+      focusable
+      class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+    >
       Right-click here
     </ContextMenuTrigger>
     <ContextMenuContent>
@@ -24,10 +27,11 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
       <ContextMenuSeparator />
       <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
       <ContextMenuSeparator />
-      <ContextMenuLabel inset>People</ContextMenuLabel>
-      <ContextMenuRadioGroup defaultValue="pedro">
-        <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-        <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+      <ContextMenuLabel inset>Theme</ContextMenuLabel>
+      <ContextMenuRadioGroup defaultValue="system">
+        <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
       </ContextMenuRadioGroup>
       <ContextMenuSeparator />
       <ContextMenuItem destructive>Delete</ContextMenuItem>

@@ -3,11 +3,13 @@ title: Context Menu
 description: "A menu that opens where the user right-clicks inside an area."
 ---
 
+Right-click inside ContextMenuTrigger to open the menu at the pointer; it moves back inside the window near an edge. `focusable` lets keyboard users reach the area itself and open the menu with the context-menu key or Shift+F10, below the area. Items, submenus, checkbox and radio items, shortcuts and typeahead work as in Dropdown Menu, and closing the menu returns focus to where it was.
+
 ::example{name="context-menu/usage"}
 
-A menu that opens where its ContextMenuTrigger area is right-clicked (or gets the context-menu key). Choosing an item, Escape, Tab or a click elsewhere closes it.
+A menu that opens where its ContextMenuTrigger area is right-clicked, or below the focused element for the context-menu key or Shift+F10. It stays inside the window. Choosing an item, Escape, Tab or a click elsewhere closes it, and focus goes back to where it was.
 
-A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right; Left or Escape in it closes it and gives focus back to its trigger.
+A submenu: it opens while the pointer rests on it, or with its trigger's click, Enter or Right (Left right to left); Left (Right) or Escape in it closes it and gives focus back to its trigger.
 
 ## Import
 
@@ -69,7 +71,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 export function Example() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+      <ContextMenuTrigger
+        focusable
+        className="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+      >
         Right-click here
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -89,10 +94,11 @@ export function Example() {
         <ContextMenuSeparator />
         <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
         <ContextMenuSeparator />
-        <ContextMenuLabel inset>People</ContextMenuLabel>
-        <ContextMenuRadioGroup defaultValue="pedro">
-          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+        <ContextMenuLabel inset>Theme</ContextMenuLabel>
+        <ContextMenuRadioGroup defaultValue="system">
+          <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
         </ContextMenuRadioGroup>
         <ContextMenuSeparator />
         <ContextMenuItem destructive>Delete</ContextMenuItem>
@@ -111,7 +117,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 
 <template>
   <ContextMenu>
-    <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+    <ContextMenuTrigger
+      focusable
+      class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+    >
       Right-click here
     </ContextMenuTrigger>
     <ContextMenuContent>
@@ -131,10 +140,11 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
       <ContextMenuSeparator />
       <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
       <ContextMenuSeparator />
-      <ContextMenuLabel inset>People</ContextMenuLabel>
-      <ContextMenuRadioGroup defaultValue="pedro">
-        <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-        <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+      <ContextMenuLabel inset>Theme</ContextMenuLabel>
+      <ContextMenuRadioGroup defaultValue="system">
+        <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
       </ContextMenuRadioGroup>
       <ContextMenuSeparator />
       <ContextMenuItem destructive>Delete</ContextMenuItem>
@@ -151,7 +161,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 </script>
 
 <ContextMenu>
-  <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+  <ContextMenuTrigger
+    focusable
+    class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+  >
     Right-click here
   </ContextMenuTrigger>
   <ContextMenuContent>
@@ -171,10 +184,11 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
     <ContextMenuSeparator />
     <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
     <ContextMenuSeparator />
-    <ContextMenuLabel inset>People</ContextMenuLabel>
-    <ContextMenuRadioGroup defaultValue="pedro">
-      <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-      <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+    <ContextMenuLabel inset>Theme</ContextMenuLabel>
+    <ContextMenuRadioGroup defaultValue="system">
+      <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
     </ContextMenuRadioGroup>
     <ContextMenuSeparator />
     <ContextMenuItem destructive>Delete</ContextMenuItem>
@@ -190,7 +204,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 export function Example() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+      <ContextMenuTrigger
+        focusable
+        class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+      >
         Right-click here
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -210,10 +227,11 @@ export function Example() {
         <ContextMenuSeparator />
         <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
         <ContextMenuSeparator />
-        <ContextMenuLabel inset>People</ContextMenuLabel>
-        <ContextMenuRadioGroup defaultValue="pedro">
-          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+        <ContextMenuLabel inset>Theme</ContextMenuLabel>
+        <ContextMenuRadioGroup defaultValue="system">
+          <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
         </ContextMenuRadioGroup>
         <ContextMenuSeparator />
         <ContextMenuItem destructive>Delete</ContextMenuItem>
@@ -232,7 +250,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 export const Example = component$(() => {
   return (
     <ContextMenu>
-      <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+      <ContextMenuTrigger
+        focusable
+        class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+      >
         Right-click here
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -252,10 +273,11 @@ export const Example = component$(() => {
         <ContextMenuSeparator />
         <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
         <ContextMenuSeparator />
-        <ContextMenuLabel inset>People</ContextMenuLabel>
-        <ContextMenuRadioGroup defaultValue="pedro">
-          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+        <ContextMenuLabel inset>Theme</ContextMenuLabel>
+        <ContextMenuRadioGroup defaultValue="system">
+          <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
         </ContextMenuRadioGroup>
         <ContextMenuSeparator />
         <ContextMenuItem destructive>Delete</ContextMenuItem>
@@ -276,7 +298,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
   imports: [ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger],
   template: `
     <uf-context-menu>
-      <uf-context-menu-trigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+      <uf-context-menu-trigger
+        [focusable]="true"
+        class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+      >
         Right-click here
       </uf-context-menu-trigger>
       <uf-context-menu-content>
@@ -296,10 +321,11 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
         <uf-context-menu-separator />
         <uf-context-menu-checkbox-item>Show bookmarks bar</uf-context-menu-checkbox-item>
         <uf-context-menu-separator />
-        <uf-context-menu-label [inset]="true">People</uf-context-menu-label>
-        <uf-context-menu-radio-group defaultValue="pedro">
-          <uf-context-menu-radio-item value="pedro">Pedro Duarte</uf-context-menu-radio-item>
-          <uf-context-menu-radio-item value="colm">Colm Tuite</uf-context-menu-radio-item>
+        <uf-context-menu-label [inset]="true">Theme</uf-context-menu-label>
+        <uf-context-menu-radio-group defaultValue="system">
+          <uf-context-menu-radio-item value="light">Light</uf-context-menu-radio-item>
+          <uf-context-menu-radio-item value="dark">Dark</uf-context-menu-radio-item>
+          <uf-context-menu-radio-item value="system">System</uf-context-menu-radio-item>
         </uf-context-menu-radio-group>
         <uf-context-menu-separator />
         <uf-context-menu-item [destructive]="true">Delete</uf-context-menu-item>
@@ -318,7 +344,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 ---
 
 <ContextMenu>
-  <ContextMenuTrigger class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed">
+  <ContextMenuTrigger
+    focusable
+    class="flex h-36 w-72 items-center justify-center rounded-md border border-dashed"
+  >
     Right-click here
   </ContextMenuTrigger>
   <ContextMenuContent>
@@ -338,10 +367,11 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
     <ContextMenuSeparator />
     <ContextMenuCheckboxItem>Show bookmarks bar</ContextMenuCheckboxItem>
     <ContextMenuSeparator />
-    <ContextMenuLabel inset>People</ContextMenuLabel>
-    <ContextMenuRadioGroup defaultValue="pedro">
-      <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-      <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+    <ContextMenuLabel inset>Theme</ContextMenuLabel>
+    <ContextMenuRadioGroup defaultValue="system">
+      <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
     </ContextMenuRadioGroup>
     <ContextMenuSeparator />
     <ContextMenuItem destructive>Delete</ContextMenuItem>
@@ -351,8 +381,10 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 
 :::
 
+`defaultChecked` on ContextMenuCheckboxItem and `label` on ContextMenuRadioGroup work as in Dropdown Menu. In Astro, the ContextMenu root dispatches `openchange` (`{ open }`), checkbox items `checkedchange` (`{ checked }`) and radio groups `valuechange` (`{ value }`) as DOM events.
+
 :::note
-The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
 ## API reference
@@ -367,6 +399,7 @@ Angular selector: `<uf-context-menu>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `defaultChecked` | `boolean` | `false` | Checked at first, when the `checked` model isn't bound. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 #### Models
@@ -413,6 +446,7 @@ Angular selector: `<uf-context-menu-label>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `defaultValue` | `string` | `""` | The item selected at first, when the `value` model isn't bound. |
+| `label` | `string` | — | Names the group for screen readers, when no ContextMenuLabel above it does. |
 
 #### Models
 
@@ -467,5 +501,11 @@ Angular selector: `<uf-context-menu-sub-content>`
 Angular selector: `<uf-context-menu-sub-trigger>`
 
 ### ContextMenuTrigger
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `focusable` | `boolean` | `false` | Lets the area itself take focus, so keyboard users can open the menu with the context-menu key or Shift+F10. Leave it off when the area holds controls that take focus themselves. |
 
 Angular selector: `<uf-context-menu-trigger>`
