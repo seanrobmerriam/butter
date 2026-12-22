@@ -1,28 +1,34 @@
 import { computed, defineSlots, inject, type Element } from "@uxfront/unframework";
-import { clickTarget } from "../lib/dom";
+import { buttonClasses, type ButtonSize, type ButtonVariant } from "../button/styles";
 import { CommandDialogIdsKey, CommandDialogOpenKey } from "./CommandDialog.uf.tsx";
 
-// A wrapper rather than a <button>, so `<CommandDialogTrigger><Button /></CommandDialogTrigger>` stays valid HTML.
-export default function CommandDialogTrigger() {
+export interface CommandDialogTriggerProps {
+	/** Button's variants (default: outline). */
+	variant?: ButtonVariant;
+	/** Button's sizes: xs, sm, default, lg or xl. */
+	size?: ButtonSize;
+	disabled?: boolean;
+}
+
+// A real button styled like Button, so the expanded state is on the control that takes focus.
+export default function CommandDialogTrigger({ variant = "outline", size = "default", disabled = false }: CommandDialogTriggerProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
 	const open = inject(CommandDialogOpenKey, closed);
 	const ids = inject(CommandDialogIdsKey);
 	return (
-		<span
+		<button
+			type="button"
+			class={buttonClasses(variant, size)}
 			data-command-dialog-trigger
-			class="inline-block cursor-pointer"
-			role="button"
-			tabindex="0"
+			data-slot="command-dialog-trigger"
+			data-state={open.value ? "open" : "closed"}
+			disabled={disabled}
 			aria-haspopup="dialog"
 			aria-expanded={open.value ? "true" : "false"}
 			aria-controls={ids?.content}
-			onKeydown={(event) => {
-				if (event.key === "Enter" || event.key === " ") event.preventDefault();
-				if (event.key === "Enter" || event.key === " ") clickTarget(event.currentTarget);
-			}}
 		>
 			{slots.default?.()}
-		</span>
+		</button>
 	);
 }

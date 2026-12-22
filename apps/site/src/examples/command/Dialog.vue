@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { Button, Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/vue";
+import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, CommandDialogTrigger, CommandEmpty, CommandInput, CommandItem, CommandList, Kbd } from "@butterui/vue";
 </script>
 
 <template>
   <CommandDialog>
     <CommandDialogTrigger>
-      <Button variant="outline">
-        Search…
-        <Kbd>⌘K</Kbd>
-      </Button>
+      Search…
+      <Kbd>⌘K</Kbd>
     </CommandDialogTrigger>
     <CommandDialogOverlay />
     <CommandDialogContent>

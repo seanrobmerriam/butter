@@ -24,14 +24,14 @@ export interface CommandState {
 	matches: number;
 }
 
-export const CommandStateKey: InjectionKey<ComputedRef<CommandState>> = Symbol("astroaccess.command.state");
-export const CommandIdKey: InjectionKey<string> = Symbol("astroaccess.command.id");
+export const CommandStateKey: InjectionKey<ComputedRef<CommandState>> = Symbol("butterui.command.state");
+export const CommandIdKey: InjectionKey<string> = Symbol("butterui.command.id");
 
 const scope = "[data-command]";
 
 /**
  * A searchable list of commands. Typing in its CommandInput filters the CommandItems; Up and
- * Down move the highlight, Enter or a click picks the highlighted item, which emits `select`.
+ * Down move the highlight, and Enter or a click picks the highlighted item, which emits `select`.
  */
 export default function Command() {
 	const slots = defineSlots<{ default?(): Element }>();
@@ -89,6 +89,7 @@ export default function Command() {
 			role="presentation"
 			class="flex h-full w-full flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground"
 			data-command
+			data-slot="command"
 			onInput={(event) => onInput(event)}
 			onClick={(event) => onClick(event)}
 			onMouseover={(event) => onPoint(event.target, event.currentTarget)}
