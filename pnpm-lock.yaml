@@ -43,15 +43,15 @@ importers:
       '@butterui/vue':
         specifier: workspace:*
         version: link:../../packages/vue
+      '@fontsource-variable/red-hat-text':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/urbanist':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/chewy':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/zen-maru-gothic':
-        specifier: ^5.3.2
-        version: 5.3.2
       '@hugeicons/core-free-icons':
         specifier: ^4.4.0
         version: 4.4.0
@@ -1291,6 +1291,9 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.4':
     resolution: {integrity: sha512-cfjqsNh4oYikxFeylXKhZ0BxvrwIIztu+g5JFFObYMO3YTmHwv66DrHCh91wTgTGz0q4+Tj/iTIYkngqCpX0Cg==}
 
+  '@fontsource-variable/red-hat-text@5.3.1':
+    resolution: {integrity: sha512-FoeDBX6ocPCzMiUT+19YrfipfNbDw/xLKDYiDi0n7hmBPTvGP3muqm8t5nY4zMVTPMFB3G1w/wrR00d2LUNdCA==}
+
   '@fontsource-variable/urbanist@5.3.1':
     resolution: {integrity: sha512-AFSOQIHZRTNhKOG1u8ci9E3aQW1kYQ7k7VaCU7zL4nLYL1wEB+LG6SYFpRFjmaBJjWS9pNNSzUrcUttRPG6MBA==}
 
@@ -1299,9 +1302,6 @@ packages:
 
   '@fontsource/inter@5.3.1':
     resolution: {integrity: sha512-RaUCOltVCcHt10SO6RK5+93r+TfQkvgqZNetztdxEfEwb/+nLNGrDryDKg3giaDv5w5b9jL3WGFh4PIBUHhRHw==}
-
-  '@fontsource/zen-maru-gothic@5.3.2':
-    resolution: {integrity: sha512-BNKQgqMbC8MMmmCOM1yNXteK4LgMVrA8XE1I201ZS2lTrkmcJT7AsyyM5/rNkCLGYphxlMS2uaVBtpP4m4Od7g==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -7783,13 +7783,13 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.4
 
+  '@fontsource-variable/red-hat-text@5.3.1': {}
+
   '@fontsource-variable/urbanist@5.3.1': {}
 
   '@fontsource/chewy@5.3.1': {}
 
   '@fontsource/inter@5.3.1': {}
-
-  '@fontsource/zen-maru-gothic@5.3.2': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true

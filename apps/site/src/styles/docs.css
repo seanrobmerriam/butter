@@ -1,14 +1,11 @@
 @import "@fontsource/chewy/latin-400.css";
 @import "@fontsource-variable/urbanist/index.css";
-@import "@fontsource/zen-maru-gothic/latin-500.css";
-@import "@fontsource/zen-maru-gothic/latin-ext-500.css";
-/* 700 gives semibold and bold text a real bold face instead of a synthesized one. */
-@import "@fontsource/zen-maru-gothic/latin-700.css";
-@import "@fontsource/zen-maru-gothic/latin-ext-700.css";
+@import "@fontsource-variable/red-hat-text/index.css";
 
 /* Lotus resolves the active accent from these tokens for light and dark modes. */
 html[data-accent] {
-  --lotus-font-sans: "Zen Maru Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Red Hat Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --lotus-font-sans: var(--font-sans);
   --lotus-accent-light: #775300;
   --lotus-accent-dark: #fcd748;
   --lotus-accent-soft: color-mix(in oklab, #fcd748 23%, var(--lotus-background));
@@ -74,7 +71,7 @@ main article h1 {
   }
 }
 
-/* Body text uses Zen Maru Gothic at 500 through --lotus-font-sans above. */
+/* Body text uses Red Hat Text at 500 through --font-sans above. */
 body {
   font-weight: 500;
 }
