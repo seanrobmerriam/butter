@@ -906,14 +906,30 @@ With \`position="top"\` or \`"bottom"\`, the banner is fixed to that edge of the
     summary: "Previews content in a card while the pointer or focus rests on a trigger.",
     examples: [
       {
+        description: "Wrap a link or button in HoverCardTrigger. The card opens after `openDelay` ms (200 by default) of hover or keyboard focus and closes `closeDelay` ms (300) after both leave, so the pointer can move onto it. Escape closes it wherever focus is. Touch screens can't hover, so keep anything people need reachable another way, such as the link's own page.",
         tree: h("HoverCard", { openDelay: 300 },
-          h("HoverCardTrigger", {}, h("a", { href: "/@butterui" }, "@butterui")),
+          h("HoverCardTrigger", {}, h("a", { href: "/@butterui", class: "font-medium underline underline-offset-4" }, "@butterui")),
           h("HoverCardContent", { align: "start" },
             h("p", { class: "text-sm" }, "Components for every framework. Joined December 2026."),
           ),
         ),
       },
+      {
+        title: "Placement",
+        description: "`side` takes `top`, `right`, `bottom` or `left`, and `align` lines the card up with the trigger's `start`, `center` or `end`. `sideOffset` sets the gap in pixels.",
+        tree: h("div", { class: "flex flex-wrap items-center gap-6 py-28" },
+          h("HoverCard", { openDelay: 0 },
+            h("HoverCardTrigger", {}, h("a", { href: "#", class: "underline underline-offset-4" }, "Above")),
+            h("HoverCardContent", { side: "top", class: "w-56 text-sm" }, "This card opens above the link."),
+          ),
+          h("HoverCard", { openDelay: 0 },
+            h("HoverCardTrigger", {}, h("a", { href: "#", class: "underline underline-offset-4" }, "Beside")),
+            h("HoverCardContent", { side: "right", sideOffset: 8, class: "w-56 text-sm" }, "This one opens to the right, 8 px away."),
+          ),
+        ),
+      },
     ],
+    extra: "In Astro, the HoverCard root dispatches an `openchange` DOM event with `{ open }` in its `detail`.",
   },
 
   icon: {
