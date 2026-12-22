@@ -10,11 +10,13 @@
 import { isRtl } from "../../src/lib/menu";
 import { adjacentMenu, menuContent, menuTrigger, rovingTriggers, stepMegaItem, within } from "../../src/menubar/menubar-nav";
 import { closeSubmenus, closesMenu, focusFirstItem, inSubmenu, nextCount, ownParts, setState, wireChoices, wireLevel, wireSubmenus } from "../shared/menu";
+import { stillParsing } from "../shared/parsing";
 
 const SCOPE = "[data-menubar]";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="menubar"]:not([data-menubar-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.menubarReady = "";
 		const menus = ownParts(root, "[data-menubar-menu]", SCOPE);
 		const ids: string[] = [];

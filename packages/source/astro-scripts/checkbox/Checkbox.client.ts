@@ -1,8 +1,11 @@
 // Browser behaviour for the Astro Checkbox, which renders on the server only. A native checkbox
 // works without a script; only `indeterminate`, a DOM property with no HTML attribute, needs one.
 // The build inlines this after every Checkbox. It runs again after Astro's client-side navigations.
+import { stillParsing } from "../shared/parsing";
+
 function setUp() {
 	for (const input of document.querySelectorAll<HTMLInputElement>("input[data-indeterminate]:not([data-checkbox-ready])")) {
+		if (stillParsing(input)) continue;
 		input.dataset.checkboxReady = "";
 		input.indeterminate = true;
 	}

@@ -3,8 +3,11 @@
 // closes it `closeDelay` ms after both leave, and Escape closes it at once, as the other frameworks
 // do. Each change dispatches an `openchange` event with `{ open }`. The build inlines this after
 // every HoverCard. It sets up each one once, and again after Astro's client-side navigations.
+import { stillParsing } from "../shared/parsing";
+
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="hover-card"]:not([data-hover-card-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.hoverCardReady = "";
 		const content = [...root.querySelectorAll<HTMLElement>("[data-hover-card-content]")].find(
 			(part) => part.closest("[data-hover-card]") === root,

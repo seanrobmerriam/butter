@@ -16,6 +16,7 @@ import {
 	toastTitleClasses,
 } from "../../src/toast/styles";
 import { installToastGlobal, TOAST_EVENT, toastDetail, type ToastOptions } from "../../src/toast/toast";
+import { stillParsing } from "../shared/parsing";
 
 const SVG = "http://www.w3.org/2000/svg";
 const kebab = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
@@ -59,6 +60,7 @@ interface Live {
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="toaster"]:not([data-toaster-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.toasterReady = "";
 		installToastGlobal();
 		const max = Number(root.dataset.max ?? 5);

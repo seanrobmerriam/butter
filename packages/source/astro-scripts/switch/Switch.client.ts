@@ -3,8 +3,11 @@
 // submits, then dispatches a `checkedchange` event on the switch with `{ checked }`. The build
 // inlines this after every Switch. It sets up each one once, and again after Astro's client-side
 // navigations.
+import { stillParsing } from "../shared/parsing";
+
 function setUp() {
 	for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-slot="switch"]:not([data-switch-ready])')) {
+		if (stillParsing(button)) continue;
 		button.dataset.switchReady = "";
 		button.addEventListener("click", () => {
 			const checked = button.getAttribute("aria-checked") !== "true";

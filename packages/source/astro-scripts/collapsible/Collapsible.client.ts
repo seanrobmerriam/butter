@@ -4,6 +4,8 @@
 // change dispatches an `openchange` event with `{ open }`. The build inlines this after every
 // Collapsible. It sets up each one once, and again after Astro's client-side navigations.
 // This script is inlined once per component on the page, so the id counter lives on window.
+import { stillParsing } from "../shared/parsing";
+
 function nextCount(): number {
 	const shared = window as unknown as { __butteruiCount?: number };
 	return (shared.__butteruiCount = (shared.__butteruiCount ?? 0) + 1);
@@ -11,6 +13,7 @@ function nextCount(): number {
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="collapsible"]:not([data-collapsible-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.collapsibleReady = "";
 		const own = <T extends HTMLElement>(slot: string) =>
 			[...root.querySelectorAll<T>(`[data-slot="${slot}"]`)].filter((part) => part.closest('[data-slot="collapsible"]') === root);

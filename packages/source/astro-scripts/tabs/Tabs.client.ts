@@ -6,6 +6,7 @@
 // again after Astro's client-side navigations.
 import { enabledTabs, tabForKey } from "../../src/tabs/keys";
 import { readSearchParam, tabId, writeSearchParam } from "../../src/tabs/url";
+import { stillParsing } from "../shared/parsing";
 
 // This script is inlined once per component on the page, so the id counter lives on window.
 function nextCount(): number {
@@ -15,6 +16,7 @@ function nextCount(): number {
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="tabs"]:not([data-tabs-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.tabsReady = "";
 		const own = <T extends HTMLElement>(slot: string) =>
 			[...root.querySelectorAll<T>(`[data-slot="${slot}"]`)].filter((part) => part.closest('[data-slot="tabs"]') === root);

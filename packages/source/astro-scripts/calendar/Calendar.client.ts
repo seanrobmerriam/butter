@@ -22,6 +22,7 @@ import {
 	weekdayIndex,
 	weekdays,
 } from "../../src/calendar/dates";
+import { stillParsing } from "../shared/parsing";
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string>, text?: string): HTMLElementTagNameMap[K] {
 	const node = document.createElement(tag);
@@ -32,6 +33,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<st
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="calendar"]:not([data-calendar-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.calendarReady = "";
 		const data = root.dataset;
 		const mode = data.mode === "range" ? "range" : "single";

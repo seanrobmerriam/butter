@@ -20,9 +20,11 @@ import {
 	slotIndex,
 	slotLabel,
 } from "../../src/input-otp/otp";
+import { stillParsing } from "../shared/parsing";
 
 function setUp() {
 	for (const root of document.querySelectorAll<HTMLElement>('[data-slot="input-otp"]:not([data-input-otp-ready])')) {
+		if (stillParsing(root)) continue;
 		root.dataset.inputOtpReady = "";
 		const length = Number(root.dataset.length ?? "0");
 		const source = root.dataset.pattern ?? "^[0-9]*$";
