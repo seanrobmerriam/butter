@@ -21,6 +21,7 @@ export { default as ArrowRight01Icon } from "@hugeicons/core-free-icons/ArrowRig
 export { default as ArrowUp02Icon } from "@hugeicons/core-free-icons/ArrowUp02Icon";
 export { default as ArrowDown02Icon } from "@hugeicons/core-free-icons/ArrowDown02Icon";
 export { default as ArrowUpDownIcon } from "@hugeicons/core-free-icons/ArrowUpDownIcon";
+export { default as ArrowHorizontalIcon } from "@hugeicons/core-free-icons/ArrowHorizontalIcon";
 export { default as CheckmarkCircle01Icon } from "@hugeicons/core-free-icons/CheckmarkCircle01Icon";
 export { default as CancelCircleIcon } from "@hugeicons/core-free-icons/CancelCircleIcon";
 export { default as ClipboardIcon } from "@hugeicons/core-free-icons/ClipboardIcon";
