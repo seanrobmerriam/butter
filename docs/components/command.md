@@ -481,7 +481,7 @@ import { Command, CommandDialog, CommandDialogContent, CommandDialogOverlay, Com
 The query matches each item's `value` and `keywords`, ignoring case and reading hyphens and underscores as spaces, so "search emoji" finds `search-emoji`. Separators hide while there's a query. `label` names CommandInput (default: its placeholder), CommandList (default "Suggestions") and CommandDialogContent (default "Command palette") for screen readers. In Astro, the Command root dispatches an `itemselect` DOM event with `{ value }` in its `detail` when an item is picked, and the CommandDialog root an `openchange` event with `{ open }`.
 
 :::note
-The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("onSelect", …)`.
+The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("select", …)`.
 :::
 
 ## API reference
@@ -538,7 +538,7 @@ Angular selector: `<uf-command-dialog-overlay>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
