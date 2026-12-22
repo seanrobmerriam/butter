@@ -116,6 +116,8 @@ When two controls need to stay in sync, keep their shared state in the parent. T
 <Calendar mode="range" from={start} to={end} />
 ```
 
+This only sets the starting dates. To keep them in sync with other parts of the page, use another framework's Calendar in an [island](/docs/framework-conventions/#astro).
+
 :::
 
 See [Models](/docs/framework-conventions/#models) for the equivalent syntax in your framework.

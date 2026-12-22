@@ -22,7 +22,7 @@ The pages describe the latest source. If the installed version is older, or you'
 - Import components by name from the package root: `import { Button, Dialog } from "@butterui/react"`. Only `toast()` has its own entry, `@butterui/<framework>/toast`.
 - Render icons with `HugeIcon` and icon data from `@hugeicons/core-free-icons`, which must be in the app's own dependencies.
 - Keep a component's parts inside their root (`DialogContent` in `Dialog`, `TabsTrigger` in `Tabs`): they share state through it.
-- A model (`open`, `checked`, `value`, …) is optional. Bind it only when other code needs the value; otherwise use the matching `default…` prop.
+- A model (`open`, `checked`, `value`, …) is optional. Bind it when other code needs the value; unbound, the component keeps its own state. To set only the starting value, use a `default…` prop if the component's page lists one, such as `defaultOpen`. If it doesn't (Input, for one), bind the model.
 - A Button navigates with `href` and acts with a click handler. Without `href` it's `type="button"`, so set `type="submit"` in a form. Give an `iconOnly` button an `aria-label`.
 - Add layout classes with `class` (`className` in React). Classes aren't merged, so to override one the component sets, use Tailwind's important suffix: `bg-sky-600!`.
 - Color your own markup with theme tokens (`bg-card`, `text-muted-foreground`, `border-border`) so it follows the theme and dark mode.

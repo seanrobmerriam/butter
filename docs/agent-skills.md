@@ -23,19 +23,19 @@ Then ask for what you want, such as "add a settings form with Butter UI". The ag
 
 ## Point an agent at the docs
 
-An agent without skills can read the docs directly. [llms.txt](/llms.txt) lists every guide and component, with a link to each page as plain Markdown.
+An agent without skills can read the docs directly. [llms.txt](https://butterui.cc/llms.txt) lists every guide and component, with a link to each page as plain Markdown.
 
 Each framework also has its own index, whose pages show only that framework's code. They're much shorter, so give your agent the one you use:
 
 | Framework | Index |
 | --- | --- |
-| React | [/react/llms.txt](/react/llms.txt) |
-| Vue | [/vue/llms.txt](/vue/llms.txt) |
-| Svelte | [/svelte/llms.txt](/svelte/llms.txt) |
-| Solid | [/solid/llms.txt](/solid/llms.txt) |
-| Qwik | [/qwik/llms.txt](/qwik/llms.txt) |
-| Angular | [/angular/llms.txt](/angular/llms.txt) |
-| Astro | [/astro/llms.txt](/astro/llms.txt) |
+| React | [/react/llms.txt](https://butterui.cc/react/llms.txt) |
+| Vue | [/vue/llms.txt](https://butterui.cc/vue/llms.txt) |
+| Svelte | [/svelte/llms.txt](https://butterui.cc/svelte/llms.txt) |
+| Solid | [/solid/llms.txt](https://butterui.cc/solid/llms.txt) |
+| Qwik | [/qwik/llms.txt](https://butterui.cc/qwik/llms.txt) |
+| Angular | [/angular/llms.txt](https://butterui.cc/angular/llms.txt) |
+| Astro | [/astro/llms.txt](https://butterui.cc/astro/llms.txt) |
 
 For example, add this line to your project's `AGENTS.md` or `CLAUDE.md`:
 

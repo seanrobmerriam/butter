@@ -27,13 +27,13 @@ function mapLines(text, fn) {
   return out.join("\n");
 }
 
-/** Every page in docs/ except docs/internal/, as `{ slug, title, description, body }`. */
+/** Every page in docs/ outside `internal` folders, as `{ slug, title, description, body }`. */
 export function readDocs() {
   return fs
     .readdirSync(docsDir, { withFileTypes: true, recursive: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
     .map((entry) => path.relative(docsDir, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"))
-    .filter((file) => !file.startsWith("internal/"))
+    .filter((file) => !file.split("/").includes("internal"))
     .sort()
     .map((file) => {
       const source = fs.readFileSync(path.join(docsDir, file), "utf8");
