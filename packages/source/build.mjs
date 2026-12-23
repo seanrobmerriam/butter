@@ -95,6 +95,9 @@ for (const { framework, file: filePath, from, to } of FIXES) {
 // after the component's markup (Astro doesn't bundle a <script> in a component that comes from a
 // package). It runs as soon as the browser parses it, before the page paints, so it must set each
 // element up once however many copies of the component, and so of the script, a page holds.
+//
+// `tsconfig: false`, here and in step 4: packages/source has no tsconfig.json, so tsdown would look in
+// every folder above it, the ones outside the repo too, and fail on a stray one there.
 const { build: tsdownAstro } = await import("tsdown");
 const astroScripts = path.join(root, "astro-scripts");
 const astroFiles = trees.get("astro");
@@ -115,6 +118,7 @@ for (const relative of fs.existsSync(astroScripts) ? fs.readdirSync(astroScripts
     dts: false,
     logLevel: "warn",
     config: false,
+    tsconfig: false,
   });
   const script = fs.readdirSync(outDir).find((name) => name.endsWith(".js"));
   const code = fs.readFileSync(path.join(outDir, script), "utf8").trim();
@@ -153,6 +157,7 @@ await tsdown({
   clean: true,
   logLevel: "warn",
   config: false,
+  tsconfig: false,
 });
 
 // 5. Each @butterui/<framework> package publishes its framework's packaged build as dist/.
