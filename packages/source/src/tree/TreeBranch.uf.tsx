@@ -2,7 +2,7 @@ import { computed, defineSlots, inject, type Element } from "@uxfront/unframewor
 import HugeIcon from "../icon/HugeIcon.uf.tsx";
 import { Folder01Icon, FolderOpenIcon } from "../icon/icons";
 import type { TreeNodeData } from "./nodes";
-import { TreeExpandedKey } from "./Tree.uf.tsx";
+import { TreeExpandedKey, TreeSelectedKey } from "./Tree.uf.tsx";
 
 export interface TreeBranchProps {
 	nodes: TreeNodeData[];
@@ -16,13 +16,15 @@ export interface TreeBranchProps {
 // focus ring through a parent selector, so the open branch's children don't get it too.
 const itemClasses = "outline-none";
 const rowClasses =
-	"flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground [:focus-visible>&]:ring-[3px] [:focus-visible>&]:ring-ring/50";
+	"flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground [:focus-visible>&]:ring-[3px] [:focus-visible>&]:ring-ring/50 [[aria-selected=true]>&]:bg-accent [[aria-selected=true]>&]:text-accent-foreground";
 
 /** One level of a Tree: the tree itself at level 1, a group of a branch's children below. */
 export default function TreeBranch({ nodes, level, label }: TreeBranchProps) {
 	const slots = defineSlots<{ node?(props: { node: TreeNodeData; open: boolean }): Element }>();
 	const none = computed((): string[] => []);
 	const expanded = inject(TreeExpandedKey, none);
+	const unselectable = computed((): string | null => null);
+	const selected = inject(TreeSelectedKey, unselectable);
 	return (
 		<ul
 			role={level === 1 ? "tree" : "group"}
@@ -38,6 +40,7 @@ export default function TreeBranch({ nodes, level, label }: TreeBranchProps) {
 					aria-setsize={nodes.length}
 					aria-posinset={index + 1}
 					aria-expanded={node.children ? (expanded.value.includes(node.id) ? "true" : "false") : undefined}
+					aria-selected={selected.value === null || node.children ? undefined : selected.value === node.id ? "true" : "false"}
 					tabindex={level === 1 && index === 0 ? 0 : -1}
 					class={itemClasses}
 					data-slot="tree-item"

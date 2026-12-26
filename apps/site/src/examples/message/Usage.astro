@@ -1,0 +1,21 @@
+---
+import { Avatar, AvatarFallback, CopyButton, HugeIcon, Message, MessageAction, MessageActions, MessageContent } from "@butterui/astro";
+import { StarIcon, Share01Icon } from "@hugeicons/core-free-icons";
+---
+
+<div class="flex w-full max-w-lg flex-col gap-6">
+  <Message from="user"><MessageContent>How long do I boil an egg?</MessageContent></Message>
+  <Message>
+    <MessageContent>
+      <p>
+        Six minutes for a runny yolk, eight for a soft one, and eleven for hard-boiled. Start timing when the egg goes into boiling water.
+      </p>
+    </MessageContent>
+    <MessageActions>
+      <CopyButton text="Six minutes for a runny yolk, eight for a soft one, and eleven for hard-boiled." />
+      <MessageAction label="Save"><HugeIcon icon={StarIcon} /></MessageAction>
+      <MessageAction label="Share"><HugeIcon icon={Share01Icon} /></MessageAction>
+    </MessageActions>
+    <Avatar slot="avatar" size="sm"><AvatarFallback>B</AvatarFallback></Avatar>
+  </Message>
+</div>

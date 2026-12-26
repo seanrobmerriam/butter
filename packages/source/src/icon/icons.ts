@@ -78,3 +78,13 @@ export { default as Rocket01Icon } from "@hugeicons/core-free-icons/Rocket01Icon
 export { default as Call02Icon } from "@hugeicons/core-free-icons/Call02Icon";
 export { default as Globe02Icon } from "@hugeicons/core-free-icons/Globe02Icon";
 export { default as Menu01Icon } from "@hugeicons/core-free-icons/Menu01Icon";
+export { default as AiBrain01Icon } from "@hugeicons/core-free-icons/AiBrain01Icon";
+export { default as ArrowTurnBackwardIcon } from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon";
+export { default as Attachment01Icon } from "@hugeicons/core-free-icons/Attachment01Icon";
+export { default as BookOpen01Icon } from "@hugeicons/core-free-icons/BookOpen01Icon";
+export { default as Bookmark01Icon } from "@hugeicons/core-free-icons/Bookmark01Icon";
+export { default as BotIcon } from "@hugeicons/core-free-icons/BotIcon";
+export { default as Bug01Icon } from "@hugeicons/core-free-icons/Bug01Icon";
+export { default as StopIcon } from "@hugeicons/core-free-icons/StopIcon";
+export { default as TestTube01Icon } from "@hugeicons/core-free-icons/TestTube01Icon";
+export { default as Wrench01Icon } from "@hugeicons/core-free-icons/Wrench01Icon";

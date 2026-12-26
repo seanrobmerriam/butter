@@ -7,10 +7,15 @@ export interface CollapsibleTriggerProps {
 	variant?: ButtonVariant;
 	/** Button's sizes: xs, sm, default, lg or xl. */
 	size?: ButtonSize;
+	/** Leaves out Button's styles, for a trigger you style yourself, such as a whole header row. */
+	unstyled?: boolean;
 }
 
+const unstyledClasses =
+	"cursor-pointer text-start outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+
 // A real button styled like Button, so the expanded state is on the control that takes focus.
-export default function CollapsibleTrigger({ variant = "ghost", size = "default" }: CollapsibleTriggerProps) {
+export default function CollapsibleTrigger({ variant = "ghost", size = "default", unstyled = false }: CollapsibleTriggerProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
 	const open = inject(CollapsibleOpenKey, closed);
@@ -19,7 +24,7 @@ export default function CollapsibleTrigger({ variant = "ghost", size = "default"
 	return (
 		<button
 			type="button"
-			class={buttonClasses(variant, size)}
+			class={unstyled ? unstyledClasses : buttonClasses(variant, size)}
 			data-slot="collapsible-trigger"
 			data-state={open.value ? "open" : "closed"}
 			disabled={disabled.value}

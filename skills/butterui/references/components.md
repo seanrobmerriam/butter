@@ -73,6 +73,31 @@ Every component by purpose, with everything it exports. The page for one is `htt
 - Tags Input (`tags-input`): A text field that turns entries into removable tags. Exports: `TagsInput`.
 - Textarea (`textarea`): A styled multi-line text field. Exports: `Textarea`.
 
+## AI
+
+- Chain of Thought (`chain-of-thought`): The steps a model took to reach its answer, behind a button. Exports: `ChainOfThought`, `ChainOfThoughtStep`.
+- Chat (`chat`): A conversation that scrolls, and follows new messages as they arrive. Exports: `Chat`.
+- Checkpoint (`checkpoint`): Marks a point in a conversation that people can go back to. Exports: `Checkpoint`, `CheckpointTrigger`.
+- Confirmation (`confirmation`): Asks for approval before an agent does something. Exports: `Confirmation`.
+- Context (`context`): Shows how full a model's context window is. Exports: `Context`.
+- Copy Button (`copy-button`): An icon button that copies text to the clipboard. Exports: `CopyButton`.
+- File Tree (`file-tree`): Files and folders, such as the ones an agent changed. Exports: `FileTree`.
+- Inline Citation (`inline-citation`): Text with a badge that names its source, and a card with the details. Exports: `InlineCitation`.
+- Message (`message`): One message in a conversation, from the user, the assistant or the system. Exports: `Message`, `MessageAction`, `MessageActions`, `MessageContent`.
+- Model Selector (`model-selector`): Picks a model from a searchable list, grouped by provider. Exports: `ModelSelector`.
+- Plan (`plan`): What an agent means to do, for people to read before it starts. Exports: `Plan`, `PlanStep`.
+- Prompt Input (`prompt-input`): The box where people write to a model, with files, tools and a send button. Exports: `PromptInput`.
+- Queue (`queue`): What's lined up for an agent, such as messages waiting their turn. Exports: `Queue`, `QueueItem`, `QueueSection`.
+- Reasoning (`reasoning`): A model's thinking, behind a button that says how long it took. Exports: `Reasoning`.
+- Sources (`sources`): The pages an answer drew on, behind a button that counts them. Exports: `Sources`.
+- Stack Trace (`stack-trace`): A JavaScript error, with its call stack laid out to read. Exports: `StackTrace`.
+- Subagent (`subagent`): An agent that another agent handed a job to, with its own work inside. Exports: `Subagent`.
+- Suggestion (`suggestion`): Prompts to try, as a row of buttons. Exports: `Suggestion`, `Suggestions`.
+- Task (`task`): One job an agent works through, with its progress. Exports: `Task`, `TaskFile`, `TaskItem`.
+- Terminal (`terminal`): A command's output, in ANSI colour. Exports: `Terminal`.
+- Test Results (`test-results`): A test run: how many passed and failed, and each test by suite. Exports: `TestResults`.
+- Tool (`tool`): A call an agent made to a tool, with what went in and what came out. Exports: `Tool`.
+
 ## Layout
 
 - Accordion (`accordion`): A vertically stacked set of sections that each expand to reveal their content. Exports: `Accordion`, `AccordionContent`, `AccordionDescription`, `AccordionItem`, `AccordionLabel`, `AccordionTrigger`.

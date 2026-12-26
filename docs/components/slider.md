@@ -183,7 +183,7 @@ import { Slider } from "@butterui/angular";
     <uf-slider
       [defaultValue]="[20, 80]"
       name="price"
-      [thumbLabels]="["Minimum price", "Maximum price"]"
+      [thumbLabels]="['Minimum price', 'Maximum price']"
       [ufAttributes]="{ 'aria-label': 'Price range' }"
     />
   `,

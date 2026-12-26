@@ -16,6 +16,8 @@ export interface HoverCardProps {
 	openDelay?: number;
 	/** Milliseconds after the pointer or focus leaves before the card closes. */
 	closeDelay?: number;
+	/** Renders a `<span>` rather than a `<div>`, so the card can sit in a paragraph. Set it on HoverCardContent too. */
+	inline?: boolean;
 }
 
 export const HoverCardOpenKey: InjectionKey<ComputedRef<boolean>> = Symbol("butterui.hover-card.open");
@@ -27,7 +29,7 @@ export const HoverCardContentIdKey: InjectionKey<string> = Symbol("butterui.hove
  * closes it at once, wherever focus is. It adds to what the trigger already says, so keep anything
  * people need elsewhere too: touch screens can't hover.
  */
-export default function HoverCard({ openDelay = 200, closeDelay = 300 }: HoverCardProps) {
+export default function HoverCard({ openDelay = 200, closeDelay = 300, inline = false }: HoverCardProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const open = ref(false);
 	const timer = ref<ReturnType<typeof setTimeout> | null>(null);
@@ -70,7 +72,8 @@ export default function HoverCard({ openDelay = 200, closeDelay = 300 }: HoverCa
 	});
 
 	return (
-		<div
+		<component
+			is={inline ? "span" : "div"}
 			role="presentation"
 			class="relative inline-block"
 			data-hover-card
@@ -84,6 +87,6 @@ export default function HoverCard({ openDelay = 200, closeDelay = 300 }: HoverCa
 			onFocusout={() => hide()}
 		>
 			{slots.default?.()}
-		</div>
+		</component>
 	);
 }

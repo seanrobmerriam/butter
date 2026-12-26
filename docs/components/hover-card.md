@@ -431,6 +431,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | --- | --- | --- | --- |
 | `openDelay` | `number` | `200` | Milliseconds the pointer or focus rests on the trigger before the card opens. |
 | `closeDelay` | `number` | `300` | Milliseconds after the pointer or focus leaves before the card closes. |
+| `inline` | `boolean` | `false` | Renders a `<span>` rather than a `<div>`, so the card can sit in a paragraph. Set it on HoverCardContent too. |
 
 Angular selector: `<uf-hover-card>`
 
@@ -443,6 +444,7 @@ Angular selector: `<uf-hover-card>`
 | `align` | `"start" \| "center" \| "end"` | `"center"` | How the panel lines up with its trigger. |
 | `side` | `"top" \| "bottom" \| "right" \| "left"` | `"bottom"` | The side of the trigger the panel opens on. |
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the card. |
+| `inline` | `boolean` | `false` | Renders a `<span>` rather than a `<div>`, for a HoverCard in a paragraph. Its content must be inline elements too. |
 
 Angular selector: `<uf-hover-card-content>`
 

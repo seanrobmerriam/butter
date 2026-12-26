@@ -7,15 +7,18 @@ export interface HoverCardContentProps {
 	side?: FloatingSide;
 	/** Pixels between the trigger and the card. */
 	sideOffset?: number;
+	/** Renders a `<span>` rather than a `<div>`, for a HoverCard in a paragraph. Its content must be inline elements too. */
+	inline?: boolean;
 }
 
-export default function HoverCardContent({ align = "center", side = "bottom", sideOffset = 4 }: HoverCardContentProps) {
+export default function HoverCardContent({ align = "center", side = "bottom", sideOffset = 4, inline = false }: HoverCardContentProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	const closed = computed(() => false);
 	const open = inject(HoverCardOpenKey, closed);
 	const id = inject(HoverCardContentIdKey);
 	return (
-		<div
+		<component
+			is={inline ? "span" : "div"}
 			id={id}
 			class={[
 				"z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=closed]:hidden",
@@ -29,6 +32,6 @@ export default function HoverCardContent({ align = "center", side = "bottom", si
 			data-state={open.value ? "open" : "closed"}
 		>
 			{slots.default?.()}
-		</div>
+		</component>
 	);
 }

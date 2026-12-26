@@ -192,7 +192,7 @@ import { Tree } from "@butterui/angular";
   selector: "app-example",
   imports: [Tree],
   template: `
-    <uf-tree [nodes]="nodes" label="Files" [defaultExpanded]="["src"]" />
+    <uf-tree [nodes]="nodes" label="Files" [defaultExpanded]="['src']" />
   `,
 })
 export class Example {
@@ -251,6 +251,8 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `nodes` * | `TreeNodeData[]` | — | The tree's top-level nodes. |
 | `label` | `string` | `"Tree navigation"` | The tree's accessible name. |
 | `defaultExpanded` | `string[]` | `[]` | The branches open at first, when the `expanded` model isn't bound. |
+| `selectable` | `boolean` | `false` | Lets a click, Enter or Space pick an item without children (the `selected` model). |
+| `defaultSelected` | `string` | `""` | The id of the item selected at first, when the `selected` model isn't bound. |
 
 \* Required.
 
@@ -261,6 +263,7 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
 | `expanded` | `string[]` | `onExpandedChange` | The ids of the open branches. |
+| `selected` | `string` | `onSelectedChange` | The id of the selected item. |
 
 #### Slots
 

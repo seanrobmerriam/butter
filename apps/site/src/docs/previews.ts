@@ -243,6 +243,50 @@ export const previews: Record<string, string> = {
     bar(225, 76, 2, 17, ink),
   textarea: box(72, 42, 176, 84) + label(85, 57, 128) + path("M230 119l10-10m-3 10 3-3", ink, 2),
 
+  "chain-of-thought":
+    path("M100 47v74", gray, 2) +
+    repeat(3, (i) => dot(100, 47 + i * 37, 9, i === 2 ? white : ink) + bar(121, 44 + i * 37, [92, 68, 80][i], 6, white)),
+  chat:
+    box(92, 22, 136, 124, 10) +
+    box(151, 34, 66, 20, 10, ink) +
+    label(104, 65, 84) +
+    box(169, 88, 48, 18, 9, ink) +
+    box(102, 116, 116, 21, 7, frost) +
+    bar(110, 124, 44),
+  checkpoint: path("M82 65v38l12-9 12 9V65z", ink, 3, ink) + bar(119, 81, 78, 3, white) + box(206, 71, 46, 25, 6),
+  confirmation: modal + box(125, 103, 51, 20, 5, frost),
+  context:
+    '<circle cx="160" cy="84" r="36" stroke="#fff" stroke-width="12" fill="none"/>' +
+    '<circle cx="160" cy="84" r="36" stroke="#a7b3c6" stroke-width="12" fill="none" stroke-dasharray="95 226" transform="rotate(-90 160 84)"/>',
+  "copy-button": box(143, 45, 48, 56, 7, gray) + box(129, 61, 48, 56, 7) + label(138, 77, 29),
+  "file-tree":
+    box(88, 28, 144, 112) +
+    repeat(4, (i) => box(101 + (i === 0 ? 0 : 16), 42 + i * 23, 12, 12, 3, i === 0 ? ink : gray) + bar(120 + (i === 0 ? 0 : 16), 45 + i * 23, [50, 62, 44, 56][i])),
+  "inline-citation":
+    bar(76, 42, 96, 7, white) + box(180, 35, 58, 21, 10, ink) + box(112, 66, 132, 68) + label(125, 80, 92) + bar(125, 110, 76),
+  message: box(150, 34, 100, 34, 14, ink) + dot(80, 101, 13, white) + label(104, 92, 122),
+  "model-selector":
+    box(88, 28, 144, 30) + dot(104, 43, 6, ink) + bar(118, 40, 60) + arrow(209, 40) + menu(103, 66),
+  plan:
+    box(88, 23, 144, 122, 10) +
+    bar(102, 37, 80, 7, ink) +
+    repeat(3, (i) => dot(108, 63 + i * 19, 5) + bar(121, 60 + i * 19, [80, 62, 74][i])) +
+    box(178, 116, 42, 18, 5, ink),
+  "prompt-input": box(66, 46, 188, 76, 12) + bar(81, 62, 88) + plus(87, 104) + box(218, 88, 26, 26, 7, ink),
+  queue: repeat(3, (i) => box(86, 38 + i * 33, 148, 27, 6) + dot(101, 51 + i * 33, 5, i === 0 ? ink : gray) + bar(115, 49 + i * 33, [84, 66, 74][i])),
+  reasoning: dot(94, 52, 9, ink) + bar(112, 48, 96, 7, white) + bar(92, 74, 3, 52, ink) + label(108, 78, 118) + bar(108, 100, 96) + bar(108, 116, 62),
+  sources: repeat(3, (i) => box(84 + i * 12, 38 + i * 22, 138, 48, 8, i === 2 ? white : i === 1 ? frost : gray)) + bar(120, 98, 82, 6, ink) + bar(120, 111, 52),
+  "stack-trace":
+    box(82, 32, 156, 104) + dot(98, 50, 6, ink) + bar(112, 47, 98, 6, ink) + repeat(4, (i) => bar(98, 70 + i * 15, [112, 88, 124, 70][i])),
+  subagent: box(130, 28, 60, 34, 8, ink) + path("M160 62v17m-54 13V79h108v13", white) + repeat(2, (i) => box(76 + i * 108, 92, 60, 34, 8)),
+  suggestion: repeat(2, (i) => box(66 + i * 100, 49, 88, 28, 14) + bar(83 + i * 100, 60, 54)) + box(100, 90, 120, 28, 14) + bar(119, 101, 82),
+  task: dot(94, 48, 10, ink) + tick(89, 48) + bar(114, 45, 100, 7, white) + repeat(3, (i) => bar(114, 70 + i * 19, [94, 118, 70][i], 5)) + bar(93, 66, 2, 58, white),
+  terminal:
+    box(74, 30, 172, 108, 9, ink) + bar(74, 50, 172, 1, white) + path("M90 68l8 7-8 7", white) + bar(108, 73, 62, 5, white) + bar(90, 95, 104, 5, gray) + bar(90, 111, 72, 5, gray),
+  "test-results":
+    box(82, 30, 156, 108) + bar(96, 44, 98, 7, ink) + bar(200, 44, 24, 7) + repeat(3, (i) => dot(103, 72 + i * 21, 6, ink) + bar(118, 69 + i * 21, [84, 66, 76][i])),
+  tool: box(76, 38, 168, 92, 9) + dot(93, 55, 6, ink) + bar(107, 52, 66, 6, ink) + arrow(224, 53) + box(88, 72, 144, 46, 5, frost) + label(98, 84, 88),
+
   accordion: repeat(
     3,
     (i) => box(72, 34 + i * 35, 176, 30, 6) + bar(85, 47 + i * 35, 77 + i * 12) + arrow(224, 47 + i * 35),
