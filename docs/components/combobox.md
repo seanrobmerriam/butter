@@ -465,6 +465,16 @@ The search matches each option's `value` and `label`. `ComboboxTrigger` and `Com
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("valuechange", …)`.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="combobox"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Combobox
@@ -498,6 +508,14 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"combobox"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-combobox>`
 
 ### ComboboxItem
@@ -522,6 +540,14 @@ Angular selector: `<uf-combobox>`
 | `default` | `children` | The component's content. |
 | `leftIcon` | `leftIcon` | An icon shown before the content. |
 | `rightIcon` | `rightIcon` | An icon shown after the content. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"combobox-item"` | Names the part, on its root element. |
+| `data-selected` | `"true" \| "false"` | Whether the item is the combobox's value. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-combobox-item>`
 
@@ -552,6 +578,18 @@ Angular selector: `<uf-combobox-item>`
 | Slot | React / Solid prop | Description |
 | --- | --- | --- |
 | `rightIcon` | `rightIcon` | An icon shown after the content. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"combobox-trigger-wrapper"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
+Inside it:
+
+- `[data-slot="combobox-trigger"]`: The button. It carries `data-state` (`open` or `closed`) and `data-empty` (`true` or `false`).
 
 Angular selector: `<uf-combobox-trigger>`
 

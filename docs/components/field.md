@@ -227,6 +227,16 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } fr
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="field"][data-invalid] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Field
@@ -237,17 +247,42 @@ The Astro version adds a small inline script after itself, so it works in the br
 | --- | --- | --- | --- |
 | `invalid` | `boolean` | `false` | Marks the field invalid: sets aria-invalid on the control, colours the label and shows FieldError. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"field"` | Names the part, on its root element. |
+| `data-invalid` | present or absent | Present when `invalid` is true. |
+
 Angular selector: `<uf-field>`
 
 ### FieldDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"field-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-field-description>`
 
 ### FieldError
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"field-error"` | Names the part, on its root element. |
+
 Angular selector: `<uf-field-error>`
 
 ### FieldGroup
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"field-group"` | Names the part, on its root element. |
 
 Angular selector: `<uf-field-group>`
 
@@ -258,5 +293,11 @@ Angular selector: `<uf-field-group>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `required` | `boolean` | `false` | Shows a required marker after the text. It is hidden from screen readers: mark the control itself `required`. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"field-label"` | Names the part, on its root element. |
 
 Angular selector: `<uf-field-label>`

@@ -421,6 +421,16 @@ import { ButtonGroup, ButtonGroupText, Input } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="button-group"][data-orientation="vertical"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### ButtonGroup
@@ -431,6 +441,13 @@ import { ButtonGroup, ButtonGroupText, Input } from "@butterui/astro";
 | --- | --- | --- | --- |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the component is laid out in. |
 | `label` | `string` | — | Names the group for screen readers, such as "Text formatting". |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"button-group"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. |
 
 Angular selector: `<uf-button-group>`
 
@@ -444,6 +461,13 @@ Angular selector: `<uf-button-group>`
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"button-group-separator"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. Left out, the separator follows its group's orientation, and so has no attribute. |
+
 Angular selector: `<uf-button-group-separator>`
 
 ### ButtonGroupText
@@ -453,5 +477,12 @@ Angular selector: `<uf-button-group-separator>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"button-group-text"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
 
 Angular selector: `<uf-button-group-text>`

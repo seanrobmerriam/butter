@@ -624,9 +624,25 @@ In Astro, the Menubar root dispatches `openchange` with `{ menu }` (the open men
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="menubar-checkbox-item"][data-checked="true"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Menubar
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar"` | Names the part, on its root element. |
 
 Angular selector: `<uf-menubar>`
 
@@ -647,6 +663,14 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-checkbox-item"` | Names the part, on its root element. |
+| `data-checked` | `"true" \| "false"` | Whether the item is checked. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-menubar-checkbox-item>`
 
 ### MenubarContent
@@ -659,9 +683,24 @@ Angular selector: `<uf-menubar-checkbox-item>`
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the menu. |
 | `variant` | `"default" \| "mega"` | `"default"` | `mega` is a wide panel of MenubarMegaItems. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the menu is open. |
+| `data-variant` | `"default" \| "mega"` | The `variant` prop. |
+| `data-align` | `"start" \| "center" \| "end"` | The `align` prop. |
+
 Angular selector: `<uf-menubar-content>`
 
 ### MenubarGroup
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-group"` | Names the part, on its root element. |
 
 Angular selector: `<uf-menubar-group>`
 
@@ -676,6 +715,13 @@ Angular selector: `<uf-menubar-group>`
 | `destructive` | `boolean` | `false` | Styles the item as a dangerous action. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-item"` | Names the part, on its root element. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-menubar-item>`
 
 ### MenubarLabel
@@ -685,6 +731,12 @@ Angular selector: `<uf-menubar-item>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `inset` | `boolean` | `false` | Indents the label to line up with checkbox and radio items. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-label"` | Names the part, on its root element. |
 
 Angular selector: `<uf-menubar-label>`
 
@@ -709,9 +761,23 @@ Angular selector: `<uf-menubar-label>`
 | `default` | `children` | The component's content. |
 | `leftIcon` | `leftIcon` | An icon shown before the content. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-mega-item"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "simple"` | The `variant` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-menubar-mega-item>`
 
 ### MenubarMenu
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-menu"` | Names the part, on its root element. |
 
 Angular selector: `<uf-menubar-menu>`
 
@@ -732,6 +798,12 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `value` | `string` | `onValueChange` | The checked item's `value`. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-radio-group"` | Names the part, on its root element. |
+
 Angular selector: `<uf-menubar-radio-group>`
 
 ### MenubarRadioItem
@@ -745,23 +817,57 @@ Angular selector: `<uf-menubar-radio-group>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-radio-item"` | Names the part, on its root element. |
+| `data-checked` | `"true" \| "false"` | Whether the item is the group's selected value. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-menubar-radio-item>`
 
 ### MenubarSeparator
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-separator"` | Names the part, on its root element. |
+
 Angular selector: `<uf-menubar-separator>`
 
 ### MenubarShortcut
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-shortcut"` | Names the part, on its root element. |
 
 Angular selector: `<uf-menubar-shortcut>`
 
 ### MenubarSub
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-sub"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the submenu is open. |
+
 Angular selector: `<uf-menubar-sub>`
 
 ### MenubarSubContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-sub-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the submenu is open. |
 
 Angular selector: `<uf-menubar-sub-content>`
 
@@ -774,8 +880,23 @@ Angular selector: `<uf-menubar-sub-content>`
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-sub-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether its submenu is open. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-menubar-sub-trigger>`
 
 ### MenubarTrigger
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"menubar-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether its menu is open. |
 
 Angular selector: `<uf-menubar-trigger>`

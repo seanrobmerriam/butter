@@ -342,6 +342,16 @@ import { Slider } from "@butterui/astro";
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="slider"][data-orientation="vertical"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -367,5 +377,20 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | `value` | `number[]` | `onValueChange` | One number per thumb. |
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"slider"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
+Inside it:
+
+- `[data-slot="slider-track"]`: The track.
+- `[data-slot="slider-range"]`: The filled part of the track.
+- `[data-slot="slider-thumb"]`: Each thumb.
 
 Angular selector: `<uf-slider>`

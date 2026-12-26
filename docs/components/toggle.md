@@ -463,6 +463,16 @@ The Astro versions work in the browser too: a Toggle dispatches a `pressedchange
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="toggle"][data-state="on"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Toggle
@@ -482,6 +492,16 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
 | `pressed` | `boolean` | `onPressedChange` | Whether it's pressed. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"toggle"` | Names the part, on its root element. |
+| `data-state` | `"on" \| "off"` | Whether the toggle is pressed. |
+| `data-variant` | `"default" \| "outline"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-toggle>`
 
@@ -506,6 +526,17 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `value` | `string[]` | `onValueChange` | The `value` of each pressed item. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"toggle-group"` | Names the part. The group sits inside a `display: contents` wrapper, which takes the attributes you pass. |
+| `data-type` | `"single" \| "multiple"` | The `type` prop. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. |
+| `data-variant` | `"default" \| "outline"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the whole group is disabled. |
+
 Angular selector: `<uf-toggle-group>`
 
 ### ToggleGroupItem
@@ -520,5 +551,15 @@ Angular selector: `<uf-toggle-group>`
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"toggle-group-item"` | Names the part, on its root element. |
+| `data-state` | `"on" \| "off"` | Whether the item is pressed. |
+| `data-variant` | `"default" \| "outline"` | The `variant` prop, or its group's. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop, or its group's. |
+| `data-disabled` | present or absent | Present when the item, or its whole group, is disabled. |
 
 Angular selector: `<uf-toggle-group-item>`

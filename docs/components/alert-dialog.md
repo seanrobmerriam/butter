@@ -259,6 +259,16 @@ AlertDialogAction and AlertDialogCancel take Button's `variant` and `size` too (
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="alert-dialog"][data-state="open"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### AlertDialog
@@ -277,6 +287,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
+
 Angular selector: `<uf-alert-dialog>`
 
 ### AlertDialogAction
@@ -288,6 +305,15 @@ Angular selector: `<uf-alert-dialog>`
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"default"` | Button's variants; `destructive` for a choice that deletes or can't be undone. |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-action"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-alert-dialog-action>`
 
@@ -301,21 +327,55 @@ Angular selector: `<uf-alert-dialog-action>`
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-cancel"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-alert-dialog-cancel>`
 
 ### AlertDialogContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
 
 Angular selector: `<uf-alert-dialog-content>`
 
 ### AlertDialogDescription
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-description"` | Names the part, on its root element. |
+
 Angular selector: `<uf-alert-dialog-description>`
 
 ### AlertDialogFooter
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-footer"` | Names the part, on its root element. |
+
 Angular selector: `<uf-alert-dialog-footer>`
 
 ### AlertDialogHeader
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-header"` | Names the part, on its root element. |
 
 Angular selector: `<uf-alert-dialog-header>`
 
@@ -323,9 +383,22 @@ Angular selector: `<uf-alert-dialog-header>`
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-overlay"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
+
 Angular selector: `<uf-alert-dialog-overlay>`
 
 ### AlertDialogTitle
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-alert-dialog-title>`
 
@@ -338,5 +411,15 @@ Angular selector: `<uf-alert-dialog-title>`
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-dialog-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-alert-dialog-trigger>`

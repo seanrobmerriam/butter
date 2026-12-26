@@ -172,6 +172,6 @@ Every component takes a `class` prop (`className` in React) whose classes are ad
 
 :::
 
-Butter UI doesn't merge conflicting Tailwind classes, so to replace a class the component sets, such as its background, mark yours important with Tailwind's `!` suffix: `class="bg-sky-600!"`. For colors shared across components, change the [theme tokens](/docs/styling/) instead.
+Butter UI doesn't merge conflicting Tailwind classes, so to replace a class the component sets, such as its background, mark yours important with Tailwind's `!` suffix: `class="bg-sky-600!"`. For colors shared across components, change the [theme tokens](/docs/styling/) instead. To restyle every instance of a part, or one variant or state of it, select its [data attributes](/docs/styling/#style-with-data-attributes).
 
 To change a component's built-in styles everywhere, you can own its source: the [home page](/#start) offers Button's Vue files to download. Copied files don't get updates from new releases.

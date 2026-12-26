@@ -556,6 +556,16 @@ In Astro, the Tooltip root dispatches an `openchange` DOM event with `{ open }` 
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="tooltip-content"][data-side="bottom"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Tooltip
@@ -565,6 +575,13 @@ The Astro version adds a small inline script after itself, so it works in the br
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `delay` | `number` | `300` | Milliseconds the pointer rests on the trigger before it shows. Focus shows it at once. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tooltip"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the tooltip is open. |
 
 Angular selector: `<uf-tooltip>`
 
@@ -578,6 +595,15 @@ Angular selector: `<uf-tooltip>`
 | `align` | `"start" \| "center" \| "end"` | `"center"` | How the panel lines up with its trigger. |
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the tooltip. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tooltip-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the tooltip is open. |
+| `data-side` | `"top" \| "bottom" \| "right" \| "left"` | The `side` prop. |
+| `data-align` | `"start" \| "center" \| "end"` | The `align` prop. |
+
 Angular selector: `<uf-tooltip-content>`
 
 ### TooltipTrigger
@@ -587,5 +613,11 @@ Angular selector: `<uf-tooltip-content>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `focusable` | `boolean` | `false` | Makes the trigger itself take focus, for plain text. Leave it off when it wraps a button or link, which take focus on their own and get the description when focused. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tooltip-trigger"` | Names the part, on its root element. |
 
 Angular selector: `<uf-tooltip-trigger>`

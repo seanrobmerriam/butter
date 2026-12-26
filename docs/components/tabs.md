@@ -535,6 +535,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@butterui/astro";
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="tabs"][data-orientation="vertical"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Tabs
@@ -555,6 +565,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `value` | `string` | `onValueChange` | The selected tab's `value`. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tabs"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. |
+
 Angular selector: `<uf-tabs>`
 
 ### TabsContent
@@ -567,6 +584,13 @@ Angular selector: `<uf-tabs>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tabs-content"` | Names the part, on its root element. |
+| `data-state` | `"active" \| "inactive"` | Whether its tab is selected. |
+
 Angular selector: `<uf-tabs-content>`
 
 ### TabsList
@@ -576,6 +600,14 @@ Angular selector: `<uf-tabs-content>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "line"` | `"default"` | `default` sets the tabs in a muted pill; `line` underlines the selected tab. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tabs-list"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "line"` | The `variant` prop. |
+| `data-orientation` | `"horizontal" \| "vertical"` | Its tabs' orientation. |
 
 Angular selector: `<uf-tabs-list>`
 
@@ -589,5 +621,13 @@ Angular selector: `<uf-tabs-list>`
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
 \* Required.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tabs-trigger"` | Names the part, on its root element. |
+| `data-state` | `"active" \| "inactive"` | Whether the tab is selected. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-tabs-trigger>`

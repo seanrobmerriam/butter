@@ -413,6 +413,16 @@ import { Progress } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="progress"][data-variant="success"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -425,5 +435,18 @@ import { Progress } from "@butterui/astro";
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info"` | `"default"` | The bar's colour. |
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"progress"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-state` | `"loading" \| "indeterminate" \| "complete"` | `indeterminate` without a `value`, `complete` once `value` reaches `max`, `loading` in between. |
+
+Inside it:
+
+- `[data-slot="progress-indicator"]`: The filled bar.
 
 Angular selector: `<uf-progress>`

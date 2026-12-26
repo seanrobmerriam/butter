@@ -439,6 +439,16 @@ Customize cells with the `cell` slot (`{ row, column, value }`), heads with `hea
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("sort", …)`.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="table"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -466,6 +476,13 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `cell` | `renderCell` | `{ row: T; column: TableColumn; value: unknown }` | Replaces a body cell's content. |
 | `head` | `renderHead` | `{ column: TableColumn }` | Replaces a column head's content. |
 | `footer` | `renderFooter` | `{ columns: TableColumn[] }` | The content of a footer cell that spans every column. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"table"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
 
 Angular selector: `<uf-table>`
 

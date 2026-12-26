@@ -240,6 +240,16 @@ Customize a row with the `node` slot, which receives `{ node, open }` (the `rend
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="tree"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Tree
@@ -268,6 +278,17 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `node` | `renderNode` | `{ node: TreeNodeData; open: boolean }` | Replaces a node's row content. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tree"` | Names the part, on its root element. |
+
+Inside it:
+
+- `[data-slot="tree-item"]`: Each node. A branch carries `data-state` (`open` or `closed`).
+- `[data-slot="tree-row"]`: A node's row.
+
 Angular selector: `<uf-tree>`
 
 ### TreeBranch
@@ -287,6 +308,12 @@ Angular selector: `<uf-tree>`
 | Slot | React / Solid prop | Slot props | Description |
 | --- | --- | --- | --- |
 | `node` | `renderNode` | `{ node: TreeNodeData; open: boolean }` | Replaces a node's row content. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"tree-root"` | Names the part, on its root element. |
 
 Angular selector: `<uf-tree-branch>`
 

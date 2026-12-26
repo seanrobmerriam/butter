@@ -582,6 +582,16 @@ import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFo
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="dialog"][data-state="open"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Dialog
@@ -600,9 +610,22 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
+
 Angular selector: `<uf-dialog>`
 
 ### DialogClose
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-close"` | Names the part, on its root element. |
 
 Angular selector: `<uf-dialog-close>`
 
@@ -615,17 +638,46 @@ Angular selector: `<uf-dialog-close>`
 | `showClose` | `boolean` | `true` | Shows the X button in the top corner. |
 | `closeLabel` | `string` | `"Close"` | The X button's accessible name. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Dialog is open. |
+
+Inside it:
+
+- `[data-slot="dialog-close-button"]`: The close button in the corner.
+
 Angular selector: `<uf-dialog-content>`
 
 ### DialogDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-dialog-description>`
 
 ### DialogFooter
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-footer"` | Names the part, on its root element. |
+
 Angular selector: `<uf-dialog-footer>`
 
 ### DialogHeader
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-header"` | Names the part, on its root element. |
 
 Angular selector: `<uf-dialog-header>`
 
@@ -633,9 +685,22 @@ Angular selector: `<uf-dialog-header>`
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-overlay"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Dialog is open. |
+
 Angular selector: `<uf-dialog-overlay>`
 
 ### DialogTitle
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-dialog-title>`
 
@@ -648,5 +713,15 @@ Angular selector: `<uf-dialog-title>`
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dialog-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Dialog is open. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-dialog-trigger>`
