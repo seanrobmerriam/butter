@@ -389,7 +389,7 @@ import { Accordion, AccordionContent, AccordionDescription, AccordionItem, Accor
   selector: "app-example",
   imports: [Accordion, AccordionContent, AccordionDescription, AccordionItem, AccordionLabel, AccordionTrigger],
   template: `
-    <uf-accordion type="multiple" [defaultValue]="["a"]">
+    <uf-accordion type="multiple" [defaultValue]="['a']">
       <uf-accordion-item value="a">
         <uf-accordion-trigger>
           <uf-accordion-label>Account</uf-accordion-label>
@@ -555,7 +555,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@b
   selector: "app-example",
   imports: [Accordion, AccordionContent, AccordionItem, AccordionTrigger],
   template: `
-    <uf-accordion [defaultValue]="["plan"]">
+    <uf-accordion [defaultValue]="['plan']">
       <uf-accordion-item value="plan">
         <uf-accordion-trigger>Your plan</uf-accordion-trigger>
         <uf-accordion-content>You're on the Team plan, billed monthly.</uf-accordion-content>

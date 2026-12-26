@@ -155,6 +155,19 @@ function writeExamples(dir, content, lookup, framework) {
   });
 }
 
+/**
+ * Whether an Astro component gets its browser behaviour from another one it renders, as Reasoning
+ * does from Collapsible: that one's inline script comes along with it.
+ */
+function rendersScriptedPart(dir) {
+  const compiled = path.join(import.meta.dirname, "../../packages/source/dist/astro", dir);
+  return fs
+    .readdirSync(compiled)
+    .filter((f) => f.endsWith(".astro"))
+    .flatMap((f) => [...fs.readFileSync(path.join(compiled, f), "utf8").matchAll(/from "\.\.\/([\w-]+)\/\w+\.astro"/g)].map((m) => m[1]))
+    .some((other) => fs.existsSync(path.join(import.meta.dirname, "../../packages/source/astro-scripts", other)));
+}
+
 function page(dir, component, content) {
   const parts = component.parts;
   const lookup = {
@@ -168,7 +181,7 @@ function page(dir, component, content) {
   };
   const interactive = parts.some((p) => p.models.length || p.events.length);
   // Some components rely on mounted DOM behavior without exposing a model or event.
-  const internalInteraction = ["avatar", "field", "hover-card", "image-compare", "navigation-menu", "tooltip", "toast"];
+  const internalInteraction = ["avatar", "field", "hover-card", "image-compare", "navigation-menu", "tooltip", "toast", "chat", "context", "copy-button", "inline-citation", "terminal", "test-results"];
   const framework = interactive || internalInteraction.includes(dir) ? "vue" : "astro";
   const previews = writeExamples(dir, content, lookup, framework);
   const rootDoc = parts.map((p) => p.doc).filter(Boolean);
@@ -205,12 +218,12 @@ function page(dir, component, content) {
 
   // A component with a script in packages/source/astro-scripts/ works in the browser in Astro too.
   const scriptDir = path.join(import.meta.dirname, "../../packages/source/astro-scripts", dir);
-  const astroScript = fs.existsSync(scriptDir);
+  const ownScript = fs.existsSync(scriptDir);
+  const astroScript = ownScript || rendersScriptedPart(dir);
   if ((interactive || internalInteraction.includes(dir)) && astroScript) {
     // Name an event the script really dispatches: it can differ from the prop (Command's `select`
     // clashes with the native event, so the script sends `itemselect`).
-    const dispatched = fs
-      .readdirSync(scriptDir)
+    const dispatched = (ownScript ? fs.readdirSync(scriptDir) : [])
       .filter((f) => f.endsWith(".client.ts"))
       .sort()
       .flatMap((f) => [...fs.readFileSync(path.join(scriptDir, f), "utf8").matchAll(/new CustomEvent\("([a-z]+)"/g)].map((m) => m[1]));

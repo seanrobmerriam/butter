@@ -5,6 +5,7 @@ import CommandEmpty from "../command/CommandEmpty.uf.tsx";
 import CommandGroup from "../command/CommandGroup.uf.tsx";
 import CommandList from "../command/CommandList.uf.tsx";
 import CommandSeparator from "../command/CommandSeparator.uf.tsx";
+import type { FloatingSide } from "../lib/floating";
 import Popover from "../popover/Popover.uf.tsx";
 import PopoverContent from "../popover/PopoverContent.uf.tsx";
 import ComboboxItem from "./ComboboxItem.uf.tsx";
@@ -31,6 +32,8 @@ export interface ComboboxProps {
 	/** Height, padding and text size, matching Input's. */
 	size?: ComboboxSize;
 	inputGroupControl?: boolean;
+	/** The side of the button the list opens on. */
+	side?: FloatingSide;
 }
 
 /**
@@ -51,6 +54,7 @@ export default function Combobox({
 	clearLabel = "Clear selection",
 	size = "default",
 	inputGroupControl = false,
+	side = "bottom",
 }: ComboboxProps) {
 	const value = defineModel<string>("value");
 	const open = ref<boolean | undefined>(false);
@@ -83,7 +87,7 @@ export default function Combobox({
 					inputGroupControl={inputGroupControl}
 					onClear={() => choose("")}
 				/>
-				<PopoverContent align="start" side="bottom" class="w-full min-w-[220px] p-0">
+				<PopoverContent align="start" side={side} class="w-full min-w-[220px] p-0">
 					<Command class="rounded-md border-0 shadow-none" onSelect={(next) => choose(next)}>
 						<CommandInput placeholder={searchPlaceholder} />
 						<CommandList>

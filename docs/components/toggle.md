@@ -300,7 +300,7 @@ import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core
   selector: "app-example",
   imports: [HugeIcon, ToggleGroup, ToggleGroupItem],
   template: `
-    <uf-toggle-group type="multiple" variant="outline" [defaultValue]="["bold"]">
+    <uf-toggle-group type="multiple" variant="outline" [defaultValue]="['bold']">
       <uf-toggle-group-item value="bold" [ufAttributes]="{ 'aria-label': 'Bold' }">
         <uf-huge-icon [icon]="TextBoldIcon" size="sm" />
       </uf-toggle-group-item>

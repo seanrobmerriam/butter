@@ -2245,4 +2245,589 @@ toast.dismiss(id);
     ],
     extra: "Customize a row with the `node` slot, which receives `{ node, open }` (the `renderNode` prop in React and Solid). `TreeBranch` is the level the Tree renders for each set of children; you don't use it directly.",
   },
+
+  // ---------- AI ----------
+
+  "chain-of-thought": {
+    title: "Chain of Thought",
+    summary: "The steps a model took to reach its answer, behind a button.",
+    examples: [
+      {
+        icons: ["Search01Icon"],
+        description: "Put a `ChainOfThoughtStep` in for each step. `status` is `pending`, `running`, `waiting`, `complete` (the default), `error` or `cancelled`, and sets the icon. Pass your own `icon` to show the kind of step instead. A step's content shows below its text.",
+        tree: h("ChainOfThought", { defaultOpen: true, class: "max-w-md" },
+          h("ChainOfThoughtStep", { icon: v("Search01Icon"), label: "Searched for tide tables", description: "Found 3 pages" },
+            h("div", { class: "flex flex-wrap gap-1.5" },
+              h("Badge", { variant: "secondary" }, "noaa.gov"),
+              h("Badge", { variant: "secondary" }, "tide-forecast.com"),
+            ),
+          ),
+          h("ChainOfThoughtStep", { label: "Compared Saturday and Sunday" }),
+          h("ChainOfThoughtStep", { status: "running", label: "Checking the wind" }),
+          h("ChainOfThoughtStep", { status: "pending", label: "Pick a launch time" }),
+        ),
+      },
+    ],
+    extra: "Set `streaming` while the model is still working, and the label pulses. For one block of the model's own thinking, rather than steps, use [Reasoning](/docs/components/reasoning/). In Astro, opening and closing it sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
+
+  chat: {
+    title: "Chat",
+    summary: "A conversation that scrolls, and follows new messages as they arrive.",
+    examples: [
+      {
+        description: "Put `Message`s in it and a `PromptInput` in the `footer` slot. It fills the height of the element around it. While the reader is at the end it stays there as a reply streams in; once they scroll up it leaves them where they are, and shows a button that goes back to the newest message.",
+        tree: h("div", { class: "h-96 w-full max-w-lg overflow-hidden rounded-xl border" },
+          h("Chat", {},
+            h("Message", { from: "user" }, h("MessageContent", {}, "What should I cook tonight? I have leeks and eggs.")),
+            h("Message", {}, h("MessageContent", {},
+              h("p", {}, "A leek frittata. Slice two leeks and soften them in butter for ten minutes, until they're sweet."),
+              h("p", {}, "Beat six eggs with a pinch of salt, pour them over, and cook on a low heat until the edges set. Finish it under the grill for two minutes."),
+            )),
+            h("Message", { from: "user" }, h("MessageContent", {}, "Can I add cheese?")),
+            h("Message", {}, h("MessageContent", {},
+              h("p", {}, "Yes. Crumble goat's cheese on top just before it goes under the grill, or stir in a handful of grated Gruyère with the eggs."),
+            )),
+            slot("footer", h("PromptInput", { placeholder: "Ask a follow-up…" })),
+          ),
+        ),
+      },
+      {
+        title: "Empty conversation",
+        description: "Before the first message, show an `Empty` with some `Suggestions`.",
+        tree: h("div", { class: "h-96 w-full max-w-lg overflow-hidden rounded-xl border" },
+          h("Chat", {},
+            h("Empty", {},
+              h("EmptyHeader", {},
+                h("EmptyTitle", {}, "What are we cooking?"),
+                h("EmptyDescription", {}, "Ask about a recipe, or start with one of these."),
+              ),
+              h("EmptyContent", {},
+                h("Suggestions", { class: "justify-center" },
+                  h("Suggestion", {}, "Dinner in 20 minutes"),
+                  h("Suggestion", {}, "Use up my leeks"),
+                ),
+              ),
+            ),
+            slot("footer", h("PromptInput", {})),
+          ),
+        ),
+      },
+    ],
+    extra: `## Accessibility
+
+The messages are a \`log\`, so screen readers announce new ones without moving focus. Set \`streaming\` while a reply arrives, so they wait and read it whole rather than word by word.`,
+  },
+
+  checkpoint: {
+    title: "Checkpoint",
+    summary: "Marks a point in a conversation that people can go back to.",
+    examples: [
+      {
+        description: "Put it between messages, with a `CheckpointTrigger` that restores the conversation in its click handler. Without text of its own, the button says \"Restore\".",
+        tree: h("Checkpoint", { label: "Before the refactor", class: "max-w-md" }, h("CheckpointTrigger", {})),
+      },
+      {
+        title: "Custom button",
+        description: "The button takes Button's `variant` and `size`.",
+        tree: h("Checkpoint", { label: "Draft 2", class: "max-w-md" }, h("CheckpointTrigger", { variant: "outline", size: "sm" }, "Go back to this draft")),
+      },
+    ],
+  },
+
+  confirmation: {
+    title: "Confirmation",
+    summary: "Asks for approval before an agent does something.",
+    examples: [
+      {
+        description: "Its content shows what's to be approved. The buttons set the `decision` model to `approved` or `rejected`, and a line that says so replaces them.",
+        tree: h("Confirmation", { title: "Run this command?", description: "It installs a package in your project.", class: "max-w-md" },
+          h("code", { class: "block overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs" }, "pnpm add date-fns"),
+        ),
+      },
+      {
+        title: "Destructive action",
+        description: "`destructive` colours the approve button for something that can't be undone. Name the action on the button.",
+        tree: h("Confirmation", { title: "Delete 14 files from the staging bucket?", approveLabel: "Delete files", approvedMessage: "Files deleted", rejectedMessage: "Files kept", destructive: true, class: "max-w-md" }),
+      },
+      {
+        title: "Already decided",
+        description: "Pass `decision` to show a request from earlier in the conversation with its outcome.",
+        tree: h("Confirmation", { title: "Send the invoice to Acme?", decision: "approved", approvedMessage: "Invoice sent", class: "max-w-md" }),
+      },
+    ],
+    extra: "After a decision, focus moves to the line that replaces the buttons, so keyboard and screen reader users keep their place. In Astro, it dispatches a `decisionchange` DOM event with `{ decision }` in its `detail`.\n\nThe buttons only record the choice. Check the approval on your server before the agent acts on it.",
+  },
+
+  context: {
+    title: "Context",
+    summary: "Shows how full a model's context window is.",
+    examples: [
+      {
+        description: "Pass the tokens `used` and the `max` the model takes. Hover or focus it for the breakdown in `usage`, with costs if you have them.",
+        data: {
+          usage: `[
+  { label: "Input", tokens: 61200, cost: 0.18 },
+  { label: "Output", tokens: 8400, cost: 0.13 },
+  { label: "Cached", tokens: 14400, cost: 0.004 },
+]`,
+        },
+        tree: h("Context", { used: 84000, max: 200000, usage: v("usage"), cost: 0.314 }),
+      },
+      {
+        title: "Nearly full",
+        description: "The ring and the bar turn to the warning colour at 80%, and to the destructive one at 95%.",
+        tree: h("div", { class: "flex gap-4" },
+          h("Context", { used: 168000, max: 200000 }),
+          h("Context", { used: 194000, max: 200000 }),
+        ),
+      },
+    ],
+    extra: "The card opens above the button by default, since it usually sits by a prompt at the bottom of the page. Set `side` and `align` to move it.",
+  },
+
+  "copy-button": {
+    title: "Copy Button",
+    summary: "An icon button that copies text to the clipboard.",
+    examples: [
+      {
+        description: "Pass the `text` to copy. The icon turns to a check, and the button's name to \"Copied\", for two seconds. Terminal and StackTrace use it, and it fits in MessageActions.",
+        tree: h("div", { class: "flex items-center gap-2 rounded-md border py-1 ps-3 pe-1 font-mono text-sm" },
+          h("span", {}, "pnpm add @butterui/react"),
+          h("CopyButton", { text: "pnpm add @butterui/react", label: "Copy command" }),
+        ),
+      },
+    ],
+    extra: "Browsers only let pages on HTTPS (or `localhost`) write to the clipboard. Where that isn't allowed, the button does nothing.",
+  },
+
+  "file-tree": {
+    title: "File Tree",
+    summary: "Files and folders, such as the ones an agent changed.",
+    examples: [
+      {
+        description: "The files are data: one with `children` is a folder. `change` marks a file as `added`, `modified`, `deleted` or `renamed`. Bind the `selected` model to follow the file that's picked, and `expanded` for the open folders.",
+        data: {
+          files: `[
+  {
+    id: "src",
+    label: "src",
+    children: [
+      {
+        id: "src/routes",
+        label: "routes",
+        children: [
+          { id: "src/routes/index.ts", label: "index.ts", change: "modified" },
+          { id: "src/routes/search.ts", label: "search.ts", change: "added" },
+        ],
+      },
+      { id: "src/legacy.ts", label: "legacy.ts", change: "deleted" },
+      { id: "src/server.ts", label: "server.ts" },
+    ],
+  },
+  { id: "package.json", label: "package.json" },
+]`,
+        },
+        tree: h("FileTree", { files: v("files"), defaultExpanded: e('["src", "src/routes"]'), defaultSelected: "src/routes/search.ts", class: "max-w-xs" }),
+      },
+    ],
+    extra: "It's a [Tree](/docs/components/tree/) with `selectable` set, so it has the same keyboard control. In Astro, it dispatches `selectedchange` with `{ selected }` and `expandedchange` with `{ expanded }` in the event's `detail`.",
+  },
+
+  "inline-citation": {
+    title: "Inline Citation",
+    summary: "Text with a badge that names its source, and a card with the details.",
+    examples: [
+      {
+        description: "Wrap the words a source backs. The badge names the first source's site and counts the rest; hover or focus it to see each one. It's made of inline elements, so it fits in a paragraph.",
+        data: {
+          sources: `[
+  {
+    title: "Honey bees and pollination",
+    url: "https://www.example.org/bees/pollination",
+    description: "How a colony shares out its foraging.",
+    quote: "A forager visits up to a hundred flowers on one trip.",
+  },
+  { title: "Field guide to foragers", url: "https://guides.example.com/foragers" },
+]`,
+        },
+        tree: h("p", { class: "max-w-md text-sm leading-relaxed" },
+          h("InlineCitation", { sources: v("sources") }, "One bee can visit a hundred flowers before it goes home."),
+          "A colony makes thousands of those trips a day.",
+        ),
+      },
+    ],
+    extra: "Sources often come from a model or a web page, so only `http`, `https`, `mailto` and relative URLs become links. For a list of everything an answer used, see [Sources](/docs/components/sources/).",
+  },
+
+  message: {
+    title: "Message",
+    summary: "One message in a conversation, from the user, the assistant or the system.",
+    examples: [
+      {
+        icons: ["StarIcon", "Share01Icon"],
+        description: "`from` is `user`, `assistant` (the default) or `system`. The user's messages sit in a bubble at the end side. Put an Avatar in the `avatar` slot, and buttons in `MessageActions`: each `MessageAction` needs a `label`, which names it for screen readers.",
+        tree: h("div", { class: "flex w-full max-w-lg flex-col gap-6" },
+          h("Message", { from: "user" }, h("MessageContent", {}, "How long do I boil an egg?")),
+          h("Message", {},
+            slot("avatar", h("Avatar", { size: "sm" }, h("AvatarFallback", {}, "B"))),
+            h("MessageContent", {}, h("p", {}, "Six minutes for a runny yolk, eight for a soft one, and eleven for hard-boiled. Start timing when the egg goes into boiling water.")),
+            h("MessageActions", {},
+              h("CopyButton", { text: "Six minutes for a runny yolk, eight for a soft one, and eleven for hard-boiled." }),
+              h("MessageAction", { label: "Save" }, h("HugeIcon", { icon: v("StarIcon") })),
+              h("MessageAction", { label: "Share" }, h("HugeIcon", { icon: v("Share01Icon") })),
+            ),
+          ),
+        ),
+      },
+      {
+        title: "Before the reply",
+        description: "`loading` shows three pulsing dots until there's text to show.",
+        tree: h("div", { class: "flex w-full max-w-lg flex-col gap-6" },
+          h("Message", { from: "user" }, h("MessageContent", {}, "And a duck egg?")),
+          h("Message", {}, h("MessageContent", { loading: true })),
+        ),
+      },
+    ],
+    extra: "MessageContent doesn't read Markdown. Render the model's Markdown with the library you use for it, and sanitize any HTML it returns. Give MessageAction `pressed` to make it a toggle, such as for a rating.",
+  },
+
+  "model-selector": {
+    title: "Model Selector",
+    summary: "Picks a model from a searchable list, grouped by provider.",
+    examples: [
+      {
+        description: "Bind the `value` model, or set `defaultValue`. Models with the same `provider` are listed together, in the order you give them.",
+        data: {
+          models: `[
+  { value: "swift-2", label: "Swift 2", provider: "Northwind", description: "Quick answers", meta: "128K" },
+  { value: "deep-2", label: "Deep 2", provider: "Northwind", description: "Long, careful work", meta: "1M" },
+  { value: "atlas", label: "Atlas", provider: "Contoso", description: "Images and text", meta: "200K" },
+  { value: "atlas-mini", label: "Atlas Mini", provider: "Contoso", disabled: true },
+]`,
+        },
+        tree: h("ModelSelector", { models: v("models"), defaultValue: "swift-2" }),
+      },
+    ],
+    extra: "It's a [Combobox](/docs/components/combobox/) in a size that fits a PromptInput's `tools` slot; there, set `side` to `\"top\"` so the list opens upwards. In Astro, it dispatches a `valuechange` DOM event with `{ value }` in its `detail`.",
+  },
+
+  plan: {
+    title: "Plan",
+    summary: "What an agent means to do, for people to read before it starts.",
+    examples: [
+      {
+        description: "Put a `PlanStep` in for each step, and the buttons that accept or change the plan in the `actions` slot.",
+        tree: h("Plan", { title: "Move sessions to Redis", description: "Sessions live in memory now, so a restart signs everyone out.", class: "max-w-md" },
+          h("PlanStep", {}, "Add a Redis client and its settings"),
+          h("PlanStep", {}, "Write sessions to both stores for a day"),
+          h("PlanStep", {}, "Read from Redis, then remove the old store"),
+          slot("actions",
+            h("Button", { variant: "ghost", size: "sm" }, "Edit"),
+            h("Button", { size: "sm" }, "Start"),
+          ),
+        ),
+      },
+      {
+        title: "In progress",
+        description: "Set each step's `status` as the agent works through it.",
+        tree: h("Plan", { title: "Move sessions to Redis", class: "max-w-md" },
+          h("PlanStep", { status: "complete" }, "Add a Redis client and its settings"),
+          h("PlanStep", { status: "running" }, "Write sessions to both stores for a day"),
+          h("PlanStep", {}, "Read from Redis, then remove the old store"),
+        ),
+      },
+    ],
+    extra: "Set `streaming` while the plan is still being written, and its title pulses. In Astro, opening and closing it sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
+
+  "prompt-input": {
+    title: "Prompt Input",
+    summary: "The box where people write to a model, with files, tools and a send button.",
+    examples: [
+      {
+        description: "Enter sends and Shift+Enter starts a new line. Sending emits `send` with the text, then empties the box. It grows with the text, up to a point.",
+        tree: h("PromptInput", { class: "max-w-lg" }),
+      },
+      {
+        title: "Files and tools",
+        description: "`attachments` lets people add files with a button, by pasting, or by dropping them on the box; `accept` and `maxSize` limit them. Put other controls in the `tools` slot.",
+        data: {
+          models: `[
+  { value: "swift-2", label: "Swift 2" },
+  { value: "deep-2", label: "Deep 2" },
+]`,
+        },
+        tree: h("PromptInput", { attachments: true, accept: "image/*,.pdf", maxSize: 5000000, placeholder: "Describe what to change…", class: "max-w-lg" },
+          slot("tools", h("ModelSelector", { models: v("models"), defaultValue: "swift-2", side: "top" })),
+        ),
+      },
+      {
+        title: "During the reply",
+        description: "Set `status` to `submitted` while the message waits for its reply, then `streaming` while the reply arrives: the send button becomes a stop button, which emits `stop`. People can write their next message meanwhile. Set it back to `ready` after.",
+        tree: h("PromptInput", { status: "streaming", class: "max-w-lg" }),
+      },
+    ],
+    extra: "The attached files are in the `files` model. They're emptied right after `send`, so read them in its handler. In Astro, the form dispatches a `send` DOM event with `{ text, files }` in its `detail`, and `stop`; set its `data-status` attribute from your script as the reply arrives.",
+  },
+
+  queue: {
+    title: "Queue",
+    summary: "What's lined up for an agent, such as messages waiting their turn.",
+    examples: [
+      {
+        icons: ["Delete02Icon"],
+        description: "Group `QueueItem`s in `QueueSection`s, which open and close. `status` sets an item's icon, and a finished one is struck through. Put buttons that act on an item in its `actions` slot.",
+        tree: h("Queue", { label: "Work for the agent", class: "max-w-md" },
+          h("QueueSection", { label: "Up next", count: 2 },
+            h("QueueItem", { description: "Sent 2 minutes ago" }, "Also cover the empty state",
+              slot("actions", h("Button", { variant: "ghost", size: "xs", iconOnly: true, "aria-label": "Remove" }, h("HugeIcon", { icon: v("Delete02Icon") }))),
+            ),
+            h("QueueItem", {}, "Then open a pull request",
+              slot("actions", h("Button", { variant: "ghost", size: "xs", iconOnly: true, "aria-label": "Remove" }, h("HugeIcon", { icon: v("Delete02Icon") }))),
+            ),
+          ),
+          h("QueueSection", { label: "Done", count: 1 },
+            h("QueueItem", { status: "complete" }, "Write the search route"),
+          ),
+        ),
+      },
+    ],
+    extra: "In Astro, opening and closing a section sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
+
+  reasoning: {
+    title: "Reasoning",
+    summary: "A model's thinking, behind a button that says how long it took.",
+    examples: [
+      {
+        description: "Pass the `duration` in seconds once the model is done.",
+        tree: h("Reasoning", { duration: 8, class: "max-w-md" },
+          h("p", {}, "The user has leeks and eggs. A frittata uses both and needs one pan. Leeks take longer than the eggs, so they go in first."),
+        ),
+      },
+      {
+        title: "While it streams",
+        description: "With `streaming` set it's open and its label pulses. When you unset it, it closes by itself, unless the reader has opened or closed it.",
+        tree: h("Reasoning", { streaming: true, class: "max-w-md" },
+          h("p", {}, "The user has leeks and eggs. A frittata uses both and needs"),
+        ),
+      },
+    ],
+    extra: "For a list of steps with their own icons and statuses, use [Chain of Thought](/docs/components/chain-of-thought/). `label` and `streamingLabel` replace the button's text, for other languages. In Astro, opening and closing it sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
+
+  sources: {
+    title: "Sources",
+    summary: "The pages an answer drew on, behind a button that counts them.",
+    examples: [
+      {
+        description: "The sources are data. Each links to its `url` in a new tab.",
+        data: {
+          sources: `[
+  { title: "Honey bees and pollination", url: "https://www.example.org/bees/pollination" },
+  { title: "Field guide to foragers", url: "https://guides.example.com/foragers" },
+  { title: "Keeping bees in a city", url: "https://example.net/city-bees" },
+]`,
+        },
+        tree: h("Sources", { sources: v("sources"), defaultOpen: true, class: "max-w-md" }),
+      },
+    ],
+    extra: "Sources often come from a model or a web page, so only `http`, `https`, `mailto` and relative URLs become links. To tie a source to the words it backs, use [Inline Citation](/docs/components/inline-citation/). In Astro, opening and closing it sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
+
+  "stack-trace": {
+    title: "Stack Trace",
+    summary: "A JavaScript error, with its call stack laid out to read.",
+    examples: [
+      {
+        description: "Pass an error's `stack`. It reads the format of Chrome and Node, and that of Firefox and Safari. Frames from `node_modules` and the runtime are dimmed; `hideExternal` leaves them out.",
+        data: {
+          trace: `[
+  "TypeError: Cannot read properties of undefined (reading 'items')",
+  "    at renderCart (/app/src/cart.ts:42:18)",
+  "    at CartPage (/app/src/pages/cart.tsx:17:5)",
+  "    at renderWithHooks (/app/node_modules/react-dom/index.js:1204:22)",
+  "    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)",
+].join("\\n")`,
+        },
+        tree: h("StackTrace", { trace: v("trace"), defaultOpen: true, class: "max-w-xl" }),
+      },
+      {
+        title: "Links to your editor",
+        description: "`fileUrl` makes a link of each frame in your own code. `{file}`, `{line}` and `{column}` are filled in, so `vscode://file/{file}:{line}:{column}` opens VS Code at the right place.",
+        data: {
+          trace: `[
+  "RangeError: Invalid time value",
+  "    at formatDate (/app/src/dates.ts:8:12)",
+  "    at Invoice (/app/src/invoice.tsx:31:20)",
+].join("\\n")`,
+        },
+        tree: h("StackTrace", { trace: v("trace"), fileUrl: "vscode://file/{file}:{line}:{column}", defaultOpen: true, class: "max-w-xl" }),
+      },
+    ],
+  },
+
+  subagent: {
+    title: "Subagent",
+    summary: "An agent that another agent handed a job to, with its own work inside.",
+    examples: [
+      {
+        description: "Give it the agent's `name` and `task`, and set `status` as it works. Open it to see what it did: put a Tool, a Task, text or another Subagent inside. `meta` holds a short fact, such as the time taken.",
+        data: { input: `JSON.stringify({ query: "focus trap" })` },
+        tree: h("div", { class: "flex w-full max-w-lg flex-col gap-3" },
+          h("Subagent", { name: "Researcher", task: "Find how other libraries handle focus", status: "complete", meta: "42 s", defaultOpen: true },
+            h("Tool", { name: "search_docs", status: "complete", input: v("input"), output: "6 results" }),
+            h("p", {}, "Most of them send focus back to the button that opened the dialog."),
+          ),
+          h("Subagent", { name: "Reviewer", task: "Check the change for regressions", status: "running" },
+            h("p", {}, "Reading the diff."),
+          ),
+        ),
+      },
+    ],
+    extra: "In Astro, opening and closing it sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
+
+  suggestion: {
+    title: "Suggestion",
+    summary: "Prompts to try, as a row of buttons.",
+    examples: [
+      {
+        description: "Put `Suggestion`s in `Suggestions`. Each is a button: send its text, or fill it into the PromptInput, in its click handler.",
+        tree: h("Suggestions", { class: "max-w-md" },
+          h("Suggestion", {}, "Plan a weekend in Lisbon"),
+          h("Suggestion", {}, "Explain this error"),
+          h("Suggestion", {}, "Write a haiku about rain"),
+        ),
+      },
+      {
+        title: "One line",
+        description: "`scroll` keeps them on one line that scrolls sideways, for a narrow space.",
+        tree: h("div", { class: "w-full max-w-xs" },
+          h("Suggestions", { scroll: true },
+            h("Suggestion", {}, "Plan a weekend in Lisbon"),
+            h("Suggestion", {}, "Explain this error"),
+            h("Suggestion", {}, "Write a haiku about rain"),
+          ),
+        ),
+      },
+    ],
+  },
+
+  task: {
+    title: "Task",
+    summary: "One job an agent works through, with its progress.",
+    examples: [
+      {
+        description: "Put a `TaskItem` in for each thing the agent did, and name the files it touched with `TaskFile`. `status` is `pending`, `running`, `waiting`, `complete`, `error` or `cancelled`.",
+        tree: h("div", { class: "flex w-full max-w-md flex-col gap-4" },
+          h("Task", { title: "Find where sessions are stored", status: "complete" },
+            h("TaskItem", {}, "Searched for \"session\" in 214 files"),
+            h("TaskItem", {}, "Read", h("TaskFile", { name: "src/session.ts" }), "and", h("TaskFile", { name: "src/server.ts" })),
+          ),
+          h("Task", { title: "Add the Redis store", status: "running" },
+            h("TaskItem", {}, "Writing", h("TaskFile", { name: "src/redis.ts" })),
+          ),
+        ),
+      },
+    ],
+    extra: "Give TaskFile an `href` to link to the file. For a call to one tool, with what went in and came out, use [Tool](/docs/components/tool/). In Astro, opening and closing a Task sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
+
+  terminal: {
+    title: "Terminal",
+    summary: "A command's output, in ANSI colour.",
+    examples: [
+      {
+        description: "Pass the `output` as the command wrote it. ANSI text colours, bold, dim, italic and underline show, and other escape codes are dropped. The copy button copies plain text.",
+        data: {
+          output: `[
+  "\\u001b[1mvite\\u001b[22m building for production...",
+  "\\u001b[32m✓\\u001b[39m 214 modules transformed.",
+  "dist/index.html   \\u001b[2m0.46 kB\\u001b[22m",
+  "dist/app.js      \\u001b[36m142.10 kB\\u001b[39m",
+  "\\u001b[33mwarning:\\u001b[39m 1 chunk is larger than 100 kB",
+  "\\u001b[32mbuilt in 1.84s\\u001b[39m",
+].join("\\n")`,
+        },
+        tree: h("Terminal", { title: "pnpm build", output: v("output"), class: "max-w-lg" }),
+      },
+      {
+        title: "While it runs",
+        description: "`streaming` shows a cursor after the output. The Terminal follows new output, until the reader scrolls up.",
+        tree: h("Terminal", { title: "pnpm test", output: "Running 48 tests...", streaming: true, class: "max-w-lg" }),
+      },
+    ],
+    extra: "It's dark in both themes, since terminal colours are chosen for a dark background. It shows output only, and doesn't take input.",
+  },
+
+  "test-results": {
+    title: "Test Results",
+    summary: "A test run: how many passed and failed, and each test by suite.",
+    examples: [
+      {
+        description: "The suites are data. A test's `status` is `passed`, `failed`, `skipped` or `running`, its `duration` is in milliseconds, and `error` says why it failed. A suite with a failure starts open.",
+        data: {
+          suites: `[
+  {
+    name: "cart.test.ts",
+    tests: [
+      { name: "adds an item", status: "passed", duration: 12 },
+      {
+        name: "applies a discount",
+        status: "failed",
+        duration: 31,
+        error: "Expected: 18.00\\nReceived: 20.00",
+      },
+      { name: "keeps the cart after a reload", status: "skipped" },
+    ],
+  },
+  {
+    name: "checkout.test.ts",
+    tests: [
+      { name: "charges the card once", status: "passed", duration: 840 },
+      { name: "sends a receipt", status: "passed", duration: 410 },
+    ],
+  },
+]`,
+        },
+        tree: h("TestResults", { suites: v("suites"), class: "max-w-lg" }),
+      },
+    ],
+    extra: "`passedLabel`, `failedLabel`, `skippedLabel` and `runningLabel` replace the words in the summary, for other languages.",
+  },
+
+  tool: {
+    title: "Tool",
+    summary: "A call an agent made to a tool, with what went in and what came out.",
+    examples: [
+      {
+        description: "`input` and `output` are text. JSON is laid out to read, so pass `JSON.stringify(value)` for an object. `status` is `pending`, `running`, `waiting`, `complete`, `error` or `cancelled`.",
+        data: {
+          input: `JSON.stringify({ city: "Lisbon", days: 2 })`,
+          output: `JSON.stringify([
+  { day: "Sat", high: 24 },
+  { day: "Sun", high: 22 },
+])`,
+        },
+        tree: h("Tool", { name: "get_forecast", status: "complete", input: v("input"), output: v("output"), defaultOpen: true, class: "max-w-lg" }),
+      },
+      {
+        title: "Failed call",
+        description: "`error` says what went wrong.",
+        data: { input: `JSON.stringify({ city: "Lisbn" })` },
+        tree: h("Tool", { name: "get_forecast", status: "error", input: v("input"), error: "No city called Lisbn.", defaultOpen: true, class: "max-w-lg" }),
+      },
+      {
+        title: "Waiting for approval",
+        description: "Its content shows below the input and output. Put a Confirmation there when the call needs a yes first.",
+        data: { input: `JSON.stringify({ to: "team@example.com", subject: "Release notes" })` },
+        tree: h("Tool", { name: "send_email", status: "waiting", input: v("input"), defaultOpen: true, class: "max-w-lg" },
+          h("Confirmation", { title: "Send this email?", approveLabel: "Send" }),
+        ),
+      },
+    ],
+    extra: "`statusLabel`, `inputLabel`, `outputLabel` and `errorLabel` replace the English words. In Astro, opening and closing it sends an `openchange` DOM event with `{ open }` in its `detail`.",
+  },
 };

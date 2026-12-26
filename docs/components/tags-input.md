@@ -145,7 +145,7 @@ import { TagsInput } from "@butterui/angular";
   template: `
     <uf-tags-input
       name="tags"
-      [defaultValue]="["design", "ui"]"
+      [defaultValue]="['design', 'ui']"
       [max]="5"
       [ufAttributes]="{ 'aria-label': 'Tags' }"
     />
@@ -262,16 +262,16 @@ import { TagsInput } from "@butterui/angular";
     <div class="flex w-full max-w-sm flex-col gap-3">
       <uf-tags-input
         size="xs"
-        [defaultValue]="["small"]"
+        [defaultValue]="['small']"
         [ufAttributes]="{ 'aria-label': 'Extra small' }"
       />
       <uf-tags-input
-        [defaultValue]="["default"]"
+        [defaultValue]="['default']"
         [ufAttributes]="{ 'aria-label': 'Default' }"
       />
       <uf-tags-input
         size="xl"
-        [defaultValue]="["large"]"
+        [defaultValue]="['large']"
         [ufAttributes]="{ 'aria-label': 'Extra large' }"
       />
     </div>

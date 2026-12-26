@@ -227,7 +227,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
         <uf-command-empty>No results found.</uf-command-empty>
         <uf-command-group heading="Suggestions">
           <uf-command-item value="calendar">Calendar</uf-command-item>
-          <uf-command-item value="search-emoji" [keywords]="["smiley"]">
+          <uf-command-item value="search-emoji" [keywords]="['smiley']">
             Search emoji
           </uf-command-item>
         </uf-command-group>

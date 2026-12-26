@@ -485,6 +485,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `clearLabel` | `string` | `"Clear selection"` | The clear button's accessible name. |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Height, padding and text size, matching Input's. |
 | `inputGroupControl` | `boolean` | `false` | Styles it as a control inside an InputGroup. |
+| `side` | `"top" \| "bottom" \| "right" \| "left"` | `"bottom"` | The side of the button the list opens on. |
 
 \* Required.
 

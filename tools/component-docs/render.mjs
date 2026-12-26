@@ -130,7 +130,7 @@ function angularNode(node, api) {
   const attrs = [];
   const passthrough = [];
   for (const [k, val] of Object.entries(node.props)) {
-    const code = isExpr(val) ? val.code : JSON.stringify(val).replace(/"/g, "'");
+    const code = (isExpr(val) ? val.code : JSON.stringify(val)).replace(/"/g, "'");
     if (part && !api.isInput(part, k)) {
       // Attributes a component doesn't declare reach its element through `ufAttributes`.
       passthrough.push(`'${k}': ${typeof val === "string" ? `'${val}'` : code}`);

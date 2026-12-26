@@ -83,11 +83,22 @@ const FIXES = [
     from: 'Omit<ComponentProps<typeof HugeIcon>, "size" | "label" | "color">',
     to: 'Omit<ComponentProps<typeof HugeIcon>, "size" | "label" | "color" | "icon">',
   },
+  // Angular passes Tree's `node` slot down through each TreeBranch, but without the slot's props, so
+  // filling the slot (as FileTree does) read `node` from undefined.
+  ...[
+    ["tree/tree.ts", "          "],
+    ["tree/tree-branch.ts", "                  "],
+  ].map(([file, indent]) => ({
+    framework: "angular",
+    file,
+    from: `${indent}<ng-template ufTreeBranchNode>\n${indent}  <ng-container [ngTemplateOutlet]="template" />`,
+    to: `${indent}<ng-template ufTreeBranchNode let-slot>\n${indent}  <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: slot, node: slot.node, open: slot.open }" />`,
+  })),
 ];
 for (const { framework, file: filePath, from, to } of FIXES) {
   const file = trees.get(framework)?.find((each) => each.path === filePath);
   if (!file?.contents.includes(from)) throw new Error(`The ${framework} fix for ${filePath} no longer matches its compiled output. Check it, then update or remove it in build.mjs.`);
-  file.contents = file.contents.replace(from, to);
+  file.contents = file.contents.replace(from, () => to);
 }
 
 // 2b. Astro components render on the server only, so a component's browser behaviour lives in
@@ -193,8 +204,8 @@ for (const framework of ["react", "vue"]) {
   }
 }
 
-// 6. Angular's compiled templates escape `&` (as `&amp;` in static attributes, `\u0026` in bound
-// expressions), so Tailwind, which scans dist/ through styles.css, can't read classes such as
+// 6. Angular's compiled templates escape `&` and `>` (as `&amp;` and `&gt;` in static attributes,
+// `\u0026` and `\u003e` in bound expressions), so Tailwind, which scans dist/ through styles.css, can't read classes such as
 // `[&_svg]:size-4` there. A copy of the build with them unescaped, beside it, lets it find them.
 const angularDist = path.join(packages, "angular", "dist");
 if (fs.existsSync(angularDist)) {
@@ -203,8 +214,23 @@ if (fs.existsSync(angularDist)) {
     .map((name) => fs.readFileSync(path.join(angularDist, "fesm2022", name), "utf8"))
     .join("\n")
     .replaceAll("&amp;", "&")
-    .replace(/\\+u0026/g, "&");
+    .replaceAll("&gt;", ">")
+    .replace(/\\+u0026/g, "&")
+    .replace(/\\+u003e/g, ">");
   fs.writeFileSync(path.join(angularDist, "tailwind-classes.txt"), text);
+}
+// 6a. Svelte's and Astro's sources write a static `class` as HTML, with `&` as `&amp;`, which hides
+// its `[&_svg]:size-4` from Tailwind in the same way. Those attributes, unescaped, go in a file too.
+for (const framework of ["svelte", "astro"]) {
+  const target = path.join(packages, framework, "dist");
+  if (!fs.existsSync(target)) continue;
+  const classes = fs
+    .readdirSync(target, { recursive: true })
+    .filter((file) => file.endsWith(`.${framework}`))
+    .sort()
+    .flatMap((file) => fs.readFileSync(path.join(target, file), "utf8").match(/class="[^"]*&amp;[^"]*"/g) ?? [])
+    .map((attribute) => attribute.replaceAll("&amp;", "&").replaceAll("&gt;", ">"));
+  fs.writeFileSync(path.join(target, "tailwind-classes.txt"), `${[...new Set(classes)].join("\n")}\n`);
 }
 console.log(`Wrote ${[...trees.keys()].join(", ")} to packages/*/dist`);
 

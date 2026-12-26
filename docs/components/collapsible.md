@@ -403,5 +403,6 @@ Angular selector: `<uf-collapsible-content>`
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"ghost"` | Button's variants (default: ghost). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
+| `unstyled` | `boolean` | `false` | Leaves out Button's styles, for a trigger you style yourself, such as a whole header row. |
 
 Angular selector: `<uf-collapsible-trigger>`
