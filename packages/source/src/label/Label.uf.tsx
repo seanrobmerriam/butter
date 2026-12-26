@@ -10,7 +10,10 @@ export interface LabelProps {
 export default function Label({ required = false }: LabelProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 [&:has(+:disabled)]:cursor-not-allowed [&:has(+:disabled)]:opacity-70 [&:has(:disabled)]:cursor-not-allowed [&:has(:disabled)]:opacity-70">
+		<label
+			class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 [&:has(+:disabled)]:cursor-not-allowed [&:has(+:disabled)]:opacity-70 [&:has(:disabled)]:cursor-not-allowed [&:has(:disabled)]:opacity-70"
+			data-slot="label"
+		>
 			{slots.default?.()}
 			{required ? (
 				<span aria-hidden="true" class="text-destructive-foreground ml-1">

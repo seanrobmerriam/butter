@@ -66,6 +66,8 @@ export default function TagsInput({
 				disabled ? "pointer-events-none cursor-not-allowed bg-input/50 opacity-50" : null,
 			]}
 			data-slot="tags-input"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			data-max={max}
 			data-name={name}
 			onClick={() => field.value?.focus()}

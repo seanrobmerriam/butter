@@ -43,8 +43,13 @@ export default function Progress({ value, max = 100, size = "default", variant =
 			aria-valuenow={value}
 			aria-valuemin="0"
 			aria-valuemax={max}
+			data-slot="progress"
+			data-variant={variant}
+			data-size={size}
+			data-state={value === undefined ? "indeterminate" : value >= max ? "complete" : "loading"}
 		>
 			<div
+				data-slot="progress-indicator"
 				class={[
 					"h-full rounded-full",
 					variantStyles[variant],

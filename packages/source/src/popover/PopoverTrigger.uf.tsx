@@ -23,6 +23,9 @@ export default function PopoverTrigger({ variant = "outline", size = "default", 
 			class={buttonClasses(variant, size)}
 			data-popover-trigger
 			data-slot="popover-trigger"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			data-state={open.value ? "open" : "closed"}
 			disabled={disabled}
 			aria-haspopup="dialog"

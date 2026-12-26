@@ -120,6 +120,7 @@ export default component$<
             type="number"
             class={[classes, sizeStyles[size], className]}
             data-slot="input"
+            data-size={size}
             placeholder={placeholder}
             disabled={disabled}
             required={required}
@@ -138,6 +139,7 @@ export default component$<
             type={textType.value}
             class={[classes, sizeStyles[size], className]}
             data-slot="input"
+            data-size={size}
             placeholder={placeholder}
             disabled={disabled}
             required={required}

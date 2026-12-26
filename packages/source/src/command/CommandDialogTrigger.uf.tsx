@@ -22,6 +22,9 @@ export default function CommandDialogTrigger({ variant = "outline", size = "defa
 			class={buttonClasses(variant, size)}
 			data-command-dialog-trigger
 			data-slot="command-dialog-trigger"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			data-state={open.value ? "open" : "closed"}
 			disabled={disabled}
 			aria-haspopup="dialog"

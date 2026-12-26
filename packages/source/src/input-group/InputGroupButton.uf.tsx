@@ -36,6 +36,10 @@ export default function InputGroupButton({
 			type={type}
 			disabled={disabled}
 			data-slot="input-group-button"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
+			data-icon-only={iconOnly ? "" : undefined}
 			class={[
 				"inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-md text-sm font-medium",
 				"transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",

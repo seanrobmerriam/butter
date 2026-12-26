@@ -51,6 +51,8 @@ export default function Textarea({
 				autoResize ? "field-sizing-content resize-none" : "resize-y",
 			]}
 			data-slot="textarea"
+			data-size={size}
+			data-invalid={invalid ? "" : undefined}
 			style={{ "--textarea-rows": `${rows}` }}
 			placeholder={placeholder}
 			disabled={disabled}

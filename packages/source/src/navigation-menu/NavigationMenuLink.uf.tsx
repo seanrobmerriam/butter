@@ -24,6 +24,7 @@ export default function NavigationMenuLink({ href, variant = "default", active =
 			data-navigation-menu-link
 			data-slot="navigation-menu-link"
 			data-variant={variant}
+			data-active={active ? "" : undefined}
 			aria-current={active ? "page" : undefined}
 		>
 			{slots.default?.()}

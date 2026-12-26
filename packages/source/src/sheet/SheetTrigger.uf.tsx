@@ -22,6 +22,9 @@ export default function SheetTrigger({ variant = "outline", size = "default", di
 			class={buttonClasses(variant, size)}
 			data-sheet-trigger
 			data-slot="sheet-trigger"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			data-state={open.value ? "open" : "closed"}
 			disabled={disabled}
 			aria-haspopup="dialog"

@@ -13,6 +13,7 @@ export default function KbdGroup({ separator }: KbdGroupProps) {
 	return (
 		<kbd
 			class="inline-flex items-center gap-1 font-sans"
+			data-slot="kbd-group"
 			data-kbd-separator={separator ? "" : undefined}
 			style={{ "--kbd-separator": separator ? JSON.stringify(separator) : undefined }}
 		>

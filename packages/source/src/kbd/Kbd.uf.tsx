@@ -22,6 +22,8 @@ export default function Kbd({ size = "default" }: KbdProps) {
 				"inline-flex items-center justify-center rounded border border-border bg-muted font-mono font-medium text-muted-foreground select-none",
 				sizeStyles[size],
 			]}
+			data-slot="kbd"
+			data-size={size}
 		>
 			{slots.default?.()}
 		</kbd>

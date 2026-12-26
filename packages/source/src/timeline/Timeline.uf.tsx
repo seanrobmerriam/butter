@@ -55,7 +55,7 @@ const dotSizes: Record<TimelineSize, string> = {
 export default function Timeline({ items, size = "default", level }: TimelineProps) {
 	const slots = defineSlots<{ item?(props: { item: TimelineItemData; index: number }): Element }>();
 	return (
-		<ol class={["flex flex-col", listSizes[size]]} data-slot="timeline">
+		<ol class={["flex flex-col", listSizes[size]]} data-slot="timeline" data-size={size}>
 			{items.map((item, index) => (
 				<li
 					key={index}

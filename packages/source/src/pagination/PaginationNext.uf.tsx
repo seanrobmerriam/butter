@@ -24,6 +24,8 @@ export default function PaginationNext({ href, disabled = false, size = "default
 			tabindex={href && disabled ? -1 : undefined}
 			rel={href ? "next" : undefined}
 			data-slot="pagination-next"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			class={[buttonClasses("ghost", size), "rtl:[&_svg]:rotate-180"]}
 		>
 			<span>{slots.default?.() ?? "Next"}</span>
