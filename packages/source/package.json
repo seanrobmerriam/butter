@@ -52,6 +52,7 @@
     "build": "node build.mjs",
     "check": "unframework check",
     "typecheck": "tsc --noEmit -p tsconfig.uf.json",
-    "preview": "unframework preview --port 5199"
+    "preview": "unframework preview --port 5199",
+    "test": "node --test test/*.test.mjs"
   }
 }

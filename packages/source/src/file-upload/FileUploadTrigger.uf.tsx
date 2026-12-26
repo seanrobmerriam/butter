@@ -20,6 +20,8 @@ export default function FileUploadTrigger({ variant = "outline", size = "default
 			disabled={options.value?.disabled ?? false}
 			class={buttonClasses(variant, size)}
 			data-slot="file-upload-trigger"
+			data-variant={variant}
+			data-size={size}
 		>
 			{slots.default?.() ?? "Choose file"}
 		</button>

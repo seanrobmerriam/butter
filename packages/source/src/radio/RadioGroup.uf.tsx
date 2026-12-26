@@ -55,6 +55,7 @@ export default function RadioGroup({
 			aria-required={required ? "true" : undefined}
 			aria-orientation={orientation}
 			data-slot="radio-group"
+			data-orientation={orientation}
 			data-name={name}
 			data-value={checked.value}
 			data-disabled={disabled ? "true" : undefined}

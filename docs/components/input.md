@@ -410,6 +410,16 @@ import { Input } from "@butterui/astro";
 The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="input"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -433,5 +443,12 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | `numberValue` | `number` | `onNumberValueChange` | The number entered when `type` is `number`; `undefined` while empty. |
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"input"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
 
 Angular selector: `<uf-input>`

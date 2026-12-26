@@ -585,6 +585,16 @@ import { Button, Card, CardContent, CardFooter } from "@butterui/astro";
 | `CardContent` | The card's main content. |
 | `CardFooter` | A row of actions at the bottom. Add `border-t` to divide it from the content. |
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="card"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Card
@@ -595,25 +605,62 @@ import { Button, Card, CardContent, CardFooter } from "@butterui/astro";
 | --- | --- | --- | --- |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Sets the card's padding and the gap between its parts. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"card"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+
 Angular selector: `<uf-card>`
 
 ### CardAction
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"card-action"` | Names the part, on its root element. |
 
 Angular selector: `<uf-card-action>`
 
 ### CardContent
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"card-content"` | Names the part, on its root element. |
+
 Angular selector: `<uf-card-content>`
 
 ### CardDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"card-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-card-description>`
 
 ### CardFooter
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"card-footer"` | Names the part, on its root element. |
+
 Angular selector: `<uf-card-footer>`
 
 ### CardHeader
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"card-header"` | Names the part, on its root element. |
 
 Angular selector: `<uf-card-header>`
 
@@ -624,5 +671,11 @@ Angular selector: `<uf-card-header>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | — | Makes the title a heading of this level for screen readers. Without it, the title is plain text. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"card-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-card-title>`

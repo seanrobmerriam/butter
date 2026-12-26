@@ -11,7 +11,7 @@ export interface PaginationEllipsisProps {
 
 export default function PaginationEllipsis({ size = "default", label = "More pages" }: PaginationEllipsisProps) {
 	return (
-		<span class={["flex items-center justify-center", ellipsisSizes[size]]} data-slot="pagination-ellipsis">
+		<span class={["flex items-center justify-center", ellipsisSizes[size]]} data-slot="pagination-ellipsis" data-size={size}>
 			<HugeIcon icon={MoreHorizontalIcon} />
 			<span class="sr-only">{label}</span>
 		</span>

@@ -455,6 +455,16 @@ import { FileUpload, FileUploadInput, FileUploadPreview, FileUploadTrigger } fro
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("reject", …)`.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="file-upload"][data-disabled] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### FileUpload
@@ -482,9 +492,23 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `reject` | `onReject` | `string[]` | Fires with a message for each file that failed `accept` or `maxSize`. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"file-upload"` | Names the part, on its root element. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-file-upload>`
 
 ### FileUploadDropzone
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"file-upload-dropzone"` | Names the part, on its root element. |
+| `data-drag-over` | present or absent | Present while files are dragged over the dropzone. |
 
 Angular selector: `<uf-file-upload-dropzone>`
 
@@ -498,11 +522,23 @@ Angular selector: `<uf-file-upload-dropzone>`
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"file-upload-input"` | Names the part, on its root element. |
+
 Angular selector: `<uf-file-upload-input>`
 
 ### FileUploadPreview
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"file-upload-preview"` | Names the part, on its root element. |
 
 Angular selector: `<uf-file-upload-preview>`
 
@@ -514,5 +550,13 @@ Angular selector: `<uf-file-upload-preview>`
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"file-upload-trigger"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
 
 Angular selector: `<uf-file-upload-trigger>`

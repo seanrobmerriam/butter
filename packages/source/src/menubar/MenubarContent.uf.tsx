@@ -40,6 +40,8 @@ export default function MenubarContent({ align = "start", sideOffset = 4, varian
 			data-slot="menubar-content"
 			data-menu-id={menu}
 			data-menubar-variant={variant}
+			data-variant={variant}
+			data-align={align}
 			data-state={open.value ? "open" : "closed"}
 			onKeydown={(event) => {
 				if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) event.preventDefault();

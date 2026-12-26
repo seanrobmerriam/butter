@@ -39,6 +39,7 @@ export default function AvatarGroup({ max, size = "default" }: AvatarGroupProps)
 			ref={root}
 			class={["flex [&_[data-slot=avatar]]:ring-2 [&_[data-slot=avatar]]:ring-background", sizeStyles[size]]}
 			data-avatar-group
+			data-slot="avatar-group"
 			data-max={max}
 			data-size={size}
 		>

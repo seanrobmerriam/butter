@@ -10,7 +10,7 @@ export default function AspectRatio({ ratio = "16 / 9" }: AspectRatioProps) {
 	// `overflow-hidden` clips the content to the box, so a rounded class on the AspectRatio rounds
 	// the content too. It also stops tall content from stretching the box past its ratio.
 	return (
-		<div class="relative w-full overflow-hidden" style={{ aspectRatio: `${ratio}` }}>
+		<div class="relative w-full overflow-hidden" style={{ aspectRatio: `${ratio}` }} data-slot="aspect-ratio">
 			{slots.default?.()}
 		</div>
 	);

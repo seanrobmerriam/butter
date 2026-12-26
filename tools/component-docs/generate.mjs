@@ -17,6 +17,7 @@ import { FRAMEWORKS, importBase, renderExample } from "./render.mjs";
 import { CONTENT } from "./content.mjs";
 import { describe } from "./descriptions.mjs";
 import { componentGroups, componentList, readDocs, toAgentMarkdown } from "./agent-docs.mjs";
+import { DATA_ATTRIBUTES } from "../../packages/source/data-attributes.mjs";
 
 const outDir = path.resolve(import.meta.dirname, "../../docs/components");
 const examplesDir = path.resolve(import.meta.dirname, "../../apps/site/src/examples");
@@ -60,9 +61,62 @@ function slotProps(type) {
   return type?.match(/^\(props: (\{.*\})\) =>/)?.[1] ?? "";
 }
 
+// ---------- data attributes ----------
+
+/** The attribute's value as a selector: `[data-variant="outline"]`, or `[data-loading]` for a flag. */
+function attrSelector(name, value) {
+  return value === true ? `[${name}]` : `[${name}="${value}"]`;
+}
+
+/** The values an attribute takes: a mirrored prop's type, else the list's own description. */
+function attrValues(part, attr) {
+  if (attr.values) return attr.values;
+  const member = [...part.props, ...part.models].find((m) => m.name === attr.prop);
+  return member?.type ?? "";
+}
+
+function dataAttributes(part, spec, heading) {
+  if (!spec) throw new Error(`${part.name} isn't in packages/source/data-attributes.mjs`);
+  const rows = [
+    [
+      "`data-slot`",
+      code(`"${spec.slot}"`),
+      cell(spec.root === false ? `Names the part. ${spec.note ?? ""}`.trim() : "Names the part, on its root element."),
+    ],
+    ...(spec.attrs ?? []).map((attr) => {
+      const values = attrValues(part, attr);
+      return [`\`${attr.name}\``, values === "present or absent" ? "present or absent" : code(values), cell(prose(attr.description))];
+    }),
+  ];
+  const sections = [`${heading} Data attributes\n\n${table(["Attribute", "Values", "Description"], rows)}`];
+  const inner = (spec.inner ?? []).map((i) => `- \`[data-slot="${i.slot}"]\`: ${prose(i.description ?? "")}`);
+  if (inner.length) sections.push(`Inside it:\n\n${inner.join("\n")}`);
+  return sections.join("\n\n");
+}
+
+/** A selector for the page's styling example: the first part with an attribute that changes. */
+function exampleSelector(dir, parts) {
+  const specs = parts.map((p) => ({ part: p, spec: DATA_ATTRIBUTES[dir]?.[p.name] })).filter((p) => p.spec);
+  for (const { spec } of specs) {
+    for (const attr of spec.attrs ?? []) {
+      const [, value] = attr.cases.find(([, expected, parent]) => expected !== null && !parent && expected !== attr.cases[0][1]) ?? [];
+      if (value !== undefined) return `[data-slot="${spec.slot}"]${attrSelector(attr.name, value)}`;
+    }
+  }
+  return `[data-slot="${specs[0].spec.slot}"]`;
+}
+
+function stylingSection(dir, parts) {
+  return [
+    "## Styling",
+    `Each part has a \`data-slot\` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's \`data-*\` variants in \`class\`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).`,
+    `\`\`\`css\n${exampleSelector(dir, parts)} {\n  /* your styles */\n}\n\`\`\``,
+  ].join("\n\n");
+}
+
 // ---------- API reference ----------
 
-function partReference(part, single) {
+function partReference(part, single, spec) {
   const sections = [];
   const heading = single ? "###" : "####";
   const props = table(
@@ -103,6 +157,8 @@ function partReference(part, single) {
   );
   if (slots && named.length) sections.push(`${heading} Slots\n\n${slots}`);
   else if (!part.slots.length) sections.push(`${single ? "" : ""}Takes no children.`);
+
+  sections.push(dataAttributes(part, spec, heading));
 
   if (part.selector) sections.push(`Angular selector: \`<${part.selector}>\``);
   return sections.join("\n\n");
@@ -229,11 +285,13 @@ function page(dir, component, content) {
     );
   }
 
+  out.push(stylingSection(dir, parts));
+
   out.push(`## API reference`);
   const single = parts.length === 1;
   for (const part of parts) {
     if (!single) out.push(`### ${part.name}`);
-    out.push(partReference(part, single));
+    out.push(partReference(part, single, DATA_ATTRIBUTES[dir]?.[part.name]));
   }
   if (component.types.length) {
     out.push(`### Types`);

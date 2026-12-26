@@ -21,6 +21,8 @@ export default function CollapsibleTrigger({ variant = "ghost", size = "default"
 			type="button"
 			class={buttonClasses(variant, size)}
 			data-slot="collapsible-trigger"
+			data-variant={variant}
+			data-size={size}
 			data-state={open.value ? "open" : "closed"}
 			disabled={disabled.value}
 			aria-expanded={open.value ? "true" : "false"}

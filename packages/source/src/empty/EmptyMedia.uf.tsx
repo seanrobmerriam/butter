@@ -10,6 +10,7 @@ export default function EmptyMedia({ variant = "default" }: EmptyMediaProps) {
 	return (
 		<div
 			data-slot={variant === "icon" ? "empty-icon" : "empty-media"}
+			data-variant={variant}
 			class={[
 				"flex items-center justify-center",
 				variant === "icon"

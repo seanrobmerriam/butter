@@ -370,6 +370,16 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@butterui/a
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="collapsible"][data-state="open"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Collapsible
@@ -389,9 +399,24 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"collapsible"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the part is open. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-collapsible>`
 
 ### CollapsibleContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"collapsible-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the collapsible is open. |
 
 Angular selector: `<uf-collapsible-content>`
 
@@ -403,5 +428,14 @@ Angular selector: `<uf-collapsible-content>`
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"ghost"` | Button's variants (default: ghost). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"collapsible-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the collapsible is open. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
 
 Angular selector: `<uf-collapsible-trigger>`

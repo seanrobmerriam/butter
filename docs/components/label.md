@@ -390,6 +390,16 @@ import { Input, Label } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="label"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -397,5 +407,11 @@ import { Input, Label } from "@butterui/astro";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `required` | `boolean` | `false` | Shows a required marker after the text. Mark the control itself `required` too. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"label"` | Names the part, on its root element. |
 
 Angular selector: `<uf-label>`

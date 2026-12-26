@@ -484,6 +484,16 @@ The query matches each item's `value` and `keywords`, ignoring case and reading 
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("itemselect", …)`.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="command-dialog"][data-state="open"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Command
@@ -495,6 +505,12 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `select` | `onSelect` | `string` | Fires with the `value` of the item chosen by click or Enter. |
 
 In Angular, `select` is named `ufSelect`, so it doesn't clash with the native event: `(ufSelect)="…"`.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command"` | Names the part, on its root element. |
 
 Angular selector: `<uf-command>`
 
@@ -514,6 +530,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-dialog"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
+
 Angular selector: `<uf-command-dialog>`
 
 ### CommandDialogContent
@@ -524,11 +547,25 @@ Angular selector: `<uf-command-dialog>`
 | --- | --- | --- | --- |
 | `label` | `string` | `"Command palette"` | The dialog's accessible name. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-dialog-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
+
 Angular selector: `<uf-command-dialog-content>`
 
 ### CommandDialogOverlay
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-dialog-overlay"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
 
 Angular selector: `<uf-command-dialog-overlay>`
 
@@ -542,9 +579,25 @@ Angular selector: `<uf-command-dialog-overlay>`
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-dialog-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the dialog is open. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-command-dialog-trigger>`
 
 ### CommandEmpty
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-empty"` | Names the part, on its root element. |
 
 Angular selector: `<uf-command-empty>`
 
@@ -555,6 +608,12 @@ Angular selector: `<uf-command-empty>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `heading` | `string` | — | A heading shown above the group's items. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-group"` | Names the part, on its root element. |
 
 Angular selector: `<uf-command-group>`
 
@@ -568,6 +627,16 @@ Angular selector: `<uf-command-group>`
 | `label` | `string` | — | The input's accessible name (default: the placeholder). |
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-input-wrapper"` | Names the part, on its root element. |
+
+Inside it:
+
+- `[data-slot="command-input"]`: The search field.
 
 Angular selector: `<uf-command-input>`
 
@@ -583,6 +652,14 @@ Angular selector: `<uf-command-input>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-item"` | Names the part, on its root element. |
+| `data-selected` | `"true" \| "false"` | Whether the item is the highlighted one. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-command-item>`
 
 ### CommandList
@@ -593,14 +670,32 @@ Angular selector: `<uf-command-item>`
 | --- | --- | --- | --- |
 | `label` | `string` | `"Suggestions"` | The list's accessible name. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-list"` | Names the part, on its root element. |
+
 Angular selector: `<uf-command-list>`
 
 ### CommandSeparator
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-separator"` | Names the part, on its root element. |
+
 Angular selector: `<uf-command-separator>`
 
 ### CommandShortcut
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"command-shortcut"` | Names the part, on its root element. |
 
 Angular selector: `<uf-command-shortcut>`

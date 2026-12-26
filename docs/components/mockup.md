@@ -683,6 +683,16 @@ import { CreditCardMockup } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="credit-card-mockup"][data-variant="debit"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### BrowserMockup
@@ -693,9 +703,21 @@ import { CreditCardMockup } from "@butterui/astro";
 | --- | --- | --- | --- |
 | `url` | `string` | `"example.com"` | The address shown in the toolbar. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"browser-mockup"` | Names the part, on its root element. |
+
 Angular selector: `<uf-browser-mockup>`
 
 ### ComputerMockup
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"computer-mockup"` | Names the part, on its root element. |
 
 Angular selector: `<uf-computer-mockup>`
 
@@ -710,12 +732,31 @@ Angular selector: `<uf-computer-mockup>`
 | `cardholder` | `string` | `"Alex Morgan"` | The name on the card. |
 | `expiry` | `string` | `"12/30"` | The expiry date, as MM/YY. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"credit-card-mockup"` | Names the part, on its root element. |
+| `data-variant` | `"credit" \| "debit"` | The `variant` prop. |
+
 Angular selector: `<uf-credit-card-mockup>`
 
 ### IPadMockup
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"ipad-mockup"` | Names the part, on its root element. |
+
 Angular selector: `<uf-i-pad-mockup>`
 
 ### PhoneMockup
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"phone-mockup"` | Names the part, on its root element. |
 
 Angular selector: `<uf-phone-mockup>`

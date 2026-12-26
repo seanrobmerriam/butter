@@ -21,6 +21,7 @@ export default function MenubarMegaItem({ title, description, href, disabled = f
 			data-menu-item
 			data-menu-mega-item
 			data-slot="menubar-mega-item"
+			data-variant={variant}
 			data-disabled={disabled ? "" : undefined}
 			class={[
 				variant === "simple"

@@ -29,6 +29,7 @@ export default function NavigationMenuContent({ align = "start" }: NavigationMen
 			]}
 			data-navigation-menu-content
 			data-slot="navigation-menu-content"
+			data-align={align}
 			data-state={open.value ? "open" : "closed"}
 		>
 			{slots.default?.()}

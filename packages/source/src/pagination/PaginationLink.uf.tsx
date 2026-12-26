@@ -23,6 +23,8 @@ export default function PaginationLink({ href, isActive = false, size = "default
 			type={href ? undefined : "button"}
 			aria-current={isActive ? "page" : undefined}
 			data-slot="pagination-link"
+			data-size={size}
+			data-icon-only={iconOnly ? "" : undefined}
 			class={[
 				buttonClasses("ghost", size, iconOnly),
 				"aria-[current=page]:border aria-[current=page]:border-input aria-[current=page]:bg-background",

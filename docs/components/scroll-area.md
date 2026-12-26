@@ -527,6 +527,16 @@ import { ScrollArea } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="scroll-area"][data-orientation="horizontal"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -535,5 +545,12 @@ import { ScrollArea } from "@butterui/astro";
 | --- | --- | --- | --- |
 | `orientation` | `"horizontal" \| "vertical" \| "both"` | `"vertical"` | The direction the content scrolls. |
 | `label` | `string` | — | Names the area for screen readers and makes it a landmark region. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"scroll-area"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical" \| "both"` | The `orientation` prop. |
 
 Angular selector: `<uf-scroll-area>`

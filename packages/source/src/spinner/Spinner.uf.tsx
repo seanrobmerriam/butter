@@ -16,7 +16,7 @@ export default function Spinner({ size = "lg", label = "Loading", color, ...rest
 	// inline box: `display: contents` would drop its status role in some browsers.
 	defineOptions({ inheritAttrs: false });
 	return (
-		<span role="status" class="inline-flex">
+		<span role="status" class="inline-flex" data-slot="spinner" data-size={typeof size === "string" ? size : undefined}>
 			<HugeIcon icon={Loading03Icon} size={size} color={color} class="animate-spin" {...rest} />
 			<span class="sr-only">{label}</span>
 		</span>

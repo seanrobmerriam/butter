@@ -598,6 +598,16 @@ In Astro, where there is no `v-model`, the Popover root dispatches an `openchang
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="popover"][data-state="open"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Popover
@@ -616,6 +626,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"popover"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the popover is open. |
+
 Angular selector: `<uf-popover>`
 
 ### PopoverContent
@@ -629,6 +646,15 @@ Angular selector: `<uf-popover>`
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the content. |
 | `label` | `string` | — | Names the panel. Without it, the panel takes its name from the trigger. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"popover-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Popover is open. |
+| `data-side` | `"top" \| "bottom" \| "right" \| "left"` | The `side` prop. |
+| `data-align` | `"start" \| "center" \| "end"` | The `align` prop. |
+
 Angular selector: `<uf-popover-content>`
 
 ### PopoverTrigger
@@ -640,5 +666,15 @@ Angular selector: `<uf-popover-content>`
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"popover-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Popover is open. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-popover-trigger>`

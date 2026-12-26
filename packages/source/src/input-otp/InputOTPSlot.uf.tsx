@@ -51,6 +51,7 @@ export default function InputOTPSlot({ index, invalid = false, ...rest }: InputO
 				data-slot="input-otp-slot"
 				data-index={index}
 				data-filled={char.value ? "true" : undefined}
+				data-invalid={invalid || otp.value?.invalid ? "" : undefined}
 				aria-label={slotLabel(index, source.value, otp.value?.length)}
 				aria-invalid={invalid || otp.value?.invalid ? "true" : undefined}
 				v-model={char.value}
