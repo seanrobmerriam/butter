@@ -43,6 +43,8 @@ export default function CopyButton({
 			type="button"
 			class={["group/copy-button", buttonClasses(variant, size, true)]}
 			data-slot="copy-button"
+			data-variant={variant}
+			data-size={size}
 			data-text={text}
 			data-label={label}
 			data-copied-label={copiedLabel}

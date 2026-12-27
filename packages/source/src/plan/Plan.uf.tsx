@@ -24,7 +24,7 @@ export default function Plan({ title, description, streaming = false, defaultOpe
 	const slots = defineSlots<{ default?(): Element; actions?(): Element }>();
 	const open = defineModel<boolean>("open");
 	return (
-		<div class={panelClasses} data-slot="plan" aria-busy={streaming ? "true" : undefined}>
+		<div class={panelClasses} data-slot="plan" data-streaming={streaming ? "" : undefined} aria-busy={streaming ? "true" : undefined}>
 			<Collapsible v-model:open={open.value} defaultOpen={defaultOpen}>
 				<CollapsibleTrigger unstyled={true} class="flex w-full items-start gap-3 rounded-lg p-4">
 					<span class="flex min-w-0 flex-1 flex-col gap-1">
