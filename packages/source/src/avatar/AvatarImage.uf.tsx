@@ -23,6 +23,7 @@ export default function AvatarImage({ src, alt }: AvatarImageProps) {
 			alt={alt}
 			class={["absolute inset-0 z-10 aspect-square h-full w-full object-cover", failed.value ? "hidden" : null]}
 			data-avatar-image
+			data-slot="avatar-image"
 			onError={() => (failed.value = true)}
 		/>
 	);

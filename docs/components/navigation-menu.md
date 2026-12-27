@@ -263,6 +263,16 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="navigation-menu-content"][data-align="center"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### NavigationMenu
@@ -272,6 +282,12 @@ The Astro version adds a small inline script after itself, so it works in the br
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | — | Names the navigation landmark, when the page has more than one. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"navigation-menu"` | Names the part, on its root element. |
 
 Angular selector: `<uf-navigation-menu>`
 
@@ -283,9 +299,23 @@ Angular selector: `<uf-navigation-menu>`
 | --- | --- | --- | --- |
 | `align` | `"start" \| "center" \| "end"` | `"start"` | How the panel lines up with its trigger. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"navigation-menu-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the content is open. |
+| `data-align` | `"start" \| "center" \| "end"` | The `align` prop. |
+
 Angular selector: `<uf-navigation-menu-content>`
 
 ### NavigationMenuItem
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"navigation-menu-item"` | Names the part, on its root element. |
 
 Angular selector: `<uf-navigation-menu-item>`
 
@@ -301,12 +331,33 @@ Angular selector: `<uf-navigation-menu-item>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"navigation-menu-link"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "trigger"` | The `variant` prop. |
+| `data-active` | present or absent | Present when `active` is true: the link is the current page. |
+
 Angular selector: `<uf-navigation-menu-link>`
 
 ### NavigationMenuList
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"navigation-menu-list"` | Names the part, on its root element. |
+
 Angular selector: `<uf-navigation-menu-list>`
 
 ### NavigationMenuTrigger
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"navigation-menu-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether its content is open. |
 
 Angular selector: `<uf-navigation-menu-trigger>`

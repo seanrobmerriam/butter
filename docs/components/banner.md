@@ -496,6 +496,16 @@ With `position="top"` or `"bottom"`, the banner is fixed to that edge of the win
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("dismiss", …)`.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="banner"][data-variant="outline"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -522,5 +532,14 @@ The Astro version adds a small inline script after itself, so it works in the br
 | --- | --- | --- |
 | `default` | `children` | The component's content. |
 | `actions` | `actions` | Buttons or links shown after the banner's content. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"banner"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "muted" \| "dark"` | The `variant` prop. |
+| `data-position` | `"static" \| "top" \| "bottom"` | The `position` prop. |
+| `data-align` | `"stretch" \| "start" \| "center" \| "end"` | The `align` prop. |
 
 Angular selector: `<uf-banner>`

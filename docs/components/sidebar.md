@@ -343,6 +343,16 @@ With `collapsible: "icon"` the collapsed sidebar keeps an icon rail on desktop; 
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="sidebar"][data-side="right"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Sidebar
@@ -365,29 +375,73 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar"` | Names the part, on its root element. |
+| `data-side` | `"right" \| "left"` | The `side` prop. |
+| `data-state` | `"open" \| "closed"` | Whether the sidebar is open (expanded). |
+
 Angular selector: `<uf-sidebar>`
 
 ### SidebarContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-content"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sidebar-content>`
 
 ### SidebarFooter
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-footer"` | Names the part, on its root element. |
+
 Angular selector: `<uf-sidebar-footer>`
 
 ### SidebarGroup
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-group"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sidebar-group>`
 
 ### SidebarGroupLabel
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-group-label"` | Names the part, on its root element. |
+
 Angular selector: `<uf-sidebar-group-label>`
 
 ### SidebarHeader
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-header"` | Names the part, on its root element. |
+
 Angular selector: `<uf-sidebar-header>`
 
 ### SidebarMenu
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-menu"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sidebar-menu>`
 
@@ -401,15 +455,34 @@ Angular selector: `<uf-sidebar-menu>`
 | `isActive` | `boolean` | `false` | Marks the current page. |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | The button's `type` attribute. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-menu-button"` | Names the part, on its root element. |
+| `data-active` | `"true" \| "false"` | The `isActive` prop: whether the button is the current page. |
+
 Angular selector: `<uf-sidebar-menu-button>`
 
 ### SidebarMenuItem
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-menu-item"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sidebar-menu-item>`
 
 ### SidebarSeparator
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-separator"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sidebar-separator>`
 
@@ -421,5 +494,11 @@ Angular selector: `<uf-sidebar-separator>`
 | --- | --- | --- | --- |
 | `target` | `string` | — | The id of the sidebar it toggles; without it, the nearest one. With it, the trigger also shows whether that sidebar is open. |
 | `label` | `string` | `"Toggle sidebar"` | The button's accessible name. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sidebar-trigger"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sidebar-trigger>`

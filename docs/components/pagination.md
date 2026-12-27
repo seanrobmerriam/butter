@@ -371,6 +371,16 @@ import { Pagination } from "@butterui/astro";
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="pagination"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Pagination
@@ -397,6 +407,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"pagination"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+
 Angular selector: `<uf-pagination>`
 
 ### PaginationEllipsis
@@ -409,6 +426,13 @@ Angular selector: `<uf-pagination>`
 | `label` | `string` | `"More pages"` | Read by screen readers in place of the skipped pages. |
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"pagination-ellipsis"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
 
 Angular selector: `<uf-pagination-ellipsis>`
 
@@ -423,6 +447,14 @@ Angular selector: `<uf-pagination-ellipsis>`
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `iconOnly` | `boolean` | `true` | Square link sized for a single icon or page number (matches Button's iconOnly). |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"pagination-link"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-icon-only` | present or absent | Present when `iconOnly` is true, as it is by default. |
+
 Angular selector: `<uf-pagination-link>`
 
 ### PaginationNext
@@ -435,6 +467,14 @@ Angular selector: `<uf-pagination-link>`
 | `disabled` | `boolean` | `false` | There is no next page: a button is disabled, and a link loses its href and leaves the tab order. |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"pagination-next"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-pagination-next>`
 
 ### PaginationPrevious
@@ -446,5 +486,13 @@ Angular selector: `<uf-pagination-next>`
 | `href` | `string` | — | Renders an anchor when set, a button otherwise (matches Button). |
 | `disabled` | `boolean` | `false` | There is no previous page: a button is disabled, and a link loses its href and leaves the tab order. |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"pagination-previous"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-pagination-previous>`

@@ -418,6 +418,16 @@ import { Label, RadioGroup, RadioGroupItem } from "@butterui/astro";
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="radio-group"][data-orientation="horizontal"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### RadioGroup
@@ -442,6 +452,14 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `value` | `string` | `onValueChange` | The checked item's `value`. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"radio-group"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. |
+| `data-disabled` | present or absent | Present when the whole group is disabled. |
+
 Angular selector: `<uf-radio-group>`
 
 ### RadioGroupItem
@@ -458,5 +476,13 @@ Angular selector: `<uf-radio-group>`
 \* Required.
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"radio-group-item"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-radio-group-item>`

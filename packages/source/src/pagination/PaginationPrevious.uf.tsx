@@ -24,6 +24,8 @@ export default function PaginationPrevious({ href, disabled = false, size = "def
 			tabindex={href && disabled ? -1 : undefined}
 			rel={href ? "prev" : undefined}
 			data-slot="pagination-previous"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			class={[buttonClasses("ghost", size), "rtl:[&_svg]:rotate-180"]}
 		>
 			<HugeIcon icon={ArrowLeft01Icon} />

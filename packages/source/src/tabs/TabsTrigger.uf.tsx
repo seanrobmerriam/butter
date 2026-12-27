@@ -40,6 +40,7 @@ export default function TabsTrigger({ value, disabled = false }: TabsTriggerProp
 			data-value={value}
 			data-state={active.value ? "active" : "inactive"}
 			data-orientation={tabs.value?.orientation}
+			data-disabled={disabled ? "" : undefined}
 			class={triggerClasses}
 		>
 			{slots.default?.()}

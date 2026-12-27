@@ -121,6 +121,7 @@ export default function Input(
             type={textType()}
             class={cx(classes, sizeStyles[props.size], props.class)}
             data-slot="input"
+            data-size={props.size}
             placeholder={props.placeholder}
             disabled={props.disabled}
             required={props.required}
@@ -138,6 +139,7 @@ export default function Input(
           type="number"
           class={cx(classes, sizeStyles[props.size], props.class)}
             data-slot="input"
+            data-size={props.size}
           placeholder={props.placeholder}
           disabled={props.disabled}
           required={props.required}

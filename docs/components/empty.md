@@ -768,6 +768,16 @@ import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia,
 | `EmptyDescription` | Muted text saying what to do next. |
 | `EmptyContent` | Buttons or links below the header. |
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="empty"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Empty
@@ -779,17 +789,42 @@ import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia,
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Scales the padding, the icon and the text together. |
 | `outline` | `boolean` | `false` | Draws a dashed border around the area, as for an empty list or a drop zone. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"empty"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+
 Angular selector: `<uf-empty>`
 
 ### EmptyContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"empty-content"` | Names the part, on its root element. |
 
 Angular selector: `<uf-empty-content>`
 
 ### EmptyDescription
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"empty-description"` | Names the part, on its root element. |
+
 Angular selector: `<uf-empty-description>`
 
 ### EmptyHeader
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"empty-header"` | Names the part, on its root element. |
 
 Angular selector: `<uf-empty-header>`
 
@@ -801,6 +836,13 @@ Angular selector: `<uf-empty-header>`
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "icon"` | `"default"` | `icon` sets an icon in a muted circle, sized by the Empty's size. `default` shows the content as it is, such as an image. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"empty-media"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "icon"` | The `variant` prop. With `icon`, the part's `data-slot` is `empty-icon` instead. |
+
 Angular selector: `<uf-empty-media>`
 
 ### EmptyTitle
@@ -810,5 +852,11 @@ Angular selector: `<uf-empty-media>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | — | Makes the title a heading of this level for screen readers. Without it, the title is plain text. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"empty-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-empty-title>`

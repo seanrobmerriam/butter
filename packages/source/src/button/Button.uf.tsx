@@ -45,6 +45,13 @@ export default function Button({
 			tabindex={href && (disabled || loading) ? -1 : undefined}
 			aria-busy={loading ? "true" : undefined}
 			class={buttonClasses(variant, size, iconOnly, pill)}
+			data-slot="button"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled || loading ? "" : undefined}
+			data-loading={loading ? "" : undefined}
+			data-icon-only={iconOnly ? "" : undefined}
+			data-pill={pill ? "" : undefined}
 		>
 			{loading ? (
 				<HugeIcon icon={Loading03Icon} class="animate-spin" />

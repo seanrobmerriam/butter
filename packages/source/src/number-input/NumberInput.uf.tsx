@@ -65,6 +65,8 @@ export default function NumberInput({ name, min, max, step = 1, disabled = false
 				disabled ? "pointer-events-none cursor-not-allowed bg-input/50 opacity-50" : null,
 			]}
 			data-slot="number-input"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			data-min={min}
 			data-max={max}
 			data-step={step}

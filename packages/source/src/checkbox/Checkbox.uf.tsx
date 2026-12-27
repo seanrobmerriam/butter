@@ -69,7 +69,12 @@ export default function Checkbox({
 	);
 
 	return (
-		<span class="group relative inline-flex items-center justify-center" data-slot="checkbox">
+		<span
+			class="group relative inline-flex items-center justify-center"
+			data-slot="checkbox"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
+		>
 			<input
 				ref={input}
 				type="checkbox"

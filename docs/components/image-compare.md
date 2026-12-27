@@ -208,6 +208,16 @@ Drag anywhere over the images, or focus the handle and use the arrows (Shift for
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="image-compare"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -234,5 +244,15 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | `position` | `number` | `onPositionChange` | Where the divider sits, from 0 (all after) to 100 (all before). |
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"image-compare"` | Names the part, on its root element. |
+
+Inside it:
+
+- `[data-slot="image-compare-handle"]`: The draggable handle.
 
 Angular selector: `<uf-image-compare>`

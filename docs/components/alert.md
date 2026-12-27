@@ -692,6 +692,16 @@ import { Alert02Icon, InformationCircleIcon } from "@hugeicons/core-free-icons";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="alert"][data-variant="destructive"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Alert
@@ -710,9 +720,26 @@ import { Alert02Icon, InformationCircleIcon } from "@hugeicons/core-free-icons";
 | `icon` | `icon` | An icon shown beside the title and description, in the variant's colour. |
 | `default` | `children` | The component's content. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid"` | The `variant` prop. |
+
+Inside it:
+
+- `[data-slot="alert-icon"]`: The wrapper of the `icon` slot.
+
 Angular selector: `<uf-alert>`
 
 ### AlertDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-alert-description>`
 
@@ -723,5 +750,11 @@ Angular selector: `<uf-alert-description>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | — | Makes the title a heading of this level for screen readers. Without it, the title is plain text. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"alert-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-alert-title>`

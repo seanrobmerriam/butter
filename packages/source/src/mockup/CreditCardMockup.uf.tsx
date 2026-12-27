@@ -16,7 +16,7 @@ export interface CreditCardMockupProps {
 export default function CreditCardMockup({ variant = "credit", lastFour = "4242", cardholder = "Alex Morgan", expiry = "12/30" }: CreditCardMockupProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<div class="@container w-full max-w-sm text-white" data-slot="credit-card-mockup">
+		<div class="@container w-full max-w-sm text-white" data-slot="credit-card-mockup" data-variant={variant}>
 			<div class="aspect-[1.586] overflow-hidden rounded-[5cqw] bg-linear-to-br from-slate-700 via-slate-900 to-indigo-950 shadow-lg">
 				{slots.default?.() ?? (
 					<div class="flex h-full flex-col justify-between p-[7cqw] uppercase">

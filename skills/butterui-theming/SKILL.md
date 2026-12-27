@@ -11,6 +11,7 @@ Make the smallest change that does the job, in this order:
 1. **A prop.** Many looks already exist as `variant`, `size` or `pill`. Check the component's page, `https://butterui.cc/<framework>/components/<name>.md`.
 2. **A theme token**, to change a color everywhere.
 3. **A class** on one instance, for a one-off.
+4. **A data attribute selector**, to restyle every instance of a part, or one variant or state of it.
 
 ## Tokens
 
@@ -54,6 +55,18 @@ Dark colors apply under `[data-theme="dark"]`, usually on `<html>`. If the app s
 Pass `class` (`className` in React). Butter UI doesn't merge conflicting Tailwind classes, so mark a class that replaces one of the component's own as important: `bg-sky-600!`. Spacing and width classes that don't conflict need no `!`.
 
 If the same override shows up in several places, wrap the component in one of the app's own.
+
+## Every instance of a part
+
+Each part has a `data-slot` on its root, and mirrors its look and state in `data-variant`, `data-size`, `data-orientation`, `data-state` and flags such as `data-disabled` (present when true). The "Data attributes" table on each component page lists them. Put the rule outside any cascade layer so it wins over the components' Tailwind classes:
+
+```css
+[data-slot="button"][data-variant="outline"] {
+  border-style: dashed;
+}
+```
+
+In markup, Tailwind variants reach them too: `**:data-[slot=button]:rounded-full` on a parent. Don't style with other `data-*` attributes, such as `data-dialog-trigger`: they are internal and can change.
 
 ## Check it
 

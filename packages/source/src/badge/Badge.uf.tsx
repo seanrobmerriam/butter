@@ -83,6 +83,10 @@ export default function Badge({ variant = "default", size = "default", pill = fa
 				sizeStyles[size],
 				pill ? "rounded-full" : "rounded-sm",
 			]}
+			data-slot="badge"
+			data-variant={variant}
+			data-size={size}
+			data-pill={pill ? "" : undefined}
 		>
 			{slots.default?.()}
 		</component>

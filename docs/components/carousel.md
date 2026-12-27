@@ -643,6 +643,16 @@ With `orientation: "vertical"`, give the Carousel a height; Up and Down move it,
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="carousel"][data-orientation="vertical"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Carousel
@@ -669,9 +679,22 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `index` | `number` | `onIndexChange` | The current slide, counted from 0. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. |
+
 Angular selector: `<uf-carousel>`
 
 ### CarouselContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel-content"` | Names the part, on its root element. |
 
 Angular selector: `<uf-carousel-content>`
 
@@ -685,9 +708,21 @@ Angular selector: `<uf-carousel-content>`
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel-dots"` | Names the part, on its root element. |
+
 Angular selector: `<uf-carousel-dots>`
 
 ### CarouselItem
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel-item"` | Names the part, on its root element. |
 
 Angular selector: `<uf-carousel-item>`
 
@@ -699,6 +734,12 @@ Angular selector: `<uf-carousel-item>`
 | --- | --- | --- | --- |
 | `label` | `string` | `"Next slide"` | The button's accessible name. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel-next"` | Names the part, on its root element. |
+
 Angular selector: `<uf-carousel-next>`
 
 ### CarouselPrevious
@@ -708,6 +749,12 @@ Angular selector: `<uf-carousel-next>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | `"Previous slide"` | The button's accessible name. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel-previous"` | Names the part, on its root element. |
 
 Angular selector: `<uf-carousel-previous>`
 
@@ -721,9 +768,22 @@ Angular selector: `<uf-carousel-previous>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel-thumbnail"` | Names the part, on its root element. |
+| `data-active` | `"true" \| "false"` | Whether its slide is the current one. |
+
 Angular selector: `<uf-carousel-thumbnail>`
 
 ### CarouselThumbnails
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"carousel-thumbnails"` | Names the part, on its root element. |
 
 Angular selector: `<uf-carousel-thumbnails>`
 

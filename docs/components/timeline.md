@@ -361,6 +361,16 @@ const items = [
 
 `TimelineTitle`, `TimelineTime` and `TimelineDescription` are building blocks for Timeline's `item` slot, which receives `{ item, index }`.
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="timeline"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Timeline
@@ -381,9 +391,27 @@ const items = [
 | --- | --- | --- | --- |
 | `item` | `renderItem` | `{ item: TimelineItemData; index: number }` | Replaces an item's content. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"timeline"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+
+Inside it:
+
+- `[data-slot="timeline-item"]`: Each item. An active item has `data-active`.
+- `[data-slot="timeline-dot"]`: An item's dot.
+
 Angular selector: `<uf-timeline>`
 
 ### TimelineDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"timeline-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-timeline-description>`
 
@@ -395,6 +423,12 @@ Angular selector: `<uf-timeline-description>`
 | --- | --- | --- | --- |
 | `datetime` | `string` | — | The time as an ISO string, for the `time` element. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"timeline-time"` | Names the part, on its root element. |
+
 Angular selector: `<uf-timeline-time>`
 
 ### TimelineTitle
@@ -404,6 +438,12 @@ Angular selector: `<uf-timeline-time>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | — | Makes the title a heading of this level for screen readers. Without it, the title is plain text. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"timeline-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-timeline-title>`
 

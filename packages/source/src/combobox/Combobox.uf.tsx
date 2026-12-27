@@ -71,6 +71,8 @@ export default function Combobox({
 			class="w-full"
 			data-combobox
 			data-slot="combobox"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			data-combobox-value={current.value}
 			data-placeholder={placeholder}
 		>

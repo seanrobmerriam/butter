@@ -61,7 +61,12 @@ export default function ComboboxTrigger({
 	const slots = defineSlots<{ rightIcon?(): Element }>();
 	const emit = defineEmits<{ clear: [] }>();
 	return (
-		<div class="relative w-full" data-slot="combobox-trigger-wrapper">
+		<div
+			class="relative w-full"
+			data-slot="combobox-trigger-wrapper"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
+		>
 			<button
 				type="button"
 				id={id}

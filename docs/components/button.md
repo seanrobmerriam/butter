@@ -748,6 +748,16 @@ import { Button } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="button"][data-variant="outline"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -769,5 +779,17 @@ import { Button } from "@butterui/astro";
 | `default` | `children` | The component's content. |
 | `leftIcon` | `leftIcon` | An icon shown before the content. |
 | `rightIcon` | `rightIcon` | An icon shown after the content. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"button"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the button is disabled. A loading button is disabled too. |
+| `data-loading` | present or absent | Present when `loading` is true. |
+| `data-icon-only` | present or absent | Present when `iconOnly` is true. |
+| `data-pill` | present or absent | Present when `pill` is true. |
 
 Angular selector: `<uf-button>`

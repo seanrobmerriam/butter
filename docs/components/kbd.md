@@ -466,6 +466,16 @@ import { Kbd } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="kbd"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Kbd
@@ -476,6 +486,13 @@ import { Kbd } from "@butterui/astro";
 | --- | --- | --- | --- |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"kbd"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+
 Angular selector: `<uf-kbd>`
 
 ### KbdGroup
@@ -485,5 +502,11 @@ Angular selector: `<uf-kbd>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `separator` | `string` | — | Text shown between the keys, such as "+". |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"kbd-group"` | Names the part, on its root element. |
 
 Angular selector: `<uf-kbd-group>`

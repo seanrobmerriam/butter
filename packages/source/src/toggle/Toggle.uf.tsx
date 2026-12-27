@@ -16,6 +16,9 @@ export default function Toggle({ variant = "default", size = "default", disabled
 			type="button"
 			data-slot="toggle"
 			data-state={pressed.value ? "on" : "off"}
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			aria-pressed={pressed.value ? "true" : "false"}
 			disabled={disabled}
 			class={[toggleBase, toggleVariants[variant], toggleSizes[size], "rounded-md"]}

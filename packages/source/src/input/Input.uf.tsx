@@ -51,6 +51,7 @@ export default function Input({ type = "text", placeholder, disabled = false, re
 					type="number"
 					class={[classes, sizeStyles[size]]}
 					data-slot="input"
+					data-size={size}
 					placeholder={placeholder}
 					disabled={disabled}
 					required={required}
@@ -62,6 +63,7 @@ export default function Input({ type = "text", placeholder, disabled = false, re
 					type={textType.value}
 					class={[classes, sizeStyles[size]]}
 					data-slot="input"
+					data-size={size}
 					placeholder={placeholder}
 					disabled={disabled}
 					required={required}

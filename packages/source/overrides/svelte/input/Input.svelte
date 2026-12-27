@@ -88,6 +88,7 @@
     type="number"
     class={[classes, sizeStyles[size], className]}
     data-slot="input"
+    data-size={size}
     {placeholder}
     {disabled}
     {required}
@@ -102,6 +103,7 @@
     type={textType}
     class={[classes, sizeStyles[size], className]}
     data-slot="input"
+    data-size={size}
     {placeholder}
     {disabled}
     {required}

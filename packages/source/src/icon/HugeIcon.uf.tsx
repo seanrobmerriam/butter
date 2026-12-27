@@ -41,6 +41,8 @@ export default function HugeIcon({ icon, size, color, label }: HugeIconProps) {
 				color,
 			}}
 			class={["icon", typeof size === "string" ? sizeClasses[size] : null]}
+			data-slot="icon"
+			data-size={typeof size === "string" ? size : undefined}
 		>
 			{iconNodes(icon).map((node) => (
 				<g

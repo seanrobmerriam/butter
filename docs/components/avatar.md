@@ -514,6 +514,16 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@butterui/astr
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="avatar"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Avatar
@@ -524,9 +534,22 @@ The Astro version adds a small inline script after itself, so it works in the br
 | --- | --- | --- | --- |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"avatar"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+
 Angular selector: `<uf-avatar>`
 
 ### AvatarFallback
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"avatar-fallback"` | Names the part, on its root element. |
 
 Angular selector: `<uf-avatar-fallback>`
 
@@ -538,6 +561,13 @@ Angular selector: `<uf-avatar-fallback>`
 | --- | --- | --- | --- |
 | `max` | `number` | — | Shows at most this many avatars (1 to 12), then a "+N" for the rest. |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Sizes every avatar in the group, and the "+N", whatever size each Avatar has. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"avatar-group"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
 
 Angular selector: `<uf-avatar-group>`
 
@@ -553,5 +583,11 @@ Angular selector: `<uf-avatar-group>`
 \* Required.
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"avatar-image"` | Names the part, on its root element. |
 
 Angular selector: `<uf-avatar-image>`

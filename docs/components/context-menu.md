@@ -387,9 +387,26 @@ import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuIt
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="context-menu-checkbox-item"][data-checked="true"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### ContextMenu
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the menu is open. |
 
 Angular selector: `<uf-context-menu>`
 
@@ -410,9 +427,24 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-checkbox-item"` | Names the part, on its root element. |
+| `data-checked` | `"true" \| "false"` | Whether the item is checked. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-context-menu-checkbox-item>`
 
 ### ContextMenuContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the menu is open. |
 
 Angular selector: `<uf-context-menu-content>`
 
@@ -427,6 +459,13 @@ Angular selector: `<uf-context-menu-content>`
 | `destructive` | `boolean` | `false` | Styles the item as a dangerous action. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-item"` | Names the part, on its root element. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-context-menu-item>`
 
 ### ContextMenuLabel
@@ -436,6 +475,12 @@ Angular selector: `<uf-context-menu-item>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `inset` | `boolean` | `false` | Indents the label to line up with checkbox and radio items. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-label"` | Names the part, on its root element. |
 
 Angular selector: `<uf-context-menu-label>`
 
@@ -456,6 +501,12 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `value` | `string` | `onValueChange` | The checked item's `value`. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-radio-group"` | Names the part, on its root element. |
+
 Angular selector: `<uf-context-menu-radio-group>`
 
 ### ContextMenuRadioItem
@@ -469,23 +520,57 @@ Angular selector: `<uf-context-menu-radio-group>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-radio-item"` | Names the part, on its root element. |
+| `data-checked` | `"true" \| "false"` | Whether the item is the group's selected value. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-context-menu-radio-item>`
 
 ### ContextMenuSeparator
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-separator"` | Names the part, on its root element. |
+
 Angular selector: `<uf-context-menu-separator>`
 
 ### ContextMenuShortcut
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-shortcut"` | Names the part, on its root element. |
 
 Angular selector: `<uf-context-menu-shortcut>`
 
 ### ContextMenuSub
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-sub"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the submenu is open. |
+
 Angular selector: `<uf-context-menu-sub>`
 
 ### ContextMenuSubContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-sub-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the submenu is open. |
 
 Angular selector: `<uf-context-menu-sub-content>`
 
@@ -498,6 +583,14 @@ Angular selector: `<uf-context-menu-sub-content>`
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-sub-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether its submenu is open. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-context-menu-sub-trigger>`
 
 ### ContextMenuTrigger
@@ -507,5 +600,11 @@ Angular selector: `<uf-context-menu-sub-trigger>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `focusable` | `boolean` | `false` | Lets the area itself take focus, so keyboard users can open the menu with the context-menu key or Shift+F10. Leave it off when the area holds controls that take focus themselves. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"context-menu-trigger"` | Names the part, on its root element. |
 
 Angular selector: `<uf-context-menu-trigger>`

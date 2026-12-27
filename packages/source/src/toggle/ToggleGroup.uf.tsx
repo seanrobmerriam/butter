@@ -66,6 +66,8 @@ export default function ToggleGroup({
 				data-type={type}
 				data-value={JSON.stringify(pressed.value)}
 				data-orientation={orientation}
+				data-variant={variant}
+				data-size={size}
 				data-disabled={disabled ? "true" : undefined}
 				class={["inline-flex", groupJoined[orientation], groupVariants[variant], groupSizes[size]]}
 			>

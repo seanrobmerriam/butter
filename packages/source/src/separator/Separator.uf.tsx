@@ -21,6 +21,8 @@ export default function Separator({ orientation = "horizontal", decorative = tru
 					: ["bg-border", orientation === "horizontal" ? "h-px w-full" : "w-px self-stretch"],
 			]}
 			role={decorative ? "none" : "separator"}
+			data-slot="separator"
+			data-orientation={orientation}
 			aria-orientation={decorative ? undefined : orientation}
 			aria-label={decorative ? undefined : label}
 		>

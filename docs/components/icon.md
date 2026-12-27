@@ -215,6 +215,16 @@ import { Rocket01Icon } from "@hugeicons/core-free-icons";
 
 An icon is decorative by default: it's hidden from screen readers. Give an icon that stands on its own, with no text beside it, a `label`. An icon inside a labelled control, such as an `iconOnly` Button with an `aria-label`, doesn't need one.
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="icon"][data-size="lg"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -229,6 +239,13 @@ An icon is decorative by default: it's hidden from screen readers. Give an icon 
 \* Required.
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"icon"` | Names the part, on its root element. |
+| `data-size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | The `size` prop, when it is a named size. A size in pixels sets no attribute. |
 
 Angular selector: `<uf-huge-icon>`
 

@@ -356,6 +356,16 @@ Skeletons are hidden from screen readers. Put `aria-busy="true"` on the region t
 
 The pulse stops for users who turn on reduced motion.
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="skeleton"][data-shape="circle"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -365,5 +375,12 @@ The pulse stops for users who turn on reduced motion.
 | `shape` | `"text" \| "rect" \| "circle"` | `"rect"` | `rect` has no size of its own, so give it one with classes. `circle` is round and 40 px wide unless a class sizes it. `text` is one line high and as wide as its container. |
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"skeleton"` | Names the part, on its root element. |
+| `data-shape` | `"text" \| "rect" \| "circle"` | The `shape` prop. |
 
 Angular selector: `<uf-skeleton>`

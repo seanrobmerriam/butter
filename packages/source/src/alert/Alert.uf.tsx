@@ -38,7 +38,12 @@ export default function Alert({ variant = "default", announce = false }: AlertPr
 	// The icon sits in its own column beside the title and description. Its wrapper hides itself
 	// when the "icon" slot is empty, so an alert without one has no gap.
 	return (
-		<div role={announce ? "alert" : undefined} class={["flex w-full gap-3 rounded-lg p-4", variantStyles[variant]]}>
+		<div
+			role={announce ? "alert" : undefined}
+			class={["flex w-full gap-3 rounded-lg p-4", variantStyles[variant]]}
+			data-slot="alert"
+			data-variant={variant}
+		>
 			<span data-slot="alert-icon" class="flex h-5 shrink-0 items-center empty:hidden [&_svg]:size-4">
 				{slots.icon?.()}
 			</span>

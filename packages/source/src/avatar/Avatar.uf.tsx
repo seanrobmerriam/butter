@@ -18,7 +18,7 @@ const sizeStyles: Record<AvatarSize, string> = {
 export default function Avatar({ size = "default" }: AvatarProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<span class={["relative flex shrink-0 overflow-hidden rounded-full", sizeStyles[size]]} data-slot="avatar">
+		<span class={["relative flex shrink-0 overflow-hidden rounded-full", sizeStyles[size]]} data-slot="avatar" data-size={size}>
 			{slots.default?.()}
 		</span>
 	);

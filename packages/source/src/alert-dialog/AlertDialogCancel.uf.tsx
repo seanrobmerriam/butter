@@ -13,7 +13,7 @@ export interface AlertDialogCancelProps {
 export default function AlertDialogCancel({ variant = "outline", size = "default", disabled = false }: AlertDialogCancelProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<button type="button" class={buttonClasses(variant, size)} disabled={disabled} data-alert-dialog-cancel data-slot="alert-dialog-cancel">
+		<button type="button" class={buttonClasses(variant, size)} disabled={disabled} data-alert-dialog-cancel data-slot="alert-dialog-cancel" data-variant={variant} data-size={size} data-disabled={disabled ? "" : undefined}>
 			{slots.default?.()}
 		</button>
 	);

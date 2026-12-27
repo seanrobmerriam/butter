@@ -94,7 +94,7 @@ export default function Table<T>({ columns, rows, rowKey, caption, size = "defau
 	}
 
 	return (
-		<div data-table="" class="relative w-full overflow-auto">
+		<div data-table="" data-slot="table" data-size={size} class="relative w-full overflow-auto">
 			<table class={["w-full caption-bottom", tableSizes[size]]}>
 				{caption ? <caption class="mt-4 text-sm text-muted-foreground">{caption}</caption> : null}
 				<thead>

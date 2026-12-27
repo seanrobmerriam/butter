@@ -349,6 +349,16 @@ import { Marquee } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="marquee"][data-direction="right"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -361,5 +371,12 @@ import { Marquee } from "@butterui/astro";
 | `paused` | `boolean` | `false` | Stops the motion, for example from your own pause button. |
 | `fade` | `boolean` | `true` | Fade the edges out with a mask. |
 | `gap` | `number` | `32` | Gap between items in px. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"marquee"` | Names the part, on its root element. |
+| `data-direction` | `"right" \| "left"` | The `direction` prop. |
 
 Angular selector: `<uf-marquee>`

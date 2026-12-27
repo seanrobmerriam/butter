@@ -37,6 +37,7 @@ export default function ScrollArea({ orientation = "vertical", label }: ScrollAr
 				scrollbarStyles,
 			]}
 			data-slot="scroll-area"
+			data-orientation={orientation}
 			tabindex="0"
 			role={label ? "region" : undefined}
 			aria-label={label}

@@ -644,6 +644,16 @@ import { CheckmarkCircle01Icon, ArrowRight01Icon } from "@hugeicons/core-free-ic
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="badge"][data-variant="outline"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -654,5 +664,14 @@ import { CheckmarkCircle01Icon, ArrowRight01Icon } from "@hugeicons/core-free-ic
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | The component's size. |
 | `pill` | `boolean` | `false` | Rounds the badge's ends fully. |
 | `href` | `string` | — | Renders the badge as a link. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"badge"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-pill` | present or absent | Present when `pill` is true. |
 
 Angular selector: `<uf-badge>`

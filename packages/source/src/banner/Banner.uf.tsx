@@ -121,6 +121,10 @@ export default function Banner({
 				dismissed.value || !checked.value ? "hidden" : null,
 			]}
 			data-banner
+			data-slot="banner"
+			data-variant={variant}
+			data-position={position}
+			data-align={align}
 			data-banner-key={storageKey}
 		>
 			<div

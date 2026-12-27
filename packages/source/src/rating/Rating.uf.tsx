@@ -36,6 +36,7 @@ export default function Rating({ value, max = 5, label, size = "default" }: Rati
 			role="img"
 			aria-label={label ?? `Rated ${clamped.value} out of ${max}`}
 			data-slot="rating"
+			data-size={size}
 		>
 			{stars.value.map((star) => (
 				<span key={star.index} class="relative shrink-0">

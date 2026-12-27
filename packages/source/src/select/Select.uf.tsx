@@ -69,6 +69,7 @@ export default function Select({
 			required={required}
 			class={[classes, sizeStyles[size]]}
 			data-slot="select"
+			data-size={size}
 			v-model={value.value}
 		>
 			{placeholder ? (

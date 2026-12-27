@@ -349,6 +349,16 @@ const items = [
 
 `BreadcrumbLink`, `BreadcrumbPage` and `BreadcrumbEllipsis` are building blocks for Breadcrumb's `item` slot, which receives `{ item, index, current }` for each item. See [slots](/docs/framework-conventions/#slots) for how to pass a slot in each framework.
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="breadcrumb"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Breadcrumb
@@ -369,6 +379,19 @@ const items = [
 | `item` | `renderItem` | `{ item: BreadcrumbItemData; index: number; current: boolean }` | Replaces an item's content. |
 | `separator` | `separator` | — | Replaces the separator between items. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"breadcrumb"` | Names the part, on its root element. |
+
+Inside it:
+
+- `[data-slot="breadcrumb-item"]`: Each item.
+- `[data-slot="breadcrumb-separator"]`: The separator before each item but the first.
+- `[data-slot="breadcrumb-link"]`: An item's link.
+- `[data-slot="breadcrumb-page"]`: The last item, the current page.
+
 Angular selector: `<uf-breadcrumb>`
 
 ### BreadcrumbEllipsis
@@ -380,6 +403,12 @@ Angular selector: `<uf-breadcrumb>`
 | `label` | `string` | `"More"` | Read by screen readers in place of the hidden items. |
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"breadcrumb-ellipsis"` | Names the part, on its root element. |
 
 Angular selector: `<uf-breadcrumb-ellipsis>`
 
@@ -393,9 +422,21 @@ Angular selector: `<uf-breadcrumb-ellipsis>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"breadcrumb-link"` | Names the part, on its root element. |
+
 Angular selector: `<uf-breadcrumb-link>`
 
 ### BreadcrumbPage
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"breadcrumb-page"` | Names the part, on its root element. |
 
 Angular selector: `<uf-breadcrumb-page>`
 

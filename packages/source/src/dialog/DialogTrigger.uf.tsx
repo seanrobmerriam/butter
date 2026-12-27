@@ -22,6 +22,9 @@ export default function DialogTrigger({ variant = "outline", size = "default", d
 			class={buttonClasses(variant, size)}
 			data-dialog-trigger
 			data-slot="dialog-trigger"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			data-state={open.value ? "open" : "closed"}
 			disabled={disabled}
 			aria-haspopup="dialog"

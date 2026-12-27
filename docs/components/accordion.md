@@ -595,6 +595,16 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@b
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="accordion"][data-type="multiple"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Accordion
@@ -615,13 +625,34 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `value` | `string[]` | `onValueChange` | The `value` of each open item. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"accordion"` | Names the part, on its root element. |
+| `data-type` | `"single" \| "multiple"` | The `type` prop. |
+| `data-disabled` | present or absent | Present when the whole accordion is disabled. |
+
 Angular selector: `<uf-accordion>`
 
 ### AccordionContent
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"accordion-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether its item is open. |
+
 Angular selector: `<uf-accordion-content>`
 
 ### AccordionDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"accordion-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-accordion-description>`
 
@@ -636,9 +667,23 @@ Angular selector: `<uf-accordion-description>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"accordion-item"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the item is open. |
+| `data-disabled` | present or absent | Present when the item, or the whole accordion, is disabled. |
+
 Angular selector: `<uf-accordion-item>`
 
 ### AccordionLabel
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"accordion-label"` | Names the part, on its root element. |
 
 Angular selector: `<uf-accordion-label>`
 
@@ -649,5 +694,15 @@ Angular selector: `<uf-accordion-label>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level the trigger sits in, for screen readers' heading lists (default 3). |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"accordion-heading"` | Names the part, on its root element. |
+
+Inside it:
+
+- `[data-slot="accordion-trigger"]`: The button inside the heading. It carries `data-state` too.
 
 Angular selector: `<uf-accordion-trigger>`

@@ -587,6 +587,16 @@ import { Stepper, StepperDescription, StepperItem, StepperSeparator, StepperTitl
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="stepper"][data-orientation="vertical"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Stepper
@@ -607,9 +617,22 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `step` | `number` | `onStepChange` | The active step, counted from 0. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"stepper"` | Names the part, on its root element. |
+| `data-orientation` | `"horizontal" \| "vertical"` | The `orientation` prop. |
+
 Angular selector: `<uf-stepper>`
 
 ### StepperDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"stepper-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-stepper-description>`
 
@@ -623,6 +646,13 @@ Angular selector: `<uf-stepper-description>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"stepper-item"` | Names the part, on its root element. |
+| `data-state` | `"completed" \| "active" \| "upcoming"` | Where the step is relative to the stepper's active step. |
+
 Angular selector: `<uf-stepper-item>`
 
 ### StepperSeparator
@@ -635,9 +665,22 @@ Angular selector: `<uf-stepper-item>`
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"stepper-separator"` | Names the part, on its root element. |
+| `data-state` | `"completed" \| "active" \| "upcoming"` | The state of its step. |
+
 Angular selector: `<uf-stepper-separator>`
 
 ### StepperTitle
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"stepper-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-stepper-title>`
 
@@ -648,5 +691,11 @@ Angular selector: `<uf-stepper-title>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Renders the trigger as a link. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"stepper-trigger"` | Names the part, on its root element. |
 
 Angular selector: `<uf-stepper-trigger>`

@@ -27,6 +27,10 @@ export default function DropdownMenuTrigger({ variant = "outline", size = "defau
 			disabled={disabled}
 			data-menu-trigger
 			data-slot="dropdown-menu-trigger"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
+			data-icon-only={iconOnly ? "" : undefined}
 			data-state={open.value ? "open" : "closed"}
 			aria-haspopup="menu"
 			aria-expanded={open.value ? "true" : "false"}

@@ -37,6 +37,8 @@ export default function Switch({ name, disabled = false, size = "default" }: Swi
 			data-state={checked.value ? "checked" : "unchecked"}
 			disabled={disabled}
 			data-slot="switch"
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
 			class={[
 				"peer inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors motion-reduce:transition-none",
 				"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",

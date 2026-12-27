@@ -421,6 +421,16 @@ In Astro, the HoverCard root dispatches an `openchange` DOM event with `{ open }
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="hover-card-content"][data-side="top"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### HoverCard
@@ -432,6 +442,13 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `openDelay` | `number` | `200` | Milliseconds the pointer or focus rests on the trigger before the card opens. |
 | `closeDelay` | `number` | `300` | Milliseconds after the pointer or focus leaves before the card closes. |
 | `inline` | `boolean` | `false` | Renders a `<span>` rather than a `<div>`, so the card can sit in a paragraph. Set it on HoverCardContent too. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"hover-card"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the card is open. |
 
 Angular selector: `<uf-hover-card>`
 
@@ -446,8 +463,23 @@ Angular selector: `<uf-hover-card>`
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the card. |
 | `inline` | `boolean` | `false` | Renders a `<span>` rather than a `<div>`, for a HoverCard in a paragraph. Its content must be inline elements too. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"hover-card-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the card is open. |
+| `data-side` | `"top" \| "bottom" \| "right" \| "left"` | The `side` prop. |
+| `data-align` | `"start" \| "center" \| "end"` | The `align` prop. |
+
 Angular selector: `<uf-hover-card-content>`
 
 ### HoverCardTrigger
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"hover-card-trigger"` | Names the part, on its root element. |
 
 Angular selector: `<uf-hover-card-trigger>`

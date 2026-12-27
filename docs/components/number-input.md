@@ -300,6 +300,16 @@ import { NumberInput } from "@butterui/astro";
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="number-input"][data-size="sm"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -322,5 +332,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | `value` | `number` | `onValueChange` | The number entered; `undefined` while empty. |
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"number-input"` | Names the part, on its root element. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-number-input>`

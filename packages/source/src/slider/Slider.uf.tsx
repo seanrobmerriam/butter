@@ -85,6 +85,7 @@ export default function Slider({
 		<div
 			data-slot="slider"
 			data-orientation={orientation}
+			data-size={size}
 			data-disabled={disabled ? "true" : undefined}
 			data-min={min}
 			data-max={max}

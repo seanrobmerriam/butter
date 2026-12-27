@@ -561,6 +561,16 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetOverlay, Sheet
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="sheet"][data-state="open"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Sheet
@@ -580,9 +590,22 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the sheet is open. |
+
 Angular selector: `<uf-sheet>`
 
 ### SheetClose
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-close"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sheet-close>`
 
@@ -597,17 +620,47 @@ Angular selector: `<uf-sheet-close>`
 | `showClose` | `boolean` | `true` | Shows the X button in the top corner. |
 | `closeLabel` | `string` | `"Close"` | The X button's accessible name. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Sheet is open. |
+| `data-side` | `"top" \| "bottom" \| "right" \| "left"` | The `side` prop. |
+
+Inside it:
+
+- `[data-slot="sheet-close-button"]`: The close button in the corner.
+
 Angular selector: `<uf-sheet-content>`
 
 ### SheetDescription
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-description"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sheet-description>`
 
 ### SheetFooter
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-footer"` | Names the part, on its root element. |
+
 Angular selector: `<uf-sheet-footer>`
 
 ### SheetHeader
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-header"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sheet-header>`
 
@@ -615,9 +668,22 @@ Angular selector: `<uf-sheet-header>`
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-overlay"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Sheet is open. |
+
 Angular selector: `<uf-sheet-overlay>`
 
 ### SheetTitle
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-title"` | Names the part, on its root element. |
 
 Angular selector: `<uf-sheet-title>`
 
@@ -630,5 +696,15 @@ Angular selector: `<uf-sheet-title>`
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"outline"` | Button's variants (default: outline). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"sheet-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the Sheet is open. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-sheet-trigger>`

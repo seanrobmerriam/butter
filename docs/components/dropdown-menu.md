@@ -529,6 +529,16 @@ import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="dropdown-menu"][data-state="open"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### DropdownMenu
@@ -547,6 +557,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | Model | Type | React / Solid callback | Description |
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the menu is open. |
 
 Angular selector: `<uf-dropdown-menu>`
 
@@ -567,6 +584,14 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `checked` | `boolean` | `onCheckedChange` | Whether it's checked. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-checkbox-item"` | Names the part, on its root element. |
+| `data-checked` | `"true" \| "false"` | Whether the item is checked. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-dropdown-menu-checkbox-item>`
 
 ### DropdownMenuContent
@@ -578,6 +603,15 @@ Angular selector: `<uf-dropdown-menu-checkbox-item>`
 | `align` | `"start" \| "center" \| "end"` | `"end"` | How the panel lines up with its trigger. |
 | `side` | `"top" \| "bottom" \| "right" \| "left"` | `"bottom"` | The side of the trigger the panel opens on. |
 | `sideOffset` | `number` | `4` | Pixels between the trigger and the menu. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the menu is open. |
+| `data-side` | `"top" \| "bottom" \| "right" \| "left"` | The `side` prop. |
+| `data-align` | `"start" \| "center" \| "end"` | The `align` prop. |
 
 Angular selector: `<uf-dropdown-menu-content>`
 
@@ -592,6 +626,13 @@ Angular selector: `<uf-dropdown-menu-content>`
 | `destructive` | `boolean` | `false` | Styles the item as a dangerous action. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-item"` | Names the part, on its root element. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-dropdown-menu-item>`
 
 ### DropdownMenuLabel
@@ -601,6 +642,12 @@ Angular selector: `<uf-dropdown-menu-item>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `inset` | `boolean` | `false` | Indents the label to line up with checkbox and radio items. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-label"` | Names the part, on its root element. |
 
 Angular selector: `<uf-dropdown-menu-label>`
 
@@ -621,6 +668,12 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `value` | `string` | `onValueChange` | The checked item's `value`. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-radio-group"` | Names the part, on its root element. |
+
 Angular selector: `<uf-dropdown-menu-radio-group>`
 
 ### DropdownMenuRadioItem
@@ -634,23 +687,57 @@ Angular selector: `<uf-dropdown-menu-radio-group>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-radio-item"` | Names the part, on its root element. |
+| `data-checked` | `"true" \| "false"` | Whether the item is the group's selected value. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-dropdown-menu-radio-item>`
 
 ### DropdownMenuSeparator
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-separator"` | Names the part, on its root element. |
+
 Angular selector: `<uf-dropdown-menu-separator>`
 
 ### DropdownMenuShortcut
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-shortcut"` | Names the part, on its root element. |
 
 Angular selector: `<uf-dropdown-menu-shortcut>`
 
 ### DropdownMenuSub
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-sub"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the submenu is open. |
+
 Angular selector: `<uf-dropdown-menu-sub>`
 
 ### DropdownMenuSubContent
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-sub-content"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the submenu is open. |
 
 Angular selector: `<uf-dropdown-menu-sub-content>`
 
@@ -662,6 +749,14 @@ Angular selector: `<uf-dropdown-menu-sub-content>`
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `inset` | `boolean` | `false` | Indents the item to line up with checkbox and radio items. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-sub-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether its submenu is open. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-dropdown-menu-sub-trigger>`
 
@@ -675,5 +770,16 @@ Angular selector: `<uf-dropdown-menu-sub-trigger>`
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"default"` | Button's sizes: xs, sm, default, lg or xl. |
 | `iconOnly` | `boolean` | `false` | Makes the button square, for a single icon. Give it an `aria-label`. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"dropdown-menu-trigger"` | Names the part, on its root element. |
+| `data-state` | `"open" \| "closed"` | Whether the menu is open. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+| `data-icon-only` | present or absent | Present when `iconOnly` is true. |
 
 Angular selector: `<uf-dropdown-menu-trigger>`

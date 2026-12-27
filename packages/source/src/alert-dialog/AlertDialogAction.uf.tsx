@@ -13,7 +13,7 @@ export interface AlertDialogActionProps {
 export default function AlertDialogAction({ variant = "default", size = "default", disabled = false }: AlertDialogActionProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<button type="button" class={buttonClasses(variant, size)} disabled={disabled} data-alert-dialog-action data-slot="alert-dialog-action">
+		<button type="button" class={buttonClasses(variant, size)} disabled={disabled} data-alert-dialog-action data-slot="alert-dialog-action" data-variant={variant} data-size={size} data-disabled={disabled ? "" : undefined}>
 			{slots.default?.()}
 		</button>
 	);

@@ -12,5 +12,5 @@ export default function Skeleton({ shape = "rect" }: SkeletonProps) {
 	// An inline-block span, so it's valid inside a paragraph or a button. The shape's size, display
 	// and rounding live in Skeleton.css, in a low-priority layer, so a class the caller adds wins.
 	// The pulse stops for users who prefer reduced motion.
-	return <span class="skeleton bg-muted motion-safe:animate-pulse" data-shape={shape} aria-hidden="true" />;
+	return <span class="skeleton bg-muted motion-safe:animate-pulse" data-slot="skeleton" data-shape={shape} aria-hidden="true" />;
 }

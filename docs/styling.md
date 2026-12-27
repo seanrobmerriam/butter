@@ -1,6 +1,6 @@
 ---
 title: Styling
-description: Map Butter UI color names to your Tailwind palette.
+description: Map Butter UI color names to your Tailwind palette, and style parts with data attributes.
 ---
 
 ## Use the default theme
@@ -101,6 +101,106 @@ Use your framework's package name in the `styles.css` import. The `sidebar-*` to
 ```
 
 To override only a few colors, keep `theme.css` and redefine just those tokens after it.
+
+## Style with data attributes
+
+Every component marks its parts and their state with data attributes, so a stylesheet can reach any part without passing it a class. Each component's page lists its attributes in the API reference, under "Data attributes".
+
+| Attribute | What it holds | Example |
+| --- | --- | --- |
+| `data-slot` | The part's name, in kebab case, on its root element. | `data-slot="card-header"` |
+| `data-variant`, `data-size`, `data-orientation`, `data-side`, `data-align` | The value of the prop with the same name. | `data-variant="outline"` |
+| `data-state` | The part's current state, such as `open` or `closed`, `on` or `off`, `active` or `inactive`. | `data-state="open"` |
+| `data-disabled`, `data-invalid`, `data-loading`, … | Flags, present when true and absent when false. | `data-disabled` |
+
+Select a flag by its presence, `[data-disabled]`, since its value can be empty. A few attributes that came before this scheme always hold `"true"` or `"false"` instead: `data-checked` on menu items, `data-selected` on command and combobox items, and `data-active` on carousel thumbnails and sidebar buttons. Their pages say so.
+
+Plain CSS works anywhere. Rules outside a cascade layer, like these, win over the components' own Tailwind classes:
+
+```css
+[data-slot="button"][data-variant="outline"] {
+  border-style: dashed;
+}
+
+[data-slot="dialog-overlay"][data-state="open"] {
+  backdrop-filter: blur(4px);
+}
+
+[data-slot="card"][data-size="sm"] [data-slot="card-title"] {
+  font-size: var(--text-sm);
+}
+```
+
+In Tailwind, the same attributes work as variants: `data-[variant=outline]:border-dashed` and `data-disabled:opacity-40` on a component, or `**:data-[slot=button]:rounded-full` on a parent to style every button inside it.
+
+:::frameworks
+
+**React**
+
+```tsx
+<div className="**:data-[slot=button]:rounded-full">
+  <Button>Save</Button>
+  <Button variant="outline">Cancel</Button>
+</div>
+```
+
+**Vue**
+
+```vue
+<div class="**:data-[slot=button]:rounded-full">
+  <Button>Save</Button>
+  <Button variant="outline">Cancel</Button>
+</div>
+```
+
+**Svelte**
+
+```svelte
+<div class="**:data-[slot=button]:rounded-full">
+  <Button>Save</Button>
+  <Button variant="outline">Cancel</Button>
+</div>
+```
+
+**Solid**
+
+```tsx
+<div class="**:data-[slot=button]:rounded-full">
+  <Button>Save</Button>
+  <Button variant="outline">Cancel</Button>
+</div>
+```
+
+**Qwik**
+
+```tsx
+<div class="**:data-[slot=button]:rounded-full">
+  <Button>Save</Button>
+  <Button variant="outline">Cancel</Button>
+</div>
+```
+
+**Angular**
+
+```html
+<div class="**:data-[slot=button]:rounded-full">
+  <uf-button>Save</uf-button>
+  <uf-button variant="outline">Cancel</uf-button>
+</div>
+```
+
+**Astro**
+
+```astro
+<div class="**:data-[slot=button]:rounded-full">
+  <Button>Save</Button>
+  <Button variant="outline">Cancel</Button>
+</div>
+```
+
+:::
+
+Other `data-*` attributes you may see in the markup, such as `data-dialog-trigger` or `data-menu-item`, are hooks for the components' own scripts. They aren't listed on the component pages and can change in any release, so don't style with them.
 
 ## Check interactive states
 

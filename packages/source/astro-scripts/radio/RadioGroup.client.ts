@@ -18,7 +18,10 @@ function setUp() {
 			if (!radio.name) radio.name = name;
 			if (radio.name !== name) continue;
 			radio.checked = radio.value === value;
-			if (disabled) radio.disabled = true;
+			if (disabled) {
+				radio.disabled = true;
+				radio.closest<HTMLElement>('[data-slot="radio-group-item"]')?.setAttribute("data-disabled", "");
+			}
 		}
 		group.addEventListener("change", (event) => {
 			const target = event.target;

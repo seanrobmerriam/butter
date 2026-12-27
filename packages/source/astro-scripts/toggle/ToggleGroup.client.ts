@@ -23,7 +23,10 @@ function setUp() {
 				const pressed = value.includes(item.dataset.value ?? "");
 				item.setAttribute("aria-pressed", String(pressed));
 				item.dataset.state = pressed ? "on" : "off";
-				if (group.dataset.disabled === "true") item.disabled = true;
+				if (group.dataset.disabled === "true") {
+					item.disabled = true;
+					item.dataset.disabled = "";
+				}
 			}
 			group.dataset.value = JSON.stringify(value);
 		}

@@ -45,6 +45,8 @@ export default function RadioGroupItem({ value, name, disabled = false, size = "
 				sizeStyles[size],
 			]}
 			data-slot="radio-group-item"
+			data-size={size}
+			data-disabled={isDisabled.value ? "" : undefined}
 		>
 			<input
 				type="radio"

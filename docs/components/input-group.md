@@ -483,6 +483,16 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 The Astro version renders this component's initial state as static markup and ships no client script. For interactivity in an Astro page, render another framework's version as an island; see [Astro](/docs/framework-conventions/#astro).
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="input-group"][data-layout="block"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### InputGroup
@@ -493,6 +503,13 @@ The Astro version renders this component's initial state as static markup and sh
 | --- | --- | --- | --- |
 | `layout` | `"inline" \| "block"` | `"inline"` | `inline` lays the parts out in a row (for InputGroupInput), `block` in a column (for InputGroupTextarea). |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"input-group"` | Names the part, on its root element. |
+| `data-layout` | `"inline" \| "block"` | The `layout` prop. |
+
 Angular selector: `<uf-input-group>`
 
 ### InputGroupAddon
@@ -502,6 +519,13 @@ Angular selector: `<uf-input-group>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits: beside the input (`inline-*`) or above/below a textarea (`block-*`). |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"input-group-addon"` | Names the part, on its root element. |
+| `data-align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | The `align` prop. |
 
 Angular selector: `<uf-input-group-addon>`
 
@@ -516,6 +540,16 @@ Angular selector: `<uf-input-group-addon>`
 | `variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"ghost"` | The visual style. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | The button's `type` attribute. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"input-group-button"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"xs" \| "sm"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+| `data-icon-only` | present or absent | Present when `iconOnly` is true. |
 
 Angular selector: `<uf-input-group-button>`
 
@@ -542,9 +576,21 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 
 Takes no children.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"input-group-control"` | Names the part, on its root element. |
+
 Angular selector: `<uf-input-group-input>`
 
 ### InputGroupText
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"input-group-text"` | Names the part, on its root element. |
 
 Angular selector: `<uf-input-group-text>`
 
@@ -569,5 +615,11 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | `value` | `string` | `onValueChange` | The text entered. |
 
 Takes no children.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"input-group-control"` | Names the part, on its root element. |
 
 Angular selector: `<uf-input-group-textarea>`
