@@ -126,6 +126,26 @@ const tableColumns = [{ key: "name", label: "Name" }];
 const tableRows = [{ name: "Ada" }];
 const treeNodes = [{ id: "a", label: "A", children: [{ id: "b", label: "B" }] }];
 
+/** `data-status` for the AI parts that show a step's or job's progress. */
+const status = (props = {}, fallback = "pending") => ({
+  ...mirror("data-status", "status", "running", fallback),
+  cases: [
+    [props, fallback],
+    [{ ...props, status: "running" }, "running"],
+  ],
+});
+
+/** `data-streaming`, present while the part's `streaming` prop is true. */
+const streaming = (props = {}) => ({
+  ...flag("data-streaming", "streaming", "Present while `streaming` is true."),
+  cases: [
+    [props, null],
+    [{ ...props, streaming: true }, true],
+  ],
+});
+
+const citationSources = [{ title: "Docs", url: "https://example.com/docs" }];
+
 // ---------- the list ----------
 
 /** @type {Record<string, Record<string, Part>>} */
@@ -903,6 +923,191 @@ export const DATA_ATTRIBUTES = {
         },
       ],
     },
+  },
+
+  "chain-of-thought": {
+    ChainOfThought: { slot: "chain-of-thought", attrs: [streaming()] },
+    ChainOfThoughtStep: { slot: "chain-of-thought-step", props: { label: "Search" }, attrs: [status({ label: "Search" }, "complete")] },
+  },
+
+  chat: {
+    Chat: {
+      slot: "chat",
+      attrs: [
+        streaming(),
+        { name: "data-at-end", values: '"true" | "false"', description: "Whether the conversation is scrolled to its newest message.", cases: [[{}, "true"]] },
+      ],
+      inner: [
+        { slot: "chat-header", description: "The header slot's wrapper." },
+        { slot: "chat-viewport", description: "The scrolling area." },
+        { slot: "chat-messages", description: "The list of messages." },
+        { slot: "chat-scroll-button", description: "The button that scrolls to the newest message." },
+        { slot: "chat-footer", description: "The footer slot's wrapper." },
+      ],
+    },
+  },
+
+  checkpoint: {
+    Checkpoint: { slot: "checkpoint" },
+    CheckpointTrigger: { slot: "checkpoint-trigger", attrs: [variant("outline", "ghost"), size("sm", "xs"), disabled()] },
+  },
+
+  confirmation: {
+    Confirmation: {
+      slot: "confirmation",
+      props: { title: "Delete the file?" },
+      attrs: [
+        { name: "data-decision", prop: "decision", description: "The decision so far.", cases: [[{ title: "Delete the file?" }, "pending"], [{ title: "Delete the file?", decision: "approved" }, "approved"]] },
+        { ...flag("data-destructive", "destructive"), cases: [[{ title: "Delete the file?" }, null], [{ title: "Delete the file?", destructive: true }, true]] },
+        { ...disabled(), cases: [[{ title: "Delete the file?" }, null], [{ title: "Delete the file?", disabled: true }, true]] },
+      ],
+      inner: [
+        { slot: "confirmation-title", description: "The title." },
+        { slot: "confirmation-actions", description: "The approve and reject buttons." },
+        { slot: "confirmation-result", description: "The message shown once decided." },
+      ],
+    },
+  },
+
+  context: {
+    Context: { slot: "context", props: { used: 10, max: 100 } },
+  },
+
+  "copy-button": {
+    CopyButton: {
+      slot: "copy-button",
+      props: { text: "npm i" },
+      attrs: [
+        { ...variant("outline", "ghost"), cases: [[{ text: "npm i" }, "ghost"], [{ text: "npm i", variant: "outline" }, "outline"]] },
+        { ...size("sm", "xs"), cases: [[{ text: "npm i" }, "xs"], [{ text: "npm i", size: "sm" }, "sm"]] },
+        { name: "data-copied", values: '"true" | "false"', description: "Whether the text was just copied.", cases: [[{ text: "npm i" }, "false"]] },
+      ],
+    },
+  },
+
+  "file-tree": {
+    FileTree: { slot: "file-tree", props: { files: [{ name: "a.ts", path: "a.ts" }] } },
+  },
+
+  "inline-citation": {
+    InlineCitation: {
+      slot: "inline-citation",
+      props: { sources: citationSources },
+      inner: [
+        { slot: "inline-citation-text", description: "The cited text." },
+        { slot: "inline-citation-badge", description: "The badge that opens the sources." },
+        { slot: "inline-citation-source", description: "Each source in the card." },
+      ],
+    },
+  },
+
+  message: {
+    Message: { slot: "message", attrs: [mirror("data-from", "from", "user", "assistant")], inner: [{ slot: "message-avatar", description: "The avatar slot's wrapper." }] },
+    MessageContent: { slot: "message-content", attrs: [flag("data-loading", "loading")] },
+    MessageActions: { slot: "message-actions" },
+    MessageAction: {
+      slot: "message-action",
+      props: { label: "Copy" },
+      attrs: [
+        {
+          name: "data-state",
+          prop: "pressed",
+          values: '"on" | "off"',
+          description: "Whether the action is pressed. Left out without a `pressed` prop.",
+          cases: [
+            [{ label: "Copy" }, null],
+            [{ label: "Copy", pressed: true }, "on"],
+            [{ label: "Copy", pressed: false }, "off"],
+          ],
+        },
+        { ...disabled(), cases: [[{ label: "Copy" }, null], [{ label: "Copy", disabled: true }, true]] },
+      ],
+    },
+  },
+
+  "model-selector": {
+    ModelSelector: {
+      slot: "model-selector",
+      props: { models: [{ value: "a", label: "A" }] },
+      attrs: [
+        { ...size("default", "sm"), cases: [[{ models: [] }, "sm"], [{ models: [], size: "default" }, "default"]] },
+        { ...disabled(), cases: [[{ models: [] }, null], [{ models: [], disabled: true }, true]] },
+      ],
+    },
+  },
+
+  plan: {
+    Plan: { slot: "plan", props: { title: "Plan" }, attrs: [streaming({ title: "Plan" })] },
+    PlanStep: { slot: "plan-step", attrs: [status()] },
+  },
+
+  "prompt-input": {
+    PromptInput: {
+      slot: "prompt-input",
+      attrs: [{ ...mirror("data-status", "status", "streaming", "ready") }, disabled()],
+      inner: [
+        { slot: "prompt-input-field", description: "The text field." },
+        { slot: "prompt-input-tools", description: "The row of buttons under the field." },
+        { slot: "prompt-input-send", description: "The send button." },
+        { slot: "prompt-input-stop", description: "The stop button, shown while streaming." },
+      ],
+    },
+  },
+
+  queue: {
+    Queue: { slot: "queue" },
+    QueueSection: { slot: "queue-section", props: { label: "Next" } },
+    QueueItem: { slot: "queue-item", attrs: [status()] },
+  },
+
+  reasoning: {
+    Reasoning: { slot: "reasoning", attrs: [streaming()], inner: [{ slot: "reasoning-text", description: "The reasoning text." }] },
+  },
+
+  sources: {
+    Sources: { slot: "sources", props: { sources: citationSources }, inner: [{ slot: "sources-list", description: "The list." }, { slot: "source", description: "Each source." }] },
+  },
+
+  "stack-trace": {
+    StackTrace: {
+      slot: "stack-trace",
+      props: { trace: "Error: failed\n    at run (app.js:1:1)" },
+      inner: [{ slot: "stack-trace-frames", description: "The list of frames. A frame from a dependency has `data-external`." }],
+    },
+  },
+
+  subagent: {
+    Subagent: { slot: "subagent", props: { name: "Researcher" }, attrs: [status({ name: "Researcher" })] },
+  },
+
+  suggestion: {
+    Suggestions: { slot: "suggestions", attrs: [flag("data-scroll", "scroll", "Present when `scroll` is true: the suggestions scroll in one row.")] },
+    Suggestion: { slot: "suggestion", attrs: [variant("ghost", "outline"), size("xs", "sm"), disabled()] },
+  },
+
+  task: {
+    Task: { slot: "task", props: { title: "Build" }, attrs: [status({ title: "Build" })] },
+    TaskItem: { slot: "task-item" },
+    TaskFile: { slot: "task-file", props: { name: "app.ts" } },
+  },
+
+  terminal: {
+    Terminal: { slot: "terminal", props: { output: "ok" }, attrs: [streaming({ output: "ok" })], inner: [{ slot: "terminal-viewport", description: "The scrolling output." }] },
+  },
+
+  "test-results": {
+    TestResults: {
+      slot: "test-results",
+      props: { suites: [{ name: "unit", tests: [{ name: "adds", status: "passed" }] }] },
+      inner: [
+        { slot: "test-suite", description: "Each suite, with `data-status` (`passed`, `failed`, `skipped` or `running`)." },
+        { slot: "test-case", description: "Each test, with `data-status` too." },
+      ],
+    },
+  },
+
+  tool: {
+    Tool: { slot: "tool", props: { name: "search" }, attrs: [status({ name: "search" })] },
   },
 
   tooltip: {
