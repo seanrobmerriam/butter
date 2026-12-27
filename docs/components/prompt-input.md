@@ -444,6 +444,16 @@ The attached files are in the `files` model. They're emptied right after `send`,
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island. Its events are DOM events on the component's root element, such as `addEventListener("send", …)`.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="prompt-input"][data-status="streaming"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -482,5 +492,20 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | Slot | React / Solid prop | Description |
 | --- | --- | --- |
 | `tools` | `tools` | Controls shown beside the send button, such as a ModelSelector. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"prompt-input"` | Names the part, on its root element. |
+| `data-status` | `"ready" \| "submitted" \| "streaming"` | The `status` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
+Inside it:
+
+- `[data-slot="prompt-input-field"]`: The text field.
+- `[data-slot="prompt-input-tools"]`: The row of buttons under the field.
+- `[data-slot="prompt-input-send"]`: The send button.
+- `[data-slot="prompt-input-stop"]`: The stop button, shown while streaming.
 
 Angular selector: `<uf-prompt-input>`

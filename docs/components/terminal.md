@@ -351,6 +351,16 @@ It's dark in both themes, since terminal colours are chosen for a dark backgroun
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="terminal"][data-streaming] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -366,5 +376,16 @@ The Astro version adds a small inline script after itself, so it works in the br
 \* Required.
 
 Takes no children.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"terminal"` | Names the part, on its root element. |
+| `data-streaming` | present or absent | Present while `streaming` is true. |
+
+Inside it:
+
+- `[data-slot="terminal-viewport"]`: The scrolling output.
 
 Angular selector: `<uf-terminal>`

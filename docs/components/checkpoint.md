@@ -279,6 +279,16 @@ import { Checkpoint, CheckpointTrigger } from "@butterui/astro";
 
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="checkpoint-trigger"][data-variant="outline"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Checkpoint
@@ -288,6 +298,12 @@ import { Checkpoint, CheckpointTrigger } from "@butterui/astro";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | `"Checkpoint"` | What was saved, such as "Before the refactor". |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"checkpoint"` | Names the part, on its root element. |
 
 Angular selector: `<uf-checkpoint>`
 
@@ -300,5 +316,14 @@ Angular selector: `<uf-checkpoint>`
 | `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"ghost"` | Button's variants (default: ghost). |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | `"xs"` | Button's sizes (default: xs). |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the control. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"checkpoint-trigger"` | Names the part, on its root element. |
+| `data-variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info" \| "destructive-solid" \| "success-solid" \| "warning-solid" \| "info-solid" \| "outline" \| "secondary" \| "ghost" \| "link"` | The `variant` prop. |
+| `data-size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` | The `size` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
 
 Angular selector: `<uf-checkpoint-trigger>`

@@ -259,6 +259,16 @@ Sources often come from a model or a web page, so only `http`, `https`, `mailto`
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="inline-citation"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -271,6 +281,18 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `align` | `"start" \| "center" \| "end"` | `"center"` | How the panel lines up with its trigger. |
 
 \* Required.
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"inline-citation"` | Names the part, on its root element. |
+
+Inside it:
+
+- `[data-slot="inline-citation-text"]`: The cited text.
+- `[data-slot="inline-citation-badge"]`: The badge that opens the sources.
+- `[data-slot="inline-citation-source"]`: Each source in the card.
 
 Angular selector: `<uf-inline-citation>`
 

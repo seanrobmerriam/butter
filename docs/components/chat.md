@@ -554,6 +554,16 @@ The messages are a `log`, so screen readers announce new ones without moving foc
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="chat"][data-streaming] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Props
@@ -571,5 +581,21 @@ The Astro version adds a small inline script after itself, so it works in the br
 | `default` | `children` | The component's content. |
 | `header` | `header` | Shown above the messages, such as the conversation's title. |
 | `footer` | `footer` | Shown below the messages, such as a PromptInput. |
+
+### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"chat"` | Names the part, on its root element. |
+| `data-streaming` | present or absent | Present while `streaming` is true. |
+| `data-at-end` | `"true" \| "false"` | Whether the conversation is scrolled to its newest message. |
+
+Inside it:
+
+- `[data-slot="chat-header"]`: The header slot's wrapper.
+- `[data-slot="chat-viewport"]`: The scrolling area.
+- `[data-slot="chat-messages"]`: The list of messages.
+- `[data-slot="chat-scroll-button"]`: The button that scrolls to the newest message.
+- `[data-slot="chat-footer"]`: The footer slot's wrapper.
 
 Angular selector: `<uf-chat>`

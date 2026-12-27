@@ -355,6 +355,16 @@ Set `streaming` while the plan is still being written, and its title pulses. In 
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="plan"][data-streaming] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Plan
@@ -385,6 +395,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | `default` | `children` | The component's content. |
 | `actions` | `actions` | Buttons that accept or change the plan, below the steps. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"plan"` | Names the part, on its root element. |
+| `data-streaming` | present or absent | Present while `streaming` is true. |
+
 Angular selector: `<uf-plan>`
 
 ### PlanStep
@@ -395,5 +412,12 @@ Angular selector: `<uf-plan>`
 | --- | --- | --- | --- |
 | `status` | `"pending" \| "running" \| "waiting" \| "complete" \| "error" \| "cancelled"` | `"pending"` | Where the work stands. Sets the icon, and its text for screen readers. |
 | `statusLabel` | `string` | — | The status in words, for screen readers. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"plan-step"` | Names the part, on its root element. |
+| `data-status` | `"pending" \| "running" \| "waiting" \| "complete" \| "error" \| "cancelled"` | The `status` prop. |
 
 Angular selector: `<uf-plan-step>`
