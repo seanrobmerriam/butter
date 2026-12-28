@@ -420,7 +420,7 @@ The Astro version adds a small inline script after itself, so it works in the br
 
 ## Styling
 
-Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+Each part has a `data-slot`, and this component also sets `data-orientation`, `data-disabled` and `data-size`. The API reference below lists them part by part. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
 
 ```css
 [data-slot="radio-group"][data-orientation="horizontal"] {
