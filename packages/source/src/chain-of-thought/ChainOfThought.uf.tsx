@@ -20,7 +20,7 @@ export default function ChainOfThought({ label = "Chain of thought", streaming =
 	const slots = defineSlots<{ default?(): Element }>();
 	const open = defineModel<boolean>("open");
 	return (
-		<div class="w-full" data-slot="chain-of-thought">
+		<div class="w-full" data-slot="chain-of-thought" data-streaming={streaming ? "" : undefined}>
 			<Collapsible v-model:open={open.value} defaultOpen={defaultOpen}>
 				<CollapsibleTrigger unstyled={true} class={inlineTriggerClasses}>
 					<HugeIcon icon={AiBrain01Icon} class="size-4 shrink-0" />

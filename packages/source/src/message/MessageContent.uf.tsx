@@ -14,6 +14,7 @@ export default function MessageContent({ loading = false, loadingLabel = "Writin
 		<div
 			class="flex max-w-full min-w-0 flex-col gap-3 text-sm leading-relaxed [overflow-wrap:anywhere] in-[[data-slot=message]:not([data-from=user])]:w-full in-[[data-slot=message][data-from=user]]:rounded-2xl in-[[data-slot=message][data-from=user]]:bg-secondary in-[[data-slot=message][data-from=user]]:px-4 in-[[data-slot=message][data-from=user]]:py-2.5 in-[[data-slot=message][data-from=user]]:text-secondary-foreground in-[[data-slot=message][data-from=system]]:text-muted-foreground"
 			data-slot="message-content"
+			data-loading={loading ? "" : undefined}
 		>
 			{loading ? (
 				<span role="status" class="flex h-6 items-center gap-1">

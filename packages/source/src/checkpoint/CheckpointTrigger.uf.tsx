@@ -15,7 +15,15 @@ export interface CheckpointTriggerProps {
 export default function CheckpointTrigger({ variant = "ghost", size = "xs", disabled = false }: CheckpointTriggerProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<button type="button" class={buttonClasses(variant, size)} disabled={disabled} data-slot="checkpoint-trigger">
+		<button
+			type="button"
+			class={buttonClasses(variant, size)}
+			disabled={disabled}
+			data-slot="checkpoint-trigger"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
+		>
 			<HugeIcon icon={ArrowTurnBackwardIcon} />
 			{slots.default?.() ?? "Restore"}
 		</button>

@@ -21,6 +21,8 @@ export default function MessageAction({ label, pressed, disabled = false }: Mess
 			aria-pressed={pressed === undefined ? undefined : pressed ? "true" : "false"}
 			disabled={disabled}
 			data-slot="message-action"
+			data-state={pressed === undefined ? undefined : pressed ? "on" : "off"}
+			data-disabled={disabled ? "" : undefined}
 		>
 			{slots.default?.()}
 		</button>

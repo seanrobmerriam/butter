@@ -13,7 +13,15 @@ export interface SuggestionProps {
 export default function Suggestion({ variant = "outline", size = "sm", disabled = false }: SuggestionProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 	return (
-		<button type="button" class={["shrink-0", buttonClasses(variant, size, false, true)]} disabled={disabled} data-slot="suggestion">
+		<button
+			type="button"
+			class={["shrink-0", buttonClasses(variant, size, false, true)]}
+			disabled={disabled}
+			data-slot="suggestion"
+			data-variant={variant}
+			data-size={size}
+			data-disabled={disabled ? "" : undefined}
+		>
 			{slots.default?.()}
 		</button>
 	);

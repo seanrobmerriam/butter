@@ -398,6 +398,16 @@ import { Message, MessageContent } from "@butterui/astro";
 
 MessageContent doesn't read Markdown. Render the model's Markdown with the library you use for it, and sanitize any HTML it returns. Give MessageAction `pressed` to make it a toggle, such as for a rating.
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="message"][data-from="user"] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### Message
@@ -416,6 +426,17 @@ MessageContent doesn't read Markdown. Render the model's Markdown with the libra
 | `default` | `children` | The component's content. |
 | `avatar` | `avatar` | An Avatar shown beside the message. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"message"` | Names the part, on its root element. |
+| `data-from` | `"user" \| "assistant" \| "system"` | The `from` prop. |
+
+Inside it:
+
+- `[data-slot="message-avatar"]`: The avatar slot's wrapper.
+
 Angular selector: `<uf-message>`
 
 ### MessageAction
@@ -430,6 +451,14 @@ Angular selector: `<uf-message>`
 
 \* Required.
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"message-action"` | Names the part, on its root element. |
+| `data-state` | `"on" \| "off"` | Whether the action is pressed. Left out without a `pressed` prop. |
+| `data-disabled` | present or absent | Present when the part is disabled. |
+
 Angular selector: `<uf-message-action>`
 
 ### MessageActions
@@ -439,6 +468,12 @@ Angular selector: `<uf-message-action>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | `"Message actions"` | The group's accessible name. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"message-actions"` | Names the part, on its root element. |
 
 Angular selector: `<uf-message-actions>`
 
@@ -450,5 +485,12 @@ Angular selector: `<uf-message-actions>`
 | --- | --- | --- | --- |
 | `loading` | `boolean` | `false` | Shows three pulsing dots while there's no text yet. |
 | `loadingLabel` | `string` | `"Writing a reply"` | What the dots mean, for screen readers. |
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"message-content"` | Names the part, on its root element. |
+| `data-loading` | present or absent | Present when `loading` is true. |
 
 Angular selector: `<uf-message-content>`

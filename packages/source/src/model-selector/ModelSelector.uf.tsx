@@ -37,7 +37,7 @@ export default function ModelSelector({
 }: ModelSelectorProps) {
 	const value = defineModel<string>("value");
 	return (
-		<div class="w-52 max-w-full" data-slot="model-selector">
+		<div class="w-52 max-w-full" data-slot="model-selector" data-size={size} data-disabled={disabled ? "" : undefined}>
 			<Combobox
 				groups={modelGroups(models)}
 				v-model:value={value.value}

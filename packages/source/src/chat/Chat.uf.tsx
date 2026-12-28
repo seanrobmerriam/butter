@@ -34,7 +34,10 @@ export default function Chat({ label = "Conversation", streaming = false, scroll
 	}
 
 	return (
-		<div class="flex h-full min-h-0 w-full flex-col bg-background text-foreground" data-slot="chat" data-at-end={end.value ? "true" : "false"}>
+		<div class="flex h-full min-h-0 w-full flex-col bg-background text-foreground" data-slot="chat"
+			data-at-end={end.value ? "true" : "false"}
+			data-streaming={streaming ? "" : undefined}
+		>
 			<div class="shrink-0 border-b p-3 empty:hidden" data-slot="chat-header">{slots.header?.()}</div>
 			<div class="relative min-h-0 flex-1">
 				<div

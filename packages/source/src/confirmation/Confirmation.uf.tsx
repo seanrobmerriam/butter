@@ -55,6 +55,8 @@ export default function Confirmation({
 			class={["flex flex-col gap-3 p-4 text-sm", panelClasses]}
 			data-slot="confirmation"
 			data-decision={decision.value}
+			data-destructive={destructive ? "" : undefined}
+			data-disabled={disabled ? "" : undefined}
 			data-approved-message={approvedMessage}
 			data-rejected-message={rejectedMessage}
 		>

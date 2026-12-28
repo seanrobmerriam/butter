@@ -263,6 +263,16 @@ Set `streaming` while the model is still working, and the label pulses. For one 
 The Astro version adds a small inline script after itself, so it works in the browser with no framework island.
 :::
 
+## Styling
+
+Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+
+```css
+[data-slot="chain-of-thought"][data-streaming] {
+  /* your styles */
+}
+```
+
 ## API reference
 
 ### ChainOfThought
@@ -283,6 +293,13 @@ Two-way bound values. Leave one unbound and the component keeps its own state. S
 | --- | --- | --- | --- |
 | `open` | `boolean` | `onOpenChange` | Whether it's open. |
 
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"chain-of-thought"` | Names the part, on its root element. |
+| `data-streaming` | present or absent | Present while `streaming` is true. |
+
 Angular selector: `<uf-chain-of-thought>`
 
 ### ChainOfThoughtStep
@@ -298,5 +315,12 @@ Angular selector: `<uf-chain-of-thought>`
 | `icon` | `HugeIconData` | — | An icon for the kind of step, such as a search, in place of the status icon. |
 
 \* Required.
+
+#### Data attributes
+
+| Attribute | Values | Description |
+| --- | --- | --- |
+| `data-slot` | `"chain-of-thought-step"` | Names the part, on its root element. |
+| `data-status` | `"pending" \| "running" \| "waiting" \| "complete" \| "error" \| "cancelled"` | The `status` prop. |
 
 Angular selector: `<uf-chain-of-thought-step>`

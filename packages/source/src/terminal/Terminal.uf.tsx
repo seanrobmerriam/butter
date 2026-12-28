@@ -32,7 +32,10 @@ export default function Terminal({
 	const viewport = useTemplateRef<HTMLDivElement>();
 	onMounted(() => stick(viewport.value));
 	return (
-		<div class="w-full overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950 text-neutral-100" data-slot="terminal">
+		<div class="w-full overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950 text-neutral-100"
+			data-slot="terminal"
+			data-streaming={streaming ? "" : undefined}
+		>
 			<div class="flex min-h-10 items-center gap-2 border-b border-neutral-800 py-1 ps-3 pe-1.5 text-neutral-400">
 				<HugeIcon icon={TerminalIcon} class="size-4 shrink-0" />
 				<span class="min-w-0 flex-1 truncate font-mono text-xs">{title}</span>

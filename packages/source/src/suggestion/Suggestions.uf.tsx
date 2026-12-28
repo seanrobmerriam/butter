@@ -16,6 +16,7 @@ export default function Suggestions({ label = "Suggestions", scroll = false }: S
 			aria-label={label}
 			class={["flex gap-2", scroll ? "w-full overflow-x-auto p-1 [scrollbar-width:none]" : "flex-wrap"]}
 			data-slot="suggestions"
+			data-scroll={scroll ? "" : undefined}
 		>
 			{slots.default?.()}
 		</div>
