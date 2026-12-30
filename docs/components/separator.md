@@ -414,7 +414,7 @@ import { Separator } from "@butterui/astro";
 
 ## Styling
 
-Each part has a `data-slot` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
+Each part has a `data-slot`, and this component also sets `data-orientation`. The API reference below lists them part by part. Select them in your stylesheet, or with Tailwind's `data-*` variants in `class`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).
 
 ```css
 [data-slot="separator"][data-orientation="vertical"] {

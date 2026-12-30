@@ -19,6 +19,8 @@ Write docs in `docs/*.md`. They have to read well on GitHub, so use plain Markdo
 
 The component pages in `docs/components/` are generated: edit `tools/component-docs/` and run `pnpm docs:components` to regenerate them, the Astro and Vue examples and the skill references. Run it after editing `docs/framework-conventions.md` too. Verify the result with `pnpm build` and `pnpm check`.
 
+Every exported part has an entry in `packages/source/data-attributes.mjs`: its `data-slot` and the data attributes it sets for styling (`data-variant`, `data-size`, `data-state`, flags such as `data-disabled`). When you add a component or part, or change a prop that one mirrors, update that list first: `pnpm --filter @butterui/source test` checks every part against it in React and Vue, and the docs generator writes each page's Data attributes tables from it, so both fail on a part it doesn't list.
+
 Edit components in `packages/source/src/`, then run `pnpm build:packages`, which writes every `packages/<framework>/dist/` (and `packages/source/dist/<framework>/`, the compiled sources the docs generator reads). The site imports `@butterui/astro` and `@butterui/vue` from the workspace, so `pnpm dev` and `pnpm build` build the packages first. Check the packages with `pnpm lint:packages` and `pnpm test:packages`. `Input` and `InputGroupInput` also have hand-written outputs in `packages/source/overrides/`, which `packages/source/build.mjs` puts into the packages.
 
 The default theme is `packages/source/theme.css`; the build copies it into every package.

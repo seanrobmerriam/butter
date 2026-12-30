@@ -106,10 +106,20 @@ function exampleSelector(dir, parts) {
   return `[data-slot="${specs[0].spec.slot}"]`;
 }
 
+/** `a`, `a and b`, `a, b and c`. */
+function list(items) {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
 function stylingSection(dir, parts) {
+  // Name only the attributes this component's parts really carry.
+  const names = [...new Set(parts.flatMap((p) => DATA_ATTRIBUTES[dir]?.[p.name]?.attrs ?? []).map((a) => `\`${a.name}\``))];
+  const has = names.length
+    ? `Each part has a \`data-slot\`, and this component also sets ${list(names)}. The API reference below lists them part by part.`
+    : "Each part has a `data-slot`, listed in the API reference below.";
   return [
     "## Styling",
-    `Each part has a \`data-slot\` and data attributes for its variant, size and state, listed in the API reference below. Select them in your stylesheet, or with Tailwind's \`data-*\` variants in \`class\`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).`,
+    `${has} Select them in your stylesheet, or with Tailwind's \`data-*\` variants in \`class\`. See [Style with data attributes](/docs/styling/#style-with-data-attributes).`,
     `\`\`\`css\n${exampleSelector(dir, parts)} {\n  /* your styles */\n}\n\`\`\``,
   ].join("\n\n");
 }

@@ -50,7 +50,7 @@ Swap `react` for your framework in both places. The [installation guide](https:/
 
 ## What's included
 
-59 components, each with live examples and an API reference on the [docs site](https://butterui.cc/docs/components/):
+82 components, each with live examples and an API reference on the [docs site](https://butterui.cc/docs/components/):
 
 - **Actions:** Button, Button Group, Dropdown Menu, Toggle
 - **Data input:** Checkbox, Combobox, Field, File Upload, Input, Input Group, Input OTP, Label, Number Input, Radio, Rating, Select, Slider, Switch, Tags Input, Textarea
@@ -58,8 +58,10 @@ Swap `react` for your framework in both places. The [installation guide](https:/
 - **Navigation:** Breadcrumb, Command, Context Menu, Menubar, Navigation Menu, Pagination, Sidebar, Stepper, Tabs
 - **Feedback:** Alert, Alert Dialog, Banner, Dialog, Empty, Popover, Progress, Sheet, Skeleton, Spinner, Toast
 - **Layout:** Accordion, Aspect Ratio, Collapsible, Scroll Area, Separator
+- **AI:** Chain of Thought, Chat, Checkpoint, Confirmation, Context, Copy Button, File Tree, Inline Citation, Message, Model Selector, Plan, Prompt Input, Queue, Reasoning, Sources, Stack Trace, Subagent, Suggestion, Task, Terminal, Test Results, Tool
+- **Mockup:** browser, computer, credit card, iPad and phone frames
 
-Colors come from theme tokens (`bg-primary`, `border-input`, …), so you can [restyle everything from your Tailwind theme](https://butterui.cc/docs/styling/) or [change one component](https://butterui.cc/docs/customization/). Astro components render on the server, and most interactive ones add a small script so they work in the browser; see [Astro](https://butterui.cc/docs/framework-conventions/#astro).
+Colors come from theme tokens (`bg-primary`, `border-input`, …), so you can [restyle everything from your Tailwind theme](https://butterui.cc/docs/styling/) or [change one component](https://butterui.cc/docs/customization/). Every part also carries data attributes, such as `data-slot="button"`, `data-variant="outline"` and `data-disabled`, so a stylesheet can [target any part, variant or state](https://butterui.cc/docs/styling/#style-with-data-attributes) without passing it a class. Astro components render on the server, and most interactive ones add a small script so they work in the browser; see [Astro](https://butterui.cc/docs/framework-conventions/#astro).
 
 ## For coding agents
 
@@ -95,11 +97,11 @@ tools/              the component docs generator and one test app per framework
 | `pnpm check` | Run Astro type and content checks. |
 | `pnpm build:packages` | Compile the components into every `packages/<name>/dist/`. |
 | `pnpm lint:packages` | Check each package's manifest and types with publint and attw. |
-| `pnpm test:packages` | Build a small app per framework against the packages, and test the MCP server. |
+| `pnpm test:packages` | Build a small app per framework against the packages, test the MCP server, and check every part's data attributes. |
 | `pnpm docs:components` | Regenerate the component docs pages and examples. |
 | `pnpm changeset` | Record a change for the next release. |
 
-- **Components:** edit `packages/source/src/`, then run `pnpm build:packages` and `pnpm test:packages`.
+- **Components:** edit `packages/source/src/`, then run `pnpm build:packages` and `pnpm test:packages`. A new component, or a new part of one, needs an entry in `packages/source/data-attributes.mjs` with its `data-slot` and styling attributes; the tests and the docs generator fail without it.
 - **Docs:** write plain Markdown in `docs/`. The component pages in `docs/components/` are generated from `tools/component-docs/`; see [AGENTS.md](AGENTS.md) for the directives the site understands.
 - **Releases:** a pull request that changes what the packages ship needs a changeset (`pnpm changeset`). Merging the "Version Packages" pull request publishes to npm. See [docs/internal/releasing.md](docs/internal/releasing.md).
 
