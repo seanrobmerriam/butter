@@ -1,5 +1,19 @@
 # @butterui/react
 
+## 0.8.0
+
+### Minor Changes
+
+- [#145](https://github.com/seanrobmerriam/butter/pull/145) [`fc196aa`](https://github.com/seanrobmerriam/butter/commit/fc196aaaeba990fed080072fa5c21f70aeb7e3a9) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - The AI components now carry styling data attributes too: Suggestion, CheckpointTrigger and CopyButton mirror `variant` and `size`, ModelSelector mirrors `size`, Chat, ChainOfThought, Plan and Terminal mark `data-streaming`, MessageContent marks `data-loading`, MessageAction has `data-state` (`on` or `off`) when it has a `pressed` prop, and Confirmation marks `data-destructive` and `data-disabled`. Their component pages list every attribute.
+
+- [#142](https://github.com/seanrobmerriam/butter/pull/142) [`85d5a54`](https://github.com/seanrobmerriam/butter/commit/85d5a5423b75f12906aafe9534af514cc438f905) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Add components for AI chat and agent interfaces: ChainOfThought, Chat, Checkpoint, Confirmation, Context, FileTree, InlineCitation, Message, ModelSelector, Plan, PromptInput, Queue, Reasoning, Sources, StackTrace, Subagent, Suggestion, Task, Terminal, TestResults and Tool, plus the CopyButton some of them use.
+  
+  Tree can select an item (`selectable` and the `selected` model), Combobox takes `side`, CollapsibleTrigger takes `unstyled`, and HoverCard takes `inline` so it can sit in a paragraph.
+  
+  Two fixes. Some of Tree's and other components' styles went missing in Svelte and Astro, because Tailwind couldn't read classes that contain `&`. In Angular, Tree's `node` template now gets the item and its state.
+
+- [#143](https://github.com/seanrobmerriam/butter/pull/143) [`3b80ae1`](https://github.com/seanrobmerriam/butter/commit/3b80ae135d506f1148cff772094e864bb8979fd7) Thanks [@seanrobmerriam](https://github.com/seanrobmerriam)! - Every component part now carries data attributes for styling. Each part has a `data-slot` on its root (Button, Badge, Alert, Label, Kbd, Separator, Progress, Spinner, Table and the other parts that had none now get one), props that change a part's look are mirrored as `data-variant`, `data-size`, `data-orientation`, `data-side` and `data-align`, and flags such as `data-disabled`, `data-loading` and `data-invalid` are present when true. Each component page lists its attributes, and the styling guide shows how to select them. ButtonGroupSeparator without an `orientation` now follows only its own ButtonGroup's orientation, not any vertical ancestor's.
+
 ## 0.7.2
 
 ### Patch Changes
