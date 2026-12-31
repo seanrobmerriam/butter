@@ -3,7 +3,7 @@
 This repo is a pnpm workspace. Run `pnpm install` once at the root.
 
 - `docs/` is the documentation, as plain Markdown. `docs/internal/` holds design notes that the site leaves out.
-- `apps/site/` is the Astro website. `pnpm dev` and `pnpm build` at the root run it.
+- `apps/site/` is the Astro website. `pnpm dev` and `pnpm build` at the root run it. Its own scripts, such as `public/sidebar-scroll.js` (keeps the docs sidebar's scroll position between pages), are tested with `pnpm --filter site test`.
 - `packages/source/` holds the component sources (`.uf.tsx`), compiled by Unframework to seven frameworks. See `packages/source/AGENTS.md`.
 - `packages/<framework>/` are the published packages, `@butterui/<framework>`. Their `dist/` and `theme.css` are build output.
 - `packages/mcp/` is `@butterui/mcp`, an MCP server for coding agents. Its `build.mjs` saves the docs into `dist/docs.json`, using the same `tools/component-docs/agent-docs.mjs` as the site's Markdown pages, so a docs change needs no change there.

@@ -208,6 +208,13 @@
     {
       "tag": "style",
       "src": "src/styles/docs.css"
+    },
+    {
+      "tag": "script",
+      "attrs": {
+        "type": "module"
+      },
+      "src": "/sidebar-scroll.js"
     }
   ],
   "components": {

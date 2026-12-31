@@ -49,5 +49,8 @@ jobs:
       - name: Check site types
         run: pnpm check
 
+      - name: Test site scripts
+        run: pnpm --filter site test
+
       - name: Build site
         run: pnpm --filter site build
